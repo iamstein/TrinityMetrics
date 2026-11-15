@@ -166,3 +166,8 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 
 - [Stutz](movies/stutz.qmd). Tools to be used at the moment the difficulty
   arrives, and the three conditions Stutz says cannot be escaped.
+
+## TV
+
+- [Television Preferences and Watchlist](tv/television.qmd). What I value in
+  television, a provisional top ten, and the shortlist of what to try next.
