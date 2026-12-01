@@ -1,0 +1,25 @@
+---
+title: "Personal Planning Agent"
+subtitle: "A read-only Gmail and Calendar planning tool, kept in a private repository"
+description: "Index of the ai-personal-planning project: a link to the private repository holding the Personal Planning Agent, and the home and privacy pages Google requires before its OAuth app can leave Testing status."
+categories: [GenAI, working document]
+date: last-modified
+toc: false
+---
+
+The Personal Planning Agent is a program that runs on Andy's computer, reads
+his Gmail and Google Calendar with read-only permissions, and writes planning
+summaries. The code lives in a private GitHub repository, so this folder holds
+links only.
+
+## Documents
+
+- [Source repository](https://github.com/iamstein/personal-agents). The code,
+  in a private repository that opens only for Andy.
+- [Home page](../../planning-agent.qmd). What the tool does and the two
+  read-only Google permissions it asks for.
+- [Privacy policy](../../planning-agent-privacy.qmd). What the tool reads from
+  Google, where that data goes, and how to revoke access.
+
+The home page and the privacy policy stay at the site root, because Google's
+OAuth consent screen points at those URLs.
