@@ -1,0 +1,42 @@
+---
+title: "Personal Planning Agent privacy policy"
+description: "What the Personal Planning Agent reads from Google and what it does with it."
+date: 2026-12-01
+toc: false
+---
+
+[Personal Planning Agent](planning-agent.qmd) is used only by its author, Andy
+Stein, with his own Google account. This policy covers the data it reads from
+Google.
+
+## Data it reads
+
+With the author's consent, it reads his Gmail messages and Google Calendar
+events through the Gmail and Google Calendar APIs. It requests only the
+read-only scopes `gmail.readonly` and `calendar.readonly`, and checks the
+granted scopes before reading anything.
+
+## How the data is used
+
+The data is used only to write planning summaries for the author. The tool
+never sends, drafts, changes or deletes email, and never creates or changes
+calendar events.
+
+## Processing, storage and sharing
+
+The tool runs on the author's computer. To write the summaries, it sends the
+relevant email and calendar content to Claude, an AI model from Anthropic.
+Summaries are saved in private files on the author's computer and in his own
+private Claude account. The data is not sold, used for advertising, or shared
+with anyone else.
+
+## Revoking access
+
+The author can remove the tool's access at any time from
+[Google Account permissions](https://myaccount.google.com/permissions) and by
+deleting the locally stored token.
+
+## Contact
+
+Questions about this policy can be sent through the contact details on the
+[About](about.qmd) page.
