@@ -35,10 +35,12 @@ starting-dose method with human data behind it.
   serum free light chains as the stopping marker. Its In Brief section
   summarizes the rest on one screen, and its Section 1 records the open
   decision between approaches 1 and 2.
-- [Phase 1 assessment](ipde-assessment.qmd). Approach 1. The deterministic
-  Phase 1 simulation of the working specification, built in R with rxode2,
-  with its results, the places the specification needed a decision it did not
-  make, and a recommendation on what to settle before Phase 2.
+- [Deterministic simulation](ipde-assessment.qmd). Approach 1. The
+  deterministic first phase of the simulation in the working specification,
+  with three patients at every new dose level, built in R with rxode2, with
+  the full model, the four escalation designs, its results, the places the
+  specification needed a decision it did not make, and the escalation design
+  it points to when FLC depletion alone drives escalation.
 - [Specification 1: B-cell targets](specification.qmd). The same design
   with peripheral B cells as the marker. Frozen on 2026-10-07; edits go
   in the working specification.
