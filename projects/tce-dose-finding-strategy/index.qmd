@@ -7,6 +7,13 @@ date: last-modified
 toc: false
 ---
 
+::: {.callout-important appearance="simple"}
+**Archived, 2026-12-02.** Set aside after the specimen deck, before it was
+used on a program. The documents below are kept as they stood. The project is
+on the [archive page](../archive.qmd) rather than the
+[Projects page](../index.qmd).
+:::
+
 A T-cell engager (TCE) program owes around twenty dose and regimen decisions
 between the first-in-human protocol and the label. They are made at different
 times by different functions, and no single document holds the list, so a

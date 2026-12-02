@@ -67,6 +67,25 @@
   categories: [Immunology and T-cell engagers]
   path: tce-ipde/index.qmd
 
+- title: "TCE-CRS-tolerance"
+  subtitle: "Set aside before any fitting"
+  description: >
+    Cytokine release syndrome risk often falls as step-up doses rise. Can the
+    published epcoritamab tolerance model explain that, and can it be fit to
+    publicly available data from approved T-cell engagers?
+  categories: [Immunology and T-cell engagers]
+  path: tce-crs-tolerance/index.qmd
+
+- title: "TCE dose-finding strategy"
+  subtitle: "Set aside after the specimen deck"
+  description: >
+    A T-cell engager program owes twenty-one dose and regimen decisions and
+    has nowhere that holds the list. A three-slide deck that does: where each
+    decision stands and on what evidence, which milestone needs it, and
+    whether the team agrees. Narrowed from the Sander 2021 framework.
+  categories: [Immunology and T-cell engagers]
+  path: tce-dose-finding-strategy/index.qmd
+
 - title: "Matlab Tools for Tumor Spheroid and Collagen Network Analysis"
   subtitle: "MATLAB, before 2011"
   description: >

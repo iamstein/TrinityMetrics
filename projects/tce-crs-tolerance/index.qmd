@@ -7,6 +7,12 @@ date: last-modified
 toc: false
 ---
 
+::: {.callout-important appearance="simple"}
+**Archived, 2026-12-02.** Set aside before any source was read or any model
+fit. The specification below is kept as it stood. The project is on the
+[archive page](../archive.qmd) rather than the [Projects page](../index.qmd).
+:::
+
 Cytokine release syndrome risk often falls as step-up doses rise, so prior
 exposure is doing something that the current dose cannot explain. This project
 models that something by reusing the published epcoritamab repeated
