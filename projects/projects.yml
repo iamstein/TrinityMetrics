@@ -17,17 +17,6 @@
   categories: [GenAI]
   path: https://iamstein.github.io/synpmx/
 
-- title: "Faster first-in-human TCE studies"
-  subtitle: "Working document"
-  description: >
-    Three ways to reach a biologically active dose sooner in a
-    first-in-human T-cell engager study: escalating within a patient,
-    finding the dose in healthy volunteers first, and starting higher on a
-    better MABEL. The first is specified as a simulation, the second
-    searched, the third a pointer.
-  categories: [Immunology and T-cell engagers, Draft]
-  path: tce-ipde/index.qmd
-
 - title: "T-cell engagers and target-mediated drug disposition"
   subtitle: "Working document"
   description: >

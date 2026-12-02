@@ -12,6 +12,16 @@ listing:
     fields: [title, subtitle, description]
     categories: false
     feed: false
+  - id: archive-immunology
+    contents: archive.yml
+    include:
+      categories: "Immunology and T-cell engagers"
+    type: grid
+    grid-columns: 2
+    sort: false
+    fields: [title, subtitle, description]
+    categories: false
+    feed: false
   - id: archive-site
     contents: archive.yml
     include:
@@ -41,6 +51,11 @@ Two kinds of project end up here. Some are finished and some were overtaken, bec
 ## GenAI
 
 ::: {#archive-genai}
+:::
+
+## Immunology and T-cell engagers
+
+::: {#archive-immunology}
 :::
 
 ## Site Maintenance

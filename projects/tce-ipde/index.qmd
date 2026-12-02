@@ -7,6 +7,13 @@ date: last-modified
 toc: false
 ---
 
+::: {.callout-important appearance="simple"}
+**Archived, 2026-12-02.** The deterministic simulation reached a
+recommendation for the escalation design, so this project is finished. The
+documents below are kept as they stood. The project is on the
+[archive page](../archive.qmd) rather than the [Projects page](../index.qmd).
+:::
+
 A first-in-human T-cell engager (TCE) study starts orders of magnitude
 below the biologically active dose and climbs toward it one cohort at a
 time. This project collects the ways of climbing faster, and works each

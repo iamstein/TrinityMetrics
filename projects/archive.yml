@@ -56,6 +56,17 @@
   categories: [GenAI]
   path: ai-claude-code-at-work/index.qmd
 
+- title: "Faster first-in-human TCE studies"
+  subtitle: "Finished"
+  description: >
+    Three ways to reach a biologically active dose sooner in a
+    first-in-human T-cell engager study: escalating within a patient,
+    finding the dose in healthy volunteers first, and starting higher on a
+    better MABEL. The first is specified as a simulation, the second
+    searched, the third a pointer.
+  categories: [Immunology and T-cell engagers]
+  path: tce-ipde/index.qmd
+
 - title: "Matlab Tools for Tumor Spheroid and Collagen Network Analysis"
   subtitle: "MATLAB, before 2011"
   description: >
