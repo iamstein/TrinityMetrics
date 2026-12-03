@@ -1,0 +1,91 @@
+---
+title: "Math Skills by Grade"
+---
+
+Most US public schools teach math to the Common Core State Standards, or to a
+state standard built from them. The standards say what a child should be able
+to do by the end of each school year. They set the goals and leave the lessons
+to a curriculum. This page covers kindergarten through grade 5. It does not
+cover middle school, high school, or curricula outside the US.
+
+To find where a child is:
+
+1. Read the row for the child's grade in [Focus of Each
+   Grade](#focus-of-each-grade), and the row below it for what comes next.
+2. Open the Khan Academy course for that grade, linked in the same row, for
+   free practice on each skill.
+3. For a full curriculum, with lessons in order, use one of the [free
+   curricula](#free-curricula-and-practice) below.
+
+[thecorestandards.org](https://www.thecorestandards.org/standards-in-your-state/)
+counts 41 states and the District of Columbia as having adopted the standards,
+from a 2013 report. Several states have revised or renamed their standards
+since, so a school's own state standard is the one to check.
+
+## Reading a Standard's Code
+
+Each standard has a code. For example,
+[2.NBT.A.2](https://www.thecorestandards.org/Math/Content/2/NBT/A/2/) is grade
+2, the domain Number and Operations in Base Ten, cluster A, standard 2, and it
+reads "Count within 1000; skip-count by 5s, 10s, and 100s." Kindergarten uses K
+for the grade. The domains are:
+
+| Code | Domain | Grades |
+|---|---|---|
+| CC | Counting and Cardinality | K |
+| OA | Operations and Algebraic Thinking | K–5 |
+| NBT | Number and Operations in Base Ten | K–5 |
+| NF | Number and Operations—Fractions | 3–5 |
+| MD | Measurement and Data | K–5 |
+| G | Geometry | K–5 |
+
+## Focus of Each Grade
+
+Each grade's introduction names two to four critical areas, which most of the
+year's time should go to. These are paraphrased from the introductions linked
+in the last column.
+
+| Grade | Critical areas | Links |
+|---|---|---|
+| K | Counting and comparing whole numbers, starting with sets of objects. Describing shapes and space. More time goes to number than to the rest. | [Standards](https://www.thecorestandards.org/Math/Content/K/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-kindergarten-math) |
+| 1 | Adding and subtracting within 20, and strategies for it. Place value with tens and ones. Measuring length by laying units end to end. Shapes, and putting them together and taking them apart. | [Standards](https://www.thecorestandards.org/Math/Content/1/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-1st-grade-math) |
+| 2 | Place value up to 1000. Adding and subtracting fluently. Measuring in inches and centimeters with a ruler. Describing shapes by their sides and angles. | [Standards](https://www.thecorestandards.org/Math/Content/2/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-2nd-grade-math) |
+| 3 | Multiplying and dividing within 100. Fractions, starting with unit fractions such as 1/4. Arrays and area. Describing and analyzing flat shapes. | [Standards](https://www.thecorestandards.org/Math/Content/3/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-third-grade-math) |
+| 4 | Multiplying multi-digit numbers, and dividing multi-digit numbers. Equivalent fractions, and adding and subtracting fractions with the same denominator. Sorting flat shapes by their properties, including symmetry. | [Standards](https://www.thecorestandards.org/Math/Content/4/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-fourth-grade-math) |
+| 5 | Adding and subtracting fractions, and a first look at multiplying and dividing them. Dividing by two-digit numbers, and decimals to hundredths. Volume. | [Standards](https://www.thecorestandards.org/Math/Content/5/introduction/) · [Khan Academy](https://www.khanacademy.org/math/cc-fifth-grade-math) |
+
+## Counting and Skip Counting
+
+Counting by ones, then by tens, then by other steps runs from kindergarten to
+the times tables in grade 3. The standards along the way are:
+
+| Standard | What it asks |
+|---|---|
+| [K.CC.A.1](https://www.thecorestandards.org/Math/Content/K/CC/A/1/) | "Count to 100 by ones and by tens." |
+| [1.OA.C.5](https://www.thecorestandards.org/Math/Content/1/OA/C/5/) | "Relate counting to addition and subtraction (e.g., by counting on 2 to add 2)." |
+| [1.NBT.A.1](https://www.thecorestandards.org/Math/Content/1/NBT/A/1/) | "Count to 120, starting at any number less than 120," and read and write the numerals. |
+| [2.NBT.A.2](https://www.thecorestandards.org/Math/Content/2/NBT/A/2/) | "Count within 1000; skip-count by 5s, 10s, and 100s." |
+| [2.OA.C.3](https://www.thecorestandards.org/Math/Content/2/OA/C/3/) | Tell whether a group of up to 20 objects is odd or even, and write an even number as a sum of two equal numbers. |
+| [2.OA.C.4](https://www.thecorestandards.org/Math/Content/2/OA/C/4/) | Count the objects in a rectangular array, up to 5 rows by 5 columns, by adding equal rows. |
+| [3.OA.A.1](https://www.thecorestandards.org/Math/Content/3/OA/A/1/) | Read a product such as 5 × 7 as the total in 5 groups of 7. |
+| [3.OA.C.7](https://www.thecorestandards.org/Math/Content/3/OA/C/7/) | "Fluently multiply and divide within 100," and by the end of grade 3 know all products of two one-digit numbers from memory. |
+| [3.OA.D.9](https://www.thecorestandards.org/Math/Content/3/OA/D/9/) | "Identify arithmetic patterns," including patterns in the addition and multiplication tables, and explain them. |
+
+The [Skip-Counting Hop](../computer-games/skip-counting.qmd) game practices
+2.NBT.A.2, 3.OA.C.7 and 3.OA.D.9.
+
+## Free Curricula and Practice
+
+- [Khan Academy](https://www.khanacademy.org/math/cc-2nd-grade-math). A free
+  online course for each grade, organized by the standards, with videos and
+  practice exercises. Each grade's course is linked in the table above.
+- [Illustrative Mathematics K–5](https://illustrativemathematics.org/math-curriculum/k-5-math/).
+  A full curriculum, free to use online through
+  [AccessIM](https://accessim.org/k5), with lessons and printable PDFs. Printed
+  versions are sold through partners.
+- [Eureka Math](https://greatminds.org/knowledge/resources), from Great Minds.
+  The kindergarten to grade 5 curriculum, called A Story of Units, is a free PDF
+  download with student and teacher editions and a curriculum map.
+- [Coherence Map](https://achievethecore.org/category/1152/coherence-map), from
+  Achieve the Core. Shows how each standard connects to the ones before and
+  after it. The map asks for an email address before it opens.

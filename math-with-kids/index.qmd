@@ -3,17 +3,37 @@ title: "Math with Kids"
 toc: false
 ---
 
-Printable math worksheets I made with Claude for my daughter. Each worksheet
-is five pages on US Letter paper: four missions of six word problems, with
-pictures to count, and an answer key for the grown-up on the last page. The
-answer key also suggests what to change when a problem is too easy or too hard.
-The problems are written to be read aloud by a grown-up sitting alongside.
+Worksheets, games and curriculum notes for doing math at home with a child. I
+made the first worksheets and the first game with Claude, for my daughter.
 
-- [Jedi Math Academy, Level 1](jedi-math-academy-level-1.pdf). Adding and
-  taking away within 20, equal groups as a first look at multiplying
+## Worksheets
+
+Each worksheet is five pages on US Letter paper: four missions of six word
+problems, with pictures to count, and an answer key for the grown-up on the
+last page. The answer key also suggests what to change when a problem is too
+easy or too hard. The problems are written to be read aloud by a grown-up
+sitting alongside.
+
+- [Jedi Math Academy, Level 1](worksheets/jedi-math-academy-level-1.pdf).
+  Adding and taking away within 20, equal groups as a first look at multiplying
   (5 × 2, 3 × 4, 4 × 5), counting by 3s, 5s and 10s, and sharing fairly. In the
   last mission the child writes a problem for the grown-up to solve.
-- [Jedi Math Academy, Level 2](jedi-math-academy-level-2.pdf). Adding and
-  taking away across 10 by making a 10 first, missing-number problems, times
-  tables up to 5 × 5 and 7 × 10, counting by 3s, 4s and 5s, two-step problems,
-  and a code to crack with the answers.
+- [Jedi Math Academy, Level 2](worksheets/jedi-math-academy-level-2.pdf).
+  Adding and taking away across 10 by making a 10 first, missing-number
+  problems, times tables up to 5 × 5 and 7 × 10, counting by 3s, 4s and 5s,
+  two-step problems, and a code to crack with the answers.
+
+## Computer Games
+
+- [Skip-Counting Hop](computer-games/skip-counting.qmd). A character hops along
+  a row of stones and the child types the next number, counting up or down by
+  any number from 1 to 9. Plays in a browser on a phone, a tablet or a
+  computer.
+- [Math Playground](https://www.mathplayground.com/). Math puzzles and logic
+  games for kindergarten to grade 6, free with ads.
+
+## Curricula
+
+- [Math Skills by Grade](curricula/math-skills-by-grade.qmd). What the Common
+  Core standards expect in each grade from kindergarten to grade 5, where skip
+  counting sits among them, and free curricula that follow them.
