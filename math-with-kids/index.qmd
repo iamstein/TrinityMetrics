@@ -39,3 +39,8 @@ sitting alongside.
 - [Math Skills by Grade](curricula/math-skills-by-grade.qmd). What the Common
   Core standards expect in each grade from kindergarten to grade 5, where skip
   counting sits among them, and free curricula that follow them.
+- [Beast Academy Online](https://beastacademy.com/). A paid math curriculum
+  from Art of Problem Solving for ages 6 to 13, in five levels, taught through
+  comics and puzzles. It runs in a browser on a computer or a tablet. Beast
+  Academy says it is not for phones, since the student pages need a screen at
+  least 800 × 600 pixels.
