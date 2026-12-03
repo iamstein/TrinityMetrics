@@ -42,6 +42,8 @@ website:
         text: Projects
       - href: blog/index.qmd
         text: Blog
+      - href: math-with-kids/index.qmd
+        text: Math with Kids
       - text: About
         menu:
           - href: about.qmd
