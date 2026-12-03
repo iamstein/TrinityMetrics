@@ -5,6 +5,7 @@ project:
     - "*.qmd"
     - "blog/**/*.qmd"
     - "projects/**/*.qmd"
+    - "math-with-kids/**/*.qmd"
     - "guides/**/*.qmd"
     - "notes/**/*.qmd"
     - "!drafts/**"
@@ -13,6 +14,7 @@ project:
   resources:
     - references/**
     - files/**
+    - math-with-kids/**/*.pdf
     - trinitymetrics-logo-light.png
     - trinitymetrics-logo-dark.png
     - TrinityMetrics_DetailedImage.png
