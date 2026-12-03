@@ -3,8 +3,19 @@ title: "Math with Kids"
 toc: false
 ---
 
-Worksheets, games and curriculum notes for doing math at home with a child. I
+Games, worksheets and curriculum notes for doing math at home with a child. I
 made the first worksheets and the first game with Claude, for my daughter.
+
+## Computer Games
+
+- [Skip-Counting Hop](computer-games/skip-counting.qmd). A character hops along
+  a row of stones and the child types the next number, counting up or down by
+  any number from 1 to 9. Plays in a browser on a phone, a tablet or a
+  computer.
+- [Flash Cards](computer-games/flash-cards.qmd). One adding, taking-away,
+  times or dividing fact at a time, at three levels, with a review at the end of
+  the round of the cards missed. Scores stars the same way as Skip-Counting
+  Hop.
 
 ## Worksheets
 
@@ -22,17 +33,6 @@ sitting alongside.
   Adding and taking away across 10 by making a 10 first, missing-number
   problems, times tables up to 5 × 5 and 7 × 10, counting by 3s, 4s and 5s,
   two-step problems, and a code to crack with the answers.
-
-## Computer Games
-
-- [Skip-Counting Hop](computer-games/skip-counting.qmd). A character hops along
-  a row of stones and the child types the next number, counting up or down by
-  any number from 1 to 9. Plays in a browser on a phone, a tablet or a
-  computer.
-- [Flash Cards](computer-games/flash-cards.qmd). One adding, taking-away,
-  times or sharing fact at a time, at three levels, with a review at the end of
-  the round of the cards missed. Scores stars the same way as Skip-Counting
-  Hop.
 
 ## Curricula
 
