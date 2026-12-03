@@ -113,7 +113,7 @@
   /* The settings sit further down the page, under their own heading. */
   var options = document.getElementById('hop-options') || root;
 
-  var settings = { size: 0, direction: 'up', timesTable: false, length: 10 };
+  var settings = { size: 0, direction: 'both', timesTable: true, length: 10 };
   var state;
   var PRAISE = ['Yes!', 'Hop!', 'Nice!', 'You got it!', 'Boing!', 'Great counting!',
                 'Keep going, NAME!', 'NAME is on the way!'];
@@ -302,6 +302,9 @@
   root.addEventListener('click', onClick);
   if (options !== root) { options.addEventListener('click', onClick); }
 
+  /* A browser can restore a checkbox from an earlier visit, so set it from
+     the settings rather than trusting the page. */
+  options.querySelector('.hop-times').checked = settings.timesTable;
   options.querySelector('.hop-times').addEventListener('change', function (e) {
     settings.timesTable = e.target.checked;
     newRound();

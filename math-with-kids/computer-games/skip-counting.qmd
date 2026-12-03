@@ -188,10 +188,10 @@ a tablet or a computer.
   </div>
   <div class="hop-row" role="group" aria-label="Direction">
     <span class="hop-label">Count</span>
-    <button type="button" data-direction="up" aria-pressed="true">Up</button>
+    <button type="button" data-direction="up" aria-pressed="false">Up</button>
     <button type="button" data-direction="down" aria-pressed="false">Down</button>
-    <button type="button" data-direction="both" aria-pressed="false">Either</button>
-    <label class="hop-check"><input type="checkbox" class="hop-times"> Times table only</label>
+    <button type="button" data-direction="both" aria-pressed="true">Either</button>
+    <label class="hop-check"><input type="checkbox" class="hop-times" checked> Times table only</label>
   </div>
   <div class="hop-row" role="group" aria-label="Questions per round">
     <span class="hop-label">Questions</span>
@@ -207,10 +207,11 @@ a tablet or a computer.
 
 - **Hop by** sets the size of each hop. **Any** picks a new size from 1 to 9
   every round.
-- **Count** sets the direction. **Either** picks up or down every round.
+- **Count** sets the direction. **Either**, which is on to start, picks up or
+  down every round.
 - **Times table only** starts a count up at the hop size (3, 6, 9, …) and ends a
-  count down on 0, so every number is in that times table. Without it, a count
-  up starts anywhere from 0 to 20 (4, 7, 10, …).
+  count down on 0, so every number is in that times table. It is on to start.
+  Without it, a count up starts anywhere from 0 to 20 (4, 7, 10, …).
 - **Questions** sets how many answers make a round: 5, 10 or 20, with 10 to
   start. A count down starts high enough to last that many. With **No limit**,
   a count up goes on as long as the child wants and a count down ends at the
