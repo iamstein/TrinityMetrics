@@ -5,22 +5,36 @@
 (function () {
   'use strict';
 
-  var CHARACTERS = [
-    { emoji: '🐸', name: 'frog' },
-    { emoji: '🐰', name: 'bunny' },
-    { emoji: '🦘', name: 'kangaroo' },
-    { emoji: '🐢', name: 'turtle' },
-    { emoji: '🦖', name: 'dinosaur' },
-    { emoji: '🐱', name: 'cat' },
-    { emoji: '🤖', name: 'robot' },
-    { emoji: '🐝', name: 'bee' },
-    { emoji: '🦄', name: 'unicorn' },
-    { emoji: '🐧', name: 'penguin' },
-    { emoji: '🐶', name: 'puppy' },
-    { emoji: '🐙', name: 'octopus' }
-  ];
+  /* The characters, names and story parts are in skip-counting-stories.js,
+     which the page loads first. */
+  var STORIES = (typeof module !== 'undefined' && module.exports)
+    ? require('./skip-counting-stories.js')
+    : window.HOP_STORIES;
+
+  function pickFrom(list, rng) {
+    return list[Math.floor(rng() * list.length)];
+  }
+
+  function fill(text, character) {
+    return text.replace(/\{name\}/g, character.name)
+      .replace(/\{animal\}/g, character.animal)
+      .replace(/\{move\}/g, character.move);
+  }
+
+  /* A character for one round: an emoji, a random name, and one of the places
+     it can go, which decides how it moves and which stories fit. */
+  function makeCharacter(dir, rng) {
+    var c = pickFrom(STORIES.characters, rng);
+    var place = pickFrom(Object.keys(c[2]), rng);
+    var character = { emoji: c[0], animal: c[1], name: pickFrom(STORIES.names, rng),
+                      place: place, move: c[2][place] };
+    var story = pickFrom(STORIES.stories[place][dir], rng);
+    return { character: character,
+             story: [fill(story[0], character), fill(story[1], character)] };
+  }
+
   var GIVEN = 3;          // numbers already on the stones when a round starts
-  var DOWN_HOPS = [8, 12]; // a count-down round lasts this many hops, at random
+  var DOWN_HOPS = [8, 12]; // with no limit, a count-down round lasts this many hops, at random
   var ANY_START_MAX = 20; // highest random starting number when counting up
   var SHOW_ANSWER_AFTER = 3; // wrong tries on one stone before the answer shows
   var VISIBLE = 5;        // stones on screen: the last four numbers and the blank
@@ -32,25 +46,31 @@
   /* settings.size: 1 to 9, or 0 for a random size.
      settings.direction: 'up', 'down' or 'both'.
      settings.timesTable: start at the size when counting up, and land on 0
-     when counting down, so every number is in that times table. */
+     when counting down, so every number is in that times table.
+     settings.length: answers in a round, or 0 for no limit. A count-down
+     round with a limit starts high enough to last exactly that many. */
   function makeRound(settings, rng) {
     rng = rng || Math.random;
     var size = settings.size || randInt(1, 9, rng);
+    var length = settings.length || 0;
     var dir = settings.direction === 'both'
       ? (rng() < 0.5 ? 'up' : 'down')
       : settings.direction;
+    var cast = makeCharacter(dir, rng);
     var start;
     if (dir === 'up') {
       start = settings.timesTable ? size : randInt(0, ANY_START_MAX, rng);
     } else {
-      var hops = randInt(DOWN_HOPS[0], DOWN_HOPS[1], rng);
+      var hops = length ? length + GIVEN - 1 : randInt(DOWN_HOPS[0], DOWN_HOPS[1], rng);
       start = size * hops + (settings.timesTable ? 0 : randInt(0, size - 1, rng));
     }
     return {
       size: size,
       step: dir === 'up' ? size : -size,
       start: start,
-      character: CHARACTERS[randInt(0, CHARACTERS.length - 1, rng)]
+      length: length,
+      character: cast.character,
+      story: cast.story
     };
   }
 
@@ -58,14 +78,29 @@
     return round.start + i * round.step;
   }
 
-  /* A count-down round ends when the next number would be below zero. A
-     count-up round goes on as long as the child wants. */
+  /* A round ends after its set number of answers. A count-down round with no
+     limit ends when the next number would be below zero, and a count-up round
+     with no limit goes on as long as the child wants. */
   function isFinished(round, filled) {
+    if (round.length && filled - GIVEN >= round.length) { return true; }
     return round.step < 0 && term(round, filled) < 0;
   }
 
+  /* One star for a right answer on the first try, half a star after that. */
+  function starsFor(wrongTries) {
+    return wrongTries === 0 ? 1 : 0.5;
+  }
+
+  function formatStars(n) {
+    var whole = Math.floor(n);
+    var half = n - whole >= 0.5;
+    if (!half) { return String(whole); }
+    return (whole ? whole : '') + '½';
+  }
+
   var api = { makeRound: makeRound, term: term, isFinished: isFinished,
-              GIVEN: GIVEN, CHARACTERS: CHARACTERS };
+              starsFor: starsFor, formatStars: formatStars,
+              fill: fill, GIVEN: GIVEN, STORIES: STORIES };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
     return;
@@ -76,9 +111,10 @@
   var root = document.getElementById('hop-game');
   if (!root) { return; }
 
-  var settings = { size: 0, direction: 'up', timesTable: false };
+  var settings = { size: 0, direction: 'up', timesTable: false, length: 10 };
   var state;
-  var PRAISE = ['Yes!', 'Hop!', 'Nice!', 'You got it!', 'Boing!', 'Great counting!'];
+  var PRAISE = ['Yes!', 'Hop!', 'Nice!', 'You got it!', 'Boing!', 'Great counting!',
+                'Keep going, NAME!', 'NAME is on the way!'];
 
   var el = {
     track: root.querySelector('.hop-track'),
@@ -97,12 +133,11 @@
       typed: '',
       wrong: 0,
       hint: false,
-      stars: 0,
+      marks: [],   // stars earned on each answer: 1 or 0.5
       done: false,
       hopped: false
     };
-    say('Here comes a ' + state.round.character.name +
-        '! What number comes next?');
+    say(state.round.story[0] + ' What number comes next?');
     draw();
   }
 
@@ -134,13 +169,38 @@
     el.track.setAttribute('aria-label', 'Numbers so far: ' +
       Array.from({ length: state.filled }, function (_, i) { return term(r, i); })
         .slice(-VISIBLE).join(', '));
-    el.stars.textContent = state.stars ? '⭐ ' + state.stars : '';
+    drawStars();
     el.rule.textContent = state.hint
       ? 'Each hop is ' + stepLabel() + '.'
       : '';
     el.keypad.classList.toggle('is-off', state.done);
     el.hint.disabled = state.done;
     state.hopped = false;
+  }
+
+  function total() {
+    return state.marks.reduce(function (a, b) { return a + b; }, 0);
+  }
+
+  /* With a set round length, one slot per answer: full, half or empty. With
+     no limit, a running count. */
+  function drawStars() {
+    var n = state.round.length;
+    var label = formatStars(total()) + (n ? ' of ' + n : '') + ' stars';
+    el.stars.setAttribute('aria-label', label);
+    if (!n) {
+      el.stars.innerHTML = state.marks.length
+        ? '<span class="hop-slot is-full">★</span> ' + formatStars(total())
+        : '';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      var m = state.marks[i];
+      html += '<span class="hop-slot' +
+        (m === 1 ? ' is-full' : m === 0.5 ? ' is-half' : '') + '">★</span>';
+    }
+    el.stars.innerHTML = html;
   }
 
   function say(text) {
@@ -164,25 +224,35 @@
     if (state.typed === '') { return; }
     var want = term(state.round, state.filled);
     if (Number(state.typed) === want) {
+      state.marks.push(starsFor(state.wrong));
       state.filled += 1;
-      state.stars += 1;
       state.typed = '';
       state.wrong = 0;
       state.hopped = true;
+      var got = state.marks[state.marks.length - 1] === 1
+        ? '' : ' Half a star for that one.';
       if (isFinished(state.round, state.filled)) {
         state.done = true;
-        say('You hopped all the way down! Press New round to play again.');
-      } else if (state.stars % 10 === 0) {
-        say(state.stars + ' in a row! Keep going?');
+        say(state.round.story[1] + ' ' +
+            'You got ' + formatStars(total()) + ' star' + (total() === 1 ? '' : 's') +
+            (state.round.length ? ' out of ' + state.round.length : '') +
+            '. Press New round to play again.');
+      } else if (!state.round.length && state.marks.length % 10 === 0) {
+        say(state.round.character.name + ' has hopped ' + state.marks.length +
+            ' times! Keep going?' + got);
+      } else if (got) {
+        say('You got it!' + got);
       } else {
-        say(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+        say(PRAISE[Math.floor(Math.random() * PRAISE.length)]
+          .replace('NAME', state.round.character.name));
       }
     } else {
       state.wrong += 1;
       state.typed = '';
       if (state.wrong >= SHOW_ANSWER_AFTER) {
         state.hint = true;
-        say('It’s ' + want + '. Type ' + want + ' to keep hopping.');
+        say('It’s ' + want + '. Type ' + want + ' to help ' +
+            state.round.character.name + ' keep hopping.');
       } else if (state.wrong === 2) {
         state.hint = true;
         say('Look at the hops. Each one is ' + stepLabel() + '.');
@@ -214,6 +284,10 @@
     } else if (b.dataset.direction) {
       settings.direction = b.dataset.direction;
       pick('direction', b.dataset.direction);
+      newRound();
+    } else if (b.dataset.length) {
+      settings.length = Number(b.dataset.length);
+      pick('length', b.dataset.length);
       newRound();
     } else if (b === el.hint) {
       state.hint = !state.hint;
