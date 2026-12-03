@@ -29,8 +29,10 @@ sitting alongside.
   a row of stones and the child types the next number, counting up or down by
   any number from 1 to 9. Plays in a browser on a phone, a tablet or a
   computer.
-- [Math Playground](https://www.mathplayground.com/). Math puzzles and logic
-  games for kindergarten to grade 6, free with ads.
+- [Flash Cards](computer-games/flash-cards.qmd). One adding, taking-away,
+  times or sharing fact at a time, at three levels, with a review at the end of
+  the round of the cards missed. Scores stars the same way as Skip-Counting
+  Hop.
 
 ## Curricula
 

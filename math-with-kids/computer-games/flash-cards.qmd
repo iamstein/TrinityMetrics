@@ -1,0 +1,255 @@
+---
+title: "Flash Cards"
+toc: false
+resources:
+  - flash-cards.js
+---
+
+One math fact at a time, and the child types the answer. Pick adding, taking
+away, times, sharing, or any mix of them, at one of three levels. It works on a
+phone, a tablet or a computer.
+
+```{=html}
+<div id="fc-game" class="fc-game">
+  <div class="fc-settings">
+    <div class="fc-row" role="group" aria-label="Kinds of card">
+      <span class="fc-label">Cards</span>
+      <button type="button" data-op="add" aria-pressed="true">+ Add</button>
+      <button type="button" data-op="sub" aria-pressed="false">− Take away</button>
+      <button type="button" data-op="mul" aria-pressed="false">× Times</button>
+      <button type="button" data-op="div" aria-pressed="false">÷ Share</button>
+    </div>
+    <div class="fc-row" role="group" aria-label="Level">
+      <span class="fc-label">Level</span>
+      <button type="button" data-level="1" aria-pressed="true">1</button>
+      <button type="button" data-level="2" aria-pressed="false">2</button>
+      <button type="button" data-level="3" aria-pressed="false">3</button>
+    </div>
+    <div class="fc-row" role="group" aria-label="Cards per round">
+      <span class="fc-label">Questions</span>
+      <button type="button" data-length="5" aria-pressed="false">5</button>
+      <button type="button" data-length="10" aria-pressed="true">10</button>
+      <button type="button" data-length="20" aria-pressed="false">20</button>
+    </div>
+    <p class="fc-range"></p>
+  </div>
+
+  <div class="fc-board">
+    <div class="fc-stars" aria-live="polite"></div>
+    <div class="fc-card" role="img"></div>
+    <div class="fc-hint-box" hidden></div>
+    <div class="fc-review" hidden></div>
+    <p class="fc-count"></p>
+    <p class="fc-status" role="status" aria-live="polite"></p>
+  </div>
+
+  <div class="fc-keypad">
+    <button type="button" data-key="1">1</button>
+    <button type="button" data-key="2">2</button>
+    <button type="button" data-key="3">3</button>
+    <button type="button" data-key="4">4</button>
+    <button type="button" data-key="5">5</button>
+    <button type="button" data-key="6">6</button>
+    <button type="button" data-key="7">7</button>
+    <button type="button" data-key="8">8</button>
+    <button type="button" data-key="9">9</button>
+    <button type="button" data-key="back" aria-label="Delete">⌫</button>
+    <button type="button" data-key="0">0</button>
+    <button type="button" data-key="go" class="fc-go">Check</button>
+  </div>
+
+  <div class="fc-actions">
+    <button type="button" class="fc-hint" aria-pressed="false">Hint</button>
+    <button type="button" class="fc-retry" hidden>Try these again</button>
+    <button type="button" class="fc-new">New round</button>
+  </div>
+</div>
+
+<style>
+.fc-game {
+  --fc-ink: #145f97;
+  --fc-sky: #e8f5fd;
+  --fc-accent: #1e9ad6;
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.fc-game button {
+  font: inherit;
+  border: 2px solid var(--fc-accent);
+  background: #fff;
+  color: var(--fc-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.fc-game button[aria-pressed="true"] { background: var(--fc-accent); color: #fff; }
+.fc-game button[hidden] { display: none; }
+.fc-settings { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.fc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.fc-row button { min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.6rem; }
+.fc-label { font-weight: 600; margin-right: 0.25rem; min-width: 5.4rem; }
+.fc-range { margin: 0; font-size: 0.95rem; color: #555; }
+
+.fc-board {
+  background: var(--fc-sky);
+  border-radius: 1rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  text-align: center;
+}
+.fc-stars {
+  min-height: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem;
+}
+.fc-slot { font-size: clamp(1.1rem, 5vw, 1.6rem); line-height: 1; color: #cfd8de; }
+.fc-slot.is-full { color: #f5b301; }
+.fc-slot.is-half {
+  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fc-card {
+  max-width: 22rem;
+  margin: 1rem auto 0.5rem;
+  padding: 2rem 1rem;
+  background: #fff;
+  border: 3px solid #9cc9e6;
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 #9cc9e6;
+  font-size: clamp(2.2rem, 11vw, 3.6rem);
+  font-weight: 700;
+  color: var(--fc-ink);
+  white-space: nowrap;
+}
+.fc-card[hidden] { display: none; }
+.fc-answer {
+  display: inline-block;
+  min-width: 1.6em;
+  border-bottom: 4px dashed #e0a400;
+  background: #fff6d6;
+  border-radius: 0.3rem;
+}
+.fc-card.is-flipping { animation: fc-flip 0.35s ease-out; }
+@keyframes fc-flip {
+  0%   { transform: rotateY(90deg); }
+  100% { transform: rotateY(0); }
+}
+.fc-card.is-shaking { animation: fc-shake 0.4s; }
+@keyframes fc-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.fc-review { text-align: left; max-width: 22rem; margin: 0.75rem auto 0; }
+.fc-review p { margin: 0 0 0.4rem; font-weight: 600; text-align: center; }
+.fc-review ul { list-style: none; padding: 0; margin: 0; }
+.fc-review li {
+  background: #fff;
+  border-radius: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.fc-fact { font-weight: 700; font-size: 1.3rem; color: var(--fc-ink); }
+.fc-said { color: #c0392b; align-self: center; }
+.fc-hint-box { max-width: 22rem; margin: 0.5rem auto 0; }
+.fc-hint-box p { margin: 0.4rem 0 0; font-weight: 600; color: #c0392b; }
+.fc-blocks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+.fc-dots {
+  display: grid;
+  grid-template-columns: repeat(5, clamp(0.9rem, 4vw, 1.4rem));
+  align-content: start;
+  gap: 0.3rem;
+}
+.fc-plus { font-size: 1.6rem; font-weight: 700; color: var(--fc-ink); }
+.fc-grid { display: inline-grid; gap: 0.25rem; }
+.fc-dot {
+  display: block;
+  width: 1.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fc-accent);
+}
+.fc-dots .fc-dot { width: 100%; }
+.fc-grid .fc-dot { width: clamp(0.7rem, 3.5vw, 1.2rem); }
+.fc-dot.is-b { background: #f5b301; }
+.fc-dot.is-x {
+  background: #fff;
+  border: 2px solid #c0392b;
+  background-image: linear-gradient(45deg, transparent 45%, #c0392b 45%, #c0392b 55%, transparent 55%);
+}
+.fc-count { margin: 0; font-size: 0.95rem; color: #555; min-height: 1.3rem; }
+.fc-status { min-height: 3rem; margin: 0.25rem 0 0; font-size: 1.2rem; }
+
+.fc-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  max-width: 18rem;
+  margin: 1rem auto 0;
+}
+.fc-keypad button { min-height: 3.4rem; font-size: 1.5rem; font-weight: 700; }
+.fc-keypad .fc-go { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-size: 1.1rem; }
+.fc-keypad.is-off { opacity: 0.4; pointer-events: none; }
+.fc-actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1rem; }
+.fc-actions button { min-height: 2.8rem; padding: 0 1.2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .fc-card.is-flipping, .fc-card.is-shaking { animation: none; }
+}
+</style>
+<script src="flash-cards.js"></script>
+```
+
+## Settings
+
+- **Cards** turns each kind of card on or off, and a round mixes whichever are
+  on. Taking away undoes an adding fact and sharing undoes a times fact, so no
+  answer is below zero or a fraction.
+- **Level** sets how big the numbers get. The line under the settings says what
+  the chosen level covers.
+- **Questions** sets how many cards make a round: 5, 10 or 20, with 10 to start.
+  A round does not repeat a card.
+
+| Level | Add and take away | Times and share |
+|---|---|---|
+| 1 | Within 10 | Up to 5 × 5 |
+| 2 | Within 20 | Up to 10 × 10, with 0 |
+| 3 | A two-digit number and a smaller one, within 100 | 2 × 2 up to 12 × 12 |
+
+The stars above the card fill in as the round goes: a whole star for a right
+answer on the first try, half a star for a right answer after a wrong one.
+
+**Hint** shows a way to work the card out without giving the answer:
+
+- Adding or taking away within 20 draws dots to count, with the ones taken away
+  crossed out.
+- A bigger adding or taking-away card suggests counting on or back, or doing the
+  tens first.
+- Times up to 100 draws the dots in a grid to count, or to count by rows.
+- Sharing up to 100 draws the dots in rows of the divisor, and the child counts
+  the rows.
+- A bigger times card splits off a times 10, and a bigger sharing card counts
+  by the divisor.
+
+A hint turned on stays on from card to card until it is turned off. The hint
+also comes on by itself after two wrong tries on one card, for that card only,
+and after three the game says the answer and the child types it to go on. A
+hint does not change the stars.
+
+The end of the round gives the total, such as 8½ stars out of 10, and lists
+every card that was not right on the first try, with the right answer and the
+first answer the child typed. **Try these again** starts a round of just those
+cards, in a new order.
