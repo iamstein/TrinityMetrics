@@ -1,6 +1,6 @@
 ---
 title: "Personal Planning Agent"
-description: "A personal tool that reads my own Gmail and Google Calendar, read-only."
+description: "A personal tool that reads my own Gmail and Google Calendar, and adds calendar events when I ask."
 toc: false
 ---
 
@@ -8,12 +8,15 @@ Personal Planning Agent is a small program I wrote for my own use. It runs on
 my computer, reads my own Gmail and Google Calendar, and helps me plan weekends
 and trips. It is not offered to anyone else.
 
-It asks Google for two read-only permissions:
+It asks Google for three permissions:
 
 - `gmail.readonly`, to read email
 - `calendar.readonly`, to read calendar events
+- `calendar.events.owned`, to add an event to my own calendar when I ask it to
 
-It cannot send, change or delete email or calendar events. The
+It cannot send, change or delete email. It adds a calendar event only when I
+ask for it and approve it, and never changes or deletes events or invites
+anyone. The
 [privacy policy](planning-agent-privacy.qmd) says what happens to the data.
 
 Source: [github.com/iamstein/personal-agents](https://github.com/iamstein/personal-agents)

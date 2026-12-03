@@ -1,7 +1,7 @@
 ---
 title: "Personal Planning Agent privacy policy"
 description: "What the Personal Planning Agent reads from Google and what it does with it."
-date: 2026-12-01
+date: 2026-12-02
 toc: false
 ---
 
@@ -16,11 +16,15 @@ events through the Gmail and Google Calendar APIs. It requests only the
 read-only scopes `gmail.readonly` and `calendar.readonly`, and checks the
 granted scopes before reading anything.
 
+Separately, and only when the author asks, it uses the `calendar.events.owned`
+scope to add events to a calendar he owns.
+
 ## How the data is used
 
-The data is used only to write planning summaries for the author. The tool
-never sends, drafts, changes or deletes email, and never creates or changes
-calendar events.
+The data is used only to write planning summaries for the author and, at his
+request, to add events to his own calendar. The tool never sends, drafts,
+changes or deletes email. It creates a calendar event only when the author asks
+for one and approves it. It never changes or deletes events or invites anyone.
 
 ## Processing, storage and sharing
 
