@@ -1,4 +1,4 @@
-/* Flash cards: one adding, taking-away, times or sharing fact at a time, and
+/* Flash cards: one adding, taking-away, times or dividing fact at a time, and
    the child types the answer. The rules are in the pure functions at the top,
    which load in Node without a browser; the rest draws the page and handles
    input. */
@@ -11,7 +11,7 @@
   var SIGN = { add: '+', sub: '−', mul: '×', div: '÷' };
 
   /* The numbers each level draws from. Taking away undoes an adding fact and
-     sharing undoes a times fact, so no answer is negative or a fraction.
+     dividing undoes a times fact, so no answer is negative or a fraction.
      add, sub: the two numbers that are added, or that make up the total.
      mul, div: the two factors; for div the second is the divisor. */
   var LEVELS = {
@@ -23,11 +23,11 @@
   /* What each level covers, in words, for the line under the settings. */
   var RANGES = {
     1: { add: 'adding within 10', sub: 'taking away within 10',
-         mul: 'times tables to 5 × 5', div: 'sharing up to 25 ÷ 5' },
+         mul: 'times tables to 5 × 5', div: 'dividing up to 25 ÷ 5' },
     2: { add: 'adding within 20', sub: 'taking away within 20',
-         mul: 'times tables to 10 × 10', div: 'sharing up to 100 ÷ 10' },
+         mul: 'times tables to 10 × 10', div: 'dividing up to 100 ÷ 10' },
     3: { add: 'adding within 100', sub: 'taking away within 100',
-         mul: 'times tables to 12 × 12', div: 'sharing up to 144 ÷ 12' }
+         mul: 'times tables to 12 × 12', div: 'dividing up to 144 ÷ 12' }
   };
 
   function randInt(lo, hi, rng) {
@@ -102,7 +102,7 @@
   }
 
   var DOTS_UP_TO = 20;  // adding and taking away draw dots up to this many
-  var GRID_UP_TO = 100; // times and sharing draw a grid up to this many dots
+  var GRID_UP_TO = 100; // times and dividing draw a grid up to this many dots
 
   function tens(n) { return n - n % 10; }
 
@@ -112,7 +112,7 @@
      way to break the sum into easier steps. The hint never states the answer.
      text: what the hint says.
      dots: for adding and taking away, a list of 'a', 'b' or 'x' (crossed out).
-     grid: for times and sharing, { rows, cols }. */
+     grid: for times and dividing, { rows, cols }. */
   function hintFor(card) {
     var a = card.a, b = card.b;
     var big = Math.max(a, b), small = Math.min(a, b);
@@ -161,7 +161,7 @@
         : { text: a + ' × ' + b + ' is 10 × ' + b + ' plus ' + (a - 10) + ' × ' + b + '.' };
     }
     if (a === 0) {
-      return { text: 'There is nothing to share. How many groups of ' + b + ' is that?' };
+      return { text: 'No dots at all. How many groups of ' + b + ' can you make?' };
     }
     if (a <= GRID_UP_TO) {
       return { text: dotWord(a) + ' in rows of ' + b + '. How many rows?',
