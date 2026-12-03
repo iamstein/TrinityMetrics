@@ -13,36 +13,6 @@ a tablet or a computer.
 
 ```{=html}
 <div id="hop-game" class="hop-game">
-  <div class="hop-settings">
-    <div class="hop-row" role="group" aria-label="Hop size">
-      <span class="hop-label">Hop by</span>
-      <button type="button" data-size="0" aria-pressed="true">Any</button>
-      <button type="button" data-size="1" aria-pressed="false">1</button>
-      <button type="button" data-size="2" aria-pressed="false">2</button>
-      <button type="button" data-size="3" aria-pressed="false">3</button>
-      <button type="button" data-size="4" aria-pressed="false">4</button>
-      <button type="button" data-size="5" aria-pressed="false">5</button>
-      <button type="button" data-size="6" aria-pressed="false">6</button>
-      <button type="button" data-size="7" aria-pressed="false">7</button>
-      <button type="button" data-size="8" aria-pressed="false">8</button>
-      <button type="button" data-size="9" aria-pressed="false">9</button>
-    </div>
-    <div class="hop-row" role="group" aria-label="Direction">
-      <span class="hop-label">Count</span>
-      <button type="button" data-direction="up" aria-pressed="true">Up</button>
-      <button type="button" data-direction="down" aria-pressed="false">Down</button>
-      <button type="button" data-direction="both" aria-pressed="false">Either</button>
-      <label class="hop-check"><input type="checkbox" class="hop-times"> Times table only</label>
-    </div>
-    <div class="hop-row" role="group" aria-label="Questions per round">
-      <span class="hop-label">Questions</span>
-      <button type="button" data-length="5" aria-pressed="false">5</button>
-      <button type="button" data-length="10" aria-pressed="true">10</button>
-      <button type="button" data-length="20" aria-pressed="false">20</button>
-      <button type="button" data-length="0" aria-pressed="false">No limit</button>
-    </div>
-  </div>
-
   <div class="hop-board">
     <div class="hop-stars" aria-live="polite"></div>
     <div class="hop-track" role="img"></div>
@@ -197,11 +167,43 @@ a tablet or a computer.
   .hop-char.is-hopping, .hop-track.is-shaking .is-blank { animation: none; }
 }
 </style>
-<script src="skip-counting-stories.js"></script>
-<script src="skip-counting.js"></script>
 ```
 
 ## Settings
+
+```{=html}
+<div id="hop-options" class="hop-game hop-settings">
+  <div class="hop-row" role="group" aria-label="Hop size">
+    <span class="hop-label">Hop by</span>
+    <button type="button" data-size="0" aria-pressed="true">Any</button>
+    <button type="button" data-size="1" aria-pressed="false">1</button>
+    <button type="button" data-size="2" aria-pressed="false">2</button>
+    <button type="button" data-size="3" aria-pressed="false">3</button>
+    <button type="button" data-size="4" aria-pressed="false">4</button>
+    <button type="button" data-size="5" aria-pressed="false">5</button>
+    <button type="button" data-size="6" aria-pressed="false">6</button>
+    <button type="button" data-size="7" aria-pressed="false">7</button>
+    <button type="button" data-size="8" aria-pressed="false">8</button>
+    <button type="button" data-size="9" aria-pressed="false">9</button>
+  </div>
+  <div class="hop-row" role="group" aria-label="Direction">
+    <span class="hop-label">Count</span>
+    <button type="button" data-direction="up" aria-pressed="true">Up</button>
+    <button type="button" data-direction="down" aria-pressed="false">Down</button>
+    <button type="button" data-direction="both" aria-pressed="false">Either</button>
+    <label class="hop-check"><input type="checkbox" class="hop-times"> Times table only</label>
+  </div>
+  <div class="hop-row" role="group" aria-label="Questions per round">
+    <span class="hop-label">Questions</span>
+    <button type="button" data-length="5" aria-pressed="false">5</button>
+    <button type="button" data-length="10" aria-pressed="true">10</button>
+    <button type="button" data-length="20" aria-pressed="false">20</button>
+    <button type="button" data-length="0" aria-pressed="false">No limit</button>
+  </div>
+</div>
+<script src="skip-counting-stories.js"></script>
+<script src="skip-counting.js"></script>
+```
 
 - **Hop by** sets the size of each hop. **Any** picks a new size from 1 to 9
   every round.

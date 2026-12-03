@@ -110,6 +110,8 @@
 
   var root = document.getElementById('hop-game');
   if (!root) { return; }
+  /* The settings sit further down the page, under their own heading. */
+  var options = document.getElementById('hop-options') || root;
 
   var settings = { size: 0, direction: 'up', timesTable: false, length: 10 };
   var state;
@@ -268,12 +270,12 @@
 
   /* Choice buttons: each group holds one pressed button. */
   function pick(group, value) {
-    root.querySelectorAll('[data-' + group + ']').forEach(function (b) {
+    options.querySelectorAll('[data-' + group + ']').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset[group] === value));
     });
   }
 
-  root.addEventListener('click', function (e) {
+  function onClick(e) {
     var b = e.target.closest('button');
     if (!b) { return; }
     if (b.dataset.key) { press(b.dataset.key); }
@@ -295,9 +297,12 @@
     } else if (b === el.again) {
       newRound();
     }
-  });
+  }
 
-  root.querySelector('.hop-times').addEventListener('change', function (e) {
+  root.addEventListener('click', onClick);
+  if (options !== root) { options.addEventListener('click', onClick); }
+
+  options.querySelector('.hop-times').addEventListener('change', function (e) {
     settings.timesTable = e.target.checked;
     newRound();
   });
