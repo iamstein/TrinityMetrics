@@ -47,11 +47,11 @@ website:
       - text: Kids
         menu:
           - href: math-with-kids/index.qmd
-            text: Math with Kids
+            text: Math
           - href: music-with-kids/index.qmd
-            text: Music with Kids
+            text: Music
           - href: games-with-kids/index.qmd
-            text: Games with Kids
+            text: Other Games
       - text: About
         menu:
           - href: about.qmd
