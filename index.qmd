@@ -40,7 +40,7 @@ Guides for learning and career development, and math and music to do with kids.
 - [Career Advice](guides/career-advice.qmd)
 - [Tutorials](talks.qmd#tutorials)
 - [Math with Kids](math-with-kids/index.qmd)
-- [Music with Kids](music-with-kids/index.qmd)
+- [Music with Kids](https://belementaryschool.com)
 
 ::::
 

@@ -5,4 +5,4 @@ toc: false
 
 Games to play at home with a child, other than the ones in
 [Math with Kids](../math-with-kids/index.qmd) and
-[Music with Kids](../music-with-kids/index.qmd).
+[Music with Kids](https://belementaryschool.com).

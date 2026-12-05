@@ -6,7 +6,6 @@ project:
     - "blog/**/*.qmd"
     - "projects/**/*.qmd"
     - "math-with-kids/**/*.qmd"
-    - "music-with-kids/**/*.qmd"
     - "games-with-kids/**/*.qmd"
     - "guides/**/*.qmd"
     - "notes/**/*.qmd"
@@ -17,6 +16,7 @@ project:
     - references/**
     - files/**
     - math-with-kids/**/*.pdf
+    - music-with-kids/**/*.html
     - trinitymetrics-logo-light.png
     - trinitymetrics-logo-dark.png
     - TrinityMetrics_DetailedImage.png
@@ -48,7 +48,7 @@ website:
         menu:
           - href: math-with-kids/index.qmd
             text: Math
-          - href: music-with-kids/index.qmd
+          - href: "https://belementaryschool.com"
             text: Music
           - href: games-with-kids/index.qmd
             text: Other Games
