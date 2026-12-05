@@ -83,6 +83,7 @@
   var opts = document.getElementById('bl-options');
   if (!root) { return; }
   var keys = root.querySelector('.bl-shelves');
+  var sharps = true;   // whether the sharp bells are out
 
   function draw() {
     keys.innerHTML = SHELVES.map(function (s) {
@@ -93,6 +94,7 @@
         var midi = 12 * (s.octave + 1) + pc;
         var name = NAMES[pc % 12];
         var sharp = name.length > 1;
+        if (sharp && !sharps) { continue; }
         html += '<button type="button" class="bl-bell' + (sharp ? ' is-sharp' : '') + '" data-midi="' + midi +
           '" style="grid-column: ' + START_COLUMN[pc] + ' / span 2; grid-row: ' + (sharp ? 1 : 2) +
           '" aria-label="' + name.replace('♯', ' sharp') + ' ' + (pc === 12 ? s.octave + 1 : s.octave) + '">' +
@@ -114,12 +116,21 @@
 
   draw();
 
+  /* Hiding the sharps takes their bells off the shelves altogether, so
+     neither a tap nor a key can ring one; the other bells keep their
+     places. */
   if (opts) {
     opts.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-names]');
+      var b = e.target.closest('[data-names], [data-sharps]');
       if (!b) { return; }
-      root.classList.toggle('hide-names', b.dataset.names === 'hide');
-      opts.querySelectorAll('[data-names]').forEach(function (x) {
+      if (b.dataset.names) {
+        root.classList.toggle('hide-names', b.dataset.names === 'hide');
+      } else {
+        sharps = b.dataset.sharps === 'show';
+        draw();
+      }
+      var attr = b.dataset.names ? 'data-names' : 'data-sharps';
+      opts.querySelectorAll('[' + attr + ']').forEach(function (x) {
         x.setAttribute('aria-pressed', String(x === b));
       });
     });

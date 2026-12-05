@@ -8,8 +8,10 @@ resources:
   - sounds/**
 ---
 
-::: {.game-switcher}
-[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · [Note Quiz](note-quiz.qmd) · [Rhythm Quiz](rhythm-quiz.qmd) · **Bells** · [Piano](piano.qmd)
+::: {.game-buttons}
+[← Music with Kids](../index.qmd)
+
+[👂 Pitch Quiz](pitch-quiz.qmd) [🎼 Note Quiz](note-quiz.qmd) [🥁 Rhythm Quiz](rhythm-quiz.qmd) [🔔 Bells]{.is-current} [🎹 Piano](piano.qmd)
 :::
 
 ```{=html}
@@ -102,6 +104,11 @@ resources:
 
 ```{=html}
 <div id="bl-options" class="bl-options">
+  <div class="bl-row-opt" role="group" aria-label="Sharps">
+    <span class="bl-opt-label">Sharps</span>
+    <button type="button" data-sharps="show" aria-pressed="true">Show</button>
+    <button type="button" data-sharps="hide" aria-pressed="false">Hide</button>
+  </div>
   <div class="bl-row-opt" role="group" aria-label="Note names">
     <span class="bl-opt-label">Names</span>
     <button type="button" data-names="show" aria-pressed="true">Show</button>
@@ -112,8 +119,11 @@ resources:
 <script src="bells.js"></script>
 ```
 
-**Names** shows or hides the letter on each bell. With the names hidden, the
-colours are still there to go by, and the ear has to do the rest.
+- **Sharps** shows or hides the five sharps on each shelf, the bells in the
+  row above that a piano plays on its black keys. With them hidden, each shelf
+  holds just C, D, E, F, G, A and B, which is all a lot of first songs need.
+- **Names** shows or hides the letter on each bell. With the names hidden, the
+  colours are still there to go by, and the ear has to do the rest.
 
 ## How to Play
 

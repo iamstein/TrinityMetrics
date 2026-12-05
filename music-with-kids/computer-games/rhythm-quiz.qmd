@@ -5,8 +5,10 @@ resources:
   - rhythm-quiz.js
 ---
 
-::: {.game-switcher}
-[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · [Note Quiz](note-quiz.qmd) · **Rhythm Quiz** · [Bells](bells.qmd) · [Piano](piano.qmd)
+::: {.game-buttons}
+[← Music with Kids](../index.qmd)
+
+[👂 Pitch Quiz](pitch-quiz.qmd) [🎼 Note Quiz](note-quiz.qmd) [🥁 Rhythm Quiz]{.is-current} [🔔 Bells](bells.qmd) [🎹 Piano](piano.qmd)
 :::
 
 ```{=html}
