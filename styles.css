@@ -222,16 +222,16 @@
    next colour. The current game is filled in. */
 .game-buttons { margin: -0.5rem 0 0.9rem; }
 .game-buttons p { margin: 0; }
-.game-buttons p:first-child { font-size: 0.9rem; margin-bottom: 0.35rem; }
-.game-buttons p:last-child { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.game-buttons p:first-child { font-size: 0.9rem; margin-bottom: 0.55rem; }
+.game-buttons p:last-child { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .game-buttons p:last-child > a,
 .game-buttons p:last-child > span {
   --gb: #e0352b;
   --gb-tint: #fde4e2;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  gap: 0.55rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.7rem;
   border: 2px solid var(--gb);
   border-radius: 999px;
   background: var(--gb-tint);
