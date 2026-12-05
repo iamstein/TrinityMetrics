@@ -1,0 +1,47 @@
+---
+title: "Prolegomena to a Theory of Fun"
+subtitle: "Eliezer Yudkowsky on what people would do all day in a good future"
+description: >
+  Notes on the LessWrong post that opens Eliezer Yudkowsky's Fun Theory
+  sequence: people misjudge what will make them happy, imagined heavens are
+  built to be wished for rather than lived in, and a theory of fun has to be
+  built from what people actually want.
+categories: [Blog post notes, happiness, wisdom]
+date: last-modified
+toc: false
+---
+
+[Prolegomena to a Theory of Fun](https://www.lesswrong.com/posts/pK4HTxuv6mftHXWC3/prolegomena-to-a-theory-of-fun),
+by Eliezer Yudkowsky on LessWrong, 17 December 2008. It is the first post of
+his [Fun Theory sequence](https://www.lesswrong.com/posts/K4aGvLnHvYgX9pZHS/the-fun-theory-sequence).
+
+**A good long-term future needs a worked-out answer to "what would people do
+all day?", and that answer has to be built from what people actually prefer,
+corrected for how badly people predict their own happiness.** Fun Theory is his
+name for that project. The question usually arrives as an objection to life
+extension: if nobody died, would life become boring?
+
+- **People mispredict their own happiness.** Lottery winners, and people who
+  suffer a serious loss, return toward their usual level of happiness sooner
+  than they expect to. An intuition about what would make a good life needs
+  checking before it is trusted.
+- **Imagined heavens are built to be wished for.** Eternal rest or eternal
+  worship appeals to an exhausted peasant hearing about it for the first time.
+  Lived in for eternity, either would be boring. "Heaven is not configured as a
+  nice place to live."
+- **"Should enjoy" and "would enjoy" differ.** Utopias often contain what people
+  think they ought to enjoy, which is not always what they would enjoy.
+- **Value has no outside source.** Nothing beyond people's own preferences says
+  what is valuable, so a theory of fun has to be built from those preferences.
+- **Maximum pleasure is optional.** Wireheading means stimulating the brain's
+  pleasure centres directly, and orgasmium is his word for a mind reduced to
+  that state. Neither is automatically desirable: someone who would rather not
+  become orgasmium has no reason to.
+- **Gradual change beats instant change.** He once wanted a superintelligence to
+  upgrade everything as fast as possible. He now prefers a gradual path, with
+  time to enjoy each step.
+
+The sequence continues with
+[High Challenge](https://www.lesswrong.com/posts/29vqqmGNxNRGzffEj/high-challenge),
+and [31 Laws of Fun](https://www.lesswrong.com/posts/qZJBighPrnv9bSqTZ/31-laws-of-fun)
+summarises all of it.

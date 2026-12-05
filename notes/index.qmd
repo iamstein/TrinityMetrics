@@ -111,6 +111,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Everyone Wants a Child Like Eileen Gu](blog-posts/everyone-wants-a-child-like-eileen.qmd).
   Gordeljevic on accomplished children coming out of demanding childhoods, and
   on parenting that is warm and expects a lot at once.
+- [Prolegomena to a Theory of Fun](blog-posts/prolegomena-to-a-theory-of-fun.qmd).
+  Yudkowsky on what people would do all day in a good future, and on why
+  imagined heavens would be boring to live in.
 - [Transitioning from Academia to Industry](blog-posts/transitioning-from-academia-to-industry.qmd).
   Andy Stein on the mindsets that help in a move to industry and help
   everywhere else too.
@@ -124,6 +127,8 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 
 - [Books to Read](books-to-read.qmd). Books to read, starting with Iris
   Murdoch and Meghan O'Gieblyn.
+- [Articles to Read](articles-to-read.qmd). Articles and blog posts to read,
+  starting with Yudkowsky's Amputation of Destiny.
 - [Pharmacometrics Reading List](pmx-reading-list.qmd). Papers to read,
   grouped by topic, starting with T-cell engagers.
 

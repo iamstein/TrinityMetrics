@@ -1,0 +1,18 @@
+---
+title: "Articles to Read"
+description: >
+  Articles and blog posts to read, each with a line on where it came from.
+categories: [Reading list]
+date: last-modified
+toc: false
+---
+
+Articles and blog posts to read, each with a line on where it came from.
+
+- Eliezer Yudkowsky,
+  [Amputation of Destiny](https://www.lesswrong.com/posts/vwnSPgwtmLjvTK2Wa/amputation-of-destiny)
+  (LessWrong, 29 December 2008). Uses Iain Banks's Culture novels, where
+  superintelligent Minds do everything better than people, to argue that a good
+  future has to leave humans as the main characters of their own lives. Part of
+  the Fun Theory sequence, which opens with
+  [Prolegomena to a Theory of Fun](blog-posts/prolegomena-to-a-theory-of-fun.qmd).
