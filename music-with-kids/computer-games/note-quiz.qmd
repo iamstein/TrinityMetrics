@@ -208,6 +208,7 @@ resources:
     <span class="nq-label">Time</span>
     <button type="button" data-seconds="60" aria-pressed="true">1 minute</button>
     <button type="button" data-seconds="300" aria-pressed="false">5 minutes</button>
+    <button type="button" data-seconds="600" aria-pressed="false">10 minutes</button>
     <button type="button" data-seconds="0" aria-pressed="false" aria-label="No clock">∞</button>
   </div>
 </div>
@@ -221,7 +222,7 @@ resources:
 - **Treble** and **Bass** set the lowest and highest note on each staff, one
   note at a time with − and +, as far as three ledger lines past the staff.
   Only the staffs in play show.
-- **Time** sets the clock to 1 minute or 5, or **∞** for no clock.
+- **Time** sets the clock to 1, 5 or 10 minutes, or **∞** for no clock.
 
 The game starts on the treble staff, out to one ledger line, for 1 minute.
 

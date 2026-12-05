@@ -14,8 +14,9 @@ browser on a phone, a tablet or a computer.
   octaves, or the notes and octaves can be picked one by one. Scores stars the
   same way as the games in [Math with Kids](../math-with-kids/index.qmd).
 - [Note Quiz](computer-games/note-quiz.qmd). A whole note on the treble or bass
-  staff, and the child presses its letter, against a 1-minute or 5-minute
-  clock. Scores stars the same way, and keeps the best score on the device.
+  staff, and the child presses its letter, against a 1-, 5- or 10-minute
+  clock, or with no clock. Scores stars the same way, and keeps the best score
+  on the device.
 
 ## Songs
 
