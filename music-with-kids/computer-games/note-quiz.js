@@ -7,33 +7,68 @@
 
   var SHOW_ANSWER_AFTER = 3; // wrong tries on one note before its button glows
   var LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+  var SOLFEGE = ['do', 're', 'mi', 'fa', 'so', 'la', 'ti'];
   /* The same colours as the bells in Pitch Quiz. */
   var COLORS = ['#e0352b', '#f08c25', '#f2d91c', '#8cc63f', '#1fa39a', '#6c4fb5', '#e0679f'];
 
   /* A note is a step count from C0: seven steps to the octave, so C4, middle
-     C, is 28. Each clef names the note on its bottom line and, for each
-     range, the lowest and highest note drawn. */
+     C, is 28. Each clef names the note on its bottom line, the lowest and
+     highest notes it can draw (three ledger lines past the staff either
+     way), and the range each preset sets. */
   function step(letter, octave) { return 7 * octave + LETTERS.indexOf(letter); }
 
   var CLEFS = {
     treble: { bottom: step('E', 4),
+              limits: [step('F', 3), step('E', 6)],
               staff: [step('E', 4), step('F', 5)],
               ledger: [step('A', 3), step('C', 6)] },
     bass:   { bottom: step('G', 2),
+              limits: [step('A', 1), step('G', 4)],
               staff: [step('G', 2), step('A', 3)],
               ledger: [step('C', 2), step('E', 4)] }
   };
+  var PRESETS = ['staff', 'ledger'];
+
+  /* The ranges a preset sets, one [lowest, highest] per clef. */
+  function presetRanges(preset) {
+    return { treble: CLEFS.treble[preset].slice(), bass: CLEFS.bass[preset].slice() };
+  }
+
+  /* The preset whose ranges match the clefs in play, or '' for none. */
+  function presetOf(ranges, clefs) {
+    for (var i = 0; i < PRESETS.length; i++) {
+      var p = PRESETS[i];
+      if (clefs.every(function (c) {
+        return ranges[c][0] === CLEFS[c][p][0] && ranges[c][1] === CLEFS[c][p][1];
+      })) { return p; }
+    }
+    return '';
+  }
+
+  /* Moves one end of a clef's range by one note, keeping the lowest note no
+     higher than the highest and both within the clef's limits. end is 0 for
+     the lowest and 1 for the highest; by is +1 or -1. */
+  function moveRange(ranges, clef, end, by) {
+    var r = ranges[clef].slice();
+    var lim = CLEFS[clef].limits;
+    r[end] += by;
+    if (r[end] < lim[0] || r[end] > lim[1] || r[0] > r[1]) { return ranges; }
+    var out = { treble: ranges.treble.slice(), bass: ranges.bass.slice() };
+    out[clef] = r;
+    return out;
+  }
 
   function nameOf(s) { return LETTERS[s % 7] + Math.floor(s / 7); }
   function letterOf(s) { return s % 7; }
 
   /* The next note: a clef drawn from settings.clefs and a step in that
-     clef's range, never the same clef and step as the note before. */
+     clef's range, never the same clef and step as the note before, unless
+     the range holds only that one note. */
   function nextNote(settings, prev, rng) {
     rng = rng || Math.random;
     for (var t = 0; t < 50; t++) {
       var clef = settings.clefs[Math.floor(rng() * settings.clefs.length)];
-      var r = CLEFS[clef][settings.range];
+      var r = settings.ranges[clef];
       var s = r[0] + Math.floor(rng() * (r[1] - r[0] + 1));
       if (!prev || prev.clef !== clef || prev.step !== s) {
         return { clef: clef, step: s };
@@ -80,6 +115,7 @@
   }
 
   var api = { LETTERS: LETTERS, CLEFS: CLEFS, step: step, nameOf: nameOf, letterOf: letterOf,
+              presetRanges: presetRanges, presetOf: presetOf, moveRange: moveRange,
               nextNote: nextNote, placement: placement, groupMissed: groupMissed, starsFor: starsFor,
               formatStars: formatStars };
   if (typeof module !== 'undefined' && module.exports) {
@@ -93,7 +129,9 @@
   var opts = document.getElementById('nq-options');
   if (!root || !opts) { return; }
 
-  var settings = { clefs: ['treble'], range: 'staff', seconds: 60 };
+  /* seconds: the length of a game, or 0 for no clock, when the game runs
+     until Stop is pressed. */
+  var settings = { clefs: ['treble'], ranges: presetRanges('staff'), seconds: 60 };
   var state;
   var timer = null;
   var PRAISE = ['Yes!', 'Nice!', 'You got it!', 'Great!', 'Right!', 'Super!'];
@@ -107,16 +145,19 @@
     status: root.querySelector('.nq-status'),
     keys: root.querySelector('.nq-keys'),
     review: root.querySelector('.nq-review'),
-    start: root.querySelector('.nq-start')
+    start: root.querySelector('.nq-start'),
+    stop: root.querySelector('.nq-stop'),
+    ranges: opts.querySelector('.nq-ranges')
   };
 
-  /* The staff, in SVG units: lines 12 apart, the bottom line at y = 92. */
-  var GAP = 12, BOTTOM = 92, NOTE_X = 150;
+  /* The staff, in SVG units: lines 12 apart, the bottom line at y = 92,
+     with room for three ledger lines above and below. */
+  var GAP = 12, BOTTOM = 92, NOTE_X = 150, HEIGHT = 140;
 
   function yOf(offset) { return BOTTOM - offset * GAP / 2; }
 
   function staffSvg(note) {
-    var html = '<svg viewBox="0 0 240 132" aria-hidden="true">';
+    var html = '<svg viewBox="0 0 240 ' + HEIGHT + '" aria-hidden="true">';
     for (var i = 0; i < 5; i++) {
       var y = yOf(2 * i);
       html += '<line x1="8" x2="232" y1="' + y + '" y2="' + y + '" stroke="#222" stroke-width="1.4"/>';
@@ -136,10 +177,14 @@
           '" y2="' + y + '" stroke="#222" stroke-width="1.4"/>';
       });
       var cy = yOf(p.offset);
-      /* A whole note: a filled oval with a tilted oval cut out of it. */
-      html += '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="9.5" ry="6.4" fill="#111"/>' +
-        '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="4.4" ry="3.2" fill="#fff" ' +
-        'transform="rotate(-50 ' + NOTE_X + ' ' + cy + ')"/>';
+      /* A whole note: a filled oval with a tilted oval cut out of it. The
+         hole is cut with a mask rather than painted white, so a staff line
+         through the note shows in the middle. */
+      html += '<mask id="nq-hole"><rect x="0" y="0" width="240" height="' + HEIGHT + '" fill="#fff"/>' +
+        '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="4.4" ry="3.2" fill="#000" ' +
+        'transform="rotate(-50 ' + NOTE_X + ' ' + cy + ')"/></mask>' +
+        '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="9.5" ry="6.4" fill="#111" ' +
+        'mask="url(#nq-hole)"/>';
     }
     return html + '</svg>';
   }
@@ -148,21 +193,27 @@
     var html = '';
     LETTERS.forEach(function (l, i) {
       html += '<button type="button" data-letter="' + i + '" style="--nq-key:' + COLORS[i] +
-        '">' + l + '</button>';
+        '" aria-label="' + l + ', ' + SOLFEGE[i] + ', ' + (i + 1) + '">' + l +
+        '<span class="nq-num" aria-hidden="true">' + (i + 1) + '</span></button>';
     });
     el.keys.innerHTML = html;
   }
 
+  /* The best score is kept for each mix of clefs, ranges and time. A game
+     with no clock has no best, since its length is up to the player. */
   function bestKey() {
-    return 'note-quiz-best:' + settings.clefs.slice().sort().join('+') + ':' +
-      settings.range + ':' + settings.seconds;
+    return 'note-quiz-best:' + settings.clefs.slice().sort().map(function (c) {
+      return c + '=' + settings.ranges[c].join('-');
+    }).join('+') + ':' + settings.seconds;
   }
 
   function readBest() {
+    if (!settings.seconds) { return 0; }
     try { return Number(localStorage.getItem(bestKey())) || 0; } catch (e) { return 0; }
   }
 
   function writeBest(n) {
+    if (!settings.seconds) { return; }
     try { localStorage.setItem(bestKey(), String(n)); } catch (e) { /* private mode */ }
   }
 
@@ -170,27 +221,35 @@
     return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
   }
 
-  /* Ready to start: the staff is empty and the clock shows the full time. */
+  /* Ready to start: the staff is empty and the clock shows the full time,
+     or 0:00 for a game with no clock. */
   function reset() {
     stopClock();
-    state = { running: false, done: false, left: settings.seconds, note: null,
+    state = { running: false, done: false, left: settings.seconds, used: 0, note: null,
               wrong: 0, tried: [], marks: [], missed: [] };
     el.start.textContent = 'Start';
     el.start.hidden = false;
-    say('Press Start, then name each note as fast as you can.');
+    el.stop.hidden = true;
+    say(settings.seconds ? 'Press Start, then name each note as fast as you can.'
+                         : 'Press Start, then name each note. Press Stop to finish.');
     draw();
   }
 
+  /* A timed game counts down to 0:00 and ends there. A game with no clock
+     counts up, and ends when Stop is pressed. */
   function start() {
     reset();
     state.running = true;
     state.note = nextNote(settings, null);
     el.start.hidden = true;
+    el.stop.hidden = !!settings.seconds;
     say('What note is this?');
-    var ends = Date.now() + settings.seconds * 1000;
+    var began = Date.now();
     timer = setInterval(function () {
-      state.left = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
-      if (state.left === 0) { finish(); } else { drawClock(); }
+      state.used = Math.floor((Date.now() - began) / 1000);
+      state.left = Math.max(0, settings.seconds - Math.floor((Date.now() - began) / 1000));
+      if (settings.seconds && Date.now() - began >= settings.seconds * 1000) { finish(); }
+      else { drawClock(); }
     }, 200);
     draw();
   }
@@ -208,7 +267,8 @@
     var best = readBest();
     var beat = t > best;
     if (beat) { writeBest(t); }
-    say('Time! ' + formatStars(t) + ' star' + (t === 1 ? '' : 's') + ' from ' +
+    el.stop.hidden = true;
+    say((settings.seconds ? 'Time! ' : 'Done! ') + formatStars(t) + ' star' + (t === 1 ? '' : 's') + ' from ' +
         state.marks.length + ' note' + (state.marks.length === 1 ? '' : 's') + '.' +
         (beat && best > 0 ? ' A new best!' : ''));
     el.start.textContent = 'Play again';
@@ -221,8 +281,33 @@
   }
 
   function drawClock() {
-    el.clock.textContent = clockText(state.left);
-    el.clock.classList.toggle('is-low', state.running && state.left <= 10);
+    el.clock.textContent = clockText(settings.seconds ? state.left : state.used);
+    el.clock.classList.toggle('is-low', !!settings.seconds && state.running && state.left <= 10);
+  }
+
+  /* One row per clef in play: the lowest and highest note, each with a
+     button to move it down a note and one to move it up. */
+  function drawRanges() {
+    var html = '';
+    settings.clefs.forEach(function (c) {
+      var r = settings.ranges[c];
+      var lim = CLEFS[c].limits;
+      var stepper = function (end) {
+        return '<span class="nq-step">' +
+          '<button type="button" data-move="' + c + ':' + end + ':-1" aria-label="' +
+          (end ? 'Highest' : 'Lowest') + ' ' + c + ' note down"' +
+          (r[end] - 1 < (end ? r[0] : lim[0]) ? ' disabled' : '') + '>−</button>' +
+          '<span class="nq-end">' + nameOf(r[end]) + '</span>' +
+          '<button type="button" data-move="' + c + ':' + end + ':1" aria-label="' +
+          (end ? 'Highest' : 'Lowest') + ' ' + c + ' note up"' +
+          (r[end] + 1 > (end ? lim[1] : r[1]) ? ' disabled' : '') + '>+</button></span>';
+      };
+      html += '<div class="nq-row" role="group" aria-label="' + c + ' range">' +
+        '<span class="nq-label">' + (c === 'treble' ? 'Treble' : 'Bass') + '</span>' +
+        stepper(0) + '<span class="nq-to">to</span>' + stepper(1) + '</div>';
+    });
+    el.ranges.innerHTML = html;
+    pick('range', presetOf(settings.ranges, settings.clefs));
   }
 
   function draw() {
@@ -313,15 +398,22 @@
     if (!b || b.disabled) { return; }
     if (b.dataset.letter !== undefined) { guess(Number(b.dataset.letter)); }
     else if (b === el.start) { start(); }
+    else if (b === el.stop) { finish(); }
     else if (b.dataset.clef) {
       settings.clefs = b.dataset.clef === 'both' ? ['treble', 'bass'] : [b.dataset.clef];
       pick('clef', b.dataset.clef);
+      drawRanges();
       reset();
     } else if (b.dataset.range) {
-      settings.range = b.dataset.range;
-      pick('range', b.dataset.range);
+      settings.ranges = presetRanges(b.dataset.range);
+      drawRanges();
       reset();
-    } else if (b.dataset.seconds) {
+    } else if (b.dataset.move) {
+      var m = b.dataset.move.split(':');
+      settings.ranges = moveRange(settings.ranges, m[0], Number(m[1]), Number(m[2]));
+      drawRanges();
+      reset();
+    } else if (b.dataset.seconds !== undefined) {
       settings.seconds = Number(b.dataset.seconds);
       pick('seconds', b.dataset.seconds);
       reset();
@@ -331,12 +423,15 @@
   root.addEventListener('click', onClick);
   opts.addEventListener('click', onClick);
 
-  /* On a computer the letter keys answer, and Enter or the space bar starts. */
+  /* On a computer the letter keys answer, and so do the number keys, each
+     note by its place in the scale of C: 1 for C (do) up to 7 for B (ti).
+     Enter or the space bar starts. */
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input, textarea, select')) { return; }
     if (e.metaKey || e.ctrlKey || e.altKey) { return; }
     var i = LETTERS.indexOf(e.key.toUpperCase());
     if (i >= 0 && e.key.length === 1) { guess(i); return; }
+    if (/^[1-7]$/.test(e.key)) { guess(Number(e.key) - 1); return; }
     if ((e.key === 'Enter' || e.key === ' ') && !state.running) {
       if (e.target.closest && e.target.closest('button')) { return; }
       start();
@@ -345,5 +440,6 @@
   });
 
   drawKeys();
+  drawRanges();
   reset();
 })();
