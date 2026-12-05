@@ -156,6 +156,16 @@
 
   function yOf(offset) { return BOTTOM - offset * GAP / 2; }
 
+  /* An oval as an SVG path: centre (cx, cy), half-width rx, half-height ry,
+     turned by deg degrees. */
+  function ovalPath(cx, cy, rx, ry, deg) {
+    var t = deg * Math.PI / 180;
+    var dx = rx * Math.cos(t), dy = rx * Math.sin(t);
+    var a = ' A ' + rx + ' ' + ry + ' ' + deg + ' 1 0 ';
+    return 'M ' + (cx + dx) + ' ' + (cy + dy) + a + (cx - dx) + ' ' + (cy - dy) +
+      a + (cx + dx) + ' ' + (cy + dy) + ' Z';
+  }
+
   function staffSvg(note) {
     var html = '<svg viewBox="0 0 240 ' + HEIGHT + '" aria-hidden="true">';
     for (var i = 0; i < 5; i++) {
@@ -177,14 +187,12 @@
           '" y2="' + y + '" stroke="#222" stroke-width="1.4"/>';
       });
       var cy = yOf(p.offset);
-      /* A whole note: a filled oval with a tilted oval cut out of it. The
-         hole is cut with a mask rather than painted white, so a staff line
-         through the note shows in the middle. */
-      html += '<mask id="nq-hole"><rect x="0" y="0" width="240" height="' + HEIGHT + '" fill="#fff"/>' +
-        '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="4.4" ry="3.2" fill="#000" ' +
-        'transform="rotate(-50 ' + NOTE_X + ' ' + cy + ')"/></mask>' +
-        '<ellipse cx="' + NOTE_X + '" cy="' + cy + '" rx="9.5" ry="6.4" fill="#111" ' +
-        'mask="url(#nq-hole)"/>';
+      /* A whole note: a filled oval with a tilted oval cut out of it, drawn
+         as one shape whose inner outline leaves a real hole (the evenodd
+         fill rule), so a staff or ledger line through the note shows in the
+         middle, as it does in printed music. */
+      html += '<path fill="#111" fill-rule="evenodd" d="' + ovalPath(NOTE_X, cy, 9.8, 6.6, 0) +
+        ' ' + ovalPath(NOTE_X, cy, 5.6, 3.7, -55) + '"/>';
     }
     return html + '</svg>';
   }
