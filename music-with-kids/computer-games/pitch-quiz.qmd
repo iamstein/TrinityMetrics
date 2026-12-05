@@ -200,11 +200,25 @@ switch is on.
 
 .pq-settings { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
 .pq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
-.pq-level-buttons, .pq-note-buttons, .pq-octave-buttons {
+.pq-level-buttons, .pq-octave-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
+/* The note buttons sit like piano keys: natural notes along the bottom and
+   each sharp above, between its neighbours. */
+.pq-note-buttons {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1.6rem));
+  gap: 0.3rem 0;
+}
+.pq-row .pq-note-buttons button {
+  min-width: 0;
+  width: calc(100% - 0.3rem);
+  justify-self: center;
+  padding: 0;
+}
+.pq-row .pq-note-buttons button.is-high { font-size: 0.75rem; line-height: 1.05; }
 .pq-row button { min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.5rem; }
 .pq-row button.is-sharp { border-style: dashed; }
 .pq-row button.is-sharp[aria-pressed="true"] { border-style: solid; }
@@ -239,11 +253,11 @@ switch is on.
 
 - **Level** sets the notes and the octaves together, from C, G and high C up
   to all twelve over five octaves. Every level runs from C up to the C above
-  it. The game starts at level 1.
+  it. The game starts at level 4.
 - **Notes** turns each note on or off, and the bells show the ones that are
   on. At least two stay on. With any sharp on, the bells sit like the keys of a
   piano: the natural notes along the bottom, each in its place, and each sharp
-  a level up between its two neighbours.
+  a level up between its two neighbours. The Notes buttons sit the same way.
 - **Octaves** sets where the notes can ring. Octave 4 runs from middle C up to
   the B above it, and its high C is the C above that. A note in any octave
   counts as the same note, so C3 and C5 are both C.

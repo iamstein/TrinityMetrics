@@ -219,7 +219,9 @@
   var opts = document.getElementById('pq-options');
   if (!root || !opts) { return; }
 
-  var settings = { notes: LEVELS[0].notes.slice(), octaves: LEVELS[0].octaves.slice() };
+  var START_LEVEL = 4; // the white keys, C to high C, around middle C
+  var settings = { notes: LEVELS[START_LEVEL - 1].notes.slice(),
+                   octaves: LEVELS[START_LEVEL - 1].octaves.slice() };
   var state;
   var PRAISE = ['Yes!', 'Nice!', 'You got it!', 'Great!', 'Right!', 'Super!'];
 
@@ -260,10 +262,13 @@
 
   function drawSettings() {
     var html = '';
+    /* The note buttons sit like piano keys, as the bells do. */
     NOTES.forEach(function (n, pc) {
       html += '<button type="button" data-note="' + pc + '" aria-pressed="' +
-        (settings.notes.indexOf(pc) >= 0) + '"' + (n.alt ? ' class="is-sharp"' : '') +
-        '>' + (pc === 12 ? 'High C' : n.name) + '</button>';
+        (settings.notes.indexOf(pc) >= 0) + '"' +
+        (n.alt ? ' class="is-sharp"' : pc === 12 ? ' class="is-high"' : '') +
+        ' style="grid-column: ' + START_COLUMN[pc] + ' / span 2; grid-row: ' +
+        (n.alt ? 1 : 2) + '">' + (pc === 12 ? 'High C' : n.name) + '</button>';
     });
     el.noteButtons.innerHTML = html;
     html = '';
