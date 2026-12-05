@@ -5,9 +5,9 @@ resources:
   - note-quiz.js
 ---
 
-A whole note sits on a treble or bass staff, and the child presses its letter.
-The game runs against a clock, 1 minute or 5, and counts the stars earned
-before time runs out, or runs with no clock until Stop is pressed. It works on a phone, a tablet or a computer.
+::: {.game-switcher}
+[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · **Note Quiz**
+:::
 
 ```{=html}
 <div id="nq-game" class="nq-game">
@@ -236,6 +236,9 @@ C4 is middle C. It sits on one ledger line below the treble staff, and on one
 above the bass staff.
 
 ## How a Game Goes
+
+A whole note sits on a treble or bass staff, and the child presses its letter.
+It works on a phone, a tablet or a computer.
 
 **Start** shows the first note and starts the clock. With **∞**, the clock
 counts up instead of down, and **Stop** ends the game. Each right answer brings

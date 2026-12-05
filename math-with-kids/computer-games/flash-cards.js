@@ -194,14 +194,15 @@
   /* ---- The page ---- */
 
   var root = document.getElementById('fc-game');
-  if (!root) { return; }
+  var opts = document.getElementById('fc-options');
+  if (!root || !opts) { return; }
 
   var settings = { ops: ['add'], level: 1, length: 10 };
   var state;
   var PRAISE = ['Yes!', 'Nice!', 'You got it!', 'Great!', 'Right!', 'Super!'];
 
   var el = {
-    range: root.querySelector('.fc-range'),
+    range: opts.querySelector('.fc-range'),
     stars: root.querySelector('.fc-stars'),
     card: root.querySelector('.fc-card'),
     count: root.querySelector('.fc-count'),
@@ -395,7 +396,7 @@
 
   /* Single-choice buttons: each group holds one pressed button. */
   function pick(group, value) {
-    root.querySelectorAll('[data-' + group + ']').forEach(function (b) {
+    opts.querySelectorAll('[data-' + group + ']').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset[group] === value));
     });
   }
@@ -415,7 +416,7 @@
     newRound();
   }
 
-  root.addEventListener('click', function (e) {
+  function onClick(e) {
     var b = e.target.closest('button');
     if (!b) { return; }
     if (b.dataset.key) { press(b.dataset.key); }
@@ -438,7 +439,10 @@
     } else if (b === el.again) {
       newRound();
     }
-  });
+  }
+
+  root.addEventListener('click', onClick);
+  opts.addEventListener('click', onClick);
 
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input, textarea, select')) { return; }

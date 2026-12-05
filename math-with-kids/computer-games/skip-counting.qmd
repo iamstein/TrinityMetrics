@@ -6,10 +6,9 @@ resources:
   - skip-counting-stories.js
 ---
 
-A character hops along a row of stones, and the child types the number on the
-next stone. Every round brings one of about a hundred characters, with a random
-name and a short story that never gives away the hop size. It works on a phone,
-a tablet or a computer.
+::: {.game-switcher}
+[Math games](../index.qmd): **Skip-Counting Hop** · [Flash Cards](flash-cards.qmd)
+:::
 
 ```{=html}
 <div id="hop-game" class="hop-game">
@@ -216,6 +215,13 @@ a tablet or a computer.
   start. A count down starts high enough to last that many. With **No limit**,
   a count up goes on as long as the child wants and a count down ends at the
   last stone above zero.
+
+## How a Game Goes
+
+A character hops along a row of stones, and the child types the number on the
+next stone. Every round brings one of about a hundred characters, with a random
+name and a short story that never gives away the hop size. It works on a phone,
+a tablet or a computer.
 
 The stars above the stones fill in as the round goes: a whole star for a right
 answer on the first try, half a star for a right answer after a wrong one. The

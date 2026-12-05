@@ -5,35 +5,12 @@ resources:
   - flash-cards.js
 ---
 
-One math fact at a time, and the child types the answer. Pick adding, taking
-away, times, dividing, or any mix of them, at one of three levels. It works on a
-phone, a tablet or a computer.
+::: {.game-switcher}
+[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · **Flash Cards**
+:::
 
 ```{=html}
 <div id="fc-game" class="fc-game">
-  <div class="fc-settings">
-    <div class="fc-row" role="group" aria-label="Kinds of card">
-      <span class="fc-label">Cards</span>
-      <button type="button" data-op="add" aria-pressed="true">+ Add</button>
-      <button type="button" data-op="sub" aria-pressed="false">− Take away</button>
-      <button type="button" data-op="mul" aria-pressed="false">× Times</button>
-      <button type="button" data-op="div" aria-pressed="false">÷ Divide</button>
-    </div>
-    <div class="fc-row" role="group" aria-label="Level">
-      <span class="fc-label">Level</span>
-      <button type="button" data-level="1" aria-pressed="true">1</button>
-      <button type="button" data-level="2" aria-pressed="false">2</button>
-      <button type="button" data-level="3" aria-pressed="false">3</button>
-    </div>
-    <div class="fc-row" role="group" aria-label="Cards per round">
-      <span class="fc-label">Questions</span>
-      <button type="button" data-length="5" aria-pressed="false">5</button>
-      <button type="button" data-length="10" aria-pressed="true">10</button>
-      <button type="button" data-length="20" aria-pressed="false">20</button>
-    </div>
-    <p class="fc-range"></p>
-  </div>
-
   <div class="fc-board">
     <div class="fc-stars" aria-live="polite"></div>
     <div class="fc-card" role="img"></div>
@@ -210,10 +187,35 @@ phone, a tablet or a computer.
   .fc-card.is-flipping, .fc-card.is-shaking { animation: none; }
 }
 </style>
-<script src="flash-cards.js"></script>
 ```
 
 ## Settings
+
+```{=html}
+<div id="fc-options" class="fc-game fc-settings">
+    <div class="fc-row" role="group" aria-label="Kinds of card">
+      <span class="fc-label">Cards</span>
+      <button type="button" data-op="add" aria-pressed="true">+ Add</button>
+      <button type="button" data-op="sub" aria-pressed="false">− Take away</button>
+      <button type="button" data-op="mul" aria-pressed="false">× Times</button>
+      <button type="button" data-op="div" aria-pressed="false">÷ Divide</button>
+    </div>
+    <div class="fc-row" role="group" aria-label="Level">
+      <span class="fc-label">Level</span>
+      <button type="button" data-level="1" aria-pressed="true">1</button>
+      <button type="button" data-level="2" aria-pressed="false">2</button>
+      <button type="button" data-level="3" aria-pressed="false">3</button>
+    </div>
+    <div class="fc-row" role="group" aria-label="Cards per round">
+      <span class="fc-label">Questions</span>
+      <button type="button" data-length="5" aria-pressed="false">5</button>
+      <button type="button" data-length="10" aria-pressed="true">10</button>
+      <button type="button" data-length="20" aria-pressed="false">20</button>
+    </div>
+    <p class="fc-range"></p>
+</div>
+<script src="flash-cards.js"></script>
+```
 
 - **Cards** turns each kind of card on or off, and a round mixes whichever are
   on. Taking away undoes an adding fact and dividing undoes a times fact, so no
@@ -228,6 +230,12 @@ phone, a tablet or a computer.
 | 1 | Within 10 | Up to 5 × 5 |
 | 2 | Within 20 | Up to 10 × 10, with 0 |
 | 3 | A two-digit number and a smaller one, within 100 | 2 × 2 up to 12 × 12 |
+
+## How a Game Goes
+
+One math fact at a time, and the child types the answer. Pick adding, taking
+away, times, dividing, or any mix of them, at one of three levels. It works on a
+phone, a tablet or a computer.
 
 The stars above the card fill in as the round goes: a whole star for a right
 answer on the first try, half a star for a right answer after a wrong one.

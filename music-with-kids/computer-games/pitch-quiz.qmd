@@ -5,10 +5,9 @@ resources:
   - pitch-quiz.js
 ---
 
-A bell rings one note, and the child picks its name from the row of bells
-underneath. The bell can also be a piano, a guitar, a trumpet or a flute. A game is 30 notes. It works on a phone, a tablet or a computer,
-with the sound on. An iPhone plays no sound from a web page while its silent
-switch is on.
+::: {.game-switcher}
+[Music games](../index.qmd): **Pitch Quiz** · [Note Quiz](note-quiz.qmd)
+:::
 
 ```{=html}
 <div id="pq-game" class="pq-game">
@@ -156,9 +155,9 @@ switch is on.
   transform-origin: 50% 8%;
 }
 .pq-key {
-  position: absolute;
-  top: 0;
-  right: 0;
+  display: block;
+  text-align: center;
+  line-height: 1.1;
   font-size: 0.85rem;
   font-weight: 700;
   color: #24304a;
@@ -292,6 +291,11 @@ the settings says which level matches, if one does.
 | 8 | All twelve, and high C | 2 to 6 |
 
 ## How a Game Goes
+
+A bell rings one note, and the child picks its name from the row of bells
+underneath. A game is 30 notes. It works on a phone, a tablet or a computer,
+with the sound turned up. If an iPhone still plays nothing, turn its silent
+switch off, since older versions of iOS mute web pages on silent.
 
 **Listen** rings the mystery bell, and rings it again as often as it is
 pressed. After the first note, each new note rings by itself.

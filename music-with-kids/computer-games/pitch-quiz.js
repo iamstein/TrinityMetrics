@@ -166,19 +166,54 @@
 
   var audio = null;
 
+  /* Phones need sound started inside a tap. The first tap that makes a sound
+     sets everything up, and does three things for iPhones and iPads:
+     - it asks for the playback audio session (Safari 17 and later), which
+       plays sound with the silent switch on, as a video would;
+     - it plays a moment of silence through an ordinary audio element, the
+       older way to get the same session;
+     - it plays one silent sample through the sound engine, which older
+       versions need before they play anything. */
+  function silentWav() {
+    var n = 800; // a tenth of a second at 8000 samples a second
+    var bytes = [82, 73, 70, 70];
+    var word = function (v, len) {
+      for (var i = 0; i < len; i++) { bytes.push((v >> (8 * i)) & 255); }
+    };
+    word(36 + n, 4);
+    bytes.push(87, 65, 86, 69, 102, 109, 116, 32);
+    word(16, 4); word(1, 2); word(1, 2); word(8000, 4); word(8000, 4); word(1, 2); word(8, 2);
+    bytes.push(100, 97, 116, 97);
+    word(n, 4);
+    for (var i = 0; i < n; i++) { bytes.push(128); }
+    return 'data:audio/wav;base64,' + btoa(String.fromCharCode.apply(null, bytes));
+  }
+
   function getAudio() {
     if (!audio) {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) { return null; }
+      try {
+        if (navigator.audioSession) { navigator.audioSession.type = 'playback'; }
+      } catch (e) { /* not offered */ }
+      try {
+        var el = new Audio(silentWav());
+        el.setAttribute('playsinline', '');
+        var played = el.play();
+        if (played && played.catch) { played.catch(function () {}); }
+      } catch (e) { /* no audio element */ }
       var ctx = new Ctx();
       var comp = ctx.createDynamicsCompressor();
       var master = ctx.createGain();
       master.gain.value = 0.5;
       master.connect(comp);
       comp.connect(ctx.destination);
+      var tick = ctx.createBufferSource();
+      tick.buffer = ctx.createBuffer(1, 1, 22050);
+      tick.connect(ctx.destination);
+      tick.start(0);
       audio = { ctx: ctx, out: master, noise: null, waves: {}, plucks: {} };
     }
-    if (audio.ctx.state === 'suspended') { audio.ctx.resume(); }
     return audio;
   }
 
@@ -383,10 +418,15 @@
 
   var PLAY = { bells: bells, piano: piano, guitar: guitar, trumpet: trumpet, flute: flute };
 
+  /* A phone can hold the sound engine paused until a tap resumes it, so a
+     note waits for the engine to run before it is scheduled. */
   function ring(midi) {
     var a = getAudio();
     if (!a) { return; }
-    PLAY[instrument](a, freqOf(midi), a.ctx.currentTime + 0.02);
+    var play = function () { PLAY[instrument](a, freqOf(midi), a.ctx.currentTime + 0.03); };
+    if (a.ctx.state === 'running') { play(); return; }
+    var resumed = a.ctx.resume();
+    if (resumed && resumed.then) { resumed.then(play, play); } else { play(); }
   }
 
   /* ---- The page ---- */
@@ -499,8 +539,9 @@
     state.choices.forEach(function (pc, i) {
       var n = NOTES[pc];
       html += '<button type="button" class="pq-bell" data-pc="' + pc + '" aria-label="' +
-        wordOf(pc) + (n.alt ? ' or ' + n.alt : '') + '">' + bellSvg(n.color, n.name, true) +
-        (i < 9 ? '<span class="pq-key">' + (i + 1) + '</span>' : '') + '</button>';
+        wordOf(pc) + (n.alt ? ' or ' + n.alt : '') + '">' +
+        '<span class="pq-key">' + (i < 9 ? i + 1 : '&nbsp;') + '</span>' +
+        bellSvg(n.color, n.name, true) + '</button>';
     });
     el.bells.innerHTML = html;
     var piano = state.choices.some(function (pc) { return NOTES[pc].alt; });

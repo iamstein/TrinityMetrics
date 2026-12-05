@@ -204,3 +204,15 @@
     margin: 0 0 1rem 0;
   }
 }
+
+/* The line under a kids' game title linking the other games in its section,
+   so a child can switch without going back to the index. */
+.game-switcher {
+  margin: -0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.game-switcher strong {
+  color: #222;
+}
