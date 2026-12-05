@@ -171,9 +171,10 @@
              2 * b + ', ' + 3 * b + ', …' };
   }
 
-  /* One star for a right answer on the first try, half a star after that. */
+  /* One star for a right answer on the first try, and none after a wrong
+     one. */
   function starsFor(wrongTries) {
-    return wrongTries === 0 ? 1 : 0.5;
+    return wrongTries === 0 ? 1 : 0;
   }
 
   function formatStars(n) {
@@ -226,7 +227,7 @@
       firstWrong: null, // the first wrong answer typed on this card
       hintOn: state ? state.hintOn : false, // Hint button: stays on from card to card
       autoHint: false,  // shown after two wrong tries, for this card only
-      marks: [],        // stars earned on each card: 1 or 0.5
+      marks: [],        // stars earned on each card: 1 or 0
       missed: [],       // { card, said } for each card not right first time
       retrying: retrying,
       done: false,
@@ -312,7 +313,7 @@
     for (var i = 0; i < n; i++) {
       var m = state.marks[i];
       html += '<span class="fc-slot' +
-        (m === 1 ? ' is-full' : m === 0.5 ? ' is-half' : '') + '">★</span>';
+        (m === 1 ? ' is-full' : '') + '">★</span>';
     }
     el.stars.innerHTML = html;
   }
@@ -356,7 +357,7 @@
     if (Number(state.typed) === card.answer) {
       state.marks.push(starsFor(state.wrong));
       if (state.wrong) { state.missed.push({ card: card, said: state.firstWrong }); }
-      var half = state.wrong > 0;
+      var late = state.wrong > 0;
       state.at += 1;
       state.typed = '';
       state.wrong = 0;
@@ -370,8 +371,8 @@
             ' out of ' + state.deck.length + '.' +
             (state.missed.length ? ' Press Try these again to practice the ones below.'
                                  : ' Press New round to play again.'));
-      } else if (half) {
-        say('You got it! Half a star for that one.');
+      } else if (late) {
+        say('You got it! No star for that one.');
       } else {
         say(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
       }

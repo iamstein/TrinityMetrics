@@ -86,9 +86,10 @@
     return round.step < 0 && term(round, filled) < 0;
   }
 
-  /* One star for a right answer on the first try, half a star after that. */
+  /* One star for a right answer on the first try, and none after a wrong
+     one. */
   function starsFor(wrongTries) {
-    return wrongTries === 0 ? 1 : 0.5;
+    return wrongTries === 0 ? 1 : 0;
   }
 
   function formatStars(n) {
@@ -135,7 +136,7 @@
       typed: '',
       wrong: 0,
       hint: false,
-      marks: [],   // stars earned on each answer: 1 or 0.5
+      marks: [],   // stars earned on each answer: 1 or 0
       done: false,
       hopped: false
     };
@@ -184,7 +185,7 @@
     return state.marks.reduce(function (a, b) { return a + b; }, 0);
   }
 
-  /* With a set round length, one slot per answer: full, half or empty. With
+  /* With a set round length, one slot per answer: full or empty. With
      no limit, a running count. */
   function drawStars() {
     var n = state.round.length;
@@ -200,7 +201,7 @@
     for (var i = 0; i < n; i++) {
       var m = state.marks[i];
       html += '<span class="hop-slot' +
-        (m === 1 ? ' is-full' : m === 0.5 ? ' is-half' : '') + '">★</span>';
+        (m === 1 ? ' is-full' : '') + '">★</span>';
     }
     el.stars.innerHTML = html;
   }
@@ -232,7 +233,7 @@
       state.wrong = 0;
       state.hopped = true;
       var got = state.marks[state.marks.length - 1] === 1
-        ? '' : ' Half a star for that one.';
+        ? '' : ' No star for that one.';
       if (isFinished(state.round, state.filled)) {
         state.done = true;
         say(state.round.story[1] + ' ' +

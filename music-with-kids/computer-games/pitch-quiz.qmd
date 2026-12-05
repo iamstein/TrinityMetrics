@@ -3,6 +3,7 @@ title: "Pitch Quiz"
 toc: false
 resources:
   - pitch-quiz.js
+  - sounds/**
 ---
 
 ::: {.game-switcher}
@@ -82,12 +83,6 @@ resources:
 }
 .pq-slot { font-size: clamp(0.95rem, 4vw, 1.3rem); line-height: 1; color: #cfd8de; }
 .pq-slot.is-full { color: #f5b301; }
-.pq-slot.is-half {
-  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .pq-meta {
   display: flex;
   justify-content: center;
@@ -270,7 +265,8 @@ resources:
   the B above it, and its high C is the C above that. A note in any octave
   counts as the same note, so C3 and C5 are both C.
 - **Instrument** sets the sound: bells, piano, guitar, trumpet or flute. A
-  new instrument keeps the game going and rings the current note again.
+  new instrument keeps the game going and rings the current note again. Each
+  is a recording of the real instrument, and the bells are a celesta.
 
 C and high C are different notes when one octave is on: C4 and C5. With more
 than one octave on, the high C of one octave is the C of the next, so either C
@@ -304,8 +300,8 @@ Pressing a bell names that note and rings it, in the same octave as the mystery
 note, so a wrong guess can be heard against the right one. The stars above the
 bell fill in as the game goes:
 
-- A right answer on the first try earns a whole star.
-- A right answer after a wrong one earns half a star.
+- A right answer on the first try earns a star.
+- A right answer after a wrong one earns no star.
 - **Skip** gives the answer and moves on, with no star.
 
 After three wrong tries on one note, the right bell glows. Each bell carries its
@@ -317,3 +313,15 @@ the mystery bell.
 
 The end of the game shows, for each note that rang, how many times it was named
 on the first try, with the notes missed in red.
+
+## Sounds
+
+The notes are recordings, one every three semitones from A1 to C7. A note in
+between plays the nearest recording a little faster or slower, and every note
+is retuned to within a few cents of true pitch. The piano is the
+[Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3)
+by Alexander Holm. The bells, guitar, trumpet and flute are the celesta, nylon
+guitar, trumpet and flute of the FluidR3 General MIDI soundfont by Frank Wen,
+as split into single notes by
+[MIDI.js Soundfonts](https://github.com/gleitz/midi-js-soundfonts). Both are
+licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

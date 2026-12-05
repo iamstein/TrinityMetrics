@@ -80,12 +80,6 @@ resources:
 }
 .nq-slot { font-size: 0.95rem; line-height: 1; color: #cfd8de; }
 .nq-slot.is-full { color: #f5b301; }
-.nq-slot.is-half {
-  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .nq-staff {
   max-width: 24rem;
   margin: 0.6rem auto 0;
@@ -246,8 +240,8 @@ counts up instead of down, and **Stop** ends the game. Each right answer brings
 the next note at once, and the score beside the clock fills in as the game
 goes:
 
-- A right answer on the first try earns a whole star.
-- A right answer after a wrong one earns half a star.
+- A right answer on the first try earns a star.
+- A right answer after a wrong one earns no star.
 
 After three wrong tries on one note, the right letter glows. On a computer, the
 letter keys C to B answer as well as the buttons, and so do the number keys 1

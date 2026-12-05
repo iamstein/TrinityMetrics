@@ -93,12 +93,6 @@ resources:
 }
 .hop-slot { font-size: clamp(1.1rem, 5vw, 1.6rem); line-height: 1; color: #cfd8de; }
 .hop-slot.is-full { color: #f5b301; }
-.hop-slot.is-half {
-  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .hop-track {
   display: flex;
   justify-content: center;
@@ -223,9 +217,9 @@ next stone. Every round brings one of about a hundred characters, with a random
 name and a short story that never gives away the hop size. It works on a phone,
 a tablet or a computer.
 
-The stars above the stones fill in as the round goes: a whole star for a right
-answer on the first try, half a star for a right answer after a wrong one. The
-end of the round gives the total, such as 8½ stars out of 10.
+The stars above the stones fill in as the round goes: a star for a right
+answer on the first try, and none for a stone that took more than one. The end
+of the round gives the total, such as 8 stars out of 10.
 
 **Hint** writes the hop size between the stones. The hint also comes on by
 itself after two wrong tries on the same stone, and after three the game says

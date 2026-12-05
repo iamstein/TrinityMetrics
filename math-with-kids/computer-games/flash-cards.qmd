@@ -85,12 +85,6 @@ resources:
 }
 .fc-slot { font-size: clamp(1.1rem, 5vw, 1.6rem); line-height: 1; color: #cfd8de; }
 .fc-slot.is-full { color: #f5b301; }
-.fc-slot.is-half {
-  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 .fc-card {
   max-width: 22rem;
   margin: 1rem auto 0.5rem;
@@ -237,8 +231,8 @@ One math fact at a time, and the child types the answer. Pick adding, taking
 away, times, dividing, or any mix of them, at one of three levels. It works on a
 phone, a tablet or a computer.
 
-The stars above the card fill in as the round goes: a whole star for a right
-answer on the first try, half a star for a right answer after a wrong one.
+The stars above the card fill in as the round goes: a star for a right answer
+on the first try, and none for a card that took more than one.
 
 **Hint** shows a way to work the card out without giving the answer:
 
@@ -257,7 +251,7 @@ also comes on by itself after two wrong tries on one card, for that card only,
 and after three the game says the answer and the child types it to go on. A
 hint does not change the stars.
 
-The end of the round gives the total, such as 8½ stars out of 10, and lists
+The end of the round gives the total, such as 8 stars out of 10, and lists
 every card that was not right on the first try, with the right answer and the
 first answer the child typed. **Try these again** starts a round of just those
 cards, in a new order.

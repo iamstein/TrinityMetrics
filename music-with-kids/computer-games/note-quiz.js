@@ -107,8 +107,10 @@
       .sort(function (a, b) { return b.said.length - a.said.length; });
   }
 
+  /* One star for a right answer on the first try, and none after a wrong
+     one. */
   function starsFor(wrongTries) {
-    return wrongTries === 0 ? 1 : 0.5;
+    return wrongTries === 0 ? 1 : 0;
   }
 
   function formatStars(n) {
@@ -330,7 +332,7 @@
     el.best.textContent = best ? 'Best ' + formatStars(best) : '';
     var html = '';
     state.marks.forEach(function (m) {
-      html += '<span class="nq-slot' + (m === 1 ? ' is-full' : ' is-half') + '">★</span>';
+      html += '<span class="nq-slot' + (m === 1 ? ' is-full' : '') + '">★</span>';
     });
     el.stars.innerHTML = html;
     el.staff.innerHTML = staffSvg(state.note);
@@ -376,7 +378,7 @@
       var mark = starsFor(state.wrong);
       state.marks.push(mark);
       say(mark === 1 ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
-                     : 'You got it! Half a star for that one.');
+                     : 'You got it! No star for that one.');
       state.note = nextNote(settings, note);
       state.wrong = 0;
       state.tried = [];

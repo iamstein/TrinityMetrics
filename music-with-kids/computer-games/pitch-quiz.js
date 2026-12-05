@@ -113,11 +113,11 @@
     return octaves.length > 1 && pc % 12 === 0 && note.pc % 12 === 0;
   }
 
-  /* One star for a right answer on the first try, half a star after that,
-     and none for a note skipped. */
+  /* One star for a right answer on the first try, and none after a wrong
+     one or for a note skipped. */
   function starsFor(wrongTries, skipped) {
     if (skipped) { return 0; }
-    return wrongTries === 0 ? 1 : 0.5;
+    return wrongTries === 0 ? 1 : 0;
   }
 
   function formatStars(n) {
@@ -152,9 +152,13 @@
 
   /* ---- The sound ---- */
 
-  /* Every instrument is made in the browser from oscillators and noise, with
-     no sound files, and every one is tuned exactly, since the game is about
-     pitch. INSTRUMENTS lists them in the order the buttons show. */
+  /* Each instrument plays recordings from the sounds folder, one recorded
+     note every three semitones from A1 to C7. A note between two recordings
+     plays the nearest one a little faster or slower, at most one semitone,
+     and each recording is shifted by its measured tuning error as well, so
+     every note sounds exactly in tune. If a recording cannot be loaded, the
+     instrument falls back to a sound made in the browser from oscillators
+     and noise. INSTRUMENTS lists them in the order the buttons show. */
   var INSTRUMENTS = [
     { id: 'bells',   name: 'Bells' },
     { id: 'piano',   name: 'Piano' },
@@ -212,7 +216,7 @@
       tick.buffer = ctx.createBuffer(1, 1, 22050);
       tick.connect(ctx.destination);
       tick.start(0);
-      audio = { ctx: ctx, out: master, noise: null, waves: {}, plucks: {} };
+      audio = { ctx: ctx, out: master, noise: null, waves: {}, plucks: {}, recordings: {} };
     }
     return audio;
   }
@@ -418,12 +422,91 @@
 
   var PLAY = { bells: bells, piano: piano, guitar: guitar, trumpet: trumpet, flute: flute };
 
+  /* The recordings. LOWEST is A1 and each one after is three semitones
+     higher, up to C7. TUNING gives, for each recording in that order, how
+     many cents sharp it measured. LEVEL evens out how loud the instruments
+     are, and HOLD is how long a note sounds before it fades. The bells are a
+     celesta. */
+  var LOWEST = 33, HIGHEST = 96, STEP = 3;
+  var SHARP_NAMES = ['C', 'Cs', 'D', 'Ds', 'E', 'F', 'Fs', 'G', 'Gs', 'A', 'As', 'B'];
+  var TUNING = {
+    bells: [10, 8, 5, 7, 8, 5, 2, 0, -1, -14, -11, 4, 2, 1, 1, 0, 0, 10, 11, 3, 3, 7],
+    piano: [6, 4, 3, 0, 5, -3, 4, 1, 6, 5, 8, 3, 7, 10, 13, 5, 9, 9, 12, 15, 13, 24],
+    guitar: [4, 4, 4, 3, 4, 4, 0, 7, 5, 4, 0, 0, 1, 0, -1, 1, 1, 1, 0, 0, 1, 1],
+    trumpet: [-19, -17, -15, -13, -9, -7, -5, -3, -2, -1, -1, -1, -1, 3, 3, 2, 1, 4, 2, 0, 1, 1],
+    flute: [2, -2, -3, 0, 3, 5, 7, 7, 8, 9, 8, 3, -3, 6, 6, 0, 2, 5, -1, -1, 0, 1]
+  };
+  var LEVEL = { bells: 1.9, piano: 0.8, guitar: 1.6, trumpet: 1.4, flute: 0.9 };
+  var HOLD = { bells: 2.5, piano: 2.8, guitar: 2.5, trumpet: 1.3, flute: 1.3 };
+
+  function nearestRecording(midi) {
+    var g = LOWEST + STEP * Math.round((midi - LOWEST) / STEP);
+    return Math.max(LOWEST, Math.min(HIGHEST, g));
+  }
+
+  function recordingUrl(inst, g) {
+    return 'sounds/' + inst + '/' + SHARP_NAMES[g % 12] + (Math.floor(g / 12) - 1) + '.mp3';
+  }
+
+  /* Each recording is fetched and decoded once, and kept. */
+  function recording(a, inst, g) {
+    var key = inst + g;
+    if (!a.recordings[key]) {
+      a.recordings[key] = fetch(recordingUrl(inst, g))
+        .then(function (r) {
+          if (!r.ok) { throw new Error('no recording'); }
+          return r.arrayBuffer();
+        })
+        .then(function (data) {
+          return new Promise(function (resolve, reject) {
+            a.ctx.decodeAudioData(data, resolve, reject);
+          });
+        });
+      a.recordings[key].catch(function () {});
+    }
+    return a.recordings[key];
+  }
+
+  /* Starts fetching every recording of an instrument, so later notes play
+     at once. */
+  function preload(inst) {
+    var a = audio;
+    if (!a) { return; }
+    for (var g = LOWEST; g <= HIGHEST; g += STEP) { recording(a, inst, g); }
+  }
+
+  function playRecording(a, inst, buffer, g, midi) {
+    var ctx = a.ctx;
+    var now = ctx.currentTime + 0.02;
+    var cents = TUNING[inst][(g - LOWEST) / STEP] || 0;
+    var src = ctx.createBufferSource();
+    var gain = ctx.createGain();
+    src.buffer = buffer;
+    src.playbackRate.value = Math.pow(2, (midi - g - cents / 100) / 12);
+    gain.gain.setValueAtTime(LEVEL[inst], now);
+    gain.gain.setValueAtTime(LEVEL[inst], now + HOLD[inst]);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + HOLD[inst] + 0.4);
+    src.connect(gain);
+    gain.connect(a.out);
+    src.start(now);
+    src.stop(now + HOLD[inst] + 0.5);
+  }
+
   /* A phone can hold the sound engine paused until a tap resumes it, so a
      note waits for the engine to run before it is scheduled. */
   function ring(midi) {
     var a = getAudio();
     if (!a) { return; }
-    var play = function () { PLAY[instrument](a, freqOf(midi), a.ctx.currentTime + 0.03); };
+    var inst = instrument;
+    var g = nearestRecording(midi);
+    var play = function () {
+      recording(a, inst, g).then(function (buffer) {
+        playRecording(a, inst, buffer, g, midi);
+      }, function () {
+        PLAY[inst](a, freqOf(midi), a.ctx.currentTime + 0.03);
+      });
+      preload(inst);
+    };
     if (a.ctx.state === 'running') { play(); return; }
     var resumed = a.ctx.resume();
     if (resumed && resumed.then) { resumed.then(play, play); } else { play(); }
@@ -524,7 +607,7 @@
       at: 0,
       wrong: 0,
       tried: [],       // pitch classes guessed wrong on this note
-      marks: [],       // stars earned on each note: 1, 0.5 or 0
+      marks: [],       // stars earned on each note: 1 or 0
       revealed: false, // the mystery bell shows its note, between notes
       done: false,
       heard: false     // the note has rung at least once
@@ -604,7 +687,7 @@
     for (var i = 0; i < n; i++) {
       var m = state.marks[i];
       html += '<span class="pq-slot' +
-        (m === 1 ? ' is-full' : m === 0.5 ? ' is-half' : '') + '">★</span>';
+        (m === 1 ? ' is-full' : '') + '">★</span>';
     }
     el.stars.innerHTML = html;
   }
@@ -653,7 +736,7 @@
       var mark = starsFor(state.wrong, false);
       state.marks.push(mark);
       say(mark === 1 ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
-                     : 'You got it! Half a star for that one.');
+                     : 'You got it! No star for that one.');
       reveal();
     } else {
       if (state.tried.indexOf(pc) < 0) { state.tried.push(pc); }
@@ -736,6 +819,7 @@
       /* A new instrument keeps the game going, and rings the mystery note
          again on it if the note has been heard. */
       instrument = b.dataset.instrument;
+      preload(instrument);
       drawSettings();
       if (state.heard && !state.done && !state.revealed) { listen(); }
     }
