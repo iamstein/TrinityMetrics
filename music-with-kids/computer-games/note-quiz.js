@@ -21,13 +21,17 @@
     treble: { bottom: step('E', 4),
               limits: [step('F', 3), step('E', 6)],
               staff: [step('E', 4), step('F', 5)],
+              one: [step('C', 4), step('A', 5)],
               ledger: [step('A', 3), step('C', 6)] },
     bass:   { bottom: step('G', 2),
               limits: [step('A', 1), step('G', 4)],
               staff: [step('G', 2), step('A', 3)],
+              one: [step('E', 2), step('C', 4)],
               ledger: [step('C', 2), step('E', 4)] }
   };
-  var PRESETS = ['staff', 'ledger'];
+  /* The presets: notes on the staff only, out to one ledger line either
+     way, or out to two. */
+  var PRESETS = ['staff', 'one', 'ledger'];
 
   /* The ranges a preset sets, one [lowest, highest] per clef. */
   function presetRanges(preset) {
@@ -131,7 +135,7 @@
 
   /* seconds: the length of a game, or 0 for no clock, when the game runs
      until Stop is pressed. */
-  var settings = { clefs: ['treble'], ranges: presetRanges('staff'), seconds: 60 };
+  var settings = { clefs: ['treble'], ranges: presetRanges('one'), seconds: 60 };
   var state;
   var timer = null;
   var PRAISE = ['Yes!', 'Nice!', 'You got it!', 'Great!', 'Right!', 'Super!'];

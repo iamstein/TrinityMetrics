@@ -199,8 +199,9 @@ before time runs out, or runs with no clock until Stop is pressed. It works on a
   </div>
   <div class="nq-row" role="group" aria-label="Range">
     <span class="nq-label">Notes</span>
-    <button type="button" data-range="staff" aria-pressed="true">On the staff</button>
-    <button type="button" data-range="ledger" aria-pressed="false">With ledger lines</button>
+    <button type="button" data-range="staff" aria-pressed="false">On the staff</button>
+    <button type="button" data-range="one" aria-pressed="true">1 ledger line</button>
+    <button type="button" data-range="ledger" aria-pressed="false">2 ledger lines</button>
   </div>
   <div class="nq-ranges"></div>
   <div class="nq-row" role="group" aria-label="Time">
@@ -215,20 +216,20 @@ before time runs out, or runs with no clock until Stop is pressed. It works on a
 
 - **Clef** picks the treble staff, the bass staff, or a mix of both, drawn at
   random note by note.
-- **Notes** sets how far the notes reach, with two shortcuts: notes on the
-  staff only, or with ledger lines too.
+- **Notes** sets how far the notes reach, with three shortcuts: notes on the
+  staff only, or out to one or two ledger lines above and below it.
 - **Treble** and **Bass** set the lowest and highest note on each staff, one
   note at a time with − and +, as far as three ledger lines past the staff.
   Only the staffs in play show.
 - **Time** sets the clock to 1 minute or 5, or **∞** for no clock.
 
-The game starts on the treble staff, with notes on the staff only, for 1
-minute.
+The game starts on the treble staff, out to one ledger line, for 1 minute.
 
 | Notes | Treble | Bass |
 |---|---|---|
 | On the staff | E4 to F5 | G2 to A3 |
-| With ledger lines | A3 to C6 | C2 to E4 |
+| 1 ledger line | C4 to A5 | E2 to C4 |
+| 2 ledger lines | A3 to C6 | C2 to E4 |
 | Furthest | F3 to E6 | A1 to G4 |
 
 C4 is middle C. It sits on one ledger line below the treble staff, and on one
