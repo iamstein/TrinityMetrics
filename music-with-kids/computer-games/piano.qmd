@@ -1,0 +1,196 @@
+---
+title: "Piano"
+toc: false
+resources:
+  - piano.js
+  - music-toys.js
+  - music-toys.css
+  - sounds/**
+---
+
+::: {.game-switcher}
+[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · [Note Quiz](note-quiz.qmd) · [Rhythm Quiz](rhythm-quiz.qmd) · [Bells](bells.qmd) · **Piano**
+:::
+
+```{=html}
+<link rel="stylesheet" href="music-toys.css">
+<div id="pn-game" class="pn-game">
+  <p class="pn-received" hidden></p>
+  <div class="pn-case">
+    <div class="pn-keys" role="group" aria-label="Piano keys"></div>
+  </div>
+  <div class="pn-under">
+    <button type="button" class="pn-pedal" aria-pressed="false">Pedal: off</button>
+  </div>
+  <div class="pn-recorder mt-recorder"></div>
+</div>
+
+<style>
+.pn-game {
+  max-width: 52rem;
+  margin: 1rem auto 1.5rem;
+  padding: 0.7rem 0.5rem 0.9rem;
+  background: #f4efe6;
+  border-radius: 1rem;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pn-received {
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: #fff6cf;
+  border-radius: 0.6rem;
+  font-weight: 600;
+}
+.pn-received[hidden] { display: none; }
+.pn-case {
+  background: #2b2220;
+  border-radius: 0.7rem;
+  padding: 1rem 0.5rem 0.5rem;
+  box-shadow: inset 0 -3px 0 #120d0c;
+}
+/* The keys are placed by the script: each white key a share of the width,
+   each black key over the line between two white ones. Sliding a finger
+   across them plays each key it reaches, so the browser may not scroll here. */
+.pn-keys {
+  position: relative;
+  height: clamp(9rem, 26vw, 14rem);
+  touch-action: none;
+}
+.pn-keys button {
+  position: absolute;
+  top: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pn-white {
+  height: 100%;
+  background: linear-gradient(#fff, #f3f1ec);
+  border: 1px solid #9d958c;
+  border-radius: 0 0 0.4rem 0.4rem;
+  box-shadow: inset 0 -6px 0 #ddd7cc;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 1;
+}
+.pn-white.is-down { background: linear-gradient(#fdf1c4, #f7e08a); box-shadow: inset 0 -2px 0 #e0c460; }
+.pn-white.is-middle .pn-name { color: #c0392b; }
+.pn-name { margin-bottom: 0.7rem; font-weight: 700; font-size: 0.95rem; color: #6b6259; pointer-events: none; }
+.pn-name sub { font-size: 0.65em; }
+.pn-game.hide-names .pn-name { visibility: hidden; }
+.pn-black {
+  height: 62%;
+  background: linear-gradient(#3a3330, #121010);
+  border: 1px solid #000;
+  border-radius: 0 0 0.3rem 0.3rem;
+  box-shadow: inset 0 -5px 0 #4b4440;
+  z-index: 2;
+}
+.pn-black.is-down { background: linear-gradient(#5c4c2a, #3a2f18); box-shadow: inset 0 -2px 0 #6b5a30; }
+.pn-under { margin-top: 0.6rem; }
+.pn-pedal {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.6rem;
+  padding: 0 1.2rem;
+  border: 2px solid #6b6259;
+  background: #fff;
+  color: #3d342d;
+  border-radius: 0.6rem 0.6rem 1.2rem 1.2rem;
+  cursor: pointer;
+}
+.pn-pedal[aria-pressed="true"] { background: #c9a227; border-color: #9c7c12; color: #2b2220; }
+.pn-options { display: grid; gap: 0.5rem; }
+.pn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.pn-row button {
+  font: inherit;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  padding: 0 0.8rem;
+  border: 2px solid #1e9ad6;
+  background: #fff;
+  color: #145f97;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.pn-row button[aria-pressed="true"] { background: #1e9ad6; color: #fff; }
+.pn-row button:disabled { opacity: 0.35; cursor: default; }
+.pn-label { font-weight: 600; min-width: 5rem; }
+.pn-range { min-width: 6.5rem; text-align: center; font-weight: 700; color: #145f97; }
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="pn-options" class="pn-options">
+  <div class="pn-row" role="group" aria-label="Octaves">
+    <span class="pn-label">Octaves</span>
+    <button type="button" data-octaves="1">1</button>
+    <button type="button" data-octaves="2">2</button>
+    <button type="button" data-octaves="3">3</button>
+  </div>
+  <div class="pn-row" role="group" aria-label="Range">
+    <span class="pn-label">Keys</span>
+    <button type="button" data-move="-1" aria-label="Lower">◀</button>
+    <span class="pn-range"></span>
+    <button type="button" data-move="1" aria-label="Higher">▶</button>
+  </div>
+  <div class="pn-row" role="group" aria-label="Note names">
+    <span class="pn-label">Names</span>
+    <button type="button" data-names="show">Show</button>
+    <button type="button" data-names="hide">Hide</button>
+  </div>
+</div>
+<script src="music-toys.js"></script>
+<script src="piano.js"></script>
+```
+
+- **Octaves** sets how many octaves the keyboard shows. It starts with as many
+  as fit the screen: one on a phone held upright, three on a computer.
+- **Keys** moves the keyboard down or up an octave, anywhere from C2 to C7.
+- **Names** shows or hides the letter on each white key. Every C carries its
+  octave number, and middle C, C4, is in red.
+
+## How to Play
+
+Press a key to play it. A note sounds for as long as its key is held, as on a
+real piano, and a finger or mouse sliding across the keys plays each one it
+reaches. There is no score.
+
+**Pedal** works like the sustain pedal on a piano: while it is on, every note
+rings on after its key is let go.
+
+The sound is the [Salamander Grand Piano](https://archive.org/details/SalamanderGrandPianoV3),
+recorded by Alexander Holm and licensed
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), as in
+[Pitch Quiz](pitch-quiz.qmd).
+
+On a computer, two rows of letters play like a piano, starting from the lowest
+C on the screen:
+
+| Keys | Notes |
+|---|---|
+| Z X C V B N M | C to B, first octave |
+| S D, G H J | its black keys |
+| Q W E R T Y U | C to B, second octave |
+| 2 3, 5 6 7 | its black keys |
+| Shift and either row | an octave higher |
+
+## Recording a Song
+
+**Record** starts recording, and **Stop** ends it. **Play** plays it back on
+the keys, with each note held as long as it was played. A recording can then
+be:
+
+- **Saved** under a name, in this browser on this device. The saved songs
+  show under **My songs**, to play again, send or delete.
+- **Sent** as a link. On a phone or tablet, **Send…** opens the usual
+  share options, such as email or messages; on a computer it opens an email.
+  **Copy link** copies the link instead.
+
+A link holds the whole song, so opening it plays the same notes on any device,
+with nothing stored on a server.

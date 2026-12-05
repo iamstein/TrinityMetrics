@@ -21,6 +21,11 @@ browser on a phone, a tablet or a computer.
   steady click: hear a rhythm and pick its notation, read a rhythm and tap it,
   hear one and tap it back, or pick the note that fills a gap in a bar. Four
   levels run from quarter and half notes to sixteenths.
+- [Bells](computer-games/bells.qmd). Thirty-seven singing bells to play, from
+  grandmas and grandpas on the low octave to babies on the high one. Record a
+  tune, save it, and send it as a link.
+- [Piano](computer-games/piano.qmd). A recorded grand piano, one to three
+  octaves wide, with a sustain pedal and the same recorder.
 
 ## Songs
 

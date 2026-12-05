@@ -1,0 +1,159 @@
+---
+title: "Bells"
+toc: false
+resources:
+  - bells.js
+  - music-toys.js
+  - music-toys.css
+  - sounds/**
+---
+
+::: {.game-switcher}
+[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · [Note Quiz](note-quiz.qmd) · [Rhythm Quiz](rhythm-quiz.qmd) · **Bells** · [Piano](piano.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="music-toys.css">
+<div id="bl-game" class="bl-game">
+  <p class="bl-received" hidden></p>
+  <div class="bl-shelves" role="group" aria-label="Bells"></div>
+  <div class="bl-recorder mt-recorder"></div>
+</div>
+
+<style>
+.bl-game {
+  max-width: 46rem;
+  margin: 1rem auto 1.5rem;
+  padding: 0.6rem 0.5rem 0.9rem;
+  background: linear-gradient(#bfe4f7, #e3f4fc);
+  border-radius: 1rem;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.bl-received {
+  margin: 0 0 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background: #fff6cf;
+  border-radius: 0.6rem;
+  font-weight: 600;
+}
+.bl-received[hidden] { display: none; }
+.bl-shelf { margin-bottom: 0.4rem; }
+.bl-label {
+  text-align: left;
+  margin: 0 0 0.1rem 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #33506e;
+}
+/* Sixteen columns, two per white key; sharps sit in the row above. Each
+   shelf of bells stands on a wooden plank. */
+.bl-row {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 2.5rem));
+  justify-content: center;
+  row-gap: 0.1rem;
+  padding: 0 0.3rem 0.55rem;
+  background: linear-gradient(transparent calc(100% - 0.7rem), #b9844f calc(100% - 0.7rem),
+    #b9844f calc(100% - 0.25rem), #8c5f33 calc(100% - 0.25rem));
+  border-radius: 0 0 0.3rem 0.3rem;
+}
+.bl-bell {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 8%;
+  -webkit-tap-highlight-color: transparent;
+}
+.bl-bell.is-sharp { width: 86%; justify-self: center; align-self: end; }
+.bl-bell svg { display: block; width: 100%; height: auto; pointer-events: none; }
+.bl-game.hide-names .bl-name { display: none; }
+.bl-bell.is-ringing { animation: bl-swing 0.7s ease-out; }
+@keyframes bl-swing {
+  0%   { transform: rotate(0); }
+  20%  { transform: rotate(12deg); }
+  45%  { transform: rotate(-9deg); }
+  70%  { transform: rotate(5deg); }
+  100% { transform: rotate(0); }
+}
+.bl-options { display: grid; gap: 0.5rem; }
+.bl-row-opt { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.bl-row-opt button {
+  font: inherit;
+  min-height: 2.6rem;
+  padding: 0 0.8rem;
+  border: 2px solid #1e9ad6;
+  background: #fff;
+  color: #145f97;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.bl-row-opt button[aria-pressed="true"] { background: #1e9ad6; color: #fff; }
+.bl-opt-label { font-weight: 600; min-width: 5rem; }
+@media (prefers-reduced-motion: reduce) { .bl-bell.is-ringing { animation: none; } }
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="bl-options" class="bl-options">
+  <div class="bl-row-opt" role="group" aria-label="Note names">
+    <span class="bl-opt-label">Names</span>
+    <button type="button" data-names="show" aria-pressed="true">Show</button>
+    <button type="button" data-names="hide" aria-pressed="false">Hide</button>
+  </div>
+</div>
+<script src="music-toys.js"></script>
+<script src="bells.js"></script>
+```
+
+**Names** shows or hides the letter on each bell. With the names hidden, the
+colours are still there to go by, and the ear has to do the rest.
+
+## How to Play
+
+Tap a bell to ring it. There is no score. Bells is for playing, finding tunes
+and hearing how notes sound together. On a computer, a mouse held down rings
+each bell it slides onto.
+
+Three shelves hold three octaves, 37 bells from C3 to C6:
+
+| Shelf | Notes | Who sings |
+|---|---|---|
+| Top | C5 to C6 | Babies |
+| Middle | C4 to B4, from middle C | Grown-ups |
+| Bottom | C3 to B3 | Grandmas and grandpas |
+
+Each shelf is laid out like a piano: the white-key notes along the bottom and
+each sharp above, between its two neighbours. A bell has the same colour on
+every shelf, so the three Cs are all red. The sound is a recorded celesta, as
+in [Pitch Quiz](pitch-quiz.qmd).
+
+On a computer, two rows of letters play like a piano:
+
+| Keys | Bells |
+|---|---|
+| Z X C V B N M | C to B, bottom shelf |
+| S D, G H J | the sharps, bottom shelf |
+| Q W E R T Y U | C to B, middle shelf |
+| 2 3, 5 6 7 | the sharps, middle shelf |
+| Shift and the Q row | the top shelf |
+
+## Recording a Song
+
+**Record** starts recording, and **Stop** ends it. **Play** plays it back,
+with each bell swinging as it rings. A recording can then be:
+
+- **Saved** under a name, in this browser on this device. The saved songs
+  show under **My songs**, to play again, send or delete.
+- **Sent** as a link. On a phone or tablet, **Send…** opens the usual
+  share options, such as email or messages; on a computer it opens an email.
+  **Copy link** copies the link instead.
+
+A link holds the whole song, so opening it plays the same notes on any device,
+with nothing stored on a server.

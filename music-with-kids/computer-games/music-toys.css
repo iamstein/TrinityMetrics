@@ -1,0 +1,50 @@
+/* The recorder under Bells and Piano. */
+.mt-recorder { margin-top: 0.8rem; }
+.mt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+}
+.mt-recorder button {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.6rem;
+  padding: 0 0.9rem;
+  border: 2px solid #8a6bbf;
+  background: #fff;
+  color: #4a2f7a;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.mt-recorder .mt-rec { border-color: #d0342c; color: #b3241d; font-weight: 700; }
+.mt-recorder .mt-rec.is-on { background: #d0342c; color: #fff; }
+.mt-live { color: #d0342c; font-weight: 700; animation: mt-blink 1s steps(2, start) infinite; }
+@keyframes mt-blink { to { visibility: hidden; } }
+.mt-hint { color: #555; font-size: 0.95rem; }
+.mt-name {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.6rem;
+  width: 9rem;
+  padding: 0 0.5rem;
+  border: 2px solid #c9bde0;
+  border-radius: 0.6rem;
+}
+.mt-saved { max-width: 30rem; margin: 0.7rem auto 0; text-align: left; }
+.mt-saved summary { cursor: pointer; font-weight: 700; color: #4a2f7a; text-align: center; }
+.mt-saved ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.mt-saved li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fff;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.5rem;
+  margin-bottom: 0.3rem;
+}
+.mt-song { font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-len { color: #777; font-size: 0.9rem; }
+.mt-saved li button { min-height: 2.2rem; padding: 0 0.6rem; }
+@media (prefers-reduced-motion: reduce) { .mt-live { animation: none; } }
