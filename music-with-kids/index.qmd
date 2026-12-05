@@ -17,6 +17,10 @@ browser on a phone, a tablet or a computer.
   staff, and the child presses its letter, against a 1-, 5- or 10-minute
   clock, or with no clock. Scores stars the same way, and keeps the best score
   on the device.
+- [Rhythm Quiz](computer-games/rhythm-quiz.qmd). Four rhythm games over a
+  steady click: hear a rhythm and pick its notation, read a rhythm and tap it,
+  hear one and tap it back, or pick the note that fills a gap in a bar. Four
+  levels run from quarter and half notes to sixteenths.
 
 ## Songs
 

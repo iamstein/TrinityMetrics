@@ -1,0 +1,251 @@
+---
+title: "Rhythm Quiz"
+toc: false
+resources:
+  - rhythm-quiz.js
+---
+
+::: {.game-switcher}
+[Music games](../index.qmd): [Pitch Quiz](pitch-quiz.qmd) · [Note Quiz](note-quiz.qmd) · **Rhythm Quiz**
+:::
+
+```{=html}
+<div id="rq-game" class="rq-game">
+  <div class="rq-modes" role="group" aria-label="Game"></div>
+  <div class="rq-board">
+    <div class="rq-stars" role="img"></div>
+    <div class="rq-progress"></div>
+    <p class="rq-prompt"></p>
+    <div class="rq-score"></div>
+    <div class="rq-beats" aria-hidden="true"></div>
+    <div class="rq-choices" role="group" aria-label="Choices"></div>
+    <button type="button" class="rq-pad" hidden>👏 Tap</button>
+    <div class="rq-controls">
+      <button type="button" class="rq-go">▶ Listen</button>
+      <button type="button" class="rq-hear" hidden>Hear it</button>
+      <button type="button" class="rq-skip">Skip</button>
+    </div>
+    <p class="rq-status" role="status" aria-live="polite"></p>
+    <div class="rq-review" hidden></div>
+  </div>
+  <div class="rq-actions">
+    <button type="button" class="rq-new">New game</button>
+  </div>
+</div>
+
+<style>
+.rq-game {
+  --rq-ink: #145f97;
+  --rq-sky: #fdf1dc;
+  --rq-accent: #e07b24;
+  max-width: 42rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.rq-game button {
+  font: inherit;
+  border: 2px solid var(--rq-accent);
+  background: #fff;
+  color: #6b3a0c;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.rq-game button[hidden] { display: none; }
+.rq-game button:disabled { opacity: 0.45; cursor: default; }
+.rq-game button[aria-pressed="true"] { background: var(--rq-accent); color: #fff; }
+.rq-modes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+.rq-modes button { min-height: 2.5rem; padding: 0 0.8rem; font-weight: 700; font-size: 1rem; }
+.rq-board {
+  background: var(--rq-sky);
+  border-radius: 1rem;
+  padding: 0.75rem 0.6rem 0.8rem;
+  text-align: center;
+}
+.rq-stars { display: flex; justify-content: center; gap: 0.15rem; }
+.rq-slot { font-size: 1.5rem; line-height: 1; color: #d9cbb4; }
+.rq-slot.is-full { color: #f5b301; }
+.rq-progress { margin-top: 0.3rem; font-size: 0.95rem; color: #6b4a2a; min-height: 1.3rem; }
+.rq-prompt { margin: 0.3rem 0 0.4rem; font-weight: 700; color: #3d2a14; min-height: 1.5rem; }
+.rq-score {
+  max-width: 26rem;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 0.9rem;
+  box-shadow: 0 3px 0 #e8cfa6;
+  min-height: 1rem;
+}
+.rq-score:empty { display: none; }
+.rq-score svg, .rq-choices svg { display: block; width: 100%; height: auto; }
+.rq-ts { font: 800 27px Georgia, "Times New Roman", serif; text-anchor: middle; fill: #1d2433; }
+.rq-count-num { font: 600 11px system-ui, sans-serif; text-anchor: middle; fill: #a89a86; }
+.rq-gap-q { font: 800 22px system-ui, sans-serif; text-anchor: middle; dominant-baseline: middle; fill: #b07d00; }
+.rq-mystery { padding: 1.1rem 0; font-size: 2rem; letter-spacing: 0.3rem; color: #c58a3a; }
+.rq-beats { display: flex; justify-content: center; gap: 0.5rem; margin: 0.55rem 0 0.3rem; }
+.rq-beats[hidden] { display: none; }
+.rq-beat {
+  width: 1.9rem;
+  height: 1.9rem;
+  line-height: 1.9rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #b9a688;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background 0.05s, color 0.05s, transform 0.05s;
+}
+.rq-beat.is-on { background: #2c8f8a; color: #fff; transform: scale(1.15); }
+.rq-beat.is-first { background: #e07b24; }
+.rq-choices { display: grid; gap: 0.5rem; margin: 0.4rem auto 0; max-width: 26rem; }
+.rq-choices:empty { display: none; }
+.rq-choices.is-values { grid-template-columns: repeat(3, 1fr); max-width: 20rem; }
+.rq-game .rq-choices button {
+  position: relative;
+  padding: 0.15rem 0.3rem;
+  border-width: 3px;
+  border-color: #e8cfa6;
+}
+.rq-game .rq-choices.is-values button { padding: 0.3rem 1.2rem; }
+.rq-game .rq-choices button:hover { border-color: var(--rq-accent); }
+.rq-game .rq-choices button.is-tried { opacity: 0.35; }
+.rq-game .rq-choices button.is-right { border-color: #2e9e5b; box-shadow: 0 0 0 3px #bfe8cd; }
+.rq-num { position: absolute; top: 0.2rem; left: 0.45rem; font-size: 0.75rem; font-weight: 700; color: #a89a86; }
+.rq-game .rq-pad {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  min-height: 5.5rem;
+  margin: 0.5rem auto 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: #fff;
+  border: 3px solid #2c8f8a;
+  border-bottom-width: 8px;
+  color: #1d6461;
+  border-radius: 1.2rem;
+}
+.rq-game .rq-pad.is-live { background: #e4f6f4; }
+.rq-game .rq-pad.is-hit { animation: rq-hit 0.12s ease-out; }
+@keyframes rq-hit {
+  0% { transform: scale(0.96); background: #bfe8e4; }
+  100% { transform: scale(1); }
+}
+.rq-controls { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
+.rq-controls button { min-height: 3rem; padding: 0 1.2rem; font-weight: 700; }
+.rq-game .rq-go { background: #2c8f8a; border-color: #2c8f8a; color: #fff; box-shadow: 0 4px 0 #1d6461; }
+.rq-game .rq-skip { border-color: #b9a688; color: #6b4a2a; }
+.rq-status { min-height: 2.8rem; margin: 0.6rem 0 0; font-size: 1.1rem; color: #3d2a14; }
+.rq-review { max-width: 18rem; margin: 0 auto; }
+.rq-review ul { list-style: none; padding: 0; margin: 0 0 0.4rem; }
+.rq-review li {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 0.3rem;
+}
+.rq-name { font-weight: 700; }
+.rq-actions { display: flex; justify-content: center; margin-top: 1rem; }
+.rq-actions button { min-height: 2.8rem; padding: 0 1.2rem; }
+.is-shaking { animation: rq-shake 0.4s; }
+@keyframes rq-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.rq-settings { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.rq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.rq-row button { min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.6rem; }
+.rq-level-buttons { display: flex; gap: 0.35rem; }
+.rq-label { font-weight: 600; margin-right: 0.25rem; min-width: 5rem; }
+.rq-level-text { margin: 0; font-size: 0.95rem; color: #555; }
+@media (prefers-reduced-motion: reduce) {
+  .is-shaking, .rq-game .rq-pad.is-hit { animation: none; }
+}
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="rq-options" class="rq-game rq-settings">
+  <div class="rq-row" role="group" aria-label="Level">
+    <span class="rq-label">Level</span>
+    <span class="rq-level-buttons"></span>
+  </div>
+  <p class="rq-level-text"></p>
+  <div class="rq-row" role="group" aria-label="Time signature">
+    <span class="rq-label">Beats</span>
+    <button type="button" data-beats="4" aria-pressed="true">4/4</button>
+    <button type="button" data-beats="3" aria-pressed="false">3/4</button>
+  </div>
+  <div class="rq-row" role="group" aria-label="Speed">
+    <span class="rq-label">Speed</span>
+    <button type="button" data-bpm="60" aria-pressed="false">Slow</button>
+    <button type="button" data-bpm="80" aria-pressed="true">Medium</button>
+    <button type="button" data-bpm="100" aria-pressed="false">Fast</button>
+  </div>
+  <div class="rq-row" role="group" aria-label="Timing">
+    <span class="rq-label">Timing</span>
+    <button type="button" data-strict="no" aria-pressed="true">Easy</button>
+    <button type="button" data-strict="yes" aria-pressed="false">Strict</button>
+  </div>
+</div>
+<script src="rhythm-quiz.js"></script>
+```
+
+- **Level** sets which notes and rests can turn up. The game starts at level 2.
+- **Beats** sets the time signature: four beats in a bar, or three.
+- **Speed** sets the beats a minute: 60, 80 or 100.
+- **Timing** sets how close a tap must land to count, in Tap It and Echo:
+  within a fifth of a beat when easy, an eighth of a beat when strict.
+
+Changing the level or the beats starts a new game. Speed and timing apply at
+once.
+
+| Level | Notes and rests |
+|---|---|
+| 1 | Quarter, half and whole notes, and quarter rests |
+| 2 | Level 1 and pairs of eighth notes |
+| 3 | Level 2 and dotted half notes, dotted quarter and eighth, half rests, eighth rests |
+| 4 | Level 3 and sixteenth notes |
+
+## How a Game Goes
+
+A game is ten rhythms, each one bar long. It works on a phone, a tablet or a
+computer, with the sound turned up. The buttons along the top pick one of four
+games, or **Mix** for a different one each rhythm:
+
+- **Hear It.** **Listen** plays four clicks to count in, then the rhythm. The
+  child picks the matching bar from three.
+- **Tap It.** The bar is shown. **Start** plays four clicks, and the child
+  taps the rhythm in the next bar, on the big Tap button or any key, while a
+  blue line moves across the notes. **Hear it** plays it first.
+- **Echo.** Call and response, with no notes shown. **Start** plays four
+  clicks, then the rhythm, and the child taps it straight back in the bar after.
+  The notes show once the bar is over.
+- **Fill the Bar.** A bar has one note missing, and the child picks the note
+  that fills the gap, by counting the beats left over. The bar then plays.
+
+The clicks keep the beat the whole time, with a higher click on beat 1. The
+notes play as held tones, so a half note sounds longer than a quarter note,
+and a rest is silence. A tap counts where the note starts, so a half note is
+one tap.
+
+Each rhythm right on the first try earns a star, and a rhythm right after a
+miss earns none. After a tapping try, each note turns green if a tap landed on
+it or red if not, and a small triangle under the line marks each tap, red for
+one that matched no note. A phone or wireless headphones can delay every tap
+by the same amount, and the game allows for that.
+
+On a computer, the space bar presses Listen or Start and taps during your bar,
+and the number keys 1 to 3 pick a choice.

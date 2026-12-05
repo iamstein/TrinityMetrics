@@ -7,7 +7,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Music games](../index.qmd): **Pitch Quiz** · [Note Quiz](note-quiz.qmd)
+[Music games](../index.qmd): **Pitch Quiz** · [Note Quiz](note-quiz.qmd) · [Rhythm Quiz](rhythm-quiz.qmd)
 :::
 
 ```{=html}
