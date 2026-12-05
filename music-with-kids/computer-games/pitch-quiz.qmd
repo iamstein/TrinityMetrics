@@ -125,7 +125,8 @@ switch is on.
 .pq-controls button:disabled { opacity: 0.45; }
 .pq-status { min-height: 2.8rem; margin: 0.5rem 0 0.2rem; font-size: 1.15rem; color: #1b2a40; }
 
-/* Up to eight bells sit in one row; more split evenly over two. */
+/* Natural notes alone sit in one row. With sharps, the script lays the
+   bells out like piano keys on a grid of sixteen columns. */
 .pq-bells {
   display: grid;
   grid-template-columns: repeat(var(--pq-cols, 8), minmax(0, 5.6rem));
@@ -136,6 +137,12 @@ switch is on.
   /* The bells stand on a strip of grass. */
   background: linear-gradient(transparent calc(100% - 2.4rem), var(--pq-grass) calc(100% - 2.4rem));
 }
+.pq-bells.is-piano {
+  grid-template-columns: repeat(16, minmax(0, 2.8rem));
+  column-gap: 0;
+}
+/* A sharp is a little smaller, as a black key is. */
+.pq-bells.is-piano .pq-bell[style*="grid-row: 1"] { width: 86%; justify-self: center; align-self: end; }
 .pq-game .pq-bell {
   position: relative;
   width: 100%;
@@ -230,27 +237,34 @@ switch is on.
 <script src="pitch-quiz.js"></script>
 ```
 
-- **Level** sets the notes and the octaves together, from two notes far apart
-  up to all twelve over five octaves. The game starts at level 1.
-- **Notes** turns each note on or off, and the row of bells shows the ones
-  that are on. At least two stay on.
+- **Level** sets the notes and the octaves together, from C, G and high C up
+  to all twelve over five octaves. Every level runs from C up to the C above
+  it. The game starts at level 1.
+- **Notes** turns each note on or off, and the bells show the ones that are
+  on. At least two stay on. With any sharp on, the bells sit like the keys of a
+  piano: the natural notes along the bottom, each in its place, and each sharp
+  a level up between its two neighbours.
 - **Octaves** sets where the notes can ring. Octave 4 runs from middle C up to
-  the B above it, and a note in any octave counts as the same note, so C3 and
-  C5 are both C.
+  the B above it, and its high C is the C above that. A note in any octave
+  counts as the same note, so C3 and C5 are both C.
+
+C and high C are different notes when one octave is on: C4 and C5. With more
+than one octave on, the high C of one octave is the C of the next, so either C
+bell is right for any C.
 
 Changing the notes or the octaves by hand starts a new game, and the line under
 the settings says which level matches, if one does.
 
 | Level | Notes | Octaves |
 |---|---|---|
-| 1 | C, G | 4 |
-| 2 | C, E, G | 4 |
-| 3 | C, D, E, G, A | 4 |
-| 4 | The seven white keys | 4 |
-| 5 | The seven white keys | 3 to 5 |
-| 6 | All twelve | 4 |
-| 7 | All twelve | 3 to 5 |
-| 8 | All twelve | 2 to 6 |
+| 1 | C, G, high C | 4 |
+| 2 | C, E, G, high C | 4 |
+| 3 | C, D, E, G, A, high C | 4 |
+| 4 | The white keys, C to high C | 4 |
+| 5 | The white keys, C to high C | 3 to 5 |
+| 6 | All twelve, and high C | 4 |
+| 7 | All twelve, and high C | 3 to 5 |
+| 8 | All twelve, and high C | 2 to 6 |
 
 ## How a Game Goes
 

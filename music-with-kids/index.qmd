@@ -10,7 +10,7 @@ browser on a phone, a tablet or a computer.
 
 - [Pitch Quiz](computer-games/pitch-quiz.qmd). A bell rings one note and the
   child picks its name from a row of coloured bells, for practice towards
-  perfect pitch. Eight levels run from two notes to all twelve over five
+  perfect pitch. Eight levels run from C, G and high C to all twelve over five
   octaves, or the notes and octaves can be picked one by one. Scores stars the
   same way as the games in [Math with Kids](../math-with-kids/index.qmd).
 - [Note Quiz](computer-games/note-quiz.qmd). A whole note on the treble or bass

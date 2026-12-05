@@ -8,9 +8,10 @@
   var NOTES_PER_GAME = 30;
   var SHOW_ANSWER_AFTER = 3; // wrong tries on one note before its bell glows
 
-  /* The twelve notes from C, as pitch classes 0 to 11. Each bell carries the
-     colour of its note, red for C round to pink for B, with each sharp
-     between its neighbours. */
+  /* The twelve notes from C, as pitch classes 0 to 11, and 12 for the C at
+     the top of the octave. Each bell carries the colour of its note, red for
+     C round to pink for B, with each sharp between its neighbours. `word` is
+     what the game calls a note where its name alone would be unclear. */
   var NOTES = [
     { name: 'C',  alt: '',   color: '#e0352b' },
     { name: 'C♯', alt: 'D♭', color: '#e8622a' },
@@ -23,19 +24,23 @@
     { name: 'G♯', alt: 'A♭', color: '#2b7fc4' },
     { name: 'A',  alt: '',   color: '#6c4fb5' },
     { name: 'A♯', alt: 'B♭', color: '#a24bb0' },
-    { name: 'B',  alt: '',   color: '#e0679f' }
+    { name: 'B',  alt: '',   color: '#e0679f' },
+    { name: 'C',  alt: '',   color: '#e0352b', word: 'high C' }
   ];
 
-  var WHITE = [0, 2, 4, 5, 7, 9, 11];
-  var ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  function wordOf(pc) { return NOTES[pc].word || NOTES[pc].name; }
+
+  var WHITE = [0, 2, 4, 5, 7, 9, 11, 12];
+  var ALL = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   var OCTAVES = [2, 3, 4, 5, 6];
 
-  /* Each level sets which notes ring and in which octaves. Octave 4 is the
-     one starting at middle C. */
+  /* Each level sets which notes ring and in which octaves, and every level
+     runs from C up to the C above. Octave 4 is the one starting at middle C,
+     so its high C is C5. */
   var LEVELS = [
-    { notes: [0, 7],          octaves: [4] },
-    { notes: [0, 4, 7],       octaves: [4] },
-    { notes: [0, 2, 4, 7, 9], octaves: [4] },
+    { notes: [0, 7, 12],          octaves: [4] },
+    { notes: [0, 4, 7, 12],       octaves: [4] },
+    { notes: [0, 2, 4, 7, 9, 12], octaves: [4] },
     { notes: WHITE,           octaves: [4] },
     { notes: WHITE,           octaves: [3, 4, 5] },
     { notes: ALL,             octaves: [4] },
@@ -71,26 +76,41 @@
   /* A game of `length` notes. The notes are dealt from shuffled passes
      through the chosen ones, so each note comes up about equally often, and
      each note's octave is drawn at random. The same pitch never rings twice
-     in a row. */
+     in a row: a repeat gets a new octave, or with one octave, swaps places
+     with the next note in the pass. */
   function makeGame(notes, octaves, length, rng) {
     rng = rng || Math.random;
     var game = [];
     var pass = [];
+    var drawOctave = function () { return octaves[Math.floor(rng() * octaves.length)]; };
     while (game.length < length) {
       if (!pass.length) { pass = shuffle(notes, rng); }
       var pc = pass.pop();
-      var oct = octaves[Math.floor(rng() * octaves.length)];
+      var oct = drawOctave();
       var prev = game[game.length - 1];
-      if (prev && prev.pc === pc && octaves.length > 1) {
-        while (oct === prev.octave) { oct = octaves[Math.floor(rng() * octaves.length)]; }
-      } else if (prev && prev.pc === pc && notes.length > 1 && pass.length) {
-        var swap = pass.pop();
-        pass.unshift(pc);
-        pc = swap;
+      for (var t = 0; prev && midiOf(pc, oct) === prev.midi && t < 50; t++) {
+        if (octaves.length > 1) {
+          oct = drawOctave();
+        } else if (pass.length) {
+          var swap = pass.pop();
+          pass.unshift(pc);
+          pc = swap;
+        } else {
+          pass = shuffle(notes, rng);
+          pc = pass.pop();
+        }
       }
       game.push({ pc: pc, octave: oct, midi: midiOf(pc, oct) });
     }
     return game;
+  }
+
+  /* Whether a bell names the note. Over one octave, C and high C are
+     different notes. Over several, the high C of one octave is the C of the
+     next, so either C bell names any C. */
+  function isRight(pc, note, octaves) {
+    if (pc === note.pc) { return true; }
+    return octaves.length > 1 && pc % 12 === 0 && note.pc % 12 === 0;
   }
 
   /* One star for a right answer on the first try, half a star after that,
@@ -122,7 +142,8 @@
   }
 
   var api = { NOTES: NOTES, LEVELS: LEVELS, OCTAVES: OCTAVES, midiOf: midiOf, freqOf: freqOf,
-              levelOf: levelOf, makeGame: makeGame, starsFor: starsFor,
+              levelOf: levelOf, makeGame: makeGame, isRight: isRight, starsFor: starsFor,
+              wordOf: wordOf,
               formatStars: formatStars, tally: tally, shuffle: shuffle };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
@@ -242,7 +263,7 @@
     NOTES.forEach(function (n, pc) {
       html += '<button type="button" data-note="' + pc + '" aria-pressed="' +
         (settings.notes.indexOf(pc) >= 0) + '"' + (n.alt ? ' class="is-sharp"' : '') +
-        '>' + n.name + '</button>';
+        '>' + (pc === 12 ? 'High C' : n.name) + '</button>';
     });
     el.noteButtons.innerHTML = html;
     html = '';
@@ -258,13 +279,14 @@
         (level === i + 1) + '">' + (i + 1) + '</button>';
     });
     el.levelButtons.innerHTML = html;
-    var names = sorted(settings.notes).map(function (pc) { return NOTES[pc].name; });
+    var names = sorted(settings.notes).map(wordOf);
     var octs = sorted(settings.octaves);
-    var lowest = 'C' + octs[0], highest = 'B' + octs[octs.length - 1];
+    var top = octs[octs.length - 1];
+    var lowest = 'C' + octs[0];
+    var highest = settings.notes.indexOf(12) >= 0 ? 'C' + (top + 1) : 'B' + top;
     el.range.textContent = (level ? 'Level ' + level + ': ' : 'Your own mix: ') +
       names.length + ' notes (' + names.join(' ') + '), ' +
-      (octs.length === 1 ? 'in the octave from ' + lowest + ' to ' + highest
-                         : 'anywhere from ' + lowest + ' to ' + highest) + '.';
+      'from ' + lowest + ' to ' + highest + '.';
   }
 
   function sorted(list) { return list.slice().sort(function (a, b) { return a - b; }); }
@@ -291,12 +313,29 @@
     state.choices.forEach(function (pc, i) {
       var n = NOTES[pc];
       html += '<button type="button" class="pq-bell" data-pc="' + pc + '" aria-label="' +
-        n.name + (n.alt ? ' or ' + n.alt : '') + '">' + bellSvg(n.color, n.name, true) +
+        wordOf(pc) + (n.alt ? ' or ' + n.alt : '') + '">' + bellSvg(n.color, n.name, true) +
         (i < 9 ? '<span class="pq-key">' + (i + 1) + '</span>' : '') + '</button>';
     });
     el.bells.innerHTML = html;
-    var n = state.choices.length;
-    el.bells.style.setProperty('--pq-cols', n <= 8 ? n : Math.ceil(n / 2));
+    var piano = state.choices.some(function (pc) { return NOTES[pc].alt; });
+    el.bells.classList.toggle('is-piano', piano);
+    el.bells.style.setProperty('--pq-cols', state.choices.length);
+    if (piano) { placeOnKeyboard(); }
+  }
+
+  /* With any sharp in play, the bells sit like the keys of a piano: the seven
+     natural notes in a row along the bottom, in their places whether or not
+     they are on, and each sharp a level up, between its two neighbours. The
+     grid has sixteen columns, two per natural note with high C, and each
+     bell spans two, starting at the column below. */
+  var START_COLUMN = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15];
+
+  function placeOnKeyboard() {
+    root.querySelectorAll('.pq-bell').forEach(function (b) {
+      var pc = Number(b.dataset.pc);
+      b.style.gridColumn = START_COLUMN[pc] + ' / span 2';
+      b.style.gridRow = NOTES[pc].alt ? '1' : '2';
+    });
   }
 
   function current() { return state.game[state.at]; }
@@ -320,7 +359,7 @@
     var reveal = state.revealed ? NOTES[current().pc] : null;
     el.mystery.innerHTML = reveal ? bellSvg(reveal.color, reveal.name, true)
                                   : bellSvg('#24304a', '?', false);
-    el.mystery.setAttribute('aria-label', reveal ? 'The note was ' + reveal.name : 'Mystery bell');
+    el.mystery.setAttribute('aria-label', reveal ? 'The note was ' + wordOf(current().pc) : 'Mystery bell');
     root.querySelectorAll('.pq-bell').forEach(function (b) {
       var pc = Number(b.dataset.pc);
       b.disabled = state.done || state.revealed;
@@ -349,7 +388,7 @@
     rows.forEach(function (r) {
       var n = NOTES[r.pc];
       html += '<li><span class="pq-dot" style="background:' + n.color + '"></span>' +
-        '<span class="pq-name">' + n.name + '</span>' +
+        '<span class="pq-name">' + (r.pc === 12 ? 'High C' : n.name) + '</span>' +
         '<span class="pq-score' + (r.first < r.rang ? ' is-low' : '') + '">' +
         r.first + ' of ' + r.rang + '</span></li>';
     });
@@ -383,7 +422,7 @@
        came from, so a wrong guess can be heard against the right one. */
     ring(midiOf(pc, note.octave));
     swing(bell);
-    if (pc === note.pc) {
+    if (isRight(pc, note, settings.octaves)) {
       var mark = starsFor(state.wrong, false);
       state.marks.push(mark);
       say(mark === 1 ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
@@ -393,7 +432,7 @@
       if (state.tried.indexOf(pc) < 0) { state.tried.push(pc); }
       state.wrong += 1;
       if (state.wrong >= SHOW_ANSWER_AFTER) {
-        say('It’s ' + NOTES[note.pc].name + '. Press the glowing bell.');
+        say('It’s ' + wordOf(note.pc) + '. Press the glowing bell.');
       } else {
         say('Not quite. Listen again and try another bell.');
       }
@@ -404,7 +443,7 @@
   function skip() {
     if (state.done || state.revealed) { return; }
     state.marks.push(starsFor(state.wrong, true));
-    say('That one was ' + NOTES[current().pc].name + '.');
+    say('That one was ' + wordOf(current().pc) + '.');
     ring(current().midi);
     reveal();
   }
