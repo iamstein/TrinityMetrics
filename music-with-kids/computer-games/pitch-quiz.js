@@ -152,18 +152,17 @@
 
   /* ---- The sound ---- */
 
-  /* A bell made from sine waves. The note itself, its octave and the twelfth
-     above it (three times the frequency) ring longest, as in a tuned
-     handbell, so the pitch is clear. Three partials that are not whole
-     multiples give the strike its clang and die away within half a second. */
-  var PARTIALS = [
-    { ratio: 1,    gain: 1.0,  decay: 2.4 },
-    { ratio: 2,    gain: 0.3,  decay: 1.4 },
-    { ratio: 3,    gain: 0.35, decay: 1.1 },
-    { ratio: 4.17, gain: 0.12, decay: 0.45 },
-    { ratio: 5.43, gain: 0.08, decay: 0.3 },
-    { ratio: 6.79, gain: 0.05, decay: 0.2 }
+  /* Every instrument is made in the browser from oscillators and noise, with
+     no sound files, and every one is tuned exactly, since the game is about
+     pitch. INSTRUMENTS lists them in the order the buttons show. */
+  var INSTRUMENTS = [
+    { id: 'bells',   name: 'Bells' },
+    { id: 'piano',   name: 'Piano' },
+    { id: 'guitar',  name: 'Guitar' },
+    { id: 'trumpet', name: 'Trumpet' },
+    { id: 'flute',   name: 'Flute' }
   ];
+  var instrument = 'bells';
 
   var audio = null;
 
@@ -177,40 +176,217 @@
       master.gain.value = 0.5;
       master.connect(comp);
       comp.connect(ctx.destination);
-      audio = { ctx: ctx, out: master };
+      audio = { ctx: ctx, out: master, noise: null, waves: {}, plucks: {} };
     }
     if (audio.ctx.state === 'suspended') { audio.ctx.resume(); }
     return audio;
   }
 
+  /* Two seconds of white noise, made once and shared. */
+  function noiseBuffer(a) {
+    if (!a.noise) {
+      var len = 2 * a.ctx.sampleRate;
+      a.noise = a.ctx.createBuffer(1, len, a.ctx.sampleRate);
+      var d = a.noise.getChannelData(0);
+      for (var i = 0; i < len; i++) { d[i] = Math.random() * 2 - 1; }
+    }
+    return a.noise;
+  }
+
+  /* A sine wave at frequency f, shaped by a gain envelope: a list of
+     [time from now, level] points, joined by exponential ramps. */
+  function partial(a, f, now, env, type) {
+    var osc = a.ctx.createOscillator();
+    var g = a.ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, now);
+    env.forEach(function (p) { g.gain.exponentialRampToValueAtTime(Math.max(p[1], 0.0001), now + p[0]); });
+    osc.connect(g);
+    g.connect(a.out);
+    osc.start(now);
+    osc.stop(now + env[env.length - 1][0] + 0.05);
+    return osc;
+  }
+
+  /* A bell: the note itself, its octave and the twelfth above it (three
+     times the frequency) ring longest, as in a tuned handbell, so the pitch
+     is clear. Three partials that are not whole multiples give the strike
+     its clang and die away within half a second. High bells ring shorter,
+     and low ones lean on their upper partials, since a phone speaker plays
+     little below 150 Hz. */
+  var BELL = [
+    { ratio: 1,    gain: 1.0,  decay: 2.4 },
+    { ratio: 2,    gain: 0.3,  decay: 1.4 },
+    { ratio: 3,    gain: 0.35, decay: 1.1 },
+    { ratio: 4.17, gain: 0.12, decay: 0.45 },
+    { ratio: 5.43, gain: 0.08, decay: 0.3 },
+    { ratio: 6.79, gain: 0.05, decay: 0.2 }
+  ];
+
+  function bells(a, f0, now) {
+    var shorten = Math.min(1, Math.pow(523 / f0, 0.35));
+    var lowBoost = f0 < 150 ? 1.6 : 1;
+    BELL.forEach(function (p) {
+      var f = f0 * p.ratio;
+      if (f > 12000) { return; }
+      var peak = p.gain * (p.ratio > 1 ? lowBoost : 1) * 0.35;
+      partial(a, f, now, [[0.006, peak], [p.decay * shorten, 0.0001]]);
+    });
+  }
+
+  /* A piano: ten harmonics, the upper ones dying away faster. Each upper
+     harmonic is a shade sharper than a whole multiple, as a stiff steel
+     string's are; the stretch is kept small and the note itself exact, so
+     the piano does not sound sharp. A short click of filtered noise stands
+     for the hammer. */
+  function piano(a, f0, now) {
+    var ring = 3.2 * Math.min(1.3, Math.pow(262 / f0, 0.4));
+    var stiff = 0.00008;
+    for (var n = 1; n <= 10; n++) {
+      var f = n * f0 * Math.sqrt((1 + stiff * n * n) / (1 + stiff));
+      if (f > 12000) { break; }
+      var peak = 0.32 / Math.pow(n, f0 < 150 ? 0.7 : 1.1);
+      partial(a, f, now, [[0.004, peak], [0.08, peak * 0.6], [ring / (1 + 0.4 * (n - 1)), 0.0001]]);
+    }
+    var hit = a.ctx.createBufferSource();
+    var band = a.ctx.createBiquadFilter();
+    var g = a.ctx.createGain();
+    hit.buffer = noiseBuffer(a);
+    band.type = 'bandpass';
+    band.frequency.value = Math.min(4000, f0 * 6);
+    g.gain.setValueAtTime(0.06, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+    hit.connect(band); band.connect(g); g.connect(a.out);
+    hit.start(now); hit.stop(now + 0.05);
+  }
+
+  /* A guitar: a plucked string simulated sample by sample (the
+     Karplus-Strong method). A burst of noise runs round a loop one period
+     long, and blending each sample with its neighbour on every pass takes
+     the high harmonics out first, as a real string loses them. High notes
+     go round the loop thousands of times a second, so they blend less, or
+     they would die away at once. The loop can only be a whole number of
+     samples long, so the result is played back a touch faster or slower to
+     land exactly on the note. Each note is made once and kept. */
+  function guitar(a, f0, now) {
+    var ctx = a.ctx;
+    var sr = ctx.sampleRate;
+    var key = Math.round(f0 * 100);
+    var made = a.plucks[key];
+    if (!made) {
+      var blend = f0 < 200 ? 0.5 : Math.max(0.06, 0.5 * Math.pow(200 / f0, 0.9));
+      var w = 2 * Math.PI * f0 / sr;
+      /* How far the blend delays the note, in samples. */
+      var lag = Math.atan2(blend * Math.sin(w), 1 - blend + blend * Math.cos(w)) / w;
+      var period = Math.max(2, Math.round(sr / f0 - lag));
+      var seconds = 2.5;
+      var len = Math.floor(sr * seconds);
+      var buf = ctx.createBuffer(1, len, sr);
+      var d = buf.getChannelData(0);
+      var ringFor = 2.8 * Math.min(1.2, Math.pow(196 / f0, 0.3));
+      var keep = Math.pow(0.001, 1 / (ringFor * f0));
+      var i;
+      for (i = 0; i < period; i++) { d[i] = Math.random() * 2 - 1; }
+      for (i = 1; i < period; i++) { d[i] = 0.5 * (d[i] + d[i - 1]); } // a softer pick
+      d[period] = keep * d[0];
+      for (i = period + 1; i < len; i++) {
+        d[i] = keep * ((1 - blend) * d[i - period] + blend * d[i - period - 1]);
+      }
+      made = a.plucks[key] = { buffer: buf, rate: f0 * (period + lag) / sr };
+    }
+    var src = ctx.createBufferSource();
+    var g = ctx.createGain();
+    src.buffer = made.buffer;
+    src.playbackRate.value = made.rate;
+    g.gain.value = 0.9;
+    src.connect(g);
+    g.connect(a.out);
+    src.start(now);
+  }
+
+  /* A wave shape from a list of harmonic strengths, made once and kept. */
+  function wave(a, name, harmonics) {
+    if (!a.waves[name]) {
+      var real = new Float32Array(harmonics.length + 1);
+      var imag = new Float32Array(harmonics.length + 1);
+      harmonics.forEach(function (h, i) { imag[i + 1] = h; });
+      a.waves[name] = a.ctx.createPeriodicWave(real, imag);
+    }
+    return a.waves[name];
+  }
+
+  /* A trumpet: a bright, brassy wave held for about a second, through a
+     filter that opens quickly at the start of the note, as a brass note
+     does when the lips begin to buzz. */
+  function trumpet(a, f0, now) {
+    var ctx = a.ctx;
+    var osc = ctx.createOscillator();
+    var filter = ctx.createBiquadFilter();
+    var g = ctx.createGain();
+    osc.setPeriodicWave(wave(a, 'trumpet', [1, 0.95, 0.85, 0.75, 0.6, 0.5, 0.4, 0.3, 0.22, 0.16, 0.11, 0.07]));
+    osc.frequency.value = f0;
+    filter.type = 'lowpass';
+    filter.Q.value = 1.5;
+    filter.frequency.setValueAtTime(f0 * 1.2, now);
+    filter.frequency.exponentialRampToValueAtTime(Math.min(12000, f0 * 7), now + 0.07);
+    filter.frequency.exponentialRampToValueAtTime(Math.min(12000, f0 * 5), now + 0.3);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.28, now + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.22, now + 0.15);
+    g.gain.setValueAtTime(0.22, now + 0.95);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+    osc.connect(filter); filter.connect(g); g.connect(a.out);
+    osc.start(now);
+    osc.stop(now + 1.2);
+  }
+
+  /* A flute: a nearly pure tone with a little breath noise around the note,
+     a soft start, and a slight vibrato of a few cents that comes in after
+     the note has begun. */
+  function flute(a, f0, now) {
+    var ctx = a.ctx;
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.setPeriodicWave(wave(a, f0 < 200 ? 'flute-low' : 'flute',
+      f0 < 200 ? [1, 0.5, 0.3, 0.15, 0.08] : [1, 0.22, 0.1, 0.04]));
+    osc.frequency.value = f0;
+    var lfo = ctx.createOscillator();
+    var depth = ctx.createGain();
+    lfo.frequency.value = 5;
+    depth.gain.setValueAtTime(0, now);
+    depth.gain.linearRampToValueAtTime(0, now + 0.25);
+    depth.gain.linearRampToValueAtTime(f0 * 0.002, now + 0.5);
+    lfo.connect(depth); depth.connect(osc.frequency);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.17, now + 0.08);
+    g.gain.setValueAtTime(0.17, now + 1.0);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+    osc.connect(g); g.connect(a.out);
+    osc.start(now); lfo.start(now);
+    osc.stop(now + 1.3); lfo.stop(now + 1.3);
+    var breath = ctx.createBufferSource();
+    var band = ctx.createBiquadFilter();
+    var bg = ctx.createGain();
+    breath.buffer = noiseBuffer(a);
+    band.type = 'bandpass';
+    band.frequency.value = Math.min(10000, f0 * 2);
+    band.Q.value = 2;
+    bg.gain.setValueAtTime(0.0001, now);
+    bg.gain.exponentialRampToValueAtTime(0.05, now + 0.05);
+    bg.gain.exponentialRampToValueAtTime(0.015, now + 0.3);
+    bg.gain.setValueAtTime(0.015, now + 1.0);
+    bg.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+    breath.connect(band); band.connect(bg); bg.connect(a.out);
+    breath.start(now); breath.stop(now + 1.3);
+  }
+
+  var PLAY = { bells: bells, piano: piano, guitar: guitar, trumpet: trumpet, flute: flute };
+
   function ring(midi) {
     var a = getAudio();
     if (!a) { return; }
-    var ctx = a.ctx;
-    var f0 = freqOf(midi);
-    var now = ctx.currentTime + 0.02;
-    /* High bells ring shorter, as real ones do. */
-    var shorten = Math.min(1, Math.pow(523 / f0, 0.35));
-    /* Low notes lean on their upper partials, since a phone speaker plays
-       little below 150 Hz. */
-    var lowBoost = f0 < 150 ? 1.6 : 1;
-    PARTIALS.forEach(function (p) {
-      var f = f0 * p.ratio;
-      if (f > 12000) { return; }
-      var osc = ctx.createOscillator();
-      var g = ctx.createGain();
-      var peak = p.gain * (p.ratio > 1 ? lowBoost : 1) * 0.35;
-      var decay = p.decay * shorten;
-      osc.type = 'sine';
-      osc.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(peak, now + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + decay);
-      osc.connect(g);
-      g.connect(a.out);
-      osc.start(now);
-      osc.stop(now + decay + 0.05);
-    });
+    PLAY[instrument](a, freqOf(midi), a.ctx.currentTime + 0.02);
   }
 
   /* ---- The page ---- */
@@ -239,6 +415,7 @@
     noteButtons: opts.querySelector('.pq-note-buttons'),
     octaveButtons: opts.querySelector('.pq-octave-buttons'),
     levelButtons: opts.querySelector('.pq-level-buttons'),
+    instrumentButtons: opts.querySelector('.pq-instrument-buttons'),
     range: opts.querySelector('.pq-range')
   };
 
@@ -277,6 +454,10 @@
         (settings.octaves.indexOf(o) >= 0) + '">' + o + '</button>';
     });
     el.octaveButtons.innerHTML = html;
+    el.instrumentButtons.innerHTML = INSTRUMENTS.map(function (ins) {
+      return '<button type="button" data-instrument="' + ins.id + '" aria-pressed="' +
+        (ins.id === instrument) + '">' + ins.name + '</button>';
+    }).join('');
     var level = levelOf(settings.notes, settings.octaves);
     html = '';
     LEVELS.forEach(function (l, i) {
@@ -309,7 +490,7 @@
       heard: false     // the note has rung at least once
     };
     drawBells();
-    say('Press Listen to hear the bell, then pick its note.');
+    say('Press Listen to hear a note, then pick its bell.');
     draw();
   }
 
@@ -324,22 +505,22 @@
     el.bells.innerHTML = html;
     var piano = state.choices.some(function (pc) { return NOTES[pc].alt; });
     el.bells.classList.toggle('is-piano', piano);
-    el.bells.style.setProperty('--pq-cols', state.choices.length);
-    if (piano) { placeOnKeyboard(); }
+    placeOnKeyboard(piano);
   }
 
-  /* With any sharp in play, the bells sit like the keys of a piano: the seven
-     natural notes in a row along the bottom, in their places whether or not
-     they are on, and each sharp a level up, between its two neighbours. The
-     grid has sixteen columns, two per natural note with high C, and each
-     bell spans two, starting at the column below. */
+  /* The bells sit where the keys of a piano would, so they keep their places
+     whatever the level: the eight natural notes from C to high C in a row,
+     with a gap for each one that is off, and, with any sharp in play, each
+     sharp a level up between its two neighbours. The grid has sixteen
+     columns, two per natural note, and each bell spans two, starting at the
+     column below. */
   var START_COLUMN = [1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15];
 
-  function placeOnKeyboard() {
+  function placeOnKeyboard(piano) {
     root.querySelectorAll('.pq-bell').forEach(function (b) {
       var pc = Number(b.dataset.pc);
       b.style.gridColumn = START_COLUMN[pc] + ' / span 2';
-      b.style.gridRow = NOTES[pc].alt ? '1' : '2';
+      b.style.gridRow = NOTES[pc].alt ? '1' : piano ? '2' : '1';
     });
   }
 
@@ -510,6 +691,13 @@
     else if (b === el.skip) { skip(); }
     else if (b === el.again) { newGame(); }
     else if (b.dataset.level) { setLevel(Number(b.dataset.level)); }
+    else if (b.dataset.instrument) {
+      /* A new instrument keeps the game going, and rings the mystery note
+         again on it if the note has been heard. */
+      instrument = b.dataset.instrument;
+      drawSettings();
+      if (state.heard && !state.done && !state.revealed) { listen(); }
+    }
     else if (b.dataset.note !== undefined) {
       if (toggle(settings.notes, Number(b.dataset.note), 2)) { drawSettings(); newGame(); }
     } else if (b.dataset.octave) {
