@@ -46,7 +46,8 @@ resources:
 .pq-game {
   --pq-ink: #145f97;
   --pq-sky: #a8daf2;
-  --pq-grass: #a9d36f;
+  --pq-wood: #b9844f;
+  --pq-wood-edge: #8c5f33;
   --pq-accent: #1e9ad6;
   max-width: 46rem;
   margin: 1.5rem auto;
@@ -67,7 +68,7 @@ resources:
 .pq-game button[aria-pressed="true"] { background: var(--pq-accent); color: #fff; }
 
 .pq-board {
-  background: var(--pq-sky);
+  background: linear-gradient(#bfe4f7, #e3f4fc);
   border-radius: 1rem;
   overflow: hidden;
   padding: 0.75rem 0.5rem 0;
@@ -136,10 +137,12 @@ resources:
   justify-content: center;
   column-gap: 0;
   row-gap: 0.2rem;
-  margin: 0 -0.5rem;
-  padding: 0.2rem 0.5rem 0.6rem;
-  /* The bells stand on a strip of grass. */
-  background: linear-gradient(transparent calc(100% - 2.4rem), var(--pq-grass) calc(100% - 2.4rem));
+  margin: 0 0 0.7rem;
+  padding: 0.2rem 0.3rem 0.75rem;
+  border-radius: 0 0 0.3rem 0.3rem;
+  /* The bells stand on a wooden shelf, as in Bells. */
+  background: linear-gradient(transparent calc(100% - 0.9rem), var(--pq-wood) calc(100% - 0.9rem),
+    var(--pq-wood) calc(100% - 0.35rem), var(--pq-wood-edge) calc(100% - 0.35rem));
 }
 /* A sharp is a little smaller, as a black key is. */
 .pq-bells.is-piano .pq-bell[style*="grid-row: 1"] { width: 86%; justify-self: center; align-self: end; }
