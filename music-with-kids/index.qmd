@@ -1,0 +1,26 @@
+---
+title: "Music with Kids"
+toc: false
+---
+
+Games and songs for learning music at home with a child. The games play in a
+browser on a phone, a tablet or a computer.
+
+## Computer Games
+
+- [Pitch Quiz](computer-games/pitch-quiz.qmd). A bell rings one note and the
+  child picks its name from a row of coloured bells, for practice towards
+  perfect pitch. Eight levels run from two notes to all twelve over five
+  octaves, or the notes and octaves can be picked one by one. Scores stars the
+  same way as the games in [Math with Kids](../math-with-kids/index.qmd).
+- [Note Quiz](computer-games/note-quiz.qmd). A whole note on the treble or bass
+  staff, and the child presses its letter, against a 1-minute or 5-minute
+  clock. Scores stars the same way, and keeps the best score on the device.
+
+## Songs
+
+- [Uke Skywalker: Kid Songs](https://ukeskywalker.com/libraries/kids.html). My
+  free ukulele songbook's list of songs to play with children, with chords and
+  melody for each. It starts with 18 songs that have dance moves or motions,
+  such as The Itsy Bitsy Spider and Head Shoulders Knees And Toes, then lists
+  about a hundred kid-friendly songs in all.

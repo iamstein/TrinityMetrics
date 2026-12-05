@@ -6,6 +6,7 @@ project:
     - "blog/**/*.qmd"
     - "projects/**/*.qmd"
     - "math-with-kids/**/*.qmd"
+    - "music-with-kids/**/*.qmd"
     - "guides/**/*.qmd"
     - "notes/**/*.qmd"
     - "!drafts/**"
@@ -42,8 +43,12 @@ website:
         text: Projects
       - href: blog/index.qmd
         text: Blog
-      - href: math-with-kids/index.qmd
-        text: Math with Kids
+      - text: Kids
+        menu:
+          - href: math-with-kids/index.qmd
+            text: Math with Kids
+          - href: music-with-kids/index.qmd
+            text: Music with Kids
       - text: About
         menu:
           - href: about.qmd

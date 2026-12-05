@@ -1,0 +1,276 @@
+---
+title: "Pitch Quiz"
+toc: false
+resources:
+  - pitch-quiz.js
+---
+
+A bell rings one note, and the child picks its name from the row of bells
+underneath. A game is 30 notes. It works on a phone, a tablet or a computer,
+with the sound on. An iPhone plays no sound from a web page while its silent
+switch is on.
+
+```{=html}
+<div id="pq-game" class="pq-game">
+  <div class="pq-board">
+    <div class="pq-stars" aria-live="polite"></div>
+    <div class="pq-meta">
+      <span class="pq-count"></span>
+      <span class="pq-tries" aria-hidden="true"></span>
+    </div>
+
+    <div class="pq-stage">
+      <div class="pq-mystery" role="img"></div>
+      <div class="pq-controls">
+        <button type="button" class="pq-listen">▶ Listen</button>
+        <button type="button" class="pq-skip">Skip</button>
+      </div>
+      <p class="pq-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="pq-bells" role="group" aria-label="Note names"></div>
+    <div class="pq-review" hidden></div>
+  </div>
+
+  <div class="pq-actions">
+    <button type="button" class="pq-new">New game</button>
+  </div>
+</div>
+
+<style>
+.pq-game {
+  --pq-ink: #145f97;
+  --pq-sky: #a8daf2;
+  --pq-grass: #a9d36f;
+  --pq-accent: #1e9ad6;
+  max-width: 46rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.pq-game button {
+  font: inherit;
+  border: 2px solid var(--pq-accent);
+  background: #fff;
+  color: var(--pq-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.pq-game button:disabled { cursor: default; }
+.pq-game button[aria-pressed="true"] { background: var(--pq-accent); color: #fff; }
+
+.pq-board {
+  background: var(--pq-sky);
+  border-radius: 1rem;
+  overflow: hidden;
+  padding: 0.75rem 0.5rem 0;
+  text-align: center;
+}
+.pq-stars {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  justify-items: center;
+  max-width: 26rem;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 0.8rem;
+  padding: 0.3rem 0.4rem;
+}
+.pq-slot { font-size: clamp(0.95rem, 4vw, 1.3rem); line-height: 1; color: #cfd8de; }
+.pq-slot.is-full { color: #f5b301; }
+.pq-slot.is-half {
+  background: linear-gradient(90deg, #f5b301 50%, #cfd8de 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pq-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: #24304a;
+  min-height: 1.4rem;
+}
+.pq-tries { display: inline-flex; gap: 0.3rem; }
+.pq-try {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #6cb33f;
+}
+.pq-try.is-used { background: #fff; box-shadow: inset 0 0 0 2px #c0392b; }
+
+.pq-mystery {
+  width: clamp(6.5rem, 26vw, 9rem);
+  margin: 0.6rem auto 0.2rem;
+  transform-origin: 50% 8%;
+}
+.pq-mystery svg, .pq-bell svg { display: block; width: 100%; height: auto; }
+.pq-controls { display: flex; justify-content: center; gap: 0.6rem; }
+.pq-controls button { min-height: 3rem; padding: 0 1.2rem; font-weight: 700; }
+.pq-game .pq-listen {
+  background: #2c8f8a;
+  border-color: #2c8f8a;
+  color: #fff;
+  font-size: 1.3rem;
+  padding: 0 1.8rem;
+  box-shadow: 0 4px 0 #1d6461;
+}
+.pq-game .pq-skip { background: rgba(255, 255, 255, 0.85); border-color: #9aa7b8; color: #4a5568; }
+.pq-controls button:disabled { opacity: 0.45; }
+.pq-status { min-height: 2.8rem; margin: 0.5rem 0 0.2rem; font-size: 1.15rem; color: #1b2a40; }
+
+/* Up to eight bells sit in one row; more split evenly over two. */
+.pq-bells {
+  display: grid;
+  grid-template-columns: repeat(var(--pq-cols, 8), minmax(0, 5.6rem));
+  justify-content: center;
+  gap: 0.2rem 0.15rem;
+  margin: 0 -0.5rem;
+  padding: 0.2rem 0.5rem 0.6rem;
+  /* The bells stand on a strip of grass. */
+  background: linear-gradient(transparent calc(100% - 2.4rem), var(--pq-grass) calc(100% - 2.4rem));
+}
+.pq-game .pq-bell {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: 50% 8%;
+}
+.pq-key {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #24304a;
+}
+.pq-bell.is-tried { opacity: 0.4; }
+.pq-bell.is-glowing svg { filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 6px #ffd400); }
+.pq-bell:disabled { opacity: 1; }
+.pq-bell.is-tried:disabled { opacity: 0.4; }
+.is-ringing { animation: pq-swing 0.7s ease-out; }
+@keyframes pq-swing {
+  0%   { transform: rotate(0); }
+  20%  { transform: rotate(12deg); }
+  45%  { transform: rotate(-9deg); }
+  70%  { transform: rotate(5deg); }
+  100% { transform: rotate(0); }
+}
+
+.pq-review { max-width: 22rem; margin: 0 auto; padding: 0.75rem 0; text-align: left; }
+.pq-review p { margin: 0 0 0.4rem; font-weight: 600; text-align: center; }
+.pq-review ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.35rem;
+}
+.pq-review li {
+  background: #fff;
+  border-radius: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.pq-dot { width: 0.9rem; height: 0.9rem; border-radius: 50%; flex: none; }
+.pq-name { font-weight: 700; color: var(--pq-ink); min-width: 1.8rem; }
+.pq-score { margin-left: auto; }
+.pq-score.is-low { color: #c0392b; }
+
+.pq-actions { display: flex; justify-content: center; margin-top: 1rem; }
+.pq-actions button { min-height: 2.8rem; padding: 0 1.2rem; }
+
+.pq-settings { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.pq-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.pq-level-buttons, .pq-note-buttons, .pq-octave-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pq-row button { min-width: 2.6rem; min-height: 2.6rem; padding: 0 0.5rem; }
+.pq-row button.is-sharp { border-style: dashed; }
+.pq-row button.is-sharp[aria-pressed="true"] { border-style: solid; }
+.pq-label { font-weight: 600; margin-right: 0.25rem; min-width: 5rem; }
+.pq-range { margin: 0; font-size: 0.95rem; color: #555; }
+@media (prefers-reduced-motion: reduce) {
+  .is-ringing { animation: none; }
+}
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="pq-options" class="pq-game pq-settings">
+  <div class="pq-row" role="group" aria-label="Level">
+    <span class="pq-label">Level</span>
+    <span class="pq-level-buttons"></span>
+  </div>
+  <div class="pq-row" role="group" aria-label="Notes">
+    <span class="pq-label">Notes</span>
+    <span class="pq-note-buttons"></span>
+  </div>
+  <div class="pq-row" role="group" aria-label="Octaves">
+    <span class="pq-label">Octaves</span>
+    <span class="pq-octave-buttons"></span>
+  </div>
+  <p class="pq-range"></p>
+</div>
+<script src="pitch-quiz.js"></script>
+```
+
+- **Level** sets the notes and the octaves together, from two notes far apart
+  up to all twelve over five octaves. The game starts at level 1.
+- **Notes** turns each note on or off, and the row of bells shows the ones
+  that are on. At least two stay on.
+- **Octaves** sets where the notes can ring. Octave 4 runs from middle C up to
+  the B above it, and a note in any octave counts as the same note, so C3 and
+  C5 are both C.
+
+Changing the notes or the octaves by hand starts a new game, and the line under
+the settings says which level matches, if one does.
+
+| Level | Notes | Octaves |
+|---|---|---|
+| 1 | C, G | 4 |
+| 2 | C, E, G | 4 |
+| 3 | C, D, E, G, A | 4 |
+| 4 | The seven white keys | 4 |
+| 5 | The seven white keys | 3 to 5 |
+| 6 | All twelve | 4 |
+| 7 | All twelve | 3 to 5 |
+| 8 | All twelve | 2 to 6 |
+
+## How a Game Goes
+
+**Listen** rings the mystery bell, and rings it again as often as it is
+pressed. After the first note, each new note rings by itself.
+
+Pressing a bell names that note and rings it, in the same octave as the mystery
+note, so a wrong guess can be heard against the right one. The stars above the
+bell fill in as the game goes:
+
+- A right answer on the first try earns a whole star.
+- A right answer after a wrong one earns half a star.
+- **Skip** gives the answer and moves on, with no star.
+
+After three wrong tries on one note, the right bell glows. Each bell carries its
+own colour, the same in every game, which gives a second thing to link to the
+sound.
+
+On a computer, the number keys pick the bells in order, and the space bar rings
+the mystery bell.
+
+The end of the game shows, for each note that rang, how many times it was named
+on the first try, with the notes missed in red.
