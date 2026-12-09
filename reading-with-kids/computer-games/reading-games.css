@@ -1,0 +1,189 @@
+/* Shared look for the reading games. The colours follow the math games: a
+   pale sky board, white cards, blue ink, and gold stars. The letter pattern
+   being taught is orange throughout. */
+.rd-game {
+  --rd-ink: #145f97;
+  --rd-sky: #e8f5fd;
+  --rd-accent: #1e9ad6;
+  --rd-focus: #e8590c;
+  --rd-heart: #7b4fd6;
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.rd-game button {
+  font: inherit;
+  border: 2px solid var(--rd-accent);
+  background: #fff;
+  color: var(--rd-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.rd-game button[hidden] { display: none; }
+.rd-game button:disabled { cursor: default; }
+
+.rd-board {
+  background: var(--rd-sky);
+  border-radius: 1rem;
+  padding: 0.75rem 0.5rem 0.75rem;
+  text-align: center;
+}
+.rd-stars {
+  min-height: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem;
+}
+.rd-slot { font-size: clamp(1.1rem, 5vw, 1.6rem); line-height: 1; color: #cfd8de; }
+.rd-slot.is-full { color: #f5b301; }
+
+.rd-card {
+  max-width: 30rem;
+  min-height: 7rem;
+  margin: 1rem auto 0.75rem;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border: 3px solid #9cc9e6;
+  border-radius: 1rem;
+  box-shadow: 0 4px 0 #9cc9e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rd-card.is-shaking, .rd-boxes.is-shaking { animation: rd-shake 0.4s; }
+@keyframes rd-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* A word, one grapheme at a time, with dots and dashes underneath. */
+.rd-word {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.08em;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--rd-ink);
+  font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+  padding-top: 0.6em;
+  margin: 0.2rem 0;
+}
+.rd-word.is-big { font-size: clamp(2.8rem, 14vw, 4.4rem); }
+.rd-g {
+  position: relative;
+  padding: 0 0.04em 0.28em;
+  line-height: 1;
+}
+.rd-g::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: currentColor;
+  opacity: 0.55;
+}
+.rd-g.is-single::after { width: 0.16em; height: 0.16em; border-radius: 50%; }
+.rd-g.is-team::after { width: 80%; height: 0.1em; border-radius: 0.05em; }
+.rd-g.is-focus { color: var(--rd-focus); }
+.rd-g.is-silent { color: #a9b4bd; }
+.rd-g.is-silent::after { display: none; }
+.rd-arc {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.rd-arc path { fill: none; stroke: var(--rd-focus); stroke-width: 3; stroke-linecap: round; }
+
+/* A sentence: heart words purple with a heart above, names in bold. */
+.rd-sentence {
+  font-size: clamp(1.6rem, 7vw, 2.3rem);
+  font-weight: 600;
+  line-height: 2.1;
+  color: var(--rd-ink);
+  margin: 0.25rem 0;
+  font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+}
+.rd-sw { position: relative; }
+.rd-sw.is-heart { color: var(--rd-heart); }
+.rd-sw.is-heart::before {
+  content: "♥";
+  position: absolute;
+  top: -0.95em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.45em;
+}
+.rd-sw.is-name { font-weight: 800; }
+
+.rd-choices { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; }
+.rd-game .rd-pic {
+  font-size: clamp(2.6rem, 13vw, 3.8rem);
+  width: clamp(5rem, 24vw, 7rem);
+  aspect-ratio: 1;
+  line-height: 1;
+  border-width: 3px !important;
+  border-radius: 1rem !important;
+}
+.rd-game .rd-yn { min-width: 8rem; min-height: 3.6rem; font-size: 1.4rem !important; font-weight: 700; }
+.rd-game .is-right { background: #e3f6e9; border-color: #2e9e5b; }
+.rd-game .is-wrong { opacity: 0.35; border-color: #c0392b; }
+
+.rd-status { min-height: 2.6rem; margin: 0.6rem 0 0; font-size: 1.15rem; color: #222; }
+.rd-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.rd-actions button { min-height: 2.8rem; padding: 0 1.2rem; }
+.rd-actions .rd-next { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.rd-done { font-size: 1.6rem; font-weight: 700; color: var(--rd-ink); margin: 0; }
+.rd-missed-title { margin: 0.75rem 0 0; font-weight: 600; color: #555; }
+
+/* Build It: a picture, sound boxes, and letter tiles. */
+.rd-picture { font-size: clamp(4rem, 20vw, 6rem); line-height: 1.1; margin: 0.5rem 0 0.25rem; }
+.rd-boxes { display: flex; justify-content: center; gap: 0.4rem; margin: 0.75rem 0; }
+.rd-box {
+  width: clamp(3.2rem, 15vw, 4.2rem);
+  height: clamp(3.6rem, 17vw, 4.6rem);
+  font-size: clamp(1.8rem, 8vw, 2.4rem) !important;
+  font-weight: 700;
+  border-style: dashed !important;
+  background: #fff;
+}
+.rd-box.is-filled { border-style: solid !important; background: #fff6d6; }
+.rd-tiles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 26rem;
+  margin: 0.5rem auto 0;
+}
+.rd-tile {
+  min-width: 3.2rem;
+  min-height: 3.2rem;
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #9cc9e6;
+}
+.rd-tile.is-team { min-width: 4rem; }
+.rd-tile:disabled { opacity: 0.25; box-shadow: none; }
+.rd-shown { min-height: 1rem; }
+
+/* Settings. */
+.rd-settings { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.rd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.rd-row button { min-width: 2.8rem; min-height: 2.6rem; padding: 0 0.6rem; }
+.rd-row button[aria-pressed="true"] { background: var(--rd-accent); color: #fff; }
+.rd-label { font-weight: 600; margin-right: 0.25rem; min-width: 11rem; }
+.rd-level-note { margin: 0.25rem 0 0; font-size: 0.95rem; color: #555; }
+.rd-say-row { font-size: 1rem; margin-top: 0.4rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-card.is-shaking, .rd-boxes.is-shaking { animation: none; }
+}

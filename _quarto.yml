@@ -6,6 +6,7 @@ project:
     - "blog/**/*.qmd"
     - "projects/**/*.qmd"
     - "math-with-kids/**/*.qmd"
+    - "reading-with-kids/**/*.qmd"
     - "games-with-kids/**/*.qmd"
     - "physics/**/*.qmd"
     - "guides/**/*.qmd"
@@ -49,6 +50,8 @@ website:
         menu:
           - href: math-with-kids/index.qmd
             text: Math
+          - href: reading-with-kids/index.qmd
+            text: Reading
           - href: "https://belementaryschool.com"
             text: Music
           - href: physics/index.qmd

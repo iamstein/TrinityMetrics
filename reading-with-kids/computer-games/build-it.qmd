@@ -1,0 +1,70 @@
+---
+title: "Build It"
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · **Build It**
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css">
+<div id="bi-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="rd-picture" role="img"></div>
+    <div class="rd-boxes"></div>
+    <div class="rd-shown"></div>
+    <div class="rd-tiles"></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear">🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="bi-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each word when it appears and when it is built</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js"></script>
+```
+
+- **The level buttons** pick the letter pattern to practise, the same levels
+  as in Read It. The two games share the choice.
+- **Say each word** has the computer say the word as soon as its picture
+  appears, and again once it is built. With it off, the child presses
+  **Hear it** to hear the word.
+
+## How a Game Goes
+
+A picture appears and the computer says its word. The child builds the word
+from letter tiles, one sound in each box: *fish* takes three boxes, *f*, *i*
+and *sh*, because *sh* is one sound. A tile goes into the next empty box when
+it is tapped, and tapping a filled box takes the tile back out. It works on a
+phone, a tablet or a computer.
+
+When the boxes are full the game checks the word. A right word appears with
+its sounds marked, the same way as in [Read It](read-it.qmd). A wrong one
+keeps the boxes that are right and hands the other tiles back. After a second
+wrong try the game shows the word, and the child builds it to go on.
+
+The tiles include a few that do not belong, chosen to sound different from the
+right ones, so that a word such as *leaf* never has to be told apart from
+*leef* by ear. A round is six words. The stars fill in the same way as in the
+other games: a star for a word built right on the first try, and none for one
+that took more than one.

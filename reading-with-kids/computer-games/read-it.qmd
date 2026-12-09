@@ -1,0 +1,78 @@
+---
+title: "Read It"
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): **Read It** · [Build It](build-it.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css">
+<div id="ri-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="rd-card"></div>
+    <div class="rd-choices"></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear" hidden>🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="ri-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each word or sentence once it is read</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js"></script>
+```
+
+- **The level buttons** pick the letter pattern to practise, in the order
+  phonics is usually taught: short vowels, then two letters that make one
+  sound, blends, silent e, vowel teams, and vowels with r. The line under
+  them gives an example word. Read It and Build It share the level.
+- **Say each word** has the computer read the word or sentence aloud after the
+  child has answered, so the child hears it said right. Turn it off to keep
+  the game quiet.
+
+## How a Game Goes
+
+A word appears with its sounds marked, and the child reads it and taps the
+picture that matches. After six words come three short questions to read and
+answer with yes or no, such as "Can a cat nap?" or "Is Hulk red?". It works on
+a phone, a tablet or a computer.
+
+How the words are marked:
+
+- **Orange letters** are the pattern the level is about.
+- **A dot** sits under each letter that makes its own sound, and **a dash**
+  under two letters that make one sound together, such as *sh* or *ee*.
+- **A grey letter** makes no sound. In the silent-e levels, an orange arc
+  joins the silent e to the vowel it makes say its name.
+- **Purple words with a heart** in the questions are heart words, such as
+  *the*, *is* and *to*: common words that are learned by heart because they
+  do not follow the rules yet. **Bold words** are names.
+
+The stars above the card fill in as the round goes: a star for a right answer
+on the first try, and none for one that took more than one. **Hear it**
+appears after a wrong answer, and after a right one, to hear the word or the
+question said. The end of the round gives the total and lists the
+words and questions to read again together.
+
+On a computer, the keys 1, 2 and 3 pick a picture, Y and N answer a question,
+and Enter goes to the next card.

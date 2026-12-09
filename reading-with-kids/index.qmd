@@ -1,0 +1,21 @@
+---
+title: "Reading with Kids"
+toc: false
+---
+
+Phonics games for a child who is learning to read, to play alongside a
+grown-up. Both games use the same levels, in the order most phonics programs
+teach the patterns in kindergarten and first grade, UFLI Foundations among
+them: short vowels first, then two letters that make one sound, blends,
+silent e, vowel teams, and vowels with r.
+
+## Computer Games
+
+- [Read It](computer-games/read-it.qmd). The child reads a word, with its
+  sounds marked and the pattern in colour, and taps the picture that matches.
+  Each round ends with three short yes-or-no questions to read, some about
+  Buzz, Rex, Hulk or Han. Plays in a browser on a phone, a tablet or a
+  computer.
+- [Build It](computer-games/build-it.qmd). The child sees a picture, hears
+  its word, and builds the word from letter tiles, one sound in each box.
+  Scores stars the same way as Read It.
