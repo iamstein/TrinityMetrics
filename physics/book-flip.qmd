@@ -224,7 +224,8 @@ remaining axis to be a pass, with no equation needed.
 centrifugal force and the Coriolis force.** Centrifugal force pushes every bit
 of the book directly away from the spin axis. The Coriolis force acts only on
 parts that are moving in this turning frame, and pushes them sideways to
-their motion.
+their motion. [Rotating Frames](rotating-frames.qmd) explains both forces,
+and which way each one points.
 
 Centrifugal force alone gives a landscape like the one in section 2. The book
 is most comfortable with its mass as far from the spin axis as it can get.

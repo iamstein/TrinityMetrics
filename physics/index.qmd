@@ -8,3 +8,6 @@ Pages for teaching physics, each built around a simulation to play with.
 - [The Book Flip](book-flip.qmd). Why a book spins steadily about its longest
   and shortest axes and tumbles about the middle one, with a spinning-book
   simulation and five ways to explain it.
+- [Rotating Frames](rotating-frames.qmd). Centripetal, centrifugal and
+  Coriolis forces, which way each one points, and a turntable seen from the
+  ground and from on the record side by side.

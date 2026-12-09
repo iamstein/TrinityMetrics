@@ -1,0 +1,313 @@
+---
+title: "Rotating Frames"
+subtitle: "Centripetal, centrifugal and Coriolis forces, and which way each one points"
+description: >
+  One motion on a turning record, seen from the ground and from on the record,
+  with the real force and the two pretend forces drawn as arrows.
+toc: true
+resources:
+  - rotating-frames.js
+---
+
+**Seen from the ground, only real forces act, and the centripetal force is the
+name for whichever real force points to the centre. Seen by someone riding
+the turntable, two more forces are needed to make Newton's laws work: the
+centrifugal force, which points straight out from the axis, and the Coriolis
+force, which pushes anything moving sideways.** The two extra forces are
+pretend forces. Nothing pushes or pulls to produce them. They are what the
+rider has to add because the rider is turning. This page covers a turntable
+turning at a steady rate. A turntable that speeds up or slows down adds a
+third pretend force, the Euler force, which is not covered here.
+
+## Try It
+
+```{=html}
+<div id="rf-app" class="rf-app">
+  <div class="rf-buttons" role="group" aria-label="Choose a scene">
+    <button type="button" data-scene="hold">Puck on a string</button>
+    <button type="button" data-scene="cut">Cut the string</button>
+    <button type="button" data-scene="ant">Ant walks outwards</button>
+    <button type="button" data-scene="slide">Puck slides out from the centre</button>
+  </div>
+  <div class="rf-views">
+    <figure>
+      <figcaption>Seen from the ground</figcaption>
+      <canvas class="rf-ground" role="img" aria-label="The turntable seen from the ground: the record turns and the room stays still"></canvas>
+    </figure>
+    <figure>
+      <figcaption>Seen riding the record</figcaption>
+      <canvas class="rf-ride" role="img" aria-label="The same motion seen riding the record: the record stays still and the room turns"></canvas>
+    </figure>
+  </div>
+  <p class="rf-status" role="status" aria-live="polite"></p>
+  <div class="rf-options">
+    <label>The record turns
+      <select class="rf-direction">
+        <option value="1" selected>counterclockwise</option>
+        <option value="-1">clockwise</option>
+      </select>
+    </label>
+    <button type="button" class="rf-restart">Start again</button>
+    <button type="button" class="rf-pause">Pause</button>
+  </div>
+  <ul class="rf-legend">
+    <li><span class="rf-key" style="border-top: 3px solid #257de0"></span>real force</li>
+    <li><span class="rf-key" style="border-top: 3px dashed #f47230"></span>centrifugal (pretend)</li>
+    <li><span class="rf-key" style="border-top: 3px dashed #00b894"></span>Coriolis (pretend)</li>
+    <li><span class="rf-key" style="border-top: 2px solid #8f8f8f"></span>motion</li>
+    <li><span class="rf-key" style="border-top: 3px solid #e8c86a"></span>path so far</li>
+  </ul>
+</div>
+```
+
+- **Both views show the same moment.** In the left view the record turns and
+  the room, marked by the ticks and the door, stays still. In the right view
+  the record stays still and the room turns the other way.
+- **Solid arrows are real forces**, such as the string or the ant's feet.
+  They are the same push in both views. **Dashed arrows are the pretend
+  forces**, and they appear only in the right view.
+- **Arrow lengths are to scale** within a scene, so a real force and the
+  pretend forces it balances have the same total length.
+
+## Two Descriptions of One Motion
+
+**Newton's laws hold as written only for an observer who is not
+accelerating.** Someone standing on the ground qualifies, closely enough. Someone riding a
+turntable does not, because anything going round in a circle is
+accelerating, even at a steady speed: the direction of its motion keeps
+changing.
+
+The rider can still use Newton's laws, but only by adding forces that make up
+the difference. Each pretend force is the mass times an acceleration with the
+sign reversed: an acceleration that the ground sees and the rider does not.
+That one rule gives the direction of both pretend forces below. The pretend forces are real enough to
+feel. The push of a car door against a passenger on a sharp turn is how the
+centrifugal force feels from the inside. From the ground, the door is pushing
+the passenger inwards, round the turn, and the passenger's body would rather
+go straight.
+
+## Centripetal Force: the Inward Pull, Seen from the Ground
+
+**Anything moving in a circle needs a real force pointing to the centre, and
+that force is the centripetal force.** Going round a circle of radius $r$ at
+$\Omega$ radians per second, the object accelerates towards the centre at
+$\Omega^2 r$, so the force is
+
+$$
+F_\text{centripetal} = m\,\Omega^2 r = \frac{m v^2}{r}, \quad \text{pointing to the centre.}
+$$
+
+**Centripetal is the name of a job, not of a kind of force.** On the puck it
+is the string. For a car on a curve it is friction from the road, and for the
+Moon it is the Earth's gravity. In the first scene of [Try It](#try-it), the
+string's pull is the centripetal force, and in the ground view it is the only
+force there is.
+
+**Cut the string and the puck goes off along the tangent, not outwards.** The
+second scene shows it. Nothing pushes the puck outwards. It keeps the
+velocity it had at the moment of the cut, a straight line, and the record
+turns away underneath it.
+
+## Centrifugal Force: the Outward Push, Seen Riding Along
+
+**For the rider, the puck on the string sits still, yet the string pulls it
+inwards, so the rider adds an outward force to balance it.** That force is
+the centrifugal force:
+
+$$
+F_\text{centrifugal} = m\,\Omega^2 r, \quad \text{pointing straight away from the axis.}
+$$
+
+It has the same size as the centripetal force, and the opposite direction,
+because it is the record's own centripetal acceleration with the sign
+reversed. It depends only on where the object is, not on how it moves.
+
+**Centripetal and centrifugal force never appear in the same description.**
+From the ground there is a centripetal force and no centrifugal force. Riding
+along there are both, on the same puck, and they cancel, which is why the
+puck sits still. They are not a pair of the action-and-reaction kind from
+Newton's third law. The partner of the string pulling the puck inwards is the
+puck pulling the string outwards, a real force on the string, and some books
+call that the centrifugal force too. That double meaning is one source of
+the confusion.
+
+## Coriolis Force: the Sideways Push, for Things That Move
+
+**An ant walking straight out along a turning record has to be pushed
+sideways, in the direction the record turns, and it needs that push for two
+reasons of the same size.** The third scene of [Try It](#try-it) shows it.
+
+1. **The ant has to speed up sideways.** A point on the record at radius $r$
+   moves sideways at $\Omega r$. As the ant walks out at speed $u$, it reaches
+   points that move faster, so its sideways speed has to grow at $\Omega u$.
+   This is the picture of the ant on the record player.
+2. **The direction of the ant's outward walk keeps turning.** The ant walks
+   along the stripe, and the stripe turns at $\Omega$, so the ant's outward
+   velocity $u$ is a vector that swings round at $\Omega$. Turning a velocity
+   takes a sideways acceleration of $\Omega u$, the same rule that gives
+   $\Omega^2 r$ for the circle.
+
+The two halves add to $2\Omega u$, which is the term $2\dot r\dot\theta$ in the
+acceleration in polar coordinates:
+
+$$
+a_\theta = r\ddot\theta + 2\dot r\,\dot\theta .
+$$
+
+**For the rider, the ant walks a straight line at a steady pace, yet its feet
+push it sideways, so the rider adds a sideways force to balance them.** That
+force is the Coriolis force:
+
+$$
+F_\text{Coriolis} = 2m\,\Omega v, \quad \text{at right angles to the motion,}
+$$
+
+where $v$ is the speed relative to the record. It acts only on things that
+move relative to the rider, and since it is always at right angles to the
+motion it changes direction but never speed. In vector form, with
+$\boldsymbol\Omega$ along the axis and $\mathbf r$ and $\mathbf v$ measured
+on the record, the two pretend forces are
+
+$$
+\mathbf F_\text{centrifugal} = -m\,\boldsymbol\Omega \times (\boldsymbol\Omega \times \mathbf r),
+\qquad
+\mathbf F_\text{Coriolis} = -2m\,\boldsymbol\Omega \times \mathbf v .
+$$
+
+## Which Way the Coriolis Force Points
+
+**On a record turning counterclockwise, the Coriolis force pushes every
+moving object to its own right, whichever way it is going. On a record
+turning clockwise, it pushes to the left.** Each direction of motion has a
+check that needs no formula:
+
+| Moving | Pushed, counterclockwise record | Why, seen from the ground |
+|---|---|---|
+| Outwards | backwards, against the turn | It still has the sideways speed of the slower points nearer the centre |
+| Inwards | forwards, with the turn | It still has the sideways speed of the faster points further out |
+| With the turn | outwards | It is going round faster than the record, so the string or friction holding it in is not enough |
+| Against the turn | inwards | It is going round slower than the record, so it needs less pull than it is getting |
+
+The fourth scene of [Try It](#try-it) shows the first row: a puck slides out
+from the centre with nothing touching it, goes straight from the ground, and
+curves away from the stripe for the rider. Switch the record to clockwise and
+the curve goes the other way.
+
+## Keeping the Directions Straight
+
+1. **Choose the frame first.** From the ground, draw only real forces: no
+   centrifugal force and no Coriolis force, ever.
+2. **Riding along, add the centrifugal force on everything**, pointing
+   straight out from the axis, with size $m\Omega^2 r$.
+3. **Add the Coriolis force only on things that move relative to the
+   rider**, at right angles to the motion: to the right for a
+   counterclockwise turn, to the left for a clockwise one. Its size is
+   $2m\Omega v$.
+4. **Check against the ground view.** Each pretend force is the reversal of
+   an acceleration the ground sees. If the direction disagrees with what an
+   observer on the ground would say, the sign is wrong.
+
+## Where These Forces Show Up
+
+- **The Book Flip.** Section 4 of [The Book Flip](book-flip.qmd#from-the-books-point-of-view)
+  explains the tumbling middle axis by riding along with the book. The
+  centrifugal force alone gets the long axis wrong, and the Coriolis force
+  puts it right.
+- **Weather.** Seen from above the North Pole, the Earth turns
+  counterclockwise, so winds in the Northern Hemisphere are pushed to their
+  right. Air flowing in towards a low-pressure centre is turned to the right
+  and ends up circling it counterclockwise, which is why hurricanes turn
+  counterclockwise in the north and clockwise in the south.
+- **Sinks and bathtubs.** The Earth turns once a day, about
+  $7.3 \times 10^{-5}$ radians per second. For water moving at 10 centimetres
+  per second the Coriolis acceleration is about a millionth of gravity, far
+  too small to set the direction a sink drains. That direction comes from
+  how the water was moving when the plug came out.
+
+## Sources
+
+- John R. Taylor, *Classical Mechanics*, University Science Books, 2005,
+  chapter 9, "Mechanics in Noninertial Frames".
+- [Centrifugal force](https://en.wikipedia.org/wiki/Centrifugal_force) and
+  [Coriolis force](https://en.wikipedia.org/wiki/Coriolis_force), Wikipedia.
+
+```{=html}
+<style>
+.rf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.75rem;
+}
+.rf-buttons button, .rf-options button, .rf-options select {
+  font: inherit;
+  font-size: 0.95rem;
+}
+.rf-buttons button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #c8c8c8;
+  border-radius: 999px;
+  background: #fff;
+  color: #191919;
+  cursor: pointer;
+}
+.rf-buttons button.is-current {
+  border-color: #191919;
+  box-shadow: inset 0 0 0 1px #191919;
+}
+.rf-views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+@media (max-width: 560px) {
+  .rf-views { grid-template-columns: 1fr; }
+}
+.rf-views figure {
+  margin: 0;
+}
+.rf-views figcaption {
+  text-align: center;
+  font-weight: 600;
+  color: #191919;
+  margin-bottom: 0.25rem;
+}
+.rf-views canvas {
+  display: block;
+  width: 100%;
+  background: #fbfaf7;
+  border-radius: 8px;
+}
+.rf-status {
+  color: #191919;
+  margin: 0.75rem 0 0.5rem;
+  min-height: 4.5em;
+}
+.rf-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.rf-options select {
+  margin-left: 0.3rem;
+}
+.rf-legend {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-size: 0.9rem;
+  color: #191919;
+}
+.rf-key {
+  display: inline-block;
+  width: 1.6rem;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+</style>
+<script src="rotating-frames.js"></script>
+```
