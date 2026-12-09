@@ -1,0 +1,29 @@
+---
+title: "This 1994 Essay Foreshadowed the Math Conversation Today"
+subtitle: "Grant Sanderson with Toby Hendy on the 3b1b Podcast"
+description: >
+  Notes on Grant Sanderson and Toby Hendy reading Thurston's 1994 essay on
+  proof and understanding against mathematics now that AI can produce proofs.
+categories: [Podcast notes, teaching, mathematics, ai]
+date: last-modified
+toc: false
+---
+
+[This 1994 essay foreshadowed the math conversation today, with Toby Hendy](https://www.youtube.com/watch?v=ivoLGbfgwlc),
+the 3b1b Podcast, 5 December 2026.
+
+Grant Sanderson of 3Blue1Brown talks with Toby Hendy, who makes the Tibees
+channel, about William Thurston's essay
+[On Proof and Progress in Mathematics](../articles/on-proof-and-progress-in-mathematics.qmd).
+Their question is what the essay says about mathematics once machines can
+produce proofs. The chapters include the Siegel zeros proof and the limits of
+intuition, and whether a proof nobody can read is still a proof.
+
+**The idea I like most is what it means to understand something:
+understanding understanding.** It is where the
+[Teaching](../topics/teaching.qmd) notes start.
+
+Sanderson's earlier video,
+[There's Never Been a Better Time to Go into Math](never-been-a-better-time-to-go-into-math.qmd),
+argues that theory building is left for people even if AI gets very good at
+proofs.

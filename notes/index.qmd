@@ -25,6 +25,8 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Buddhism](topics/buddhism.qmd). The learning guide, the ten oxherding
   pictures and the eightfold path, in Google Docs.
 - [Shinto](topics/shinto.qmd). The Shinto notes in Google Docs.
+- [Teaching](topics/teaching.qmd). What it means to understand something, and
+  every note tagged teaching.
 
 ## Books
 
@@ -137,6 +139,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Borrowing Strength](articles/borrowing-strength.qmd). Alex Kesin in Arena
   Magazine on Barr Rosenberg, the economist whose idea of borrowing strength
   from a population became NONMEM and population pharmacokinetics.
+- [On Proof and Progress in Mathematics](articles/on-proof-and-progress-in-mathematics.qmd).
+  William Thurston in 1994 on human understanding, rather than proof, as what
+  mathematicians produce.
 
 ## Podcasts
 
@@ -152,6 +157,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [There's Never Been a Better Time to Go into Math](podcasts/never-been-a-better-time-to-go-into-math.qmd).
   Grant Sanderson on 3Blue1Brown: even if AI gets very good at proofs, there
   is still room to build theory.
+- [This 1994 Essay Foreshadowed the Math Conversation Today](podcasts/this-1994-essay-foreshadowed-the-math-conversation-today.qmd).
+  Grant Sanderson with Toby Hendy on the 3b1b Podcast, reading Thurston's
+  essay against mathematics now that AI can produce proofs.
 - [AI Is Smarter Than Ever. So Where's the Revolution?](podcasts/ai-is-smarter-than-ever-so-wheres-the-revolution.qmd).
   Ethan Mollick with Derek Thompson on Plain English: three kinds of gym, for
   the body, for social life and for learning.

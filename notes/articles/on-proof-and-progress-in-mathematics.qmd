@@ -1,0 +1,40 @@
+---
+title: "On Proof and Progress in Mathematics"
+subtitle: "William Thurston, 1994"
+description: >
+  Notes on Thurston's essay: what mathematicians produce is human understanding
+  of mathematics, and a proof is one way of passing it on.
+categories: [Article notes, teaching, mathematics]
+date: last-modified
+toc: false
+---
+
+[On Proof and Progress in Mathematics](https://arxiv.org/abs/math/9404236), by
+William P. Thurston, *Bulletin of the American Mathematical Society* 30(2),
+April 1994, pages 161 to 177.
+
+**Thurston asks what mathematicians actually accomplish, and answers that it is
+human understanding of mathematics, of which a proof is only a part.** He wrote
+the essay in reply to Jaffe and Quinn's 1993 article in the same journal, which
+worried about results being announced on the strength of intuition before
+anyone had proved them.
+
+- **Many ways to understand one thing.** He lists ways of thinking about the
+  derivative: as an infinitesimal ratio, as a symbolic rule, as a logical
+  epsilon-delta definition, as the slope of a tangent line, as a rate of
+  change, as the best linear approximation, and as what a function looks like
+  under a microscope. Each is a different understanding of the same
+  definition, and the list could go on.
+- **Understanding travels between people.** Much of it moves informally, in
+  conversation and at the blackboard, and is lost when an idea is written down
+  only as a formal proof.
+- **His own fields.** After his work on foliations, other mathematicians left
+  the field, because the results were there and the understanding behind them
+  was not. With geometrization he worked to pass on the understanding as well
+  as the theorems.
+
+**The idea I like most is the question of what it means to understand
+something.** It is where the [Teaching](../topics/teaching.qmd) notes start.
+
+The [3b1b Podcast episode with Toby Hendy](../podcasts/this-1994-essay-foreshadowed-the-math-conversation-today.qmd)
+reads the essay against mathematics now that AI can produce proofs.

@@ -1,0 +1,28 @@
+---
+title: "Teaching"
+description: >
+  Notes on teaching, and on what it means to understand something, with a list
+  of every note on the site tagged teaching.
+categories: [Topic notes, teaching]
+date: last-modified
+toc: false
+listing:
+  id: teaching-notes
+  contents:
+    - "../**/*.qmd"
+  include:
+    categories: "teaching"
+  exclude:
+    title: "Teaching"
+  type: table
+  fields: [title, description]
+  sort: title
+---
+
+Notes on teaching, starting from the question of what it means to understand
+something: understanding understanding.
+
+## Notes Tagged Teaching
+
+::: {#teaching-notes}
+:::
