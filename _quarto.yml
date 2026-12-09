@@ -45,12 +45,14 @@ website:
         text: Projects
       - href: blog/index.qmd
         text: Blog
-      - text: Kids
+      - text: Lessons
         menu:
           - href: math-with-kids/index.qmd
             text: Math
           - href: "https://belementaryschool.com"
             text: Music
+          - href: physics/index.qmd
+            text: Physics
           - href: games-with-kids/index.qmd
             text: Other Games
       - text: About
