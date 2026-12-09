@@ -19,7 +19,7 @@ Vladimir Dzhanibekov, who filmed a spinning wing nut flipping over and over
 aboard the Salyut 7 space station in 1985.
 
 **The usual textbook explanation finds the eigenvalues of the linearized
-equations of motion, and it is only one of several.** The sections below give
+equations of motion.** The sections below give
 five explanations, and four of them use no linear algebra. They all describe
 the same fact. None of them derives the equations of rigid-body motion from
 scratch.
