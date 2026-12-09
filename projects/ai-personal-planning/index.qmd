@@ -7,6 +7,12 @@ date: last-modified
 toc: false
 ---
 
+::: {.callout-note}
+This project is archived. The agent is built, and the work on it continues in
+its own repository rather than here. Other archived projects are listed on the
+[Archive](../archive.qmd) page.
+:::
+
 The Personal Planning Agent is a program that runs on Andy's computer, reads
 his Gmail and Google Calendar with read-only permissions, and writes planning
 summaries. The code lives in a private GitHub repository, so this folder holds
@@ -16,8 +22,8 @@ links only.
 
 - [Source repository](https://github.com/iamstein/personal-agents). The code,
   in a private repository that opens only for Andy.
-- [Home page](../../planning-agent.qmd). What the tool does and the two
-  read-only Google permissions it asks for.
+- [Home page](../../planning-agent.qmd). What the tool does and the Google
+  permissions it asks for.
 - [Privacy policy](../../planning-agent-privacy.qmd). What the tool reads from
   Google, where that data goes, and how to revoke access.
 

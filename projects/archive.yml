@@ -1,3 +1,13 @@
+- title: "Personal Planning Agent"
+  subtitle: "Moved to its own repository"
+  description: >
+    A program that reads Andy's own Gmail and Google Calendar and writes
+    planning summaries. It is built, and the work on it continues in its own
+    private GitHub repository; this card links to it and to the tool's home
+    and privacy pages.
+  categories: [GenAI]
+  path: ai-personal-planning/index.qmd
+
 - title: "Second Brain"
   subtitle: "Finished"
   description: >

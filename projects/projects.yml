@@ -83,16 +83,6 @@
   categories: [GenAI, Draft]
   path: ai-agentic-engineering-analysis/index.qmd
 
-- title: "Personal Planning Agent"
-  subtitle: "Private repository"
-  description: >
-    A program that reads Andy's own Gmail and Google Calendar, read-only,
-    and writes planning summaries. The code is in a private GitHub
-    repository; this card links to it and to the tool's home and privacy
-    pages.
-  categories: [GenAI, Draft]
-  path: ai-personal-planning/index.qmd
-
 - title: "Validation Tools Taxonomy"
   subtitle: "Working document"
   description: >
