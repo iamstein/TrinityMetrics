@@ -1,0 +1,384 @@
+---
+title: "The Book Flip"
+subtitle: "Why a book spins steadily about its longest and shortest axes, and tumbles about the middle one"
+description: >
+  A spinning-book simulation and five ways to explain the intermediate axis
+  theorem, from a map with peaks and passes to the signs in Euler's equations.
+toc: true
+resources:
+  - book-flip.js
+---
+
+Put a rubber band around a book and toss it up spinning. It can spin three
+ways: about the axis along the spine, about the axis through the cover, and
+about the axis across the cover from spine to page edge. The first two spins
+are steady. The third never is: however carefully the book is thrown, it comes
+down having turned over. Physicists call this the intermediate axis theorem,
+the tennis racket theorem, or the Dzhanibekov effect, after the cosmonaut
+Vladimir Dzhanibekov, who filmed a spinning wing nut flipping over and over
+aboard the Salyut 7 space station in 1985.
+
+**The usual textbook explanation finds the eigenvalues of the linearized
+equations of motion, and it is only one of several.** The sections below give
+five explanations, and four of them use no linear algebra. They all describe
+the same fact. None of them derives the equations of rigid-body motion from
+scratch.
+
+## Try It
+
+::: {.bf-axis-buttons}
+```{=html}
+<div class="bf-buttons" role="group" aria-label="Choose an axis to spin the book about">
+  <button type="button" data-axis="0"><span class="bf-swatch" style="background:#257de0"></span>Spin about the long axis</button>
+  <button type="button" data-axis="1"><span class="bf-swatch" style="background:#f47230"></span>Spin about the middle axis</button>
+  <button type="button" data-axis="2"><span class="bf-swatch" style="background:#00b894"></span>Spin about the short axis</button>
+</div>
+```
+:::
+
+```{=html}
+<div id="bf-app" class="bf-app">
+  <canvas class="bf-book" role="img" aria-label="A book spinning about a vertical direction, with its three axes drawn through it in blue, orange and green"></canvas>
+  <p class="bf-status" role="status" aria-live="polite"></p>
+  <div class="bf-options">
+    <label>Start off the axis by
+      <select class="bf-wobble">
+        <option value="0.001">0.1%</option>
+        <option value="0.01" selected>1%</option>
+        <option value="0.1">10%</option>
+      </select>
+    </label>
+    <label>Speed
+      <select class="bf-speed">
+        <option value="1" selected>Full</option>
+        <option value="0.5">Half</option>
+        <option value="0.25">Quarter</option>
+      </select>
+    </label>
+    <label><input type="checkbox" class="bf-show-axes" checked> Show the axes</label>
+    <button type="button" class="bf-pause">Pause</button>
+  </div>
+  <p class="bf-chart-title">Where the spin points, seen from the book: the share of it about each axis, from −1 to +1</p>
+  <canvas class="bf-chart" role="img" aria-label="A chart of the share of the spin about each of the book's three axes over the last twelve seconds"></canvas>
+</div>
+```
+
+- **The buttons** start the book spinning about one axis, set slightly off it,
+  by the amount in *Start off the axis by*. Nobody can throw a book exactly on
+  an axis, so the simulation does not either.
+- **The dashed arrow** is the book's angular momentum: the amount and the
+  direction of its spin. Nothing twists the book once it is in the air, so the
+  arrow never moves. The book moves around it.
+- **The chart** shows the spin from the book's side. A line at +1 means the
+  book is spinning entirely about that axis, and a line at −1 means the same
+  spin seen with the book upside down. Each flip takes the orange line from
+  one end to the other.
+
+The middle axis flips whatever the starting offset. A smaller offset only
+spaces the flips further apart. The long axis
+and the short axis wobble a little and stay put.
+
+## The Three Axes
+
+**Each axis has a moment of inertia: how hard it is to start the book turning
+about that axis.** It adds up every bit of the book's mass times the square of
+that bit's distance from the axis, so mass far from the axis counts for much
+more than mass close to it. For a book, the order of the moments is the
+reverse of the order of the lengths.
+
+| Axis | Runs | Mass sits | Moment of inertia | Spin |
+|---|---|---|---|---|
+| Long axis | along the spine | close to it | smallest | steady |
+| Middle axis | across the cover | in between | middle | flips |
+| Short axis | through the cover | far from it | largest | steady |
+
+The theorem holds for any rigid object with three different moments of
+inertia: a tennis racket, a phone, a wing nut. The explanations below speak of
+the smallest, middle and largest moment, and write them as
+$I_1 < I_2 < I_3$.
+
+## 1. The Signs of Two Differences
+
+**This is the eigenvalue argument with the matrix taken out.** Euler's
+equations say how the spin about each axis changes when nothing pushes on the
+object. Writing $\omega_1, \omega_2, \omega_3$ for the rate of spin about each
+axis,
+
+$$
+I_1 \dot\omega_1 = (I_2 - I_3)\,\omega_2\omega_3, \qquad
+I_2 \dot\omega_2 = (I_3 - I_1)\,\omega_3\omega_1, \qquad
+I_3 \dot\omega_3 = (I_1 - I_2)\,\omega_1\omega_2 .
+$$
+
+Spin the object about one axis, call it $a$, at rate $\Omega$, with small
+wobbles $\omega_b$ and $\omega_c$ about the other two. Each wobble drives the
+other one: the wobble about $b$ makes the wobble about $c$ change, and that
+change feeds back on $b$. Following the loop once gives
+
+$$
+\ddot\omega_b = -\,\frac{(I_a - I_b)(I_a - I_c)}{I_b I_c}\,\Omega^2\,\omega_b .
+$$
+
+**An equation of the form $\ddot x = -k\,x$ is a spring when $k$ is positive
+and a pencil balanced on its point when $k$ is negative.** A spring pulls
+back, so the wobble swings to and fro and stays small. On the pencil, a small
+lean makes a push that adds to the lean, so it grows until the pencil falls.
+
+The sign of $k$ is the sign of $(I_a - I_b)(I_a - I_c)$: the spin axis's
+moment compared with each of the other two.
+
+- **Largest moment.** Both differences are positive. The product is positive:
+  a spring, steady.
+- **Smallest moment.** Both differences are negative. The product is still
+  positive: a spring, steady.
+- **Middle moment.** One difference is positive and one is negative. The
+  product is negative: the pencil, and the book flips.
+
+The middle axis is the only one that is bigger than one axis and smaller than
+the other, so it is the only one where the two differences disagree. The same
+arithmetic is behind the eigenvalues. About the middle axis the wobble grows
+like $e^{\lambda t}$ for a real, positive $\lambda$; about the other two the
+eigenvalues are imaginary, which is the arithmetic of a spring.
+
+This explanation says *that* the middle axis is unstable, and which sign
+decides it, but it does not give a picture of the flip. The next one does.
+
+## 2. A Map with Peaks, Pits and Passes
+
+**Two things stay fixed while the book is in the air: how much it is spinning
+(its angular momentum) and its energy.** Seen from the book, the direction of
+the spin can point anywhere, so picture every possible direction as a point
+on a globe. The book's spin at any moment is a dot on that globe.
+
+**For the same amount of spin, the energy depends on where the dot is.**
+Spinning about an axis with a small moment of inertia takes a faster spin to
+carry the same angular momentum, and that costs more energy. Treat energy as
+height on the globe:
+
+- **The long axis is a peak.** It has the smallest moment, so spinning about
+  it costs the most energy.
+- **The short axis is a pit.** It has the largest moment, so spinning about it
+  costs the least.
+- **The middle axis is a mountain pass.** Going towards the long axis is
+  uphill, and going towards the short axis is downhill.
+
+**Energy cannot change, so the dot can only walk along a contour line: a path
+of constant height.** Near a peak or a pit, the contour lines are small rings,
+so a dot that starts near one walks a small circle around it and never leaves.
+That is the steady spin with a small wobble. At a pass, the contour through
+it is an X. A dot that starts near the pass follows that contour away, across
+the globe, to the pass on the opposite side, which is the same axis with the
+book upside down. That journey is the flip. Then it comes back.
+
+```{=html}
+<div id="bf-globe-box" class="bf-globe-box">
+  <canvas class="bf-globe" role="img" aria-label="A globe of spin directions shaded by energy, with contour lines, two peaks, two pits and two passes, and a dot showing the book's spin"></canvas>
+</div>
+```
+
+::: {.bf-axis-buttons}
+```{=html}
+<div class="bf-buttons" role="group" aria-label="Choose an axis to spin the book about">
+  <button type="button" data-axis="0"><span class="bf-swatch" style="background:#257de0"></span>Long axis</button>
+  <button type="button" data-axis="1"><span class="bf-swatch" style="background:#f47230"></span>Middle axis</button>
+  <button type="button" data-axis="2"><span class="bf-swatch" style="background:#00b894"></span>Short axis</button>
+</div>
+```
+:::
+
+- **The shading** is height: light near the peaks, dark near the pits.
+- **The dashed lines** are the contours through the passes, which split the
+  globe into the regions around each peak and each pit.
+- **The black dot** is the spin of the book in [Try It](#try-it), and its
+  tail shows the last five seconds.
+- **Drag** to turn the globe. **Click** anywhere on it to throw the book with
+  its spin starting from that point.
+
+Each end of an axis is its own point on the globe, because spinning one way
+and spinning the other way are different spins. The globe has two peaks, two
+pits and two passes.
+
+## 3. Why There Has to Be a Pass
+
+**On any landscape shaped like a globe, the number of peaks plus the number of
+pits, minus the number of passes, is 2.** This is a theorem of topology, and
+it holds for the surface of the Earth as much as for the book's globe. The book
+has two peaks (the long axis, spun either way) and two pits (the short axis,
+spun either way), so it has to have two passes. The only other places where
+the ground is flat are the two ends of the middle axis, so that is where the
+passes are.
+
+A way to see it without the theorem: flood the globe slowly from the two pits.
+Two lakes form, and as the water rises they grow until they meet. The point
+where they first touch is a pass, because from there the ground rises in two
+directions (towards the peaks) and falls in two (back into each lake).
+
+**This is the explanation that answers why the middle axis is the odd one.**
+The axes with the largest and the smallest moment have to be the top and the
+bottom of the landscape. Once they are, the shape of a sphere forces the
+remaining axis to be a pass, with no equation needed.
+
+## 4. From the Book's Point of View
+
+**Ride along with the book, turning with it, and two pretend forces appear:
+centrifugal force and the Coriolis force.** Centrifugal force pushes every bit
+of the book directly away from the spin axis. The Coriolis force acts only on
+parts that are moving in this turning frame, and pushes them sideways to
+their motion.
+
+Centrifugal force alone gives a landscape like the one in section 2. The book
+is most comfortable with its mass as far from the spin axis as it can get.
+
+- **Short axis: a valley.** The mass is already as far out as it can be, so
+  any tilt brings some mass inwards, and centrifugal force pushes it back.
+- **Long axis: a hilltop.** The mass is as close in as it can be, so any tilt
+  moves mass outwards, and centrifugal force pushes the tilt further.
+- **Middle axis: a saddle.** Tilting towards the short axis moves mass
+  outwards, which runs away. Tilting towards the long axis moves mass inwards,
+  which comes back.
+
+**Centrifugal force alone gets the long axis wrong: it predicts that it is
+unstable, and it is not.** The Coriolis force is the missing part. As the
+book starts to tilt off the hilltop, the Coriolis force turns that motion
+sideways, so the tilt goes round the hilltop in a circle instead of off it.
+Air does the same thing around a high-pressure system on the rotating Earth,
+circling it instead of flowing straight out.
+
+**Steering can save a hilltop and cannot save a saddle.** This is a theorem of
+Kelvin and Tait from the 1870s, and it is the sign rule of section 1 again.
+Each direction of tilt has a stiffness: positive for uphill, negative for
+downhill. A hilltop has two negative stiffnesses, whose product is positive,
+and a strong enough sideways push can turn that into a circling motion. A
+saddle has one negative and one positive, whose product is negative, and then
+no sideways push stops one tilt from growing.
+
+Terence Tao wrote a version of this explanation
+[on MathOverflow in 2011](https://mathoverflow.net/a/82020), and Derek
+Muller's [Veritasium video](https://www.veritasium.com/videos/2019/9/19/the-bizarre-behavior-of-rotating-bodies-explained)
+animated it in 2019. Tao later updated the answer to include the Coriolis
+force.
+
+## 5. When Energy Leaks Away
+
+**A real object flexes a little as it spins and turns some of its energy into
+heat, and then only the largest-moment axis stays steady.** On the map of
+section 2, losing energy means the dot slowly walks downhill, off its contour
+line, until it settles in a pit. In the language of section 4, friction
+undoes the Coriolis force's circling, and only the valley is left.
+
+Explorer 1, the first American satellite, launched in 1958, was set spinning
+about its long axis, the axis with the smallest moment: a peak. Its four
+flexible wire antennas lost energy as they flexed, and the satellite soon
+ended up tumbling about the axis with the largest moment. The rule that a
+spinning satellite should spin about its largest-moment axis dates from it.
+
+## Which Explanation to Use
+
+1. **[Try It](#try-it), or toss a phone or a book.** Seeing the flip comes
+   before any explanation of it.
+2. **[The map](#a-map-with-peaks-pits-and-passes)**, for anyone. It needs no
+   algebra, and it shows the flip as a walk from one pass to the other.
+3. **[Why there has to be a pass](#why-there-has-to-be-a-pass)**, for anyone
+   who asks why the middle axis is the odd one out. It answers with the shape
+   of a sphere.
+4. **[The signs of two differences](#the-signs-of-two-differences)**, for
+   someone who knows a little calculus. It is the eigenvalue result, written
+   as the sign of a product.
+5. **[From the book's point of view](#from-the-books-point-of-view)**, for
+   someone who thinks in forces. It is the hardest to get right, since the
+   Coriolis part cannot be left out.
+
+## Sources
+
+- Louis Poinsot, *Théorie nouvelle de la rotation des corps*, 1834. The
+  geometric picture of free rotation behind section 2.
+- Mark S. Ashbaugh, Carmen C. Chicone and Richard H. Cushman, "The Twisting
+  Tennis Racket", *Journal of Dynamics and Differential Equations* 3(1),
+  1991, pages 67 to 85.
+- Mark Levi, *Classical Mechanics with Calculus of Variations and Optimal
+  Control: An Intuitive Introduction*, American Mathematical Society, 2014,
+  pages 151 and 152.
+- Terence Tao, [answer on MathOverflow](https://mathoverflow.net/a/82020),
+  2011.
+- Derek Muller, [The Bizarre Behavior of Rotating Bodies](https://www.veritasium.com/videos/2019/9/19/the-bizarre-behavior-of-rotating-bodies-explained),
+  Veritasium, 2019.
+- [Tennis racket theorem](https://en.wikipedia.org/wiki/Tennis_racket_theorem),
+  Wikipedia, for the linearized equations and the history.
+
+```{=html}
+<style>
+.bf-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0.75rem;
+}
+.bf-buttons button {
+  font: inherit;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #c8c8c8;
+  border-radius: 999px;
+  background: #fff;
+  color: #191919;
+  cursor: pointer;
+}
+.bf-buttons button.is-current {
+  border-color: #191919;
+  box-shadow: inset 0 0 0 1px #191919;
+}
+.bf-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+.bf-app canvas, .bf-globe-box canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+}
+.bf-book {
+  max-width: 38rem;
+  margin: 0 auto;
+  background: #fbfaf7;
+  border-radius: 8px;
+}
+.bf-status {
+  text-align: center;
+  color: #191919;
+  margin: 0.5rem 0;
+  min-height: 1.5em;
+}
+.bf-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.bf-options select, .bf-options button {
+  font: inherit;
+  margin-left: 0.3rem;
+}
+.bf-chart-title {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0.5rem 0 0.25rem;
+}
+.bf-chart {
+  height: 170px;
+}
+.bf-globe-box canvas {
+  max-width: 26rem;
+  margin: 1rem auto 0;
+  cursor: grab;
+}
+</style>
+<script src="book-flip.js"></script>
+```

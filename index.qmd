@@ -34,13 +34,14 @@ Tools, guides, checklists and talks I've developed and contributed to, that supp
 
 ## Education {.leg-title}
 
-Guides for learning and career development, and math and music to do with kids.
+Guides for learning and career development, math and music to do with kids, and physics simulations.
 
 - [Learning Guides](guides/index.qmd)
 - [Career Advice](guides/career-advice.qmd)
 - [Tutorials](talks.qmd#tutorials)
 - [Math with Kids](math-with-kids/index.qmd)
 - [Music with Kids](https://belementaryschool.com)
+- [Physics](physics/index.qmd)
 
 ::::
 
