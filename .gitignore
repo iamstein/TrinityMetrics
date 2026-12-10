@@ -68,3 +68,6 @@ refs_copyright/
 
 # Office lock files written while a document is open
 ~$*
+
+# Downloaded source data (GBD and similar); only derived figures are committed
+data/

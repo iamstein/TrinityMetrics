@@ -48,6 +48,19 @@
   }
   function plotted(n) { return !n.children && n.prev != null && n.mort != null; }
 
+  // A search matches a disease by its name or short name, or by the name of
+  // any group it sits in, so "lymphoma" or "SARD" finds the whole group.
+  function norm(t) { return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  function matches(n) {
+    var q = norm(state.query).trim();
+    if (!q) { return true; }
+    for (var p = n; p && p.depth > 0; p = p.parent) {
+      if (norm(p.name).indexOf(q) >= 0 || (p.short && norm(p.short).indexOf(q) >= 0)) { return true; }
+    }
+    return false;
+  }
+  function searching() { return !!state.query.trim(); }
+
   // ---- formatting -----------------------------------------------------
 
   function sig2(x) {
@@ -90,7 +103,8 @@
   var state = {
     selected: null,
     hidden: {},
-    sort: "listed",
+    sort: "grouped",
+    query: "",
     open: {}
   };
   nodes.forEach(function (n) { if (n.children && n.depth <= 2) { state.open[n.id] = true; } });
@@ -143,10 +157,12 @@
 
     var shown = nodes.filter(function (n) { return plotted(n) && !state.hidden[n.cat]; });
     var marks = el("g", {}, svg);
-    // Selected last, so it draws on top.
-    shown.sort(function (a, b) { return (a === state.selected) - (b === state.selected); });
+    // Search matches and the selected disease draw last, on top.
+    function top(n) { return (n === state.selected ? 2 : 0) + (searching() && matches(n) ? 1 : 0); }
+    shown.sort(function (a, b) { return top(a) - top(b); });
     shown.forEach(function (n) {
-      var g = el("g", { "class": "dl-pt" + (n === state.selected ? " is-selected" : ""), "data-id": n.id,
+      var hitQ = searching() && matches(n), missQ = searching() && !matches(n);
+      var g = el("g", { "class": "dl-pt" + (n === state.selected ? " is-selected" : "") + (hitQ ? " is-match" : "") + (missQ ? " is-faded" : ""), "data-id": n.id,
         tabindex: "0", role: "button", "aria-label": n.name + ": " + fmtPrev(n) + " people, " + fmtMort(n) + " 5-year mortality" }, marks);
       g.style.setProperty("--c", CATS[n.cat].color);
       var x = sx(prevMid(n)), y = sy(mortMid(n));
@@ -157,43 +173,71 @@
         el("line", { x1: x, x2: x, y1: sy(n.mort[0]), y2: sy(n.mort[1]), "class": "dl-range" }, g);
       }
       el("circle", { cx: x, cy: y, r: 14, "class": "dl-hit" }, g);
-      el("circle", { cx: x, cy: y, r: n === state.selected ? 7 : 5, "class": "dl-dot" }, g);
+      el("circle", { cx: x, cy: y, r: n === state.selected || hitQ ? 7 : 5, "class": "dl-dot" }, g);
     });
 
-    // Direct labels, placed greedily: the selected disease, then the lung
-    // diseases, then by mortality, each skipped if it would collide.
-    var order = shown.slice().sort(function (a, b) {
-      function pri(n) { return n === state.selected ? 0 : n.cat === "ild" ? 1 : 2; }
-      return pri(a) - pri(b) || mortMid(b) - mortMid(a);
-    });
-    // Labels also keep clear of the range lines.
+    // Every dot gets a label, using its short name. Each label tries
+    // positions round its dot, close in first and then further out with a
+    // leader line, and takes the first that collides with nothing; if none
+    // is free it takes the one that overlaps least.
+    var order = shown.filter(function (n) { return !searching() || matches(n) || n === state.selected; })
+      .sort(function (a, b) { return (b === state.selected) - (a === state.selected) || crowd(b) - crowd(a); });
+    function crowd(n) {
+      var x = sx(prevMid(n)), y = sy(mortMid(n)), c = 0;
+      shown.forEach(function (o) {
+        var dx = sx(prevMid(o)) - x, dy = sy(mortMid(o)) - y;
+        if (dx * dx + dy * dy < 3600) { c += 1; }
+      });
+      return c;
+    }
     var boxes = [];
     shown.forEach(function (n) {
       var x = sx(prevMid(n)), y = sy(mortMid(n));
-      boxes.push({ x0: x - 7, x1: x + 7, y0: y - 7, y1: y + 7 });
+      boxes.push({ x0: x - 6, x1: x + 6, y0: y - 6, y1: y + 6 });
       if (Array.isArray(n.prev)) { boxes.push({ x0: sx(n.prev[0]), x1: sx(n.prev[1]), y0: y - 2, y1: y + 2 }); }
       if (Array.isArray(n.mort)) { boxes.push({ x0: x - 2, x1: x + 2, y0: sy(n.mort[1]), y1: sy(n.mort[0]) }); }
     });
+    function overlap(b) {
+      var a = 0;
+      boxes.forEach(function (o) {
+        var w = Math.min(b.x1, o.x1) - Math.max(b.x0, o.x0), h = Math.min(b.y1, o.y1) - Math.max(b.y0, o.y0);
+        if (w > 0 && h > 0) { a += w * h; }
+      });
+      return a;
+    }
+    var fs = W < 600 ? 11 : 12.5;
     var labels = el("g", { "class": "dl-labels" }, svg);
-    var limit = W < 600 ? 7 : 14;
+    var DIRS = [[1, 0], [-1, 0], [0.7, -0.7], [-0.7, -0.7], [0.7, 0.7], [-0.7, 0.7], [0, -1], [0, 1]];
     order.forEach(function (n) {
-      if (limit <= 0) { return; }
       var x = sx(prevMid(n)), y = sy(mortMid(n));
-      var w = n.name.length * 6.9 + 4, h = 15;
-      var tries = [[x + 9, y + 4, "start"], [x - 9, y + 4, "end"], [x + 8, y - 10, "start"], [x - 8, y - 10, "end"],
-        [x + 8, y + 21, "start"], [x - 8, y + 21, "end"]];
-      for (var i = 0; i < tries.length; i++) {
-        var tx = tries[i][0], ty = tries[i][1], anchor = tries[i][2];
-        var bx0 = anchor === "end" ? tx - w : tx, b = { x0: bx0, x1: bx0 + w, y0: ty - h + 3, y1: ty + 3 };
-        if (b.x0 < M.l || b.x1 > W - M.r || b.y0 < M.t || b.y1 > H - M.b) { continue; }
-        var clash = boxes.some(function (o) { return b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0; });
-        if (clash) { continue; }
-        boxes.push(b);
-        var t = el("text", { x: tx, y: ty, "text-anchor": anchor, "class": "dl-label" + (n === state.selected ? " is-selected" : "") }, labels);
-        t.textContent = n.name;
-        limit -= 1;
-        break;
+      var text = n.short || n.name;
+      var w = text.length * fs * 0.55 + 4, h = fs + 3;
+      var best = null;
+      [9, 20, 34, 50, 70].some(function (r) {
+        return DIRS.some(function (d) {
+          var cx = x + d[0] * r, cy = y + d[1] * r;
+          var anchor = d[0] > 0.1 ? "start" : d[0] < -0.1 ? "end" : "middle";
+          var bx0 = anchor === "start" ? cx : anchor === "end" ? cx - w : cx - w / 2;
+          var by0 = d[1] < -0.1 ? cy - h : d[1] > 0.1 ? cy : cy - h / 2;
+          var b = { x0: bx0, x1: bx0 + w, y0: by0, y1: by0 + h };
+          if (b.x0 < M.l + 2 || b.x1 > W - M.r || b.y0 < M.t || b.y1 > H - M.b) { return false; }
+          var o = overlap(b);
+          var cand = { b: b, o: o, r: r, anchor: anchor, cx: cx, cy: cy };
+          if (!best || o < best.o) { best = cand; }
+          return o === 0;
+        });
+      });
+      if (!best) { return; }
+      boxes.push(best.b);
+      var tx = best.anchor === "start" ? best.b.x0 + 2 : best.anchor === "end" ? best.b.x1 - 2 : (best.b.x0 + best.b.x1) / 2;
+      var ty = best.b.y1 - 4;
+      if (best.r > 9) {
+        var lx = Math.max(best.b.x0, Math.min(best.b.x1, x)), ly = Math.max(best.b.y0, Math.min(best.b.y1, y));
+        el("line", { x1: x, y1: y, x2: lx, y2: ly, "class": "dl-leader" }, labels);
       }
+      var t = el("text", { x: tx, y: ty, "text-anchor": best.anchor, "class": "dl-label" + (n === state.selected ? " is-selected" : ""),
+        "font-size": fs }, labels);
+      t.textContent = text;
     });
   }
 
@@ -247,17 +291,17 @@
   var treeEl = root.querySelector(".dl-tree");
   var sortEl = root.querySelector(".dl-sort");
 
-  function sortedChildren(n) {
-    var kids = n.children.slice();
-    if (state.sort === "mort") {
-      kids.sort(function (a, b) { return (mortKey(b) - mortKey(a)) || a.order - b.order; });
-    } else if (state.sort === "prev") {
-      kids.sort(function (a, b) { return (prevKey(b) - prevKey(a)) || a.order - b.order; });
-    }
-    return kids;
+  function leaves() { return nodes.filter(function (n) { return !n.children; }); }
+  function sortList(list) {
+    var by = {
+      alpha: function (a, b) { return a.name.localeCompare(b.name); },
+      people: function (a, b) { return prevKey(b) - prevKey(a) || a.name.localeCompare(b.name); },
+      mort: function (a, b) { return mortKey(b) - mortKey(a) || a.name.localeCompare(b.name); }
+    }[state.sort];
+    return by ? list.slice().sort(by) : list;
   }
-  function mortKey(n) { return n.children ? -1 : n.mort == null ? -1 : mortMid(n); }
-  function prevKey(n) { return n.children ? -1 : n.prev == null ? -1 : prevMid(n); }
+  function mortKey(n) { return n.mort == null ? -1 : mortMid(n); }
+  function prevKey(n) { return n.prev == null ? -1 : prevMid(n); }
 
   function bar(mort, mid, cat) {
     if (mort == null) { return '<span class="dl-none">no figure yet</span>'; }
@@ -270,28 +314,46 @@
     return html + "</span>";
   }
 
+  function stageRows(n, depth, rows) {
+    if (!(n.stages && n.stages.length && state.open[n.id])) { return; }
+    n.stages.forEach(function (st) {
+      var m = Math.round((100 - st[2]) * 10) / 10;
+      rows.push('<div class="dl-row is-stage" style="--depth:' + depth + '">' +
+        '<span class="dl-name">' + esc(st[0]) + ' <span class="dl-sub">' + st[1] + "% of new cases</span></span>" +
+        '<span class="dl-num"></span><span class="dl-num dl-pctcol"></span>' +
+        '<span class="dl-mort">' + bar(m, m, n.cat) + '<span class="dl-mval">' + m + "%</span></span></div>");
+    });
+  }
+
+  // "Grouped" shows the tree. The other orders, and any search, show a flat
+  // list of diseases with the group each belongs to, so the order is the
+  // order asked for across the whole list.
   function drawTree() {
     var rows = [];
-    (function add(n) {
-      if (n.depth > 0) { rows.push(rowHtml(n)); }
-      var open = n.depth === 0 || state.open[n.id];
-      if (n.children && open) { sortedChildren(n).forEach(add); }
-      if (n.stages && n.stages.length && state.open[n.id]) {
-        n.stages.forEach(function (s) {
-          var m = Math.round((100 - s[2]) * 10) / 10;
-          rows.push('<div class="dl-row is-stage" style="--depth:' + (n.depth + 1) + '">' +
-            '<span class="dl-name">' + esc(s[0]) + ' <span class="dl-sub">' + s[1] + "% of new cases</span></span>" +
-            '<span class="dl-num"></span><span class="dl-num dl-pctcol"></span>' +
-            '<span class="dl-mort">' + bar(m, m, n.cat) + '<span class="dl-mval">' + m + "%</span></span></div>");
-        });
-      }
-    })(D.tree);
+    var flat = state.sort !== "grouped" || searching();
+    if (flat) {
+      var list = sortList(leaves().filter(matches));
+      list.forEach(function (n) {
+        rows.push(rowHtml(n, true));
+        stageRows(n, 2, rows);
+      });
+      countEl.textContent = searching() ? list.length + (list.length === 1 ? " match" : " matches") : "";
+      if (!list.length) { rows.push('<p class="dl-empty">Nothing matches “' + esc(state.query.trim()) + '”.</p>'); }
+    } else {
+      countEl.textContent = "";
+      (function add(n) {
+        if (n.depth > 0) { rows.push(rowHtml(n, false)); }
+        var open = n.depth === 0 || state.open[n.id];
+        if (n.children && open) { n.children.forEach(add); }
+        stageRows(n, n.depth + 1, rows);
+      })(D.tree);
+    }
     treeEl.innerHTML = '<div class="dl-row is-head"><span class="dl-name">Disease</span>' +
       '<span class="dl-num">People in the US</span><span class="dl-num dl-pctcol">Share of US</span>' +
       '<span class="dl-mort">5-year mortality</span></div>' + rows.join("");
   }
 
-  function rowHtml(n) {
+  function rowHtml(n, flat) {
     var hasKids = !!(n.children || (n.stages && n.stages.length));
     var open = !!state.open[n.id];
     var toggle = hasKids ?
@@ -303,8 +365,9 @@
         '<span class="dl-name">' + toggle + "<strong>" + esc(n.name) + "</strong></span></div>";
     }
     var sel = n === state.selected ? " is-selected" : "";
-    return '<div class="dl-row is-leaf' + sel + '" style="--depth:' + n.depth + '" data-id="' + n.id + '" tabindex="0">' +
-      '<span class="dl-name">' + toggle + esc(n.name) + "</span>" +
+    var group = flat && n.parent ? ' <span class="dl-group">' + esc(n.parent.name) + "</span>" : "";
+    return '<div class="dl-row is-leaf' + sel + '" style="--depth:' + (flat ? 1 : n.depth) + '" data-id="' + n.id + '" tabindex="0">' +
+      '<span class="dl-name">' + toggle + '<span class="dl-nm">' + esc(n.name) + group + "</span></span>" +
       '<span class="dl-num">' + esc(fmtPrev(n)) + "</span>" +
       '<span class="dl-num dl-pctcol">' + esc(fmtPct(n)) + "</span>" +
       '<span class="dl-mort">' + bar(n.mort, n.mort == null ? 0 : mortMid(n), n.cat) +
@@ -332,6 +395,14 @@
     }
   });
   sortEl.addEventListener("change", function () { state.sort = sortEl.value; drawTree(); });
+
+  var searchEl = root.querySelector(".dl-search");
+  var countEl = root.querySelector(".dl-count");
+  searchEl.addEventListener("input", function () {
+    state.query = searchEl.value;
+    drawChart();
+    drawTree();
+  });
 
   // ---- details --------------------------------------------------------
 

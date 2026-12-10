@@ -23,6 +23,10 @@ disease.
 <div id="dl-app" class="dl-app">
   <div class="dl-controls">
     <div class="dl-legend" role="group" aria-label="Show or hide a category"></div>
+    <div class="dl-find">
+      <input type="search" class="dl-search" placeholder="Search, such as lung or SARD" aria-label="Search for a disease">
+      <span class="dl-count" aria-live="polite"></span>
+    </div>
   </div>
   <div class="dl-chart">
     <svg role="img" aria-label="Scatter plot of US prevalence against 5-year mortality. The list below holds the same figures."></svg>
@@ -30,11 +34,12 @@ disease.
   </div>
   <div class="dl-detail" aria-live="polite"></div>
   <div class="dl-treebar">
-    <label for="dl-sort">Order</label>
+    <label for="dl-sort">Sort the list</label>
     <select id="dl-sort" class="dl-sort">
-      <option value="listed">As grouped</option>
-      <option value="mort">5-year mortality, highest first</option>
-      <option value="prev">People in the US, most first</option>
+      <option value="grouped">Grouped by type</option>
+      <option value="alpha">Alphabetical</option>
+      <option value="people">Most people first</option>
+      <option value="mort">Highest 5-year mortality first</option>
     </select>
   </div>
   <div class="dl-tree"></div>

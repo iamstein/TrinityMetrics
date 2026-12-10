@@ -20,9 +20,10 @@
 
   // SEER Cancer Stat Facts, read 2026-12-10. Prevalence is for 2023 and
   // survival for diagnoses in 2016-2022 (SEER 21 excluding Illinois).
+  var SHORT = { "Lung and bronchus": "Lung", "Breast (female)": "Breast", "Liver and bile duct": "Liver", "Kidney and renal pelvis": "Kidney", "Melanoma of the skin": "Melanoma", "Oral cavity and pharynx": "Oral cavity", "Brain and nervous system": "Brain", "Non-Hodgkin lymphoma": "NHL", "Hodgkin lymphoma": "Hodgkin", "Multiple myeloma": "Myeloma", "Acute myeloid leukemia": "AML", "Chronic lymphocytic leukemia": "CLL", "Chronic myeloid leukemia": "CML", "Acute lymphocytic leukemia": "ALL" };
   function seer(name, slug, prev, rs, stages, age) {
     return {
-      name: name, prev: prev, mort: round1(100 - rs), measure: "relative",
+      name: name, short: SHORT[name], prev: prev, mort: round1(100 - rs), measure: "relative",
       src: ["seer"], seer: slug, age: age,
       stages: (stages || []).map(function (s) { return [s[0], s[1], s[2]]; })
     };
@@ -80,7 +81,7 @@
         name: "Interstitial lung disease", cat: "ild",
         children: [
           {
-            name: "Idiopathic pulmonary fibrosis (IPF)",
+            name: "Idiopathic pulmonary fibrosis (IPF)", short: "IPF",
             prev: [34.4e-5 * POP, 67.1e-5 * POP], mort: [50, 70], measure: "allcause",
             src: ["fan2026", "chen2021"],
             note: "Prevalence is the age- and sex-adjusted range across case definitions in US claims, " +
@@ -108,7 +109,7 @@
                   "US claims databases. Mortality depends on the disease and on progression; see below."
               },
               {
-                name: "Progressive SARD-ILD",
+                name: "Progressive SARD-ILD", short: "Progressive SARD-ILD",
                 prev: [0.23 * 43.4e-5 * POP, 0.40 * 46.7e-5 * POP], mort: [37, 38], measure: "allcause",
                 src: ["nerea2026", "chen2021", "martins2026"],
                 note: "Prevalence is derived: 23 to 40% of autoimmune ILD meets progressive pulmonary " +

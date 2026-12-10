@@ -50,7 +50,8 @@
 .dl-pt:hover .dl-dot, .dl-pt:focus-visible .dl-dot { stroke: var(--dl-text); }
 .dl-pt.is-selected .dl-dot { stroke: var(--dl-text); stroke-width: 2.5; }
 .dl-pt.is-selected .dl-range { opacity: 0.9; }
-.dl-label { font-size: 12.5px; fill: var(--dl-text-2); pointer-events: none; }
+.dl-label { fill: var(--dl-text-2); pointer-events: none; }
+.dl-leader { stroke: #b5b5b5; stroke-width: 1; pointer-events: none; }
 .dl-label.is-selected { fill: var(--dl-text); font-weight: 600; }
 
 .dl-tip {
@@ -130,3 +131,24 @@
   .dl-pctcol { display: none; }
   .dl-bar { flex-basis: 3.5rem; }
 }
+
+.dl-find { display: flex; align-items: center; gap: 0.5rem; }
+.dl-search {
+  font: inherit;
+  font-size: 0.92rem;
+  width: 15rem;
+  max-width: 60vw;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+}
+.dl-count { font-size: 0.85rem; color: var(--dl-text-2); white-space: nowrap; }
+.dl-pt.is-faded { opacity: 0.18; }
+.dl-pt.is-match .dl-dot { stroke: var(--dl-text); stroke-width: 2; }
+.dl-group {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--dl-text-2);
+  white-space: nowrap;
+}
+.dl-empty { color: var(--dl-text-2); margin: 0.6rem 0.3rem; }
