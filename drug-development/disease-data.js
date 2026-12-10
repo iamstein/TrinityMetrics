@@ -95,13 +95,16 @@
     });
     return top;
   }
+  // Autoimmune ILD (SARD-ILD) is the first group under Autoimmune. ILD that
+  // is not autoimmune (IPF, progressive fibrosis of other causes, fibrotic
+  // sarcoidosis) joins the lung diseases under Other chronic diseases.
   var L = window.DISEASE_LIT || [];
-  tree.children.push(branch("Interstitial lung disease", "ild",
-    L.filter(function (d) { return d.batch === "ild"; }),
-    function (d) { return d.group !== "Interstitial lung disease"; }));
+  function nonAutoimmuneILD(d) { return d.batch === "ild" && d.group === "Interstitial lung disease"; }
+  L.forEach(function (d) { if (d.batch === "ild" && !nonAutoimmuneILD(d)) { d.group = "Autoimmune ILD (SARD-ILD)"; } });
   tree.children.push(branch("Autoimmune", "autoimmune",
-    L.filter(function (d) { return d.batch !== "ild"; }),
+    L.filter(function (d) { return !nonAutoimmuneILD(d); }),
     function () { return true; }));
+  var lungILD = branch("", "", L.filter(nonAutoimmuneILD), function () { return false; }).children;
 
   // Other chronic diseases from the Global Burden of Disease, built by
   // _scripts/build-gbd-diseases.py into disease-gbd.js.
@@ -115,7 +118,8 @@
       else { n.noDeaths = true; n.note = "GBD attributes no deaths to this cause, so it has no dot on the chart."; }
       byGroup[c.group].children.push(n);
     });
-    tree.children.push({ name: "Other chronic diseases (GBD)", cat: "other", children: groups });
+    if (byGroup.Lung) { byGroup.Lung.children = lungILD.concat(byGroup.Lung.children); }
+    tree.children.push({ name: "Other chronic diseases", cat: "other", children: groups });
   }
 
   // checked: "read" when the figure was read in the paper or its abstract;

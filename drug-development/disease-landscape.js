@@ -18,7 +18,6 @@
   var CATS = {
     cancer: { label: "Cancer", color: "var(--dl-series-1)" },
     autoimmune: { label: "Autoimmune", color: "var(--dl-series-2)" },
-    ild: { label: "Interstitial lung disease", color: "var(--dl-series-3)" },
     other: { label: "Other chronic disease", color: "var(--dl-other)" }
   };
 

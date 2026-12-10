@@ -301,8 +301,8 @@ window.DISEASE_LIT = [
 "mortMid": 26.7
 },
 {
-"name": "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)",
-"short": "Myositis ILD",
+"name": "Myositis ILD",
+"short": "Myositis-ILD",
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [

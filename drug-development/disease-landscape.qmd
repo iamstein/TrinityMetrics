@@ -16,9 +16,11 @@ resources:
 
 ::: {.column-page}
 
-The map covers 24 cancers with their stages, 10 interstitial lung diseases
-(ILD), 22 autoimmune diseases, and 42 other chronic diseases from the Global
-Burden of Disease (GBD). More autoimmune diseases and cancer subtypes are
+The map covers 24 cancers with their stages, 29 autoimmune diseases
+including autoimmune interstitial lung disease (SARD-ILD), and 45 other
+chronic diseases: idiopathic pulmonary fibrosis (IPF) and other fibrosing
+lung disease from published studies, and the rest from the Global Burden of
+Disease (GBD). More autoimmune diseases and cancer subtypes are
 being added. Diseases with fewer than 10,000 people in the US are left out.
 
 ```{=html}
@@ -76,7 +78,7 @@ diagnosis. It is measured two ways here, and the two are not the same.
   the part the disease adds. Where a study gave only a yearly death rate or a
   median survival, the 5-year figure is derived from it at a constant rate,
   and the details panel says so.
-- **Other chronic diseases** (grey) use GBD's deaths a year attributed to the
+- **Other chronic diseases** (grey) from GBD use its deaths a year attributed to the
   disease, divided by the number living with it, carried over five years at a
   constant rate. This counts only deaths from the disease, among everyone who
   has it, including people who have had it for decades, so it reads lower than
@@ -93,8 +95,8 @@ arise from differing case definitions or from two studies that disagree.
 
 Cancer figures come from the National Cancer Institute's
 [SEER Cancer Stat Facts](https://seer.cancer.gov/statfacts/), one page per
-cancer, with survival for diagnoses from 2016 to 2022. The grey diseases come
-from the [GBD 2023 Results tool](https://vizhub.healthdata.org/gbd-results/)
+cancer, with survival for diagnoses from 2016 to 2022. The grey diseases other than IPF,
+progressive pulmonary fibrosis and fibrotic sarcoidosis come from the [GBD 2023 Results tool](https://vizhub.healthdata.org/gbd-results/)
 (Institute for Health Metrics and Evaluation), for the United States in 2023,
 all ages; heart failure is missing because GBD counts it as a consequence of
 other diseases rather than a cause. The lung and

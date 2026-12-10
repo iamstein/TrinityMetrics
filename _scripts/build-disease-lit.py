@@ -26,6 +26,7 @@ RENAME = {
     "Rheumatoid arthritis-associated interstitial lung disease": ("Rheumatoid arthritis ILD", "RA-ILD"),
     "Systemic sclerosis-associated interstitial lung disease": ("Systemic sclerosis ILD", "SSc-ILD"),
     "Myositis-associated ILD (idiopathic inflammatory myopathy ILD, including antisynthetase syndrome)": ("Myositis ILD", "Myositis-ILD"),
+    "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)": ("Myositis ILD", "Myositis-ILD"),
     "Sjögren's disease-associated ILD": ("Sjögren's ILD", "Sjögren's-ILD"),
     "Systemic lupus erythematosus-associated ILD": ("Lupus ILD", "SLE-ILD"),
     "Progressive pulmonary fibrosis (non-IPF fibrotic ILD)": ("Progressive pulmonary fibrosis, not IPF", "PPF, non-IPF"),
