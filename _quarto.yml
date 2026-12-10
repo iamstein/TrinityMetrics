@@ -73,8 +73,6 @@ website:
             text: Geography
           - href: physics/index.qmd
             text: Physics
-          - href: games-with-kids/index.qmd
-            text: Other Games
       - text: About
         menu:
           - href: about.qmd
