@@ -251,6 +251,14 @@
   var answerEl = app.querySelector(".geo-answer");
   var feedbackEl = app.querySelector(".geo-feedback");
   var nextBtn = app.querySelector(".geo-next");
+  // Back, for Learn it, sits before Next; made here so each page's markup
+  // needs nothing new.
+  var backBtn = document.createElement("button");
+  backBtn.type = "button";
+  backBtn.className = "geo-back";
+  backBtn.textContent = "Back";
+  backBtn.hidden = true;
+  nextBtn.parentNode.insertBefore(backBtn, nextBtn);
   var newBtn = app.querySelector(".geo-new");
   var doneEl = app.querySelector(".geo-done");
 
@@ -540,6 +548,7 @@
   // song keeps its order and its full length; a random round is shuffled.
   function start(keys) {
     drawMap();
+    learned = [];
     var entries;
     if (keys) {
       entries = keys.map(function (k) { return entryByKey[k]; }).filter(Boolean);
@@ -568,11 +577,15 @@
       " of " + total + " · " + firstTry + " right first time";
   }
 
+  // Learn it keeps the places already shown, so Back can return to them.
+  var learned = [];
   function nextQuestion() {
     if (cur && settings.mode === "learn") {
       cur.e.ids.forEach(function (id) { setState(id, "is-good"); });
+      learned.push(cur.e);
     }
     nextBtn.hidden = true;
+    backBtn.hidden = !(settings.mode === "learn" && learned.length);
     feedbackEl.textContent = "";
     feedbackEl.className = "geo-feedback";
     answerEl.innerHTML = "";
@@ -827,6 +840,22 @@
   }
 
   nextBtn.addEventListener("click", nextQuestion);
+  function back() {
+    if (settings.mode !== "learn" || !learned.length) { return; }
+    if (cur) {
+      cur.e.ids.forEach(function (id) { setState(id, null); });
+      queue.unshift(cur.e);
+      done -= 1;
+    }
+    var prev = learned.pop();
+    prev.ids.forEach(function (id) { setState(id, null); });
+    queue.unshift(prev);
+    done -= 1;
+    cur = null;
+    doneEl.hidden = true;
+    nextQuestion();
+  }
+  backBtn.addEventListener("click", back);
   newBtn.addEventListener("click", function () { start(); });
 
   document.addEventListener("keydown", function (e) {
@@ -835,6 +864,9 @@
     if (tag === "INPUT" || tag === "TEXTAREA") { return; }
     if (settings.mode === "learn" && !nextBtn.hidden && (e.key === "ArrowRight" || (e.key === " " && tag !== "BUTTON"))) {
       e.preventDefault(); nextQuestion(); return;
+    }
+    if (settings.mode === "learn" && !backBtn.hidden && e.key === "ArrowLeft") {
+      e.preventDefault(); back(); return;
     }
     if (settings.mode === "name" && settings.answer === "choose" && /^[1-4]$/.test(e.key)) {
       var b = answerEl.querySelector('button[data-key="' + e.key + '"]');

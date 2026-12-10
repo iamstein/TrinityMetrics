@@ -52,8 +52,9 @@ resources:
   through any of the 101.
 - **Game** picks the way to play. *Learn it* colours each town or road in
   turn, names it and says it aloud, and gives a town's county and
-  population; press Next, the right arrow key or the space bar to move on,
-  and tap anything to hear its name. *Find it* names one and you tap it.
+  population. Next, the right arrow key or the space bar moves on; Back or
+  the left arrow key returns to the one before. Tap anything to hear its
+  name. *Find it* names one and you tap it.
   *Name it* colours one orange and you name it.
 - **Read aloud** says the names: the one being learned, the one to find,
   and the answer once it is shown. The 🔊 button says it again.
