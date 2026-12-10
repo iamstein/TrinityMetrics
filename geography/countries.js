@@ -1,8 +1,9 @@
 /* Countries of the World: a map quiz.
 
-   Two ways to play. "Find it" names a country and the player taps it on the
-   map. "Name it" colours a country and the player picks its name from four,
-   or types it. The map can show the whole world or one continent, and it
+   Three ways to play. "Learn it" colours each country in turn and names it,
+   on screen and aloud, and the player presses Next. "Find it" names a
+   country and the player taps it on the map. "Name it" colours a country
+   and the player picks its name from four, or types it. The map can show the whole world or one continent, and it
    pans and zooms with a drag, a pinch, the mouse wheel or the buttons.
 
    Country shapes come from world-countries.js (window.WORLD_COUNTRIES),
@@ -55,7 +56,8 @@
   // stored 10 says nothing about a choice; reset it once.
   if (!(settings.v >= 2)) { settings.size = 0; settings.v = 2; }
   if (!VIEWS[settings.view]) { settings.view = "Europe"; }
-  if (["find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
+  if (["learn", "find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
+  if (typeof settings.speak !== "boolean") { settings.speak = true; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
   if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
   if (["random", "song"].indexOf(settings.order) < 0 || !SONG.length) { settings.order = "random"; }
@@ -157,6 +159,59 @@
     }
     return prev[b.length];
   }
+
+  // ---- reading aloud --------------------------------------------------
+
+  // The same approach as the reading games: an en-US voice, preferring a
+  // natural one; nothing is spoken before the first tap or key, which
+  // browsers require; one retry if no speech starts.
+  var synth = window.speechSynthesis || null, voice = null, userActed = false, sayToken = 0;
+  var GOOD_VOICES = /^(Samantha|Ava|Allison|Susan|Nicky|Alex|Google US English|Microsoft (Aria|Jenny|Zira|Guy|Ana))/i;
+  function pickVoice() {
+    if (!synth) { return; }
+    var vs = synth.getVoices(), en = [], i;
+    for (i = 0; i < vs.length; i++) { if (/^en[-_]US/i.test(vs[i].lang)) { en.push(vs[i]); } }
+    voice = null;
+    for (i = 0; i < en.length; i++) { if (GOOD_VOICES.test(en[i].name)) { voice = en[i]; return; } }
+    for (i = 0; i < en.length; i++) { if (en[i]["default"]) { voice = en[i]; return; } }
+  }
+  if (synth) {
+    pickVoice();
+    if (synth.addEventListener) { synth.addEventListener("voiceschanged", pickVoice); } else { synth.onvoiceschanged = pickVoice; }
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach(function (t) {
+    document.addEventListener(t, function () { userActed = true; }, true);
+  });
+  // force: spoken because the player pressed the speaker button.
+  function say(text, force) {
+    if (!synth || typeof window.SpeechSynthesisUtterance === "undefined") { return; }
+    if (!force && (!settings.speak || !userActed)) { return; }
+    var token = ++sayToken, started = false, tries = 0;
+    function once() {
+      if (token !== sayToken) { return; }
+      tries += 1;
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.rate = 0.85;
+      u.lang = "en-US";
+      if (voice) { u.voice = voice; }
+      u.onstart = function () { started = true; };
+      try { synth.resume(); } catch (e) { /* not paused */ }
+      synth.speak(u);
+    }
+    if (synth.speaking || synth.pending) { synth.cancel(); }
+    once();
+    setTimeout(function () {
+      if (token === sayToken && !started && !synth.speaking && tries < 2) { synth.cancel(); once(); }
+    }, 600);
+  }
+  var spoken = "";
+  function speakerButton(text) {
+    spoken = text;
+    return synth ? ' <button type="button" class="geo-say" aria-label="Say it again">🔊</button>' : "";
+  }
+  app.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest(".geo-say")) { say(spoken, true); }
+  });
 
   // ---- the map --------------------------------------------------------
 
@@ -388,11 +443,18 @@
   }
 
   function showScore() {
+    if (settings.mode === "learn") {
+      scoreEl.textContent = (isSong() ? "Place " : "Country ") + Math.max(1, Math.min(done, total)) + " of " + total;
+      return;
+    }
     scoreEl.textContent = (cur ? (isSong() ? "Place " : "Country ") + Math.min(done + 1, total) : "Done: " + total) +
       " of " + total + " · " + firstTry + " right first time";
   }
 
   function nextQuestion() {
+    if (cur && settings.mode === "learn") {
+      cur.e.ids.forEach(function (id) { setState(id, "is-good"); });
+    }
     nextBtn.hidden = true;
     feedbackEl.textContent = "";
     feedbackEl.className = "geo-feedback";
@@ -401,8 +463,21 @@
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
-    if (settings.mode === "find") {
-      promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>";
+    if (settings.mode === "learn") {
+      // Learn it: the place is coloured and named, and Next moves on.
+      e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
+      promptEl.innerHTML = "This is <strong>" + esc(e.name) + "</strong>" + speakerButton(e.name);
+      if (e.reveal !== e.name) {
+        feedbackEl.textContent = e.reveal + ".";
+      }
+      locked = true;
+      done += 1;
+      nextBtn.hidden = false;
+      nextBtn.focus({ preventScroll: true });
+      say(e.name);
+    } else if (settings.mode === "find") {
+      promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>" + speakerButton("Find " + e.name);
+      say("Find " + e.name);
     } else {
       promptEl.textContent = isSong() ? "Which place from the song is in orange?" : "Which country is in orange?";
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
@@ -423,6 +498,7 @@
     done += 1;
     if (result === "good") { firstTry += 1; } else { missed.push(e.key); }
     e.ids.forEach(function (id) { setState(id, "is-" + result); bringToFront(id); });
+    say(e.name);
     if (result === "shown") {
       feedbackEl.className = "geo-feedback is-bad";
       feedbackEl.textContent = (settings.mode === "find" ? "Here is " : "It is ") + e.reveal + ".";
@@ -437,6 +513,15 @@
   }
 
   function tapCountry(id) {
+    if (settings.mode === "learn") {
+      // In Learn it, a tap on any place names it.
+      var t = byId[id], se = isSong() ? songOf[id] : null;
+      var label = se ? se.name : t.name;
+      feedbackEl.className = "geo-feedback";
+      feedbackEl.textContent = "You tapped " + (se && se.name !== t.name ? t.name + ", part of " + se.name + " in the song" : label) + ".";
+      say(se && se.name !== t.name ? t.name : label);
+      return;
+    }
     if (!cur || locked || settings.mode !== "find") { return; }
     var c = byId[id];
     if (cur.e.ids.indexOf(id) >= 0) { settle(cur.tries ? "late" : "good"); return; }
@@ -623,6 +708,9 @@
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
     var tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") { return; }
+    if (settings.mode === "learn" && !nextBtn.hidden && (e.key === "ArrowRight" || (e.key === " " && tag !== "BUTTON"))) {
+      e.preventDefault(); nextQuestion(); return;
+    }
     if (settings.mode === "name" && settings.answer === "choose" && /^[1-4]$/.test(e.key)) {
       var b = answerEl.querySelector('button[data-key="' + e.key + '"]');
       if (b && !b.disabled) { e.preventDefault(); b.click(); }
@@ -633,6 +721,12 @@
     promptEl.textContent = "Round done";
     answerEl.innerHTML = "";
     showScore();
+    if (settings.mode === "learn") {
+      doneEl.innerHTML = "<p>That was all " + total + (isSong() ? " places in the song" : " countries") +
+        ". Try <em>Find it</em> next.</p>";
+      doneEl.hidden = false;
+      return;
+    }
     var html = "<p><strong>" + firstTry + " of " + total + "</strong> right first time.</p>";
     if (missed.length) {
       html += "<p>To practise: " + missed.map(function (k) { return esc(entryByKey[k].name); }).join(", ") +
@@ -694,11 +788,17 @@
         }));
     }
     opts.appendChild(radioRow("geo-mode", "Game",
-      [["find", "Find it: tap the named country"], ["name", "Name it: name the orange country"]],
+      [["learn", "Learn it: see each country named, then Next"], ["find", "Find it: tap the named country"],
+       ["name", "Name it: name the orange country"]],
       settings.mode, function (v) { settings.mode = v; save(); start(); }));
     opts.appendChild(radioRow("geo-answer", "Naming",
       [["choose", "Choose from four"], ["type", "Type the name"]],
       settings.answer, function (v) { settings.answer = v; save(); start(); }));
+    if (synth) {
+      opts.appendChild(radioRow("geo-speak", "Read aloud",
+        [[true, "On: say the country names"], [false, "Off"]],
+        settings.speak, function (v) { settings.speak = v; save(); }));
+    }
     opts.appendChild(radioRow("geo-size", "Countries per round",
       [[0, "All"], [10, "10"], [20, "20"]],
       settings.size, function (v) { settings.size = v; save(); start(); }));

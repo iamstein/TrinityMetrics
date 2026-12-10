@@ -126,3 +126,11 @@
 @media (prefers-reduced-motion: reduce) {
   .geo-c.is-target .geo-dot { animation: none; stroke-width: 3px; }
 }
+.geo-app .geo-say {
+  padding: 0 0.4rem;
+  margin-left: 0.3rem;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  border-width: 1px;
+  vertical-align: middle;
+}

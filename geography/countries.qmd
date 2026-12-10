@@ -47,8 +47,15 @@ resources:
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
   are asked in both Europe and Asia.
-- **Game** picks the way to play. *Find it* names a country and you tap it.
-  *Name it* colours a country orange and you name it.
+- **Game** picks the way to play. *Learn it* colours each country in turn,
+  shows its name and says it aloud; press Next, the right arrow key or the
+  space bar to move on, and tap any country to hear its name. *Find it*
+  names a country and you tap it. *Name it* colours a country orange and you
+  name it.
+- **Read aloud** says the country names: the country in *Learn it*, the
+  country to find in *Find it*, and the answer once it is shown. The 🔊
+  button says it again. It uses the browser's own voice, so the device's
+  sound has to be on.
 - **Naming** applies to *Name it*. *Choose from four* offers the right name
   and three countries near it. *Type the name* takes a typed answer and
   forgives a typo of a letter or two.
