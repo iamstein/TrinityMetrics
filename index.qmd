@@ -40,12 +40,8 @@ Guides for learning and career development, math, reading and music to do with k
 
 - [Learning Guides](guides/index.qmd)
 - [Career Advice](guides/career-advice.qmd)
-- [Tutorials](talks.qmd#tutorials)
-- [Math with Kids](math-with-kids/index.qmd)
-- [Reading with Kids](reading-with-kids/index.qmd)
-- [Music with Kids](https://belementaryschool.com)
-- [Geography](geography/index.qmd)
-- [Physics](physics/index.qmd)
+- [PMX Tutorials](talks.qmd#tutorials)
+- [Lessons](lessons.qmd)
 
 ::::
 
