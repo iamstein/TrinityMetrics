@@ -1,0 +1,87 @@
+---
+title: "Massachusetts"
+description: >
+  A map quiz on the 351 cities and towns of Massachusetts and its major
+  roads, for metro Boston or the whole state.
+toc: false
+resources:
+  - massachusetts-data.js
+  - countries.js
+  - countries.css
+---
+
+```{=html}
+<link rel="stylesheet" href="countries.css">
+<div id="geo-app" class="geo-app">
+  <div class="geo-top">
+    <div class="geo-prompt" aria-live="polite"></div>
+    <div class="geo-score"></div>
+  </div>
+  <div class="geo-mapwrap">
+    <svg class="geo-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Massachusetts"></svg>
+    <div class="geo-zoom">
+      <button type="button" class="geo-zin" aria-label="Zoom in">+</button>
+      <button type="button" class="geo-zout" aria-label="Zoom out">−</button>
+      <button type="button" class="geo-zreset" aria-label="Show the whole map">⟲</button>
+    </div>
+  </div>
+  <div class="geo-answer"></div>
+  <p class="geo-feedback" aria-live="polite"></p>
+  <div class="geo-done" hidden></div>
+  <div class="geo-actions">
+    <button type="button" class="geo-next" hidden>Next</button>
+    <button type="button" class="geo-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="geo-options" class="geo-app geo-settings"></div>
+<script src="massachusetts-data.js"></script>
+<script src="countries.js"></script>
+```
+
+- **What to learn** is the cities and towns, or the major roads: the
+  interstates, the US routes, and the state routes people give directions
+  by, such as Route 2, Route 9 and Route 128.
+- **Map** is *Metro Boston*, the 101 cities and towns of the Metropolitan
+  Area Planning Council, from Boston out to I-495, or all of *Massachusetts*,
+  with its 351 cities and towns. A road counts as metro Boston if it runs
+  through any of the 101.
+- **Game** picks the way to play. *Learn it* colours each town or road in
+  turn, names it and says it aloud, and gives a town's county and
+  population; press Next, the right arrow key or the space bar to move on,
+  and tap anything to hear its name. *Find it* names one and you tap it.
+  *Name it* colours one orange and you name it.
+- **Read aloud** says the names: the one being learned, the one to find,
+  and the answer once it is shown. The 🔊 button says it again.
+- **Naming** applies to *Name it*. *Choose from four* offers the right name
+  and three near it. *Type the name* forgives a typo of a letter or two, and
+  takes a road by its number alone (93), its full name (Interstate 93), or a
+  nickname such as Mass Pike.
+- **Towns per round** or **Roads per round** sets the length of a round. It
+  starts at all of them.
+
+## How a Game Goes
+
+Each town or road is coloured once it is done: green if it was right the
+first time, yellow if it took more than one try, and red if it was shown
+after three misses. A wrong tap says what was tapped. Small towns, such as
+Nahant, carry a circle that can be tapped. When the towns are asked, the
+interstates are drawn faintly to help find the way. Drag the map to move it,
+and pinch, scroll or use the buttons to zoom. On a phone, the whole state
+needs a zoom before its smallest towns can be tapped.
+
+The round ends with a list of what was missed, and a button to practise just
+those.
+
+Where a road shares its pavement with another, such as I-95 and Route 128
+round Boston, both count there. A divided highway is drawn as one line.
+
+Town boundaries, county and population come from
+[MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information),
+the list of metro Boston towns from the
+[Metropolitan Area Planning Council](https://www.mapc.org/), and the roads
+from the MassDOT road inventory, published by MassGIS. All three are public.

@@ -134,3 +134,22 @@
   border-width: 1px;
   vertical-align: middle;
 }
+
+/* Lines, such as roads on the Massachusetts map. A road outside the round is
+   faint and cannot be tapped; a road in the round has a wide invisible edge
+   that takes the tap. With roads asked, the towns are plain land. */
+.geo-c.geo-road path { fill: none !important; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.geo-c.geo-road path.geo-line { stroke: #b0a58a; stroke-width: 1px; }
+.geo-c.geo-road.is-major path.geo-line { stroke: #9c8f6e; stroke-width: 1.5px; }
+.geo-c.geo-road:not(.is-set) { pointer-events: none; }
+.geo-c.geo-road.is-set path.geo-line { stroke: #4f6378; stroke-width: 2.5px; }
+.geo-c.geo-road.is-set.is-major path.geo-line { stroke: #2d4a66; stroke-width: 3.5px; }
+.geo-c.geo-road.is-set:hover path.geo-line { stroke: #1f4e79; stroke-width: 4px; }
+.geo-c.geo-road path.geo-hit { stroke: transparent !important; stroke-width: 16px !important; pointer-events: stroke; }
+.geo-c.geo-road.is-set.is-target path.geo-line { stroke: #f08c00; stroke-width: 6px; }
+.geo-c.geo-road.is-set.is-good path.geo-line { stroke: #2e9e5b; stroke-width: 4px; }
+.geo-c.geo-road.is-set.is-late path.geo-line { stroke: #d9a514; stroke-width: 4px; }
+.geo-c.geo-road.is-set.is-shown path.geo-line { stroke: #d04545; stroke-width: 5px; }
+.geo-c.geo-road.is-set.is-wrong path.geo-line { stroke: #b23b3b; stroke-width: 5px; }
+.geo-map[data-set="roads"] .geo-c:not(.geo-road) path { fill: #f1e6c8; stroke: #d6c9a6; }
+.geo-map[data-set="roads"] .geo-c:not(.geo-road) .geo-dot { display: none; }

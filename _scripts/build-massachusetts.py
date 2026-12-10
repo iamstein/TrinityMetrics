@@ -1,0 +1,328 @@
+"""Build geography/massachusetts-data.js for the Massachusetts map quiz.
+
+Usage (download into a fresh directory, then run from the repository):
+
+    U1=https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services
+    curl -s "$U1/Massachusetts_Municipalities/FeatureServer/1/query" \
+      --data "where=1%3D1&outFields=TOWN,TOWN_ID,TYPE,COUNTY,POP2020&returnGeometry=true&outSR=4326&maxAllowableOffset=0.0006&geometryPrecision=5&orderByFields=TOWN_ID&resultOffset=0&resultRecordCount=50&f=geojson"
+    # (from layer Massachusetts_Municipalities/FeatureServer/1, in pages of 50
+    # with resultOffset, joined into one FeatureCollection as towns.geojson;
+    # only its attributes are used)
+    curl -s "https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2025/Places_CouSub_ConCity_SubMCD/MapServer/7/query" \
+      --data "where=GEOID+LIKE+%2725%25%27&outFields=BASENAME,GEOID&returnGeometry=true&outSR=4326&maxAllowableOffset=0.0004&geometryPrecision=5&f=geojson" \
+      -o shapes.geojson
+    curl -s "https://services.arcgis.com/c5WwApDsDjRhIVkH/arcgis/rest/services/MAPC_Towns_poly_2025/FeatureServer/0/query?where=1%3D1&outFields=muni_id,municipal&returnGeometry=false&f=json" \
+      -o mapc.json
+    # roads: the MassDOT Roads layer, $U1/MassDOTRoads_gdb/FeatureServer/0, every
+    # segment whose RT_NUMBER or ALTRTNUM1-3 is one of ROUTES below, fields
+    # RT_NUMBER, ROUTE_SYSTEM, ALTRTNUM1-3, ALTRT1TYPE, ROUTE_DIRECTION, as GeoJSON
+    # in EPSG:4326 with maxAllowableOffset=0.0004, paged 2000 at a time.
+    python3 -I _scripts/build-massachusetts.py towns.geojson shapes.geojson mapc.json roads.geojson geography/massachusetts-data.js
+
+Sources, all public:
+- Towns: shapes from the US Census Bureau's 1:500,000 cartographic county
+  subdivisions, which are clipped to the shoreline; type, county and 2020
+  population from MassGIS, Massachusetts Municipalities. Islands under MIN_AREA are dropped
+  unless they are a town's largest piece, and outlines are simplified
+  (Douglas-Peucker, TOL degrees).
+- Metro Boston: the 101 member cities and towns of the Metropolitan Area
+  Planning Council (MAPC), from MAPC's own layer.
+- Roads: MassDOT Roads via MassGIS. A road piece that carries two routes
+  (I-95 and Route 128, say) counts for both. Divided highways are drawn from
+  one carriageway (northbound or eastbound) only.
+
+Coordinates are stored in ten-thousandths of a degree, delta-encoded, in the
+format the quiz code reads: polygons or lines split by "|", rings by ";",
+numbers by ",".
+"""
+import json
+import math
+import sys
+
+SCALE = 10000
+TOL = 0.0004
+MIN_AREA = 1.2e-5  # square degrees, about 0.1 square kilometres
+ROUTES = [  # (system, number, name, other names, spoken)
+    ("I", "90", "I-90 (Mass Pike)", ["Mass Pike", "Massachusetts Turnpike", "Pike", "the Pike", "I-90", "Interstate 90", "90"], "Interstate 90, the Mass Pike"),
+    ("I", "93", "I-93", ["Interstate 93", "93"], None),
+    ("I", "95", "I-95", ["Interstate 95", "95"], None),
+    ("I", "495", "I-495", ["Interstate 495", "495"], None),
+    ("I", "290", "I-290", ["Interstate 290", "290"], None),
+    ("I", "190", "I-190", ["Interstate 190", "190"], None),
+    ("I", "195", "I-195", ["Interstate 195", "195"], None),
+    ("I", "295", "I-295", ["Interstate 295", "295"], None),
+    ("I", "395", "I-395", ["Interstate 395", "395"], None),
+    ("I", "91", "I-91", ["Interstate 91", "91"], None),
+    ("I", "291", "I-291", ["Interstate 291", "291"], None),
+    ("I", "391", "I-391", ["Interstate 391", "391"], None),
+    ("I", "84", "I-84", ["Interstate 84", "84"], None),
+    ("US", "1", "US 1", ["Route 1", "US Route 1", "1"], "U.S. Route 1"),
+    ("US", "3", "US 3", ["US Route 3"], "U.S. Route 3"),
+    ("US", "5", "US 5", ["Route 5", "US Route 5", "5"], "U.S. Route 5"),
+    ("US", "6", "US 6", ["Route 6", "US Route 6", "Mid-Cape Highway", "6"], "U.S. Route 6"),
+    ("US", "7", "US 7", ["Route 7", "US Route 7", "7"], "U.S. Route 7"),
+    ("US", "20", "US 20", ["Route 20", "US Route 20", "20"], "U.S. Route 20"),
+    ("US", "44", "US 44", ["Route 44", "US Route 44", "44"], "U.S. Route 44"),
+    ("US", "202", "US 202", ["Route 202", "US Route 202", "202"], "U.S. Route 202"),
+    ("SR", "1A", "Route 1A", ["1A"], None),
+    ("SR", "2", "Route 2", ["2"], None),
+    ("SR", "2A", "Route 2A", ["2A"], None),
+    ("SR", "3", "Route 3", ["Pilgrims Highway"], None),
+    ("SR", "3A", "Route 3A", ["3A"], None),
+    ("SR", "6A", "Route 6A", ["6A"], None),
+    ("SR", "9", "Route 9", ["9"], None),
+    ("SR", "16", "Route 16", ["16"], None),
+    ("SR", "24", "Route 24", ["24"], None),
+    ("SR", "25", "Route 25", ["25"], None),
+    ("SR", "28", "Route 28", ["28"], None),
+    ("SR", "128", "Route 128", ["128", "Yankee Division Highway"], None),
+    ("SR", "140", "Route 140", ["140"], None),
+    ("SR", "146", "Route 146", ["146"], None),
+]
+ALT_TYPE = {1: "I", 2: "US", 3: "SR"}
+I_NUMS = {r[1] for r in ROUTES if r[0] == "I"}
+US_NUMS = {r[1] for r in ROUTES if r[0] == "US"}
+MAPC_NAMES = {"Manchester": "Manchester-by-the-Sea"}
+
+
+def title(s):
+    out = []
+    for w in s.lower().split(" "):
+        out.append("-".join(p if p in ("by", "the") and i else p.capitalize() for i, p in enumerate(w.split("-"))))
+    return " ".join(out)
+
+
+def dp(pts, tol):
+    if len(pts) < 3:
+        return pts
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    dx, dy = x2 - x1, y2 - y1
+    n = math.hypot(dx, dy) or 1e-12
+    best, idx = 0, 0
+    for i in range(1, len(pts) - 1):
+        d = abs(dy * (pts[i][0] - x1) - dx * (pts[i][1] - y1)) / n
+        if d > best:
+            best, idx = d, i
+    if best <= tol:
+        return [pts[0], pts[-1]]
+    return dp(pts[:idx + 1], tol)[:-1] + dp(pts[idx:], tol)
+
+
+def dp_ring(r, tol):
+    """Simplify a closed ring: split it at the point farthest from its start,
+    since a ring's first and last points are the same."""
+    x0, y0 = r[0]
+    i = max(range(len(r)), key=lambda j: (r[j][0] - x0) ** 2 + (r[j][1] - y0) ** 2)
+    return dp(r[:i + 1], tol)[:-1] + dp(r[i:], tol)
+
+
+def enc(line):
+    out, px, py = [], 0, 0
+    for x, y in line:
+        ix, iy = round(x * SCALE), round(y * SCALE)
+        if out and ix == px and iy == py:
+            continue
+        out += [ix - px, iy - py]
+        px, py = ix, iy
+    return ",".join(map(str, out))
+
+
+def polys_of(g):
+    return [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+
+
+def ring_area(r):
+    a = 0
+    for i in range(len(r)):
+        x1, y1 = r[i - 1]
+        x2, y2 = r[i]
+        a += x1 * y2 - x2 * y1
+    return a / 2
+
+
+def inside(x, y, rings):
+    n = 0
+    for r in rings:
+        for i in range(len(r)):
+            x1, y1 = r[i - 1]
+            x2, y2 = r[i]
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+                n += 1
+    return n % 2 == 1
+
+
+def edge_dist(x, y, rings, k):
+    best = 1e9
+    for r in rings:
+        for i in range(len(r)):
+            x1, y1 = r[i - 1]
+            x2, y2 = r[i]
+            ax, ay, bx, by, px = x1 * k, y1, x2 * k, y2, x * k
+            dx, dy = bx - ax, by - ay
+            t = max(0, min(1, ((px - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy or 1e-12)))
+            best = min(best, math.hypot(px - ax - t * dx, y - ay - t * dy))
+    return best
+
+
+def label_point(rings, k):
+    """The point of the largest polygon farthest from its edges, on a grid."""
+    xs = [p[0] for p in rings[0]]
+    ys = [p[1] for p in rings[0]]
+    best, bp = -1, (sum(xs) / len(xs), sum(ys) / len(ys))
+    for i in range(1, 24):
+        for j in range(1, 24):
+            x = min(xs) + (max(xs) - min(xs)) * i / 24
+            y = min(ys) + (max(ys) - min(ys)) * j / 24
+            if inside(x, y, rings):
+                d = edge_dist(x, y, rings, k)
+                if d > best:
+                    best, bp = d, (x, y)
+    return bp
+
+
+def chains(segs):
+    """Join line pieces end to end where they meet."""
+    key = lambda p: (round(p[0], 5), round(p[1], 5))
+    segs = [s for s in segs if len(s) > 1]
+    starts, ends = {}, {}
+    for i, s in enumerate(segs):
+        starts.setdefault(key(s[0]), []).append(i)
+        ends.setdefault(key(s[-1]), []).append(i)
+    used, out = set(), []
+    for i in range(len(segs)):
+        if i in used:
+            continue
+        used.add(i)
+        line = list(segs[i])
+        grew = True
+        while grew:
+            grew = False
+            for j in starts.get(key(line[-1]), []):
+                if j not in used:
+                    used.add(j); line += segs[j][1:]; grew = True; break
+            if grew:
+                continue
+            for j in ends.get(key(line[0]), []):
+                if j not in used:
+                    used.add(j); line = segs[j][:-1] + line; grew = True; break
+        out.append(line)
+    return out
+
+
+def main(towns_path, shapes_path, mapc_path, roads_path, dst):
+    k = math.cos(math.radians(42.1))
+    mapc = {MAPC_NAMES.get(f["attributes"]["municipal"], f["attributes"]["municipal"]).upper()
+            for f in json.load(open(mapc_path))["features"]}
+    # Shapes from the Census, clipped to the shore; matched to MassGIS by name.
+    # The Census adds " Town" to the names of cities that keep a town form.
+    attrs = {f["properties"]["TOWN"]: f["properties"] for f in json.load(open(towns_path))["features"]}
+    shapes = {}
+    for f in json.load(open(shapes_path))["features"]:
+        b = f["properties"]["BASENAME"].upper()
+        if b not in attrs and b.endswith(" TOWN"):
+            b = b[:-5]
+        assert b in attrs, b
+        shapes[b] = f["geometry"]
+    assert len(shapes) == len(attrs) == 351
+    towns, metro_rings = [], []
+    for name_uc, p in sorted(attrs.items()):
+        polys = sorted(polys_of(shapes[name_uc]), key=lambda rs: -abs(ring_area(rs[0])))
+        polys = [polys[0]] + [rs for rs in polys[1:] if abs(ring_area(rs[0])) >= MIN_AREA]
+        polys = [[dp_ring(r, TOL) for r in rs if r is rs[0] or abs(ring_area(r)) >= MIN_AREA] for rs in polys]
+        polys = [[r for r in rs if len(r) >= 4] for rs in polys]
+        metro = p["TOWN"] in mapc
+        if metro:
+            metro_rings.append(polys)
+        lx, ly = label_point(polys[0], k)
+        kind = {"C": "city", "T": "town", "TC": "city"}[p["TYPE"]]
+        name = title(p["TOWN"])
+        towns.append({
+            "id": "T%d" % p["TOWN_ID"], "set": "towns", "name": name, "quiz": True,
+            "cont": ["Massachusetts"] + (["Metro Boston"] if metro else []),
+            "info": "A %s in %s County, %s people in 2020." % (kind, title(p["COUNTY"]), format(p["POP2020"], ",")),
+            "pop": p["POP2020"],
+            "shape": "|".join(";".join(enc(r) for r in rs) for rs in polys),
+            "lx": round(lx, 4), "ly": round(ly, 4),
+        })
+    assert len(towns) == 351, len(towns)
+    assert sum("Metro Boston" in t["cont"] for t in towns) == 101
+
+    segs = {(r[0], r[1]): [] for r in ROUTES}
+    for f in json.load(open(roads_path))["features"]:
+        p = f["properties"]
+        if p["ROUTE_DIRECTION"] in ("SB", "WB") or not f["geometry"]:
+            continue
+        g = f["geometry"]
+        lines = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
+        lat = lines[0][0][1]
+        on = set()
+        on.add((p["ROUTE_SYSTEM"], p["RT_NUMBER"]))
+        for n, alt in enumerate(("ALTRTNUM1", "ALTRTNUM2", "ALTRTNUM3")):
+            num = p[alt]
+            if not num:
+                continue
+            if n == 0 and p["ALTRT1TYPE"] in ALT_TYPE:
+                sys_ = ALT_TYPE[p["ALTRT1TYPE"]]
+            elif num in I_NUMS:
+                sys_ = "I"
+            elif num == "3":
+                sys_ = "US" if lat > 42.37 else "SR"
+            else:
+                sys_ = "US" if num in US_NUMS else "SR"
+            on.add((sys_, num))
+        for r in on:
+            if r in segs:
+                segs[r] += [[tuple(pt) for pt in l] for l in lines]
+
+    def in_metro(x, y):
+        return any(inside(x, y, rs) for polys in metro_rings for rs in polys)
+
+    roads = []
+    for sys_, num, name, alt, spoken in ROUTES:
+        parts = [dp(c, 0.0003) for c in chains(segs[(sys_, num)])]
+        parts = [c for c in parts if len(c) > 1]
+        assert parts, name
+        pts = [pt for c in parts for pt in c]
+        metro = any(in_metro(*pt) for pt in pts[::7])
+        longest = max(parts, key=len)
+        mx, my = longest[len(longest) // 2]
+        roads.append({
+            "id": "R-%s-%s" % (sys_, num), "set": "roads", "name": name, "quiz": True, "alt": alt,
+            "say": spoken or name, "cont": ["Massachusetts"] + (["Metro Boston"] if metro else []),
+            "line": "|".join(enc(c) for c in parts), "lx": round(mx, 4), "ly": round(my, 4),
+            "major": sys_ == "I",
+        })
+        print(name, len(parts), "pieces", len(pts), "points", "metro" if metro else "")
+
+    def box(items):
+        xs, ys = [], []
+        for t in items:
+            for poly in t["shape"].split("|"):
+                for ring in poly.split(";"):
+                    n = list(map(int, ring.split(",")))
+                    x = y = 0
+                    for i in range(0, len(n), 2):
+                        x += n[i]; y += n[i + 1]
+                        xs.append(x / SCALE); ys.append(y / SCALE)
+        pad = 0.03
+        return [round(min(xs) - pad, 3), round(max(xs) + pad, 3), round(min(ys) - pad, 3), round(max(ys) + pad, 3)]
+
+    views = {}
+    for v, items in (("Metro Boston", [t for t in towns if "Metro Boston" in t["cont"]]), ("Massachusetts", towns)):
+        b = box(items)
+        views[v] = {"box": b, "lon0": round((b[0] + b[1]) / 2, 3), "lat0": round((b[2] + b[3]) / 2, 3)}
+    out = {"scale": SCALE, "views": views, "viewNames": ["Metro Boston", "Massachusetts"],
+           "sets": [{"key": "towns", "label": "Cities and towns", "one": "town", "many": "towns"},
+                    {"key": "roads", "label": "Major roads", "one": "road", "many": "roads"}],
+           "key": "geo-massachusetts-settings", "data": towns + roads}
+    with open(dst, "w", encoding="utf-8") as fh:
+        fh.write("/* Generated by _scripts/build-massachusetts.py from MassGIS towns, the MAPC\n"
+                 "   member list and MassDOT Roads. Do not edit by hand. */\n")
+        fh.write("window.GEO_QUIZ = ")
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+        fh.write(";\n")
+    print(len(towns), "towns,", len(roads), "roads")
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:6])
