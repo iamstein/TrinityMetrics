@@ -140,7 +140,8 @@
     var e = {
       key: "song" + i, name: s.name, ids: s.ids.slice(),
       reveal: s.name + (s.note ? " (" + s.note + ")" : ""),
-      keys: [s.name].concat(s.alt || []).map(norm)
+      keys: [s.name].concat(s.alt || []).map(norm),
+      word: s.word
     };
     if (e.ids.length === 1) { e.keys = e.keys.concat(byId[e.ids[0]].keys); }
     var x = 0, y = 0;
@@ -149,9 +150,12 @@
       songOf[id] = e;
       x += byId[id].lx; y += byId[id].ly;
     });
-    e.lx = x / e.ids.length; e.ly = y / e.ids.length;
+    e.lx = e.ids.length ? x / e.ids.length : 0; e.ly = e.ids.length ? y / e.ids.length : 0;
     return e;
   });
+  // Words in the song with no shape to colour, such as Tibet, are shown in
+  // Learn it only; the other games ask the places on the map.
+  var songMapped = songEntries.filter(function (e) { return e.ids.length; });
   var countryEntries = {};
   DATA.forEach(function (c) {
     countryEntries[c.id] = { key: c.id, name: c.name, ids: [c.id], reveal: c.name, keys: c.keys, lx: c.lx, ly: c.ly,
@@ -554,7 +558,7 @@
       entries = keys.map(function (k) { return entryByKey[k]; }).filter(Boolean);
       if (!isSong()) { shuffle(entries); }
     } else if (isSong()) {
-      entries = songEntries.slice();
+      entries = (settings.mode === "learn" ? songEntries : songMapped).slice();
     } else {
       entries = shuffle(DATA.filter(function (c) { return inView(c, settings.view); })
         .map(function (c) { return countryEntries[c.id]; }));
@@ -597,8 +601,10 @@
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
       bringIntoView(e.ids);
-      promptEl.innerHTML = "This is <strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
-      if (e.info) {
+      promptEl.innerHTML = (e.ids.length ? "This is " : "") + "<strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
+      if (e.word) {
+        feedbackEl.textContent = e.word;
+      } else if (e.info) {
         feedbackEl.textContent = e.info;
       } else if (e.reveal !== e.name) {
         feedbackEl.textContent = e.reveal + ".";
@@ -690,7 +696,7 @@
   // The other answers in play: the song's other entries, or the other
   // countries in the view.
   function pool(e) {
-    if (isSong()) { return songEntries.filter(function (o) { return o !== e; }); }
+    if (isSong()) { return songMapped.filter(function (o) { return o !== e; }); }
     return DATA.filter(function (o) { return o.id !== e.key && inView(o, settings.view); })
       .map(function (o) { return countryEntries[o.id]; });
   }

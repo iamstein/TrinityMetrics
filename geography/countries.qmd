@@ -66,9 +66,11 @@ resources:
   song is from 1993, so some of its places are countries that have since
   split up or changed name. Czechoslovakia colours Czechia and Slovakia
   together, and Yugoslavia colours the seven countries it became. Either the
-  song's name or today's names count as an answer. A few places in the song
-  have no shape of their own on the map, such as Tibet and Borneo, and are
-  left out.
+  song's name or today's names count as an answer. Twelve places in the song
+  have no shape of their own on the map, such as Tibet, Borneo and the
+  Caribbean. *Learn it* shows each in its place in the song with a sentence
+  saying what it is, and colours nothing; *Find it* and *Name it* leave them
+  out.
 - **Countries per round** sets the length of a round. It starts at every
   country on the chosen map. Song order always plays the whole song.
 

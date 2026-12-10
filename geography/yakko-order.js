@@ -15,15 +15,11 @@
    name of the map shape when there is one shape, or all of the shapes'
    names when there are several.
 
-   Places in the song left out, because the map has no shape for them or
-   another entry already covers the shape:
-     Caribbean (a region), San Juan (a city, in Puerto Rico, which is asked),
-     French Guiana (part of France on this map), Scotland (part of the United
-     Kingdom, which England stands for), Tibet (part of China on this map),
-     Sumatra and Borneo (islands, split between countries), Algiers (a city,
-     in Algeria, which is asked), Dahomey (the old name of Benin, which is
-     asked), Mahore (Mayotte, part of France on this map), Crete (part of
-     Greece) and Transylvania (part of Romania). */
+   A place with no shape of its own on the map, such as Tibet or the
+   Caribbean, or one another entry already covers, such as Scotland, has
+   empty `ids` and a `word` saying what it is. Learn it shows it in its
+   place with that sentence and colours nothing; Find it and Name it leave
+   it out. */
 window.YAKKO_ORDER = [
   { name: "United States", ids: ["USA"] },
   { name: "Canada", ids: ["CAN"] },
@@ -34,6 +30,7 @@ window.YAKKO_ORDER = [
   { name: "Peru", ids: ["PER"] },
   { name: "Dominican Republic", ids: ["DOM"] },
   { name: "Cuba", ids: ["CUB"] },
+  { name: "Caribbean", ids: [], word: "The Caribbean is a sea, and the islands in it; it is not a country." },
   { name: "Greenland", ids: ["GRL"], note: "part of Denmark" },
   { name: "El Salvador", ids: ["SLV"] },
   { name: "Puerto Rico", ids: ["PRI"], note: "part of the United States" },
@@ -53,9 +50,11 @@ window.YAKKO_ORDER = [
   { name: "Bermuda", ids: ["BMU"], note: "part of the United Kingdom" },
   { name: "Bahamas", ids: ["BHS"] },
   { name: "Tobago", ids: ["TTO"], note: "part of Trinidad and Tobago" },
+  { name: "San Juan", ids: [], word: "San Juan is a city, the capital of Puerto Rico." },
   { name: "Paraguay", ids: ["PRY"] },
   { name: "Uruguay", ids: ["URY"] },
   { name: "Suriname", ids: ["SUR"], alt: ["Surinam"] },
+  { name: "French Guiana", ids: [], word: "French Guiana is part of France, in South America." },
   { name: "Barbados", ids: ["BRB"] },
   { name: "Guam", ids: ["GUM"], note: "part of the United States" },
   { name: "Norway", ids: ["NOR"] },
@@ -71,6 +70,7 @@ window.YAKKO_ORDER = [
   { name: "Greece", ids: ["GRC"] },
   { name: "Poland", ids: ["POL"] },
   { name: "Romania", ids: ["ROU"] },
+  { name: "Scotland", ids: [], word: "Scotland is part of the United Kingdom." },
   { name: "Albania", ids: ["ALB"] },
   { name: "Ireland", ids: ["IRL"] },
   { name: "Russia", ids: ["RUS"] },
@@ -111,12 +111,15 @@ window.YAKKO_ORDER = [
   { name: "Japan", ids: ["JPN"] },
   { name: "Mongolia", ids: ["MNG"] },
   { name: "Laos", ids: ["LAO"] },
+  { name: "Tibet", ids: [], word: "Tibet is a region of China." },
   { name: "Indonesia", ids: ["IDN"] },
   { name: "Philippine Islands", ids: ["PHL"], note: "the Philippines" },
   { name: "Taiwan", ids: ["TWN"] },
   { name: "Sri Lanka", ids: ["LKA"] },
   { name: "New Guinea", ids: ["PNG"], note: "the island Papua New Guinea shares with Indonesia" },
+  { name: "Sumatra", ids: [], word: "Sumatra is an island of Indonesia." },
   { name: "New Zealand", ids: ["NZL"] },
+  { name: "Borneo", ids: [], word: "Borneo is an island shared by Indonesia, Malaysia and Brunei." },
   { name: "Vietnam", ids: ["VNM"] },
   { name: "Tunisia", ids: ["TUN"] },
   { name: "Morocco", ids: ["MAR"] },
@@ -149,6 +152,8 @@ window.YAKKO_ORDER = [
   { name: "Kenya", ids: ["KEN"] },
   { name: "Mali", ids: ["MLI"] },
   { name: "Sierra Leone", ids: ["SLE"] },
+  { name: "Algiers", ids: [], word: "Algiers is a city, the capital of Algeria." },
+  { name: "Dahomey", ids: [], word: "Dahomey is the old name of Benin." },
   { name: "Namibia", ids: ["NAM"] },
   { name: "Senegal", ids: ["SEN"] },
   { name: "Libya", ids: ["LBY"] },
@@ -159,6 +164,7 @@ window.YAKKO_ORDER = [
   { name: "Guinea-Bissau", ids: ["GNB"] },
   { name: "Madagascar", ids: ["MDG"] },
   { name: "Rwanda", ids: ["RWA"] },
+  { name: "Mahore", ids: [], word: "Mahore is Mayotte, an island that is part of France." },
   { name: "Cayman", ids: ["CYM"], note: "the Cayman Islands, part of the United Kingdom" },
   { name: "Hong Kong", ids: ["HKG"], note: "part of China" },
   { name: "Abu Dhabi", ids: ["ARE"], note: "part of the United Arab Emirates" },
@@ -166,7 +172,9 @@ window.YAKKO_ORDER = [
   { name: "Yugoslavia", ids: ["SRB", "HRV", "BIH", "SVN", "MNE", "MKD", "KOS"],
     note: "today Serbia, Croatia, Bosnia and Herzegovina, Slovenia, Montenegro, North Macedonia and Kosovo",
     alt: ["Jugoslavia"] },
+  { name: "Crete", ids: [], word: "Crete is an island of Greece." },
   { name: "Mauritania", ids: ["MRT"] },
+  { name: "Transylvania", ids: [], word: "Transylvania is a region of Romania." },
   { name: "Monaco", ids: ["MCO"] },
   { name: "Liechtenstein", ids: ["LIE"] },
   { name: "Malta", ids: ["MLT"] },
