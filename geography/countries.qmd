@@ -49,7 +49,8 @@ resources:
   are asked in both Europe and Asia.
 - **Game** picks the way to play. *Learn it* colours each country in turn,
   shows its name and says it aloud; press Next, the right arrow key or the
-  space bar to move on, and tap any country to hear its name. *Find it*
+  space bar to move on, and tap any country to hear its name. If the
+  country is off the part of the map on screen, the map moves to show it. *Find it*
   names a country and you tap it. *Name it* colours a country orange and you
   name it.
 - **Read aloud** says the country names: the country in *Learn it*, the
@@ -76,6 +77,8 @@ Each country is coloured once it is done: green if it was right the first
 time, yellow if it took more than one try, and red if it was shown after
 three misses. A wrong tap says which country was tapped. Small countries,
 such as Malta and the Caribbean islands, carry a circle that can be tapped.
+The circles stay the same size on screen as the map zooms, and each one goes
+once its country is big enough to tap.
 Drag the map to move it, and pinch, scroll or use the buttons to zoom. On a
 phone, the smallest countries on the world map need a zoom before they can
 be tapped; each continent's map works without one.

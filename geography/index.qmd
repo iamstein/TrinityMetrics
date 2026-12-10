@@ -8,6 +8,8 @@ Map quizzes, played in a browser on a phone, a tablet or a computer.
 - [Countries of the World](countries.qmd). Find a named country on the map,
   or name the country shown in orange, for the whole world or one continent
   at a time.
+  - [Learn the countries in the order of the song Yakko's World](countries.html?mode=learn&order=song),
+    from Animaniacs, one at a time with each name read aloud.
 - [Massachusetts](massachusetts.qmd). The 351 cities and towns and the major
   roads, for metro Boston or the whole state: learn them one at a time, find
   them on the map, or name them.

@@ -64,6 +64,17 @@
   // it, 10 was the default and was saved with every other change, so a
   // stored 10 says nothing about a choice; reset it once.
   if (!(settings.v >= 2)) { settings.size = 0; settings.v = 2; }
+  // A link can start a particular game, such as
+  // countries.html?mode=learn&order=song; what it names is saved like a
+  // choice made in Settings, and checked below like one.
+  (function () {
+    var q = {};
+    String(window.location.search).replace(/^\?/, "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("=");
+      if (i > 0) { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); }
+    });
+    ["mode", "order", "view", "set", "answer"].forEach(function (k) { if (q[k]) { settings[k] = q[k]; } });
+  })();
   if (!VIEWS[settings.view]) { settings.view = CFG ? VIEW_NAMES[0] : "Europe"; }
   if (SETS && !SETS.some(function (x) { return x.key === settings.set; })) { settings.set = SETS[0].key; }
   if (["learn", "find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
@@ -257,7 +268,6 @@
     svg.style.aspectRatio = String(Math.min(2, Math.max(0.85, base.w / base.h)));
     var margin = 15;
     var dotLimit = base.w * (viewName() === "World" ? 0.007 : 0.012);
-    var dotR = base.w * 0.007;
 
     while (svg.firstChild) { svg.removeChild(svg.firstChild); }
     if (SETS) { svg.setAttribute("data-set", settings.set); }
@@ -301,18 +311,19 @@
       // area so that a scattered island nation such as Kiribati gets one.
       if (inGame(c) && Math.sqrt(area) < dotLimit) {
         var sh = shiftFor(c.lx, view.lon0);
-        dots.push({ g: g, x: (c.lx + sh) * k, y: -c.ly });
+        dots.push({ g: g, x: (c.lx + sh) * k, y: -c.ly, size: Math.sqrt(area) });
       }
       svg.appendChild(g);
       groups[c.id] = g;
     });
     // Small countries get a circle as well, drawn last so it sits on top.
+    dotEls = [];
     dots.forEach(function (dt) {
       var circ = document.createElementNS(SVGNS, "circle");
-      circ.setAttribute("cx", dt.x.toFixed(2));
-      circ.setAttribute("cy", dt.y.toFixed(2));
-      circ.setAttribute("r", dotR.toFixed(3));
+      circ.setAttribute("cx", dt.x.toFixed(4));
+      circ.setAttribute("cy", dt.y.toFixed(4));
       circ.setAttribute("class", "geo-dot");
+      dotEls.push({ el: circ, size: dt.size });
       dt.g.appendChild(circ);
       svg.appendChild(dt.g);
     });
@@ -348,8 +359,53 @@
     applyViewBox();
   }
 
+  // Tap circles keep the same size on screen, DOT_PX in radius, so they
+  // shrink against the map as it zooms in; once the land itself is
+  // DOT_HIDE_PX across, it can be tapped on its own and the circle goes.
+  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [];
   function applyViewBox() {
-    svg.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].map(function (v) { return v.toFixed(3); }).join(" "));
+    svg.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].map(function (v) { return v.toFixed(5); }).join(" "));
+    var r = svg.getBoundingClientRect();
+    var ppu = Math.min(r.width / vb.w, r.height / vb.h);
+    if (!(ppu > 0)) { return; }
+    dotEls.forEach(function (d) {
+      d.el.setAttribute("r", (DOT_PX / ppu).toFixed(5));
+      d.el.style.display = d.size * ppu > DOT_HIDE_PX ? "none" : "";
+    });
+  }
+  window.addEventListener("resize", function () { if (vb) { applyViewBox(); } });
+
+  // Move the view, over a moment, so the given shapes are on screen. The
+  // zoom stays unless they do not fit, and then it widens just enough.
+  var glide = 0;
+  function bringIntoView(ids) {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    ids.forEach(function (id) {
+      var g = groups[id];
+      if (!g) { return; }
+      var b = g.getBBox();
+      x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+      x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    });
+    if (!(x1 > x0)) { return; }
+    var mx = vb.w * 0.05, my = vb.h * 0.05;
+    if (x0 >= vb.x + mx && x1 <= vb.x + vb.w - mx && y0 >= vb.y + my && y1 <= vb.y + vb.h - my) { return; }
+    var aspect = vb.h / vb.w;
+    var w = Math.min(base.w * 1.2, Math.max(vb.w, (x1 - x0) * 1.3, (y1 - y0) * 1.3 / aspect));
+    var to = { w: w, h: w * aspect };
+    to.x = (x0 + x1) / 2 - to.w / 2;
+    to.y = (y0 + y1) / 2 - to.h / 2;
+    var from = { x: vb.x, y: vb.y, w: vb.w, h: vb.h }, t0 = null, my_ = ++glide;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function frame(ts) {
+      if (my_ !== glide) { return; }
+      if (t0 === null) { t0 = ts; }
+      var t = reduce ? 1 : Math.min(1, (ts - t0) / 450), e = t * (2 - t);
+      ["x", "y", "w", "h"].forEach(function (k) { vb[k] = from[k] + (to[k] - from[k]) * e; });
+      applyViewBox();
+      if (t < 1) { setTimeout(function () { frame(Date.now()); }, 16); }
+    }
+    frame(Date.now());
   }
 
   function zoomAt(factor, cx, cy) {
@@ -527,6 +583,7 @@
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
+      bringIntoView(e.ids);
       promptEl.innerHTML = "This is <strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
       if (e.info) {
         feedbackEl.textContent = e.info;
