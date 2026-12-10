@@ -11,11 +11,18 @@
    cosine of the view's middle latitude, so each continent keeps roughly
    its shape. A polygon is moved by 360 degrees when that brings it closer
    to the view's centre, which keeps Russia's far east and the Pacific
-   islands on either side of 180 degrees in one piece. */
+   islands on either side of 180 degrees in one piece.
+
+   "Song order" asks the places of the song Yakko's World in the song's
+   order, on the world map, from yakko-order.js (window.YAKKO_ORDER). An
+   entry there can cover several map shapes, such as Czechoslovakia, so a
+   question is an entry: a name, the shapes it covers, and the names a typed
+   answer may use. In random order each entry is one country. */
 (function () {
   "use strict";
 
   var DATA = window.WORLD_COUNTRIES || [];
+  var SONG = window.YAKKO_ORDER || [];
   var app = document.getElementById("geo-app");
   var opts = document.getElementById("geo-options");
   if (!app || !DATA.length) { return; }
@@ -43,13 +50,23 @@
     try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch (e) { return {}; }
   }
   var settings = load();
+  // Version 2 made a round every country in the section by default. Before
+  // it, 10 was the default and was saved with every other change, so a
+  // stored 10 says nothing about a choice; reset it once.
+  if (!(settings.v >= 2)) { settings.size = 0; settings.v = 2; }
   if (!VIEWS[settings.view]) { settings.view = "Europe"; }
   if (["find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
-  if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 10; }
+  if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
+  if (["random", "song"].indexOf(settings.order) < 0 || !SONG.length) { settings.order = "random"; }
+  if (settings.order === "song") { settings.view = "World"; }
   function save() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* private mode */ }
   }
+  save();
+  function isSong() { return settings.order === "song"; }
+  // The song goes round the whole world, so it plays on the world map.
+  function viewName() { return isSong() ? "World" : settings.view; }
 
   // ---- data -----------------------------------------------------------
 
@@ -82,6 +99,39 @@
   }
 
   function inView(c, view) { return c.quiz && (view === "World" || c.cont.indexOf(view) >= 0); }
+
+  // The song's entries. Each typed-answer key list holds the song's name,
+  // any other names given, and the names of a single map shape.
+  var inSong = {}, songOf = {};
+  var songEntries = SONG.filter(function (s) {
+    return s.ids.every(function (id) { return byId[id]; });
+  }).map(function (s, i) {
+    var e = {
+      key: "song" + i, name: s.name, ids: s.ids.slice(),
+      reveal: s.name + (s.note ? " (" + s.note + ")" : ""),
+      keys: [s.name].concat(s.alt || []).map(norm)
+    };
+    if (e.ids.length === 1) { e.keys = e.keys.concat(byId[e.ids[0]].keys); }
+    var x = 0, y = 0;
+    e.ids.forEach(function (id) {
+      inSong[id] = true;
+      songOf[id] = e;
+      x += byId[id].lx; y += byId[id].ly;
+    });
+    e.lx = x / e.ids.length; e.ly = y / e.ids.length;
+    return e;
+  });
+  var countryEntries = {};
+  DATA.forEach(function (c) {
+    countryEntries[c.id] = { key: c.id, name: c.name, ids: [c.id], reveal: c.name, keys: c.keys, lx: c.lx, ly: c.ly };
+  });
+  var entryByKey = {};
+  songEntries.forEach(function (e) { entryByKey[e.key] = e; });
+  DATA.forEach(function (c) { entryByKey[c.id] = countryEntries[c.id]; });
+
+  // A shape is part of the game: a quiz country in the view, or, in song
+  // order, anything the song names.
+  function inGame(c) { return inView(c, viewName()) || (isSong() && !!inSong[c.id]); }
 
   // ---- helpers --------------------------------------------------------
 
@@ -125,14 +175,14 @@
   function shiftFor(lon, lon0) { return Math.round((lon0 - lon) / 360) * 360; }
 
   function drawMap() {
-    view = VIEWS[settings.view];
+    view = VIEWS[viewName()];
     var k = Math.cos(view.lat0 * Math.PI / 180);
     var b = view.box;
     base = { x: b[0] * k, y: -b[3], w: (b[1] - b[0]) * k, h: b[3] - b[2] };
     vb = { x: base.x, y: base.y, w: base.w, h: base.h };
     svg.style.aspectRatio = String(Math.min(2, Math.max(0.85, base.w / base.h)));
     var margin = 15;
-    var dotLimit = base.w * (settings.view === "World" ? 0.007 : 0.012);
+    var dotLimit = base.w * (viewName() === "World" ? 0.007 : 0.012);
     var dotR = base.w * 0.007;
 
     while (svg.firstChild) { svg.removeChild(svg.firstChild); }
@@ -166,14 +216,14 @@
       if (!d) { return; }
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      var cls = "geo-c" + (inView(c, settings.view) ? " is-set" : "");
+      var cls = "geo-c" + (inGame(c) ? " is-set" : "");
       g.setAttribute("class", cls);
       var path = document.createElementNS(SVGNS, "path");
       path.setAttribute("d", d);
       g.appendChild(path);
       // A circle marks a country whose land is too small to tap, judged by
       // area so that a scattered island nation such as Kiribati gets one.
-      if (inView(c, settings.view) && Math.sqrt(area) < dotLimit) {
+      if (inGame(c) && Math.sqrt(area) < dotLimit) {
         var sh = shiftFor(c.lx, view.lon0);
         dots.push({ g: g, x: (c.lx + sh) * k, y: -c.ly });
       }
@@ -314,17 +364,23 @@
     if (state) { g.classList.add(state); }
   }
 
-  function start(ids) {
+  // keys: entry keys to practise again, or nothing for a new round. The
+  // song keeps its order and its full length; a random round is shuffled.
+  function start(keys) {
     drawMap();
-    var set = DATA.filter(function (c) { return inView(c, settings.view); });
-    if (!ids) {
-      ids = shuffle(set.map(function (c) { return c.id; }));
-      if (settings.size) { ids = ids.slice(0, settings.size); }
+    var entries;
+    if (keys) {
+      entries = keys.map(function (k) { return entryByKey[k]; }).filter(Boolean);
+      if (!isSong()) { shuffle(entries); }
+    } else if (isSong()) {
+      entries = songEntries.slice();
     } else {
-      ids = shuffle(ids.slice());
+      entries = shuffle(DATA.filter(function (c) { return inView(c, settings.view); })
+        .map(function (c) { return countryEntries[c.id]; }));
+      if (settings.size) { entries = entries.slice(0, settings.size); }
     }
-    queue = ids;
-    total = ids.length;
+    queue = entries;
+    total = entries.length;
     done = 0; firstTry = 0; missed = [];
     doneEl.hidden = true;
     doneEl.innerHTML = "";
@@ -332,7 +388,7 @@
   }
 
   function showScore() {
-    scoreEl.textContent = (cur ? "Country " + Math.min(done + 1, total) : "Done: " + total) +
+    scoreEl.textContent = (cur ? (isSong() ? "Place " : "Country ") + Math.min(done + 1, total) : "Done: " + total) +
       " of " + total + " · " + firstTry + " right first time";
   }
 
@@ -342,16 +398,15 @@
     feedbackEl.className = "geo-feedback";
     answerEl.innerHTML = "";
     if (!queue.length) { cur = null; finish(); return; }
-    cur = { id: queue.shift(), tries: 0 };
+    cur = { e: queue.shift(), tries: 0 };
     locked = false;
-    var c = byId[cur.id];
+    var e = cur.e;
     if (settings.mode === "find") {
-      promptEl.innerHTML = "Find <strong>" + esc(c.name) + "</strong>";
+      promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>";
     } else {
-      promptEl.textContent = "Which country is in orange?";
-      setState(cur.id, "is-target");
-      bringToFront(cur.id);
-      buildAnswer(c);
+      promptEl.textContent = isSong() ? "Which place from the song is in orange?" : "Which country is in orange?";
+      e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
+      buildAnswer(e);
     }
     showScore();
   }
@@ -363,21 +418,20 @@
 
   function settle(result) {
     // result: "good" first try, "late" after a miss, "shown" given up.
-    var c = byId[cur.id];
+    var e = cur.e;
     locked = true;
     done += 1;
-    if (result === "good") { firstTry += 1; } else { missed.push(cur.id); }
-    setState(cur.id, "is-" + result);
-    bringToFront(cur.id);
+    if (result === "good") { firstTry += 1; } else { missed.push(e.key); }
+    e.ids.forEach(function (id) { setState(id, "is-" + result); bringToFront(id); });
     if (result === "shown") {
       feedbackEl.className = "geo-feedback is-bad";
-      feedbackEl.textContent = (settings.mode === "find" ? "Here is " : "It is ") + c.name + ".";
+      feedbackEl.textContent = (settings.mode === "find" ? "Here is " : "It is ") + e.reveal + ".";
       nextBtn.hidden = false;
       nextBtn.focus({ preventScroll: true });
     } else {
       feedbackEl.className = "geo-feedback is-ok";
-      feedbackEl.textContent = "Yes, " + c.name + ".";
-      setTimeout(nextQuestion, result === "good" ? 900 : 1300);
+      feedbackEl.textContent = "Yes, " + e.reveal + ".";
+      setTimeout(nextQuestion, result === "good" ? 900 : (e.ids.length > 1 ? 1800 : 1300));
     }
     showScore();
   }
@@ -385,14 +439,14 @@
   function tapCountry(id) {
     if (!cur || locked || settings.mode !== "find") { return; }
     var c = byId[id];
-    if (id === cur.id) { settle(cur.tries ? "late" : "good"); return; }
-    if (!c.quiz) {
+    if (cur.e.ids.indexOf(id) >= 0) { settle(cur.tries ? "late" : "good"); return; }
+    if (!c.quiz && !(isSong() && inSong[id])) {
       feedbackEl.className = "geo-feedback";
       feedbackEl.textContent = "That is " + c.name + (c.of ? ", part of " + c.of : "") +
-        ". It is not a country in the quiz.";
+        (isSong() ? ". It is not in the song." : ". It is not a country in the quiz.");
       return;
     }
-    if (!inView(c, settings.view)) {
+    if (!isSong() && !inView(c, settings.view)) {
       feedbackEl.className = "geo-feedback";
       feedbackEl.textContent = "That is " + c.name + ", in " + c.cont[0] + ".";
       return;
@@ -402,28 +456,38 @@
     g.classList.add("is-wrong");
     setTimeout(function () { g.classList.remove("is-wrong"); }, 700);
     feedbackEl.className = "geo-feedback is-bad";
-    feedbackEl.textContent = "That is " + c.name + ".";
+    var se = isSong() ? songOf[id] : null;
+    feedbackEl.textContent = "That is " + c.name +
+      (se && se.name !== c.name && se.ids.length > 1 ? ", part of " + se.name + " in the song" : "") + ".";
     if (cur.tries >= MAX_TRIES) { settle("shown"); }
   }
 
   // ---- naming: four choices or a typed answer ------------------------
 
-  function distractors(c) {
-    var k = Math.cos(VIEWS[settings.view].lat0 * Math.PI / 180);
-    var pool = DATA.filter(function (o) { return o !== c && inView(o, settings.view); });
-    pool.sort(function (a, b) {
+  // The other answers in play: the song's other entries, or the other
+  // countries in the view.
+  function pool(e) {
+    if (isSong()) { return songEntries.filter(function (o) { return o !== e; }); }
+    return DATA.filter(function (o) { return o.id !== e.key && inView(o, settings.view); })
+      .map(function (o) { return countryEntries[o.id]; });
+  }
+
+  function distractors(e) {
+    var k = Math.cos(VIEWS[viewName()].lat0 * Math.PI / 180);
+    var near = pool(e);
+    near.sort(function (a, b) {
       return dist(a) - dist(b);
     });
     function dist(o) {
-      var dx = (o.lx - c.lx + shiftFor(o.lx - c.lx, 0)) * k, dy = o.ly - c.ly;
+      var dx = (o.lx - e.lx + shiftFor(o.lx - e.lx, 0)) * k, dy = o.ly - e.ly;
       return dx * dx + dy * dy;
     }
-    return shuffle(pool.slice(0, 8)).slice(0, 3);
+    return shuffle(near.slice(0, 8)).slice(0, 3);
   }
 
-  function buildAnswer(c) {
+  function buildAnswer(e) {
     if (settings.answer === "choose") {
-      var options = shuffle([c].concat(distractors(c)));
+      var options = shuffle([e].concat(distractors(e)));
       var wrap = document.createElement("div");
       wrap.className = "geo-choices";
       options.forEach(function (o, i) {
@@ -433,7 +497,7 @@
         b.setAttribute("data-key", String(i + 1));
         b.addEventListener("click", function () {
           if (locked) { return; }
-          if (o === c) {
+          if (o === e) {
             b.classList.add("is-right");
             settle(cur.tries ? "late" : "good");
           } else {
@@ -455,17 +519,23 @@
         'aria-label="Country name" placeholder="Type the country">' +
         '<button type="submit">Check</button><button type="button" class="geo-giveup">Show me</button>';
       var input = form.querySelector("input");
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
         if (locked || !input.value.trim()) { return; }
-        var verdict = judge(input.value, c);
+        var verdict = judge(input.value, e);
         if (verdict === true) {
           settle(cur.tries ? "late" : "good");
           input.disabled = true;
+        } else if (verdict === PART) {
+          feedbackEl.className = "geo-feedback";
+          feedbackEl.textContent = "That is part of it. Name all of it, or the name from the song.";
+          input.select();
         } else {
           cur.tries += 1;
           feedbackEl.className = "geo-feedback is-bad";
-          feedbackEl.textContent = verdict ? "No, " + verdict + " is another country." : "Not quite. Try again.";
+          feedbackEl.textContent = verdict ?
+            (isSong() ? "No, that is " + verdict + "." : "No, " + verdict + " is another country.") :
+            "Not quite. Try again.";
           input.select();
           if (cur.tries >= MAX_TRIES) { settle("shown"); input.disabled = true; }
         }
@@ -480,26 +550,70 @@
     }
   }
 
-  // true for the right country, a country name for another country, or
-  // null for anything else. A typo is forgiven by one letter in a name of
-  // five letters or more, and by two in one of eight or more, unless the
-  // answer is nearer another country's name.
-  function judge(text, c) {
+  function allowFor(t) { return t.length >= 8 ? 2 : t.length >= 5 ? 1 : 0; }
+
+  // For an entry of several shapes: true when the text names every one of
+  // them, PART when it names some, and null otherwise. Whole names come
+  // out first, longest first, so that "Bosnia and Herzegovina" is not cut
+  // at its "and"; what is left is split at "and" and may carry a typo.
+  var PART = {};
+  function namesAll(t, e) {
+    var rest = " " + t + " ", named = 0, found = {};
+    var pairs = [];
+    e.ids.forEach(function (id) { byId[id].keys.forEach(function (key) { pairs.push([key, id]); }); });
+    pairs.sort(function (a, b) { return b[0].length - a[0].length; });
+    pairs.forEach(function (p) {
+      if (found[p[1]] || rest.indexOf(" " + p[0] + " ") < 0) { return; }
+      rest = rest.replace(" " + p[0] + " ", " ");
+      found[p[1]] = true;
+      named += 1;
+    });
+    var left = e.ids.filter(function (id) { return !found[id]; });
+    rest.split(/\band\b/).map(function (p) { return p.trim(); }).filter(Boolean).forEach(function (p) {
+      for (var i = 0; i < left.length; i++) {
+        var d = Math.min.apply(null, byId[left[i]].keys.map(function (key) { return lev(p, key); }));
+        if (d <= allowFor(p)) { left.splice(i, 1); named += 1; return; }
+      }
+      named = -Infinity;
+    });
+    if (named === e.ids.length && !left.length) { return true; }
+    return named > 0 ? PART : null;
+  }
+
+  // true for the right answer, the name of something else for another
+  // answer, PART for some of a group, or null for anything else. A typo is
+  // forgiven by one letter in a name of five letters or more, and by two
+  // in one of eight or more, unless the answer is nearer another name.
+  function judge(text, e) {
     var t = norm(text);
-    if (c.keys.indexOf(t) >= 0) { return true; }
+    if (e.keys.indexOf(t) >= 0) { return true; }
+    var some = e.ids.length > 1 ? namesAll(t, e) : null;
+    if (some === true) { return true; }
+    var others = pool(e);
+    if (isSong()) {
+      // Countries the song leaves out, and the countries inside its other
+      // groups, count as other answers too.
+      DATA.forEach(function (o) {
+        if (o.quiz && e.ids.indexOf(o.id) < 0 && (!inSong[o.id] || songOf[o.id].ids.length > 1)) {
+          others.push(countryEntries[o.id]);
+        }
+      });
+    } else {
+      others = DATA.filter(function (o) { return o.quiz && o.id !== e.key; })
+        .map(function (o) { return countryEntries[o.id]; });
+    }
     var other = null, best = Infinity;
-    DATA.forEach(function (o) {
-      if (!o.quiz) { return; }
+    others.forEach(function (o) {
       o.keys.forEach(function (key) {
         var d = lev(t, key);
-        if (o !== c && d === 0) { other = o.name; }
-        if (o !== c && d < best) { best = d; }
+        if (d === 0) { other = o.name; }
+        if (d < best) { best = d; }
       });
     });
+    if (some === PART) { return PART; }
     if (other) { return other; }
-    var mine = Math.min.apply(null, c.keys.map(function (key) { return lev(t, key); }));
-    var allow = t.length >= 8 ? 2 : t.length >= 5 ? 1 : 0;
-    return mine <= allow && mine < best ? true : null;
+    var mine = Math.min.apply(null, e.keys.map(function (key) { return lev(t, key); }));
+    return mine <= allowFor(t) && mine < best ? true : null;
   }
 
   nextBtn.addEventListener("click", nextQuestion);
@@ -521,7 +635,7 @@
     showScore();
     var html = "<p><strong>" + firstTry + " of " + total + "</strong> right first time.</p>";
     if (missed.length) {
-      html += "<p>To practise: " + missed.map(function (id) { return esc(byId[id].name); }).join(", ") +
+      html += "<p>To practise: " + missed.map(function (k) { return esc(entryByKey[k].name); }).join(", ") +
         '.</p><button type="button" class="geo-again">Practise these ' + missed.length + "</button>";
     }
     doneEl.innerHTML = html;
@@ -561,9 +675,24 @@
   function buildSettings() {
     if (!opts) { return; }
     opts.innerHTML = "";
+    // A map other than the world's means random order, since the song
+    // plays on the world map.
     opts.appendChild(radioRow("geo-view", "Map",
       VIEW_NAMES.map(function (v) { return [v, v + " (" + counted(v) + ")"]; }),
-      settings.view, function (v) { settings.view = v; save(); start(); }));
+      settings.view, function (v) {
+        settings.view = v;
+        if (v !== "World" && isSong()) { settings.order = "random"; buildSettings(); }
+        save(); start();
+      }));
+    if (SONG.length) {
+      opts.appendChild(radioRow("geo-order", "Order",
+        [["random", "Random"], ["song", "Song order (" + songEntries.length + " places, world map)"]],
+        settings.order, function (v) {
+          settings.order = v;
+          if (v === "song") { settings.view = "World"; buildSettings(); }
+          save(); start();
+        }));
+    }
     opts.appendChild(radioRow("geo-mode", "Game",
       [["find", "Find it: tap the named country"], ["name", "Name it: name the orange country"]],
       settings.mode, function (v) { settings.mode = v; save(); start(); }));
@@ -571,7 +700,7 @@
       [["choose", "Choose from four"], ["type", "Type the name"]],
       settings.answer, function (v) { settings.answer = v; save(); start(); }));
     opts.appendChild(radioRow("geo-size", "Countries per round",
-      [[10, "10"], [20, "20"], [0, "All"]],
+      [[0, "All"], [10, "10"], [20, "20"]],
       settings.size, function (v) { settings.size = v; save(); start(); }));
   }
 

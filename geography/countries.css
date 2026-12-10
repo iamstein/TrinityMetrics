@@ -45,7 +45,7 @@
   height: auto;
   max-height: 72vh;
   touch-action: none;
-  cursor: grab;
+  cursor: default;
   user-select: none;
   -webkit-user-select: none;
 }

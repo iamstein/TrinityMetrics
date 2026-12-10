@@ -6,6 +6,7 @@ description: >
 toc: false
 resources:
   - world-countries.js
+  - yakko-order.js
   - countries.js
   - countries.css
 ---
@@ -40,6 +41,7 @@ resources:
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
 <script src="world-countries.js"></script>
+<script src="yakko-order.js"></script>
 <script src="countries.js"></script>
 ```
 
@@ -50,7 +52,16 @@ resources:
 - **Naming** applies to *Name it*. *Choose from four* offers the right name
   and three countries near it. *Type the name* takes a typed answer and
   forgives a typo of a letter or two.
-- **Countries per round** sets the length of a round.
+- **Order** is *Random*, or *Song order*, which goes through the places in
+  the order of the song Yakko's World from Animaniacs, on the world map. The
+  song is from 1993, so some of its places are countries that have since
+  split up or changed name. Czechoslovakia colours Czechia and Slovakia
+  together, and Yugoslavia colours the seven countries it became. Either the
+  song's name or today's names count as an answer. A few places in the song
+  have no shape of their own on the map, such as Tibet and Borneo, and are
+  left out.
+- **Countries per round** sets the length of a round. It starts at every
+  country on the chosen map. Song order always plays the whole song.
 
 ## How a Game Goes
 
