@@ -103,6 +103,7 @@
 }
 .fc-app .fc-miss { border-color: #d9822b; }
 .fc-app .fc-got { border-color: #2e9e5b; }
+.fc-app .fc-skip { border-color: #9a9a9a; color: #555; }
 .fc-below { margin-top: 0.8rem; }
 
 .fc-done {

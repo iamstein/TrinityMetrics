@@ -131,10 +131,11 @@
   var flipBtn = app.querySelector(".fc-flip");
   var missBtn = app.querySelector(".fc-miss");
   var gotBtn = app.querySelector(".fc-got");
+  var skipBtn = app.querySelector(".fc-skip");
   var doneEl = app.querySelector(".fc-done");
   var newBtn = app.querySelector(".fc-new");
 
-  var queue = [], total = 0, known = 0, firstTry = 0, missed = [], flipped = false;
+  var queue = [], total = 0, known = 0, firstTry = 0, missed = [], skipped = 0, flipped = false;
 
   function pool() {
     var out = [];
@@ -174,6 +175,7 @@
     known = 0;
     firstTry = 0;
     missed = [];
+    skipped = 0;
     doneEl.hidden = true;
     doneEl.innerHTML = "";
     cardEl.hidden = false;
@@ -181,7 +183,7 @@
       cardEl.innerHTML = '<p class="fc-empty">Every module is turned off. ' +
         "Turn one on under Settings.</p>";
       cardEl.removeAttribute("tabindex");
-      flipBtn.hidden = missBtn.hidden = gotBtn.hidden = true;
+      flipBtn.hidden = missBtn.hidden = gotBtn.hidden = skipBtn.hidden = true;
       showCount();
       return;
     }
@@ -200,7 +202,7 @@
     cardEl.setAttribute("tabindex", "0");
     cardEl.setAttribute("aria-label", "Flashcard. Press to turn it over.");
     cardEl.classList.remove("is-flipped");
-    flipBtn.hidden = false;
+    flipBtn.hidden = skipBtn.hidden = false;
     missBtn.hidden = gotBtn.hidden = true;
     showCount();
     typeset(cardEl);
@@ -212,7 +214,7 @@
     cardEl.querySelector(".fc-answer").hidden = false;
     cardEl.classList.add("is-flipped");
     cardEl.removeAttribute("aria-label");
-    flipBtn.hidden = true;
+    flipBtn.hidden = skipBtn.hidden = true;
     missBtn.hidden = gotBtn.hidden = false;
     gotBtn.focus({ preventScroll: true });
   }
@@ -246,12 +248,23 @@
     if (queue.length) { show(); } else { finish(); }
   }
 
+  // A skipped card leaves this round unseen and unrecorded, so it comes up
+  // again in a later round as if it had not been drawn.
+  function skip() {
+    if (flipped || !queue.length) { return; }
+    var item = queue.shift();
+    skipped += 1;
+    total -= 1;
+    if (queue.length) { show(); } else { finish(); }
+  }
+
   function finish() {
     showCount();
     cardEl.hidden = true;
-    flipBtn.hidden = missBtn.hidden = gotBtn.hidden = true;
+    flipBtn.hidden = missBtn.hidden = gotBtn.hidden = skipBtn.hidden = true;
     var html = '<p class="fc-done-head">Round done: ' + firstTry + " of " + total +
       " on the first try.</p>";
+    if (skipped) { html += "<p>Skipped: " + skipped + (skipped === 1 ? " card" : " cards") + ".</p>"; }
     if (missed.length) {
       html += "<p>Missed at first:</p><ul>" + missed.map(function (it) {
         return "<li>" + esc(it.card.term) + "</li>";
@@ -274,6 +287,7 @@
   flipBtn.addEventListener("click", flip);
   missBtn.addEventListener("click", function () { answer(false); });
   gotBtn.addEventListener("click", function () { answer(true); });
+  skipBtn.addEventListener("click", skip);
   newBtn.addEventListener("click", function () { start(draw()); });
 
   document.addEventListener("keydown", function (e) {
@@ -285,6 +299,8 @@
     if (!queue.length || cardEl.hidden) { return; }
     if (!flipped && (e.key === " " || e.key === "Enter")) {
       e.preventDefault(); flip();
+    } else if (!flipped && (e.key === "s" || e.key === "S")) {
+      e.preventDefault(); skip();
     } else if (flipped && (e.key === "ArrowLeft" || e.key === "1")) {
       e.preventDefault(); answer(false);
     } else if (flipped && (e.key === "ArrowRight" || e.key === "2")) {
