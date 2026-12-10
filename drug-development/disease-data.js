@@ -36,10 +36,10 @@
     name: "All diseases in this map",
     children: [
       {
-        name: "Cancer",
+        name: "Cancer", cat: "cancer",
         children: [
           {
-            name: "Solid tumours", cat: "solid",
+            name: "Solid tumours",
             children: [
               seer("Lung and bronchus", "lungb", 661853, 29.5, lrd([24, 65.5], [21, 38.2], [51, 10.5]), 71),
               seer("Breast (female)", "breast", 4238585, 91.9, lrd([64, 100.0], [27, 87.5], [6, 33.8]), 64),
@@ -62,7 +62,7 @@
             ]
           },
           {
-            name: "Blood cancers", cat: "blood",
+            name: "Blood cancers",
             children: [
               seer("Non-Hodgkin lymphoma", "nhl", 872940, 74.3,
                 [["Stage I", 21, 87.6], ["Stage II", 15, 79.7], ["Stage III", 17, 74.0], ["Stage IV", 37, 63.6]], 68),
@@ -132,10 +132,30 @@
     ]
   };
 
+  // Other chronic diseases from the Global Burden of Disease, built by
+  // _scripts/build-gbd-diseases.py into disease-gbd.js.
+  var G = window.DISEASE_GBD;
+  if (G) {
+    var groups = [], byGroup = {};
+    G.causes.forEach(function (c) {
+      if (!byGroup[c.group]) { byGroup[c.group] = { name: c.group, children: [] }; groups.push(byGroup[c.group]); }
+      var n = { name: c.name, short: c.short, prev: c.prev, deaths: c.deaths, src: ["gbd"] };
+      if (c.mort != null) { n.mort = c.mort; n.measure = "gbd"; }
+      else { n.noDeaths = true; n.note = "GBD attributes no deaths to this cause, so it has no dot on the chart."; }
+      byGroup[c.group].children.push(n);
+    });
+    tree.children.push({ name: "Other chronic diseases (GBD)", cat: "other", children: groups });
+  }
+
   // checked: "read" when the figure was read in the paper or its abstract;
   // "summary" when it comes from a search summary of the abstract and has
   // still to be checked against the paper.
   var SOURCES = {
+    gbd: {
+      cite: "Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. " +
+        "Seattle: Institute for Health Metrics and Evaluation (IHME), 2024. United States, 2023, all ages, both sexes.",
+      url: "https://vizhub.healthdata.org/gbd-results/", checked: "read"
+    },
     seer: {
       cite: "National Cancer Institute, SEER Cancer Stat Facts. Prevalence 2023; 5-year relative survival for diagnoses in 2016–2022.",
       url: "https://seer.cancer.gov/statfacts/", checked: "read"

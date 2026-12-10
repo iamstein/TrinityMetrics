@@ -2,11 +2,12 @@
 title: "Disease Landscape"
 description: >
   How many people in the US live with a disease against its 5-year mortality,
-  for 24 cancers and the main fibrosing lung diseases, with sources for every
-  figure.
+  for cancers, fibrosing lung diseases and other chronic diseases, with
+  sources for every figure.
 toc: false
 page-layout: full
 resources:
+  - disease-gbd.js
   - disease-data.js
   - disease-landscape.js
   - disease-landscape.css
@@ -14,9 +15,10 @@ resources:
 
 ::: {.column-page}
 
-The map covers 24 cancers, with their stages, and the interstitial lung
-diseases (ILD) for which a source was found. It is not yet a map of every
-disease.
+The map covers 24 cancers with their stages, the interstitial lung diseases
+(ILD) for which a source was found, and 42 other chronic diseases from the
+Global Burden of Disease (GBD). Autoimmune diseases and more cancers are being
+added. Diseases with fewer than 10,000 people in the US are left out.
 
 ```{=html}
 <link rel="stylesheet" href="disease-landscape.css">
@@ -44,6 +46,7 @@ disease.
   </div>
   <div class="dl-tree"></div>
 </div>
+<script src="disease-gbd.js"></script>
 <script src="disease-data.js"></script>
 <script src="disease-landscape.js"></script>
 ```
@@ -66,6 +69,14 @@ diagnosis. It is measured two ways here, and the two are not the same.
   counts deaths from other causes. In people around 70, background mortality
   over five years is on the order of 10 to 15%, so an all-cause figure reads
   higher than a relative one would for the same disease.
+- **Other chronic diseases** (grey) use GBD's deaths a year attributed to the
+  disease, divided by the number living with it, carried over five years at a
+  constant rate. This counts only deaths from the disease, among everyone who
+  has it, including people who have had it for decades, so it reads lower than
+  mortality from diagnosis would. Read the grey dots as a rough position, and
+  compare them with each other more than with the coloured ones. GBD
+  attributes no deaths to some chronic diseases, such as depression and
+  osteoarthritis; they are in the list with no dot.
 
 A range is drawn as a line through the point, and the point sits at its
 middle (the geometric middle, on the log scale, for prevalence). Ranges
@@ -75,7 +86,11 @@ arise from differing case definitions or from two studies that disagree.
 
 Cancer figures come from the National Cancer Institute's
 [SEER Cancer Stat Facts](https://seer.cancer.gov/statfacts/), one page per
-cancer, with survival for diagnoses from 2016 to 2022. The lung disease
+cancer, with survival for diagnoses from 2016 to 2022. The grey diseases come
+from the [GBD 2023 Results tool](https://vizhub.healthdata.org/gbd-results/)
+(Institute for Health Metrics and Evaluation), for the United States in 2023,
+all ages; heart failure is missing because GBD counts it as a consequence of
+other diseases rather than a cause. The lung disease
 figures come from single studies, cited in the details panel for each
 disease. Each citation is marked *✓ read*, when the figure was checked in
 the paper or its abstract, or *⚠ from a summary, to check*, when it still has

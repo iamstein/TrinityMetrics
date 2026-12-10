@@ -16,9 +16,10 @@
   var POP = D.population;
   var SVGNS = "http://www.w3.org/2000/svg";
   var CATS = {
-    solid: { label: "Solid tumours", color: "var(--dl-series-1)" },
-    blood: { label: "Blood cancers", color: "var(--dl-series-2)" },
-    ild: { label: "Interstitial lung disease", color: "var(--dl-series-3)" }
+    cancer: { label: "Cancer", color: "var(--dl-series-1)" },
+    autoimmune: { label: "Autoimmune", color: "var(--dl-series-2)" },
+    ild: { label: "Interstitial lung disease", color: "var(--dl-series-3)" },
+    other: { label: "Other chronic disease", color: "var(--dl-other)" }
   };
 
   // ---- prepare the tree -----------------------------------------------
@@ -93,9 +94,13 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function measureText(m) {
-    return m === "relative" ?
-      "100 minus 5-year relative survival, which leaves out deaths from other causes" :
-      "5-year all-cause mortality in a patient cohort, which includes deaths from other causes";
+    if (m === "relative") { return "100 minus 5-year relative survival, which leaves out deaths from other causes"; }
+    if (m === "gbd") {
+      return "Derived from GBD: deaths a year attributed to the disease, divided by the people living with it, " +
+        "over 5 years at a constant rate. Counts deaths from the disease only, among everyone who has it, long-term survivors included";
+    }
+    if (m === "derived") { return "Derived from a published death rate or median survival, assuming a constant rate"; }
+    return "5-year all-cause mortality in a patient cohort, which includes deaths from other causes";
   }
 
   // ---- state ----------------------------------------------------------
@@ -119,7 +124,7 @@
     W = Math.max(320, Math.min(1100, w));
     H = Math.round(W < 600 ? W * 0.95 : W * 0.56);
   }
-  var X0 = 1e4, X1 = 1e7;
+  var X0 = 1e4, X1 = 1e8;
   function sx(v) { return M.l + (Math.log10(v) - Math.log10(X0)) / (Math.log10(X1) - Math.log10(X0)) * (W - M.l - M.r); }
   function sy(v) { return M.t + (1 - v / 100) * (H - M.t - M.b); }
 
@@ -144,7 +149,7 @@
       var t = el("text", { x: M.l - 8, y: sy(v) + 4, "text-anchor": "end", "class": "dl-tick" }, grid);
       t.textContent = v + "%";
     });
-    [[1e4, "10k"], [3e4, "30k"], [1e5, "100k"], [3e5, "300k"], [1e6, "1M"], [3e6, "3M"], [1e7, "10M"]].forEach(function (p) {
+    [[1e4, "10k"], [3e4, "30k"], [1e5, "100k"], [3e5, "300k"], [1e6, "1M"], [3e6, "3M"], [1e7, "10M"], [3e7, "30M"], [1e8, "100M"]].forEach(function (p) {
       el("line", { x1: sx(p[0]), x2: sx(p[0]), y1: M.t, y2: H - M.b, "class": "dl-vgrid" }, grid);
       var t = el("text", { x: sx(p[0]), y: H - M.b + 18, "text-anchor": "middle", "class": "dl-tick" }, grid);
       t.textContent = p[1];
@@ -158,7 +163,7 @@
     var shown = nodes.filter(function (n) { return plotted(n) && !state.hidden[n.cat]; });
     var marks = el("g", {}, svg);
     // Search matches and the selected disease draw last, on top.
-    function top(n) { return (n === state.selected ? 2 : 0) + (searching() && matches(n) ? 1 : 0); }
+    function top(n) { return (n === state.selected ? 2 : 0) + (searching() && matches(n) ? 1 : 0) - (n.cat === "other" ? 1 : 0); }
     shown.sort(function (a, b) { return top(a) - top(b); });
     shown.forEach(function (n) {
       var hitQ = searching() && matches(n), missQ = searching() && !matches(n);
@@ -271,7 +276,7 @@
 
   function drawLegend() {
     legend.innerHTML = "";
-    Object.keys(CATS).forEach(function (k) {
+    Object.keys(CATS).filter(function (k) { return nodes.some(function (n) { return n.cat === k && !n.children; }); }).forEach(function (k) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "dl-key";
@@ -370,7 +375,8 @@
       '<span class="dl-name">' + toggle + '<span class="dl-nm">' + esc(n.name) + group + "</span></span>" +
       '<span class="dl-num">' + esc(fmtPrev(n)) + "</span>" +
       '<span class="dl-num dl-pctcol">' + esc(fmtPct(n)) + "</span>" +
-      '<span class="dl-mort">' + bar(n.mort, n.mort == null ? 0 : mortMid(n), n.cat) +
+      '<span class="dl-mort">' + (n.noDeaths ? '<span class="dl-none">no deaths attributed in GBD</span>' :
+        bar(n.mort, n.mort == null ? 0 : mortMid(n), n.cat)) +
       '<span class="dl-mval">' + esc(fmtMort(n)) + "</span></span></div>";
   }
 
@@ -421,6 +427,7 @@
       (n.prev != null ? " (" + esc(fmtPct(n)) + " of the population)" : "") + "</dd>";
     html += "<dt>5-year mortality</dt><dd>" + esc(fmtMort(n)) +
       (n.mort != null ? '<br><span class="dl-sub">' + esc(measureText(n.measure)) + "</span>" : "") + "</dd>";
+    if (n.deaths) { html += "<dt>Deaths a year from it in the US</dt><dd>" + Math.round(n.deaths).toLocaleString("en-US") + "</dd>"; }
     if (n.age) { html += "<dt>Median age at diagnosis</dt><dd>" + n.age + "</dd>"; }
     html += "</dl>";
     if (n.note) { html += "<p>" + esc(n.note) + "</p>"; }
