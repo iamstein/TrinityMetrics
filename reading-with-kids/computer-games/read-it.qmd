@@ -8,7 +8,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Reading games](../index.qmd): **Read It** · [Build It](build-it.qmd)
+[Reading games](../index.qmd): **Read It** · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd)
 :::
 
 ```{=html}
@@ -42,10 +42,16 @@ resources:
 <script src="reading-games.js"></script>
 ```
 
-- **The level buttons** pick the letter pattern to practise, in the order
-  phonics is usually taught: short vowels, then two letters that make one
-  sound, blends, silent e, vowel teams, and vowels with r. The line under
-  them gives an example word. Read It and Build It share the level.
+- **Practise** picks how a round is drawn. *Just this sound* uses only the
+  chosen level. *Mix with easier levels* uses the chosen level and every
+  easier one, so a round at a late level reviews everything that
+  came before it.
+- **The level buttons** pick the letter pattern, numbered from 1 (short a)
+  to the hardest, in the order phonics is usually taught: short vowels, two
+  letters that make one sound, blends, word endings such as *ng* and *tch*,
+  silent e, vowel teams, vowels with r, and tricky spellings such as *kn*
+  and *wh*. The line under them gives the level's number and an example. All
+  three reading games share the level and the choice of mix.
 - **Say each word** has the computer read the word or sentence aloud after the
   child has answered, so the child hears it said right. Turn it off to keep
   the game quiet.
@@ -76,3 +82,6 @@ words and questions to read again together.
 
 On a computer, the keys 1, 2 and 3 pick a picture, Y and N answer a question,
 and Enter goes to the next card.
+
+If **Hear it** makes no sound on an iPhone or iPad, check that the phone is
+not on silent, using the switch on its side, and that the volume is up.

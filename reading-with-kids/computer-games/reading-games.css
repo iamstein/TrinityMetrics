@@ -187,3 +187,53 @@
 @media (prefers-reduced-motion: reduce) {
   .rd-card.is-shaking, .rd-boxes.is-shaking { animation: none; }
 }
+
+/* The two ways to play, above the level buttons. */
+.rd-mode { margin-bottom: 0.5rem; }
+.rd-mode button { padding: 0 0.8rem; }
+
+/* The no-sound message. */
+.rd-sound-note {
+  margin: 0.75rem auto 0;
+  max-width: 30rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff6d6;
+  border: 2px solid #f5b301;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  color: #222;
+}
+.rd-sound-note[hidden] { display: none; }
+
+/* Sound Hunt: the sound to find, and a sentence of tappable words. */
+.rd-chip {
+  display: inline-block;
+  min-width: 4rem;
+  margin: 0.75rem auto 0;
+  padding: 0.2rem 1rem;
+  background: #fff;
+  border: 3px solid var(--rd-focus);
+  border-radius: 999px;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  font-weight: 700;
+  color: var(--rd-focus);
+  font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif;
+}
+.rd-hunt { line-height: 1.9; }
+.rd-game .rd-hw {
+  font: inherit;
+  color: var(--rd-ink);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  padding: 0 0.1em;
+  margin: 0 -0.05em;
+}
+.rd-game .rd-hw:hover { border-color: #cfe5f3; }
+.rd-game .rd-hw.is-found { background: #fff1e6; border-color: var(--rd-focus); cursor: default; }
+.rd-game .rd-hw.is-miss { background: #fde8e6; border-color: #c0392b; }
+.rd-hw.is-shaking { animation: rd-shake 0.4s; }
+.rd-hit { color: var(--rd-focus); text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.15em; }
+@media (prefers-reduced-motion: reduce) {
+  .rd-hw.is-shaking { animation: none; }
+}

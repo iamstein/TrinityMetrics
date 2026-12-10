@@ -4,10 +4,13 @@ toc: false
 ---
 
 Phonics games for a child who is learning to read, to play alongside a
-grown-up. Both games use the same levels, in the order most phonics programs
-teach the patterns in kindergarten and first grade, UFLI Foundations among
-them: short vowels first, then two letters that make one sound, blends,
-silent e, vowel teams, and vowels with r.
+grown-up. The games share 36 levels, in the order most phonics programs teach
+the patterns in kindergarten and first grade, UFLI Foundations among them:
+short vowels first, then two letters that make one sound, blends, word endings
+such as *ng* and *tch*, silent e, vowel teams such as *igh* and *ou*, vowels
+with r such as *wor* in *world*, and tricky spellings such as *kn* and *wh*.
+Each game can practise one sound on its own, or mix the chosen level with every
+easier one.
 
 ## Computer Games
 
@@ -16,6 +19,9 @@ silent e, vowel teams, and vowels with r.
   Each round ends with three short yes-or-no questions to read, some about
   Buzz, Rex, Hulk or Han. Plays in a browser on a phone, a tablet or a
   computer.
-- [Build It](computer-games/build-it.qmd). The child sees a picture, hears
-  its word, and builds the word from letter tiles, one sound in each box.
+- [Build It](computer-games/build-it.qmd). The child hears a word, sees its
+  picture, and builds the word from letter tiles, one sound in each box.
   Scores stars the same way as Read It.
+- [Sound Hunt](computer-games/sound-hunt.qmd). A sentence uses one sound over
+  and over, such as "The bright light at night is so high." The child taps
+  every word with the sound, then reads the sentence aloud.

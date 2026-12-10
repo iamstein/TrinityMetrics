@@ -1,6 +1,10 @@
-// The two reading games, Read It and Build It, sharing the word lists in
-// phonics-words.js. Each page holds one game's root element, and this file
-// runs whichever it finds.
+// The three reading games, Read It, Build It and Sound Hunt, sharing the word
+// lists in phonics-words.js. Each page holds one game's root element, and
+// this file runs whichever it finds.
+//
+// Every game has two ways to play, chosen in Settings: one sound, which
+// practises the chosen level alone, and mixed, which draws from that level
+// and every easier one.
 //
 // Stars work as in the math games: a whole star for a right answer on the
 // first try, and none after a miss.
@@ -13,9 +17,17 @@
   var HEART = {}, NAMES = {};
   P.heart.forEach(function (w) { HEART[w] = true; });
   P.names.forEach(function (w) { NAMES[w] = true; });
-  var SOUND_ALIKE = [["ee", "ea"], ["oa", "ow"], ["er", "ir", "ur"], ["c", "k", "ck"]];
+  // Spellings that make the same sound, so Build It never offers one as a
+  // spare tile beside the other.
+  var SOUND_ALIKE = [["ee", "ea", "ey", "y"], ["oa", "ow"], ["ou", "ow"], ["er", "ir", "ur"],
+                     ["c", "k", "ck"], ["ai", "ay"], ["igh", "ie", "y"], ["oo", "ew", "ue"],
+                     ["oi", "oy"], ["aw", "au"], ["air", "ear", "are"], ["eer", "ear"],
+                     ["n", "kn"], ["r", "wr"], ["m", "mb"], ["w", "wh"], ["f", "ph"],
+                     ["ch", "tch"], ["j", "dge"], ["g", "gh"]];
   var CONSONANTS = ["b", "d", "f", "g", "h", "j", "l", "m", "n", "p", "r", "s", "t", "v", "w", "z"];
-  var LEVEL_KEY = "reading-games-level", SAY_KEY = "reading-games-say";
+  var LEVEL_KEY = "reading-games-level", SAY_KEY = "reading-games-say", MODE_KEY = "reading-games-mode";
+  var SOUND_HELP = "No sound came out. On an iPhone or iPad, check that the phone is not on silent " +
+    "(the switch on the side) and that the volume is up, then press Hear it again.";
 
   // ---- helpers ------------------------------------------------------------
   function shuffle(a) {
@@ -35,15 +47,24 @@
   }
   function parseWord(spec) {
     return spec.split(" ").map(function (tok) {
-      return { text: tok.replace(/[*~]/g, ""), focus: tok.indexOf("*") >= 0, silent: tok.indexOf("~") >= 0 };
+      return {
+        text: tok.replace(/[*~^]/g, ""),
+        focus: tok.indexOf("*") >= 0,
+        silent: tok.indexOf("~") >= 0,
+        arc: tok.indexOf("^") >= 0
+      };
     });
   }
   function plain(spec) {
     return parseWord(spec).map(function (g) { return g.text; }).join("");
   }
+  function levelIndex(id) {
+    for (var i = 0; i < P.levels.length; i++) if (P.levels[i].id === id) return i;
+    return -1;
+  }
   function levelById(id) {
-    for (var i = 0; i < P.levels.length; i++) if (P.levels[i].id === id) return P.levels[i];
-    return P.levels[0];
+    var i = levelIndex(id);
+    return P.levels[i < 0 ? 0 : i];
   }
   function stored(key, fallback) {
     try { return window.localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
@@ -52,29 +73,113 @@
     try { window.localStorage.setItem(key, value); } catch (e) { /* private mode */ }
   }
 
-  var voice = null;
-  function pickVoice() {
-    if (!window.speechSynthesis) return;
-    var vs = window.speechSynthesis.getVoices();
-    for (var i = 0; i < vs.length; i++) {
-      if (/^en[-_]US/i.test(vs[i].lang)) { voice = vs[i]; return; }
+  // The levels a round draws from: the chosen one, or it and every easier
+  // one when mixed.
+  function levelsFor(level, mode) {
+    var i = P.levels.indexOf(level);
+    return mode === "mix" ? P.levels.slice(0, i + 1) : [level];
+  }
+  // Up to n items spread over the levels: each pick takes a level at random
+  // among those with something left, so an early level with many words does
+  // not crowd out the rest. Items whose key repeats are skipped.
+  function spread(levels, listOf, n, keyOf) {
+    var buckets = [], out = [], seen = {};
+    levels.forEach(function (lv) {
+      var items = shuffle(listOf(lv) || []).map(function (x) { return { lv: lv, x: x }; });
+      if (items.length) buckets.push(items);
+    });
+    while (out.length < n && buckets.length) {
+      var k = Math.floor(Math.random() * buckets.length), item = buckets[k].pop();
+      if (!buckets[k].length) buckets.splice(k, 1);
+      var key = keyOf(item.x);
+      if (seen[key]) continue;
+      seen[key] = true;
+      out.push(item);
     }
-    for (i = 0; i < vs.length; i++) if (/^en/i.test(vs[i].lang)) { voice = vs[i]; return; }
-  }
-  if (window.speechSynthesis) {
-    pickVoice();
-    window.speechSynthesis.onvoiceschanged = pickVoice;
-  }
-  function say(text) {
-    if (!window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.rate = 0.8;
-    u.lang = "en-US";
-    if (voice) u.voice = voice;
-    window.speechSynthesis.speak(u);
+    return out;
   }
 
+  // ---- speech -------------------------------------------------------------
+  // Phones are fussy about speech: iOS plays nothing until a tap has started
+  // it, stays quiet when the phone is on silent, and can drop a word spoken
+  // straight after cancelling another. So the games speak only after the
+  // first tap or key, retry once if nothing starts, and say on screen when
+  // no sound came out after the child asked for it.
+  var synth = window.speechSynthesis || null, voice = null, userActed = false, sayToken = 0;
+  var GOOD_VOICES = /^(Samantha|Ava|Allison|Susan|Nicky|Alex|Google US English|Microsoft (Aria|Jenny|Zira|Guy|Ana))/i;
+  function pickVoice() {
+    if (!synth) return;
+    var vs = synth.getVoices(), en = [], i;
+    for (i = 0; i < vs.length; i++) if (/^en[-_]US/i.test(vs[i].lang)) en.push(vs[i]);
+    voice = null;
+    for (i = 0; i < en.length; i++) if (GOOD_VOICES.test(en[i].name)) { voice = en[i]; return; }
+    for (i = 0; i < en.length; i++) if (en[i]["default"]) { voice = en[i]; return; }
+    // Otherwise leave the choice to the device, which skips the novelty
+    // voices that some systems list first.
+  }
+  if (synth) {
+    pickVoice();
+    if (synth.addEventListener) synth.addEventListener("voiceschanged", pickVoice);
+    else synth.onvoiceschanged = pickVoice;
+  }
+  function markActed() { userActed = true; }
+  document.addEventListener("pointerdown", markActed, true);
+  document.addEventListener("touchstart", markActed, true);
+  document.addEventListener("keydown", markActed, true);
+
+  // Speak text. onFail, when given, is told if no sound starts; it is passed
+  // only when the child pressed Hear it, so a word spoken on its own never
+  // raises a warning.
+  function say(text, onFail) {
+    if (!synth || typeof window.SpeechSynthesisUtterance === "undefined") {
+      if (onFail) onFail("This browser cannot read words aloud. Try opening the page in Safari or Chrome.");
+      return;
+    }
+    if (!userActed && !onFail) return;
+    var token = ++sayToken, started = false, tries = 0;
+    function speakOnce() {
+      if (token !== sayToken) return;
+      tries++;
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.rate = 0.8;
+      u.lang = "en-US";
+      if (voice) u.voice = voice;
+      u.onstart = function () { started = true; };
+      u.onerror = function (e) {
+        var why = e && e.error;
+        if (why === "interrupted" || why === "canceled") return;
+        if (onFail && token === sayToken) onFail(SOUND_HELP);
+      };
+      try { synth.resume(); } catch (e) { /* not paused */ }
+      synth.speak(u);
+    }
+    if (synth.speaking || synth.pending) synth.cancel();
+    speakOnce();
+    window.setTimeout(function () {
+      if (token === sayToken && !started && !synth.speaking && tries < 2) {
+        synth.cancel();
+        speakOnce();
+      }
+    }, 600);
+    if (onFail) {
+      window.setTimeout(function () {
+        if (token === sayToken && !started && !synth.speaking) onFail(SOUND_HELP);
+      }, 3000);
+    }
+  }
+  // A line under a game's buttons for the no-sound message.
+  function soundNote(root) {
+    var p = el("p", "rd-sound-note");
+    p.setAttribute("role", "status");
+    p.hidden = true;
+    root.querySelector(".rd-board").appendChild(p);
+    return {
+      show: function (msg) { p.textContent = msg; p.hidden = false; },
+      hide: function () { p.hidden = true; }
+    };
+  }
+
+  // ---- drawing ------------------------------------------------------------
   // A word drawn grapheme by grapheme: the level's pattern in colour, a dot
   // under each single letter and a dash under each letter team, silent
   // letters grey, and an arc from a vowel to its silent e.
@@ -89,14 +194,21 @@
       box.appendChild(s);
       spans.push(s);
     });
-    if (level && level.vce) {
-      var last = gs.length - 1, vowel = -1;
-      for (var i = 0; i < last; i++) if (gs[i].focus) vowel = i;
-      if (vowel >= 0 && gs[last].focus) {
-        spans[last].classList.add("is-silent");
-        box.dataset.arcFrom = vowel;
-        box.dataset.arcTo = last;
-      }
+    var from = -1, to = -1;
+    gs.forEach(function (g, i) {
+      if (!g.arc) return;
+      if (from < 0) from = i; else to = i;
+    });
+    if (to < 0 && level && level.vce) {
+      var last = gs.length - 1;
+      from = -1;
+      for (var i = 0; i < last; i++) if (gs[i].focus) from = i;
+      if (from >= 0 && gs[last].focus) to = last;
+    }
+    if (from >= 0 && to > from) {
+      spans[to].classList.add("is-silent");
+      box.dataset.arcFrom = from;
+      box.dataset.arcTo = to;
     }
     return box;
   }
@@ -124,26 +236,48 @@
   }
   window.addEventListener("resize", function () { drawArcs(document); });
 
+  function isHeart(word, level) {
+    var w = word.toLowerCase();
+    if (!HEART[w]) return false;
+    var until = P.heartUntil && P.heartUntil[w];
+    return !(until && level && P.levels.indexOf(level) >= levelIndex(until));
+  }
   // A sentence with heart words marked and names in bold.
-  function drawSentence(text) {
+  function drawSentence(text, level) {
     var p = el("p", "rd-sentence");
     text.split(" ").forEach(function (tok, i) {
       if (i > 0) p.appendChild(document.createTextNode(" "));
       var m = tok.match(/^([A-Za-z-]+)(.*)$/), word = m ? m[1] : tok, tail = m ? m[2] : "";
       var span = el("span", "rd-sw", word);
       if (NAMES[word]) span.classList.add("is-name");
-      else if (HEART[word.toLowerCase()]) span.classList.add("is-heart");
+      else if (isHeart(word, level)) span.classList.add("is-heart");
       p.appendChild(span);
       if (tail) p.appendChild(document.createTextNode(tail));
     });
     return p;
   }
 
-  // ---- settings shared by both games --------------------------------------
+  // ---- settings shared by the games ---------------------------------------
   function buildSettings(optionsRoot, onChange) {
     var levelsBox = optionsRoot.querySelector(".rd-levels");
     var sayBox = optionsRoot.querySelector(".rd-say");
-    var current = stored(LEVEL_KEY, P.levels[0].id), groups = {}, order = [];
+    var current = levelById(stored(LEVEL_KEY, P.levels[0].id)).id;
+    var mode = stored(MODE_KEY, "one") === "mix" ? "mix" : "one";
+
+    var modeRow = el("div", "rd-row rd-mode");
+    modeRow.setAttribute("role", "group");
+    modeRow.setAttribute("aria-label", "What to practise");
+    modeRow.appendChild(el("span", "rd-label", "Practise"));
+    [["one", "Just this sound"], ["mix", "Mix with easier levels"]].forEach(function (m) {
+      var b = el("button", "", m[1]);
+      b.type = "button";
+      b.dataset.mode = m[0];
+      b.setAttribute("aria-pressed", m[0] === mode ? "true" : "false");
+      modeRow.appendChild(b);
+    });
+    levelsBox.parentNode.insertBefore(modeRow, levelsBox);
+
+    var groups = {}, order = [];
     P.levels.forEach(function (lv) {
       if (!groups[lv.group]) { groups[lv.group] = []; order.push(lv.group); }
       groups[lv.group].push(lv);
@@ -158,21 +292,45 @@
         b.type = "button";
         b.dataset.level = lv.id;
         b.setAttribute("aria-pressed", lv.id === current ? "true" : "false");
-        b.setAttribute("aria-label", lv.name);
+        b.setAttribute("aria-label", "Level " + (levelIndex(lv.id) + 1) + ": " + lv.name);
         row.appendChild(b);
       });
       levelsBox.appendChild(row);
     });
+
     var note = optionsRoot.querySelector(".rd-level-note");
-    function describe() { note.textContent = "Now: " + levelById(current).sound + "."; }
+    function describe() {
+      var lv = levelById(current), n = levelIndex(current) + 1;
+      var head = "Level " + n + " of " + P.levels.length + ": " + lv.sound + ".";
+      if (mode === "mix") {
+        head += n === 1 ? " There is nothing easier to mix in yet." :
+          " Mixed with every level from 1 (short a) to " + n + ".";
+      }
+      note.textContent = head;
+    }
     describe();
+
+    function press(box, attr, value) {
+      var all = box.querySelectorAll("button[" + attr + "]");
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute("aria-pressed", all[i].getAttribute(attr) === value ? "true" : "false");
+      }
+    }
     levelsBox.addEventListener("click", function (e) {
       var b = e.target.closest("button[data-level]");
       if (!b) return;
       current = b.dataset.level;
       store(LEVEL_KEY, current);
-      var all = levelsBox.querySelectorAll("button[data-level]");
-      for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === b ? "true" : "false");
+      press(levelsBox, "data-level", current);
+      describe();
+      onChange();
+    });
+    modeRow.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-mode]");
+      if (!b) return;
+      mode = b.dataset.mode;
+      store(MODE_KEY, mode);
+      press(modeRow, "data-mode", mode);
       describe();
       onChange();
     });
@@ -182,6 +340,7 @@
     }
     return {
       level: function () { return levelById(current); },
+      levels: function () { return levelsFor(levelById(current), mode); },
       sayOn: function () { return !sayBox || sayBox.checked; }
     };
   }
@@ -215,18 +374,35 @@
       next: root.querySelector(".rd-next"),
       fresh: root.querySelector(".rd-new")
     };
+    var note = soundNote(root);
     var settings = buildSettings(optionsRoot, newRound);
     var st = null;
 
     function newRound() {
-      var lv = settings.level();
-      var words = shuffle(lv.words).slice(0, 6).map(function (w) { return { kind: "word", w: w }; });
-      var sents = shuffle(lv.sentences).slice(0, 3).map(function (s) { return { kind: "sentence", s: s }; });
-      st = { level: lv, items: words.concat(sents), i: 0, marks: [], wrong: 0, answered: false };
+      var levels = settings.levels();
+      var words = spread(levels, function (lv) { return lv.words; }, 6, function (w) { return plain(w[0]); })
+        .map(function (it) { return { kind: "word", lv: it.lv, w: it.x }; });
+      var sents = spread(levels, function (lv) { return lv.sentences; }, 3, function (s) { return s[0]; })
+        .map(function (it) { return { kind: "sentence", lv: it.lv, s: it.x }; });
+      var pool = [];
+      levels.forEach(function (lv) { pool = pool.concat(lv.words); });
+      st = { pool: pool, items: words.concat(sents), i: 0, marks: [], wrong: 0, answered: false };
       show();
     }
 
     function setStatus(t) { ui.status.textContent = t; }
+
+    // Two wrong pictures, from the word's own level when it has enough, so
+    // the child has to read the pattern rather than guess from the sound.
+    function distractors(item) {
+      function ok(w) { return plain(w[0]) !== plain(item.w[0]) && w[1] !== item.w[1]; }
+      var own = shuffle(item.lv.words.filter(ok)), picks = [];
+      var source = own.length >= 2 ? own : shuffle(st.pool.filter(ok));
+      source.forEach(function (w) {
+        if (picks.length < 2 && !picks.some(function (p) { return p[1] === w[1]; })) picks.push(w);
+      });
+      return picks;
+    }
 
     function show() {
       var item = st.items[st.i];
@@ -236,11 +412,11 @@
       ui.choices.innerHTML = "";
       ui.next.hidden = true;
       ui.hear.hidden = true;
+      note.hide();
       drawStars(ui.stars, st.marks, st.items.length);
       if (item.kind === "word") {
-        ui.card.appendChild(drawWord(item.w[0], st.level, true));
-        var others = shuffle(st.level.words.filter(function (w) { return w[0] !== item.w[0] && w[1] !== item.w[1]; })).slice(0, 2);
-        shuffle([item.w].concat(others)).forEach(function (w, k) {
+        ui.card.appendChild(drawWord(item.w[0], item.lv, true));
+        shuffle([item.w].concat(distractors(item))).forEach(function (w, k) {
           var b = el("button", "rd-pic", w[1]);
           b.type = "button";
           b.dataset.answer = w[0] === item.w[0] ? "yes" : "no";
@@ -250,7 +426,7 @@
         ui.choices.className = "rd-choices is-pictures";
         setStatus("Read the word. Which picture is it?");
       } else {
-        ui.card.appendChild(drawSentence(item.s[0]));
+        ui.card.appendChild(drawSentence(item.s[0], item.lv));
         [["yes", "👍 Yes"], ["no", "👎 No"]].forEach(function (c) {
           var b = el("button", "rd-yn", c[1]);
           b.type = "button";
@@ -300,13 +476,13 @@
       ui.choices.innerHTML = "";
       ui.hear.hidden = true;
       ui.next.hidden = true;
+      note.hide();
       ui.card.appendChild(el("p", "rd-done", got + " stars out of " + st.items.length + "!"));
       var missed = st.items.filter(function (it, k) { return st.marks[k] === 0; });
       if (missed.length) {
-        var p = el("p", "rd-missed-title", "Read these again together:");
-        ui.card.appendChild(p);
+        ui.card.appendChild(el("p", "rd-missed-title", "Read these again together:"));
         missed.forEach(function (it) {
-          ui.card.appendChild(it.kind === "word" ? drawWord(it.w[0], st.level, false) : drawSentence(it.s[0]));
+          ui.card.appendChild(it.kind === "word" ? drawWord(it.w[0], it.lv, false) : drawSentence(it.s[0], it.lv));
           ui.card.appendChild(document.createElement("br"));
         });
         drawArcs(ui.card);
@@ -318,7 +494,7 @@
       var b = e.target.closest("button");
       if (b) answer(b);
     });
-    ui.hear.addEventListener("click", function () { say(spoken()); });
+    ui.hear.addEventListener("click", function () { note.hide(); say(spoken(), note.show); });
     ui.next.addEventListener("click", next);
     ui.fresh.addEventListener("click", newRound);
     document.addEventListener("keydown", function (e) {
@@ -346,38 +522,61 @@
       fresh: root.querySelector(".rd-new"),
       shown: root.querySelector(".rd-shown")
     };
+    var note = soundNote(root);
     var settings = buildSettings(optionsRoot, newRound);
     var st = null;
 
     function alikes(g) {
-      for (var i = 0; i < SOUND_ALIKE.length; i++) if (SOUND_ALIKE[i].indexOf(g) >= 0) return SOUND_ALIKE[i];
-      return [g];
+      var out = [g];
+      SOUND_ALIKE.forEach(function (group) {
+        if (group.indexOf(g) >= 0) out = out.concat(group);
+      });
+      return out;
     }
 
+    // Six words, from pictures that name themselves where there are enough,
+    // topped up with pictures that need the word said.
     function newRound() {
-      var lv = settings.level();
-      st = { level: lv, words: shuffle(lv.words).slice(0, 6), i: 0, marks: [] };
+      var levels = settings.levels();
+      var clear = spread(levels, function (lv) { return lv.words.filter(function (w) { return !w[2]; }); }, 6,
+        function (w) { return plain(w[0]); });
+      if (clear.length < 6) {
+        var have = {};
+        clear.forEach(function (it) { have[plain(it.x[0])] = true; });
+        var more = spread(levels, function (lv) { return lv.words.filter(function (w) { return w[2]; }); }, 6,
+          function (w) { return plain(w[0]); }).filter(function (it) { return !have[plain(it.x[0])]; });
+        clear = clear.concat(more.slice(0, 6 - clear.length));
+      }
+      st = { words: shuffle(clear), i: 0, marks: [] };
       show();
     }
 
+    function current() { return st.words[st.i]; }
+
     function show() {
-      var w = st.words[st.i], gs = parseWord(w[0]);
+      var item = current(), w = item.x, lv = item.lv, gs = parseWord(w[0]);
       st.target = gs.map(function (g) { return g.text; });
       st.filled = st.target.map(function () { return null; });
       st.wrong = 0;
       st.done = false;
       var banned = {};
       st.target.forEach(function (g) { alikes(g).forEach(function (a) { banned[a] = true; }); });
-      var extra = shuffle(st.level.spellWith.filter(function (g) { return !banned[g]; })).slice(0, 3);
+      (lv.avoid || []).forEach(function (a) { banned[a] = true; });
+      var extra = shuffle(lv.spellWith.filter(function (g) { return !banned[g]; })).slice(0, 3);
       var cons = shuffle(CONSONANTS.filter(function (c) { return !banned[c] && extra.indexOf(c) < 0; }))[0];
-      st.tiles = shuffle(st.target.concat(extra, [cons])).map(function (t, k) { return { text: t, id: k, used: false }; });
+      st.tiles = shuffle(st.target.concat(extra, cons ? [cons] : [])).map(function (t, k) {
+        return { text: t, id: k, used: false };
+      });
       ui.pic.textContent = w[1];
       ui.pic.setAttribute("aria-label", "Picture of the word to build");
       ui.shown.innerHTML = "";
       ui.next.hidden = true;
+      note.hide();
       drawStars(ui.stars, st.marks, st.words.length);
       render();
-      ui.status.textContent = "Press Hear it, then build the word, one sound in each box.";
+      ui.status.textContent = w[2] ?
+        "Press Hear it to hear the word, then build it, one sound in each box." :
+        "Build the word, one sound in each box. Press Hear it to hear it.";
       if (settings.sayOn()) say(plain(w[0]));
     }
 
@@ -420,13 +619,13 @@
 
     function check() {
       var ok = st.filled.every(function (f, k) { return f.text === st.target[k]; });
-      var w = st.words[st.i];
+      var item = current(), w = item.x;
       if (ok) {
         st.done = true;
         st.marks.push(st.wrong === 0 ? 1 : 0);
         drawStars(ui.stars, st.marks, st.words.length);
         render();
-        ui.shown.appendChild(drawWord(w[0], st.level, true));
+        ui.shown.appendChild(drawWord(w[0], item.lv, true));
         drawArcs(ui.shown);
         ui.status.textContent = st.wrong === 0 ? "You built it! A star." : "You built it!";
         if (settings.sayOn()) say(plain(w[0]));
@@ -444,7 +643,7 @@
       render();
       if (st.wrong >= 2) {
         ui.shown.innerHTML = "";
-        ui.shown.appendChild(drawWord(w[0], st.level, true));
+        ui.shown.appendChild(drawWord(w[0], item.lv, true));
         drawArcs(ui.shown);
         ui.status.textContent = "Here is the word. Build it to go on.";
       } else {
@@ -460,6 +659,7 @@
       ui.tiles.innerHTML = "";
       ui.shown.innerHTML = "";
       ui.next.hidden = true;
+      note.hide();
       ui.shown.appendChild(el("p", "rd-done", got + " stars out of " + st.words.length + "!"));
       ui.status.textContent = got === st.words.length ? "Every one on the first try!" : "Press New round to play again.";
     }
@@ -472,9 +672,135 @@
       var b = e.target.closest("button");
       if (b) takeOut(+b.dataset.k);
     });
-    ui.hear.addEventListener("click", function () { if (st.words[st.i]) say(plain(st.words[st.i][0])); });
+    ui.hear.addEventListener("click", function () {
+      if (!st.words[st.i]) return;
+      note.hide();
+      say(plain(current().x[0]), note.show);
+    });
     ui.next.addEventListener("click", next);
     ui.fresh.addEventListener("click", newRound);
+    newRound();
+  }
+
+  // ---- Sound Hunt ---------------------------------------------------------
+  // A sentence full of one sound. The child taps every word that has it, then
+  // reads the whole sentence aloud.
+  function parseHunt(text) {
+    return text.split(" ").map(function (tok) {
+      var m = tok.match(/^([^A-Za-z\[]*)(.*[A-Za-z\]])([^A-Za-z\]]*)$/);
+      if (!m) return { pre: tok, parts: [], post: "", target: false };
+      var parts = m[2].split(/(\[[^\]]*\])/).filter(Boolean).map(function (p) {
+        return p.charAt(0) === "[" ? { t: p.slice(1, -1), hit: true } : { t: p, hit: false };
+      });
+      return { pre: m[1], parts: parts, post: m[3], target: parts.some(function (p) { return p.hit; }) };
+    });
+  }
+  function huntPlain(text) { return text.replace(/[\[\]]/g, ""); }
+
+  function soundHunt(root, optionsRoot) {
+    var ui = {
+      stars: root.querySelector(".rd-stars"),
+      chip: root.querySelector(".rd-chip"),
+      card: root.querySelector(".rd-card"),
+      status: root.querySelector(".rd-status"),
+      hear: root.querySelector(".rd-hear"),
+      next: root.querySelector(".rd-next"),
+      fresh: root.querySelector(".rd-new")
+    };
+    var note = soundNote(root);
+    var settings = buildSettings(optionsRoot, newRound);
+    var st = null;
+
+    function newRound() {
+      var items = spread(settings.levels(), function (lv) { return lv.hunt; }, 5, function (s) { return s; });
+      st = { items: items, i: 0, marks: [] };
+      show();
+    }
+
+    function show() {
+      var item = st.items[st.i], toks = parseHunt(item.x);
+      st.toks = toks;
+      st.left = toks.filter(function (t) { return t.target; }).length;
+      st.misses = 0;
+      ui.card.innerHTML = "";
+      ui.next.hidden = true;
+      ui.hear.hidden = false;
+      note.hide();
+      drawStars(ui.stars, st.marks, st.items.length);
+      ui.chip.textContent = item.lv.label;
+      var p = el("p", "rd-sentence rd-hunt");
+      toks.forEach(function (t, k) {
+        if (k > 0) p.appendChild(document.createTextNode(" "));
+        if (t.pre) p.appendChild(document.createTextNode(t.pre));
+        if (t.parts.length) {
+          var b = el("button", "rd-hw", t.parts.map(function (x) { return x.t; }).join(""));
+          b.type = "button";
+          b.dataset.k = k;
+          p.appendChild(b);
+        }
+        if (t.post) p.appendChild(document.createTextNode(t.post));
+      });
+      ui.card.appendChild(p);
+      ui.status.textContent = "Tap each word with " + item.lv.name + ". There " +
+        (st.left === 1 ? "is 1." : "are " + st.left + ".");
+    }
+
+    function tap(b) {
+      if (b.classList.contains("is-found") || !st.left) return;
+      var t = st.toks[+b.dataset.k];
+      if (!t.target) {
+        st.misses++;
+        b.classList.add("is-miss");
+        shake(b);
+        window.setTimeout(function () { b.classList.remove("is-miss"); }, 700);
+        ui.status.textContent = "That word does not have it. Say it slowly and listen.";
+        return;
+      }
+      b.textContent = "";
+      t.parts.forEach(function (x) {
+        b.appendChild(x.hit ? el("span", "rd-hit", x.t) : document.createTextNode(x.t));
+      });
+      b.classList.add("is-found");
+      st.left--;
+      if (st.left) {
+        ui.status.textContent = "Yes! " + st.left + " more.";
+        return;
+      }
+      st.marks.push(st.misses === 0 ? 1 : 0);
+      drawStars(ui.stars, st.marks, st.items.length);
+      ui.status.textContent = (st.misses === 0 ? "You found them all! A star. " : "You found them all! ") +
+        "Now read the whole sentence out loud, then press Hear it to check.";
+      ui.next.hidden = false;
+      ui.next.textContent = st.i === st.items.length - 1 ? "See the stars" : "Next";
+    }
+
+    function next() {
+      if (st.i < st.items.length - 1) { st.i++; show(); return; }
+      var got = drawStars(ui.stars, st.marks, st.items.length);
+      ui.card.innerHTML = "";
+      ui.chip.textContent = "🏁";
+      ui.next.hidden = true;
+      ui.hear.hidden = true;
+      note.hide();
+      ui.card.appendChild(el("p", "rd-done", got + " stars out of " + st.items.length + "!"));
+      ui.status.textContent = got === st.items.length ? "Every one with no wrong taps!" : "Press New round to play again.";
+    }
+
+    ui.card.addEventListener("click", function (e) {
+      var b = e.target.closest("button.rd-hw");
+      if (b) tap(b);
+    });
+    ui.hear.addEventListener("click", function () {
+      if (!st.items[st.i]) return;
+      note.hide();
+      say(huntPlain(st.items[st.i].x), note.show);
+    });
+    ui.next.addEventListener("click", next);
+    ui.fresh.addEventListener("click", newRound);
+    document.addEventListener("keydown", function (e) {
+      if (!st || e.target.closest("input, select, textarea, button")) return;
+      if (e.key === "Enter" && !ui.next.hidden) { e.preventDefault(); next(); }
+    });
     newRound();
   }
 
@@ -482,4 +808,6 @@
   if (r) readIt(r, document.getElementById("ri-options"));
   var b = document.getElementById("bi-game");
   if (b) buildIt(b, document.getElementById("bi-options"));
+  var h = document.getElementById("sh-game");
+  if (h) soundHunt(h, document.getElementById("sh-options"));
 })();

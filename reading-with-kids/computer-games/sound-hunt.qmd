@@ -1,0 +1,64 @@
+---
+title: "Sound Hunt"
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · **Sound Hunt**
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css">
+<div id="sh-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="rd-chip" aria-label="The sound to find"></div>
+    <div class="rd-card"></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear">🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="sh-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js"></script>
+```
+
+- **Practise** picks how a round is drawn. *Just this sound* uses only the
+  chosen level. *Mix with easier levels* uses the chosen level and every
+  easier one, so a round at a late level reviews everything that
+  came before it.
+- **The level buttons** pick the sound, from 1 (short a) to the hardest. All
+  three reading games share the level and the choice of mix.
+
+## How a Game Goes
+
+A sentence appears that uses one sound over and over, such as "The bright
+light at night is so high." The sound is shown above it. The child taps every
+word that has the sound, and each one found turns its letters orange. Then the
+child reads the whole sentence aloud and presses **Hear it** to check it
+against the computer.
+
+A round is five sentences, or fewer at a level that has fewer. A star means
+every word was found with no wrong taps. A wrong tap shakes the word, and the
+child can try another.
+
+If **Hear it** makes no sound on an iPhone or iPad, check that the phone is
+not on silent, using the switch on its side, and that the volume is up.
