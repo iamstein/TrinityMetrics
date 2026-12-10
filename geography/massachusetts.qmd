@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612101843">
+<link rel="stylesheet" href="countries.css?v=202612101847">
 <div id="geo-app" class="geo-app">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612101843"></script>
-<script src="countries.js?v=202612101843"></script>
+<script src="massachusetts-data.js?v=202612101847"></script>
+<script src="countries.js?v=202612101847"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the

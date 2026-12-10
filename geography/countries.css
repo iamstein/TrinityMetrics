@@ -18,6 +18,10 @@
   touch-action: manipulation;
 }
 .geo-app button[hidden] { display: none; }
+/* Back and Next keep their place when hidden, so the buttons beside them
+   do not move as they come and go. */
+.geo-app .geo-actions button.geo-back[hidden],
+.geo-app .geo-actions button.geo-next[hidden] { display: inline-block !important; visibility: hidden; }
 .geo-app button:disabled { opacity: 0.5; cursor: default; }
 
 .geo-top {

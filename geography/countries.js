@@ -154,8 +154,8 @@
     return e;
   });
   // Words in the song with no shape to colour, such as Tibet, are shown in
-  // their place in every game, with what they are, and are not scored; the
-  // four choices are drawn from the places on the map.
+  // Learn it only, between the places either side of them; the other games
+  // ask the places on the map.
   var songMapped = songEntries.filter(function (e) { return e.ids.length; });
   var countryEntries = {};
   DATA.forEach(function (c) {
@@ -559,7 +559,7 @@
       entries = keys.map(function (k) { return entryByKey[k]; }).filter(Boolean);
       if (!isSong()) { shuffle(entries); }
     } else if (isSong()) {
-      entries = songEntries.slice();
+      entries = (settings.mode === "learn" ? songEntries : songMapped).slice();
     } else {
       entries = shuffle(DATA.filter(function (c) { return inView(c, settings.view); })
         .map(function (c) { return countryEntries[c.id]; }));
@@ -599,20 +599,6 @@
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
-    if (!e.ids.length && settings.mode !== "learn") {
-      // A word in the song with nothing on the map to find or name: shown
-      // with what it is, not scored, and Next moves on.
-      promptEl.innerHTML = "<strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
-      feedbackEl.textContent = e.word + " It is not on the map, so there is nothing to " +
-        (settings.mode === "find" ? "find" : "name") + ".";
-      locked = true;
-      done += 1;
-      nextBtn.hidden = false;
-      nextBtn.focus({ preventScroll: true });
-      say(sayOf(e));
-      showScore();
-      return;
-    }
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
