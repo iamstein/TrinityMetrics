@@ -158,3 +158,6 @@
 .dl-note { font-size: 0.9rem; }
 .dl-warn { font-size: 0.9rem; color: #7a5200; }
 .dl-sources li { margin-bottom: 0.3rem; }
+.dl-reflist { font-size: 0.88rem; padding-left: 2.2rem; }
+.dl-reflist li { margin-bottom: 0.45rem; }
+.dl-refnum { font-size: 0.82rem; text-decoration: none; }

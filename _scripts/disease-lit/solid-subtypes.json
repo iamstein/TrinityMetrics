@@ -1,0 +1,757 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Breast cancer HR+/HER2-",
+    "short": "Breast HR+/HER2-",
+    "parent": "Breast (female)",
+    "above10k": true,
+    "prevalence_low": 2971000,
+    "prevalence_high": 3145000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived. SEER gives 4,238,585 women living with female breast cancer in 2023 but no count by subtype. I applied the HR+/HER2- share of new cases in SEER 21 (2019-2023): 70.1% of all cases gives the low figure, and 74.2% of cases with known subtype (unknown 5.5% excluded) gives the high figure. This assumes survivors split like new cases.",
+    "mortality5_low": 4.2,
+    "mortality5_high": 4.2,
+    "mortality5_point": 4.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the SEER 21 (excluding IL) 5-year relative survival for HR+/HER2- of 95.8%, diagnoses 2016-2022.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "both",
+      "quote": "5-Year Relative Survival ... HR+/HER2- 95.8% (Localized 100.0%, Regional 91.1%, Distant 38.1%); Percent of cases HR+/HER2- 70.1%; Unknown 5.5%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "prevalence",
+      "quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stage-specific 5-year relative survival is 100.0% localized, 91.1% regional and 38.1% distant. SEER gives no stage mix by subtype, so stages are left empty. The page gives no median age by subtype; for all female breast cancer it is 64. HER2 status has been recorded only since 2010, so the subtype mix of long-term survivors is uncertain."
+   },
+   {
+    "name": "Breast cancer HR+/HER2+",
+    "short": "Breast HR+/HER2+",
+    "parent": "Breast (female)",
+    "above10k": true,
+    "prevalence_low": 394000,
+    "prevalence_high": 417000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR+/HER2+ share of new cases in SEER 21 (2019-2023): 9.29% of all cases for the low figure, 9.83% of cases with known subtype for the high figure.",
+    "mortality5_low": 7.8,
+    "mortality5_high": 7.8,
+    "mortality5_point": 7.8,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the SEER 21 5-year relative survival for HR+/HER2+ of 92.2%, diagnoses 2016-2022.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "both",
+      "quote": "5-Year Relative Survival ... HR+/HER2+ 92.2% (Localized 99.5%, Regional 91.5%, Distant 48.7%); Percent of cases HR+/HER2+ 9.3%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "prevalence",
+      "quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stage-specific survival is 99.5% localized, 91.5% regional and 48.7% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 12.3 per 100,000 women."
+   },
+   {
+    "name": "Breast cancer HR-/HER2+",
+    "short": "Breast HR-/HER2+",
+    "parent": "Breast (female)",
+    "above10k": true,
+    "prevalence_low": 169000,
+    "prevalence_high": 179000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure.",
+    "mortality5_low": 13,
+    "mortality5_high": 13,
+    "mortality5_point": 13,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the SEER 21 5-year relative survival for HR-/HER2+ of 87.0%, diagnoses 2016-2022.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "both",
+      "quote": "5-Year Relative Survival ... HR-/HER2+ 87.0% (Localized 97.8%, Regional 86.4%, Distant 43.1%); Percent of cases HR-/HER2+ 4.0%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "prevalence",
+      "quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stage-specific survival is 97.8% localized, 86.4% regional and 43.1% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 5.3 per 100,000 women."
+   },
+   {
+    "name": "Triple-negative breast cancer",
+    "short": "Breast TNBC",
+    "parent": "Breast (female)",
+    "above10k": true,
+    "prevalence_low": 457000,
+    "prevalence_high": 484000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2- share of new cases in SEER 21 (2019-2023): 10.78% of all cases for the low figure, 11.41% of cases with known subtype for the high figure. Because survival is worse for this subtype, its true share of survivors is probably below its share of new cases, so these figures may be high.",
+    "mortality5_low": 21.3,
+    "mortality5_high": 21.3,
+    "mortality5_point": 21.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the SEER 21 5-year relative survival for HR-/HER2- of 78.7%, diagnoses 2016-2022.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "both",
+      "quote": "5-Year Relative Survival ... HR-/HER2- 78.7% (Localized 92.8%, Regional 68.3%, Distant 14.9%); Percent of cases HR-/HER2- 10.8%. The HR-/Her2- subtype had the worst survival.",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "prevalence",
+      "quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER labels this subtype HR-/HER2-, the same category as triple-negative. Stage-specific survival is 92.8% localized, 68.3% regional and 14.9% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 14.3 per 100,000 women."
+   },
+   {
+    "name": "Male breast cancer",
+    "short": "Breast (male)",
+    "parent": "Breast (male)",
+    "above10k": true,
+    "prevalence_low": 21000,
+    "prevalence_high": 35000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived; no published US count of men living with breast cancer was found. ACS estimates 2,670 new cases in men in 2026 against 321,910 new cases in women (SEER), a ratio of 0.83%. Applied to SEER's 2023 female prevalence of 4,238,585, that ratio gives 35,000 as the high figure. The low figure, 21,000, uses a ratio of 0.5%, allowing for men being older at diagnosis and having slightly lower survival.",
+    "mortality5_low": 15.3,
+    "mortality5_high": 16,
+    "mortality5_point": 16,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus ACS/SEER 5-year relative survival of 84% (diagnoses 2015-2021). The low figure is 100 minus the CDC NPCR figure of 84.7% (2007-2016).",
+    "median_age": null,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 45.8,
+      "rel_survival5": 98.7
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 41.9,
+      "rel_survival5": 83.7
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 8.7,
+      "rel_survival5": 25.9
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 3.6,
+      "rel_survival5": 62.1
+     }
+    ],
+    "sources": [
+     {
+      "cite": "American Cancer Society, Survival Rates for Breast Cancer in Men",
+      "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "Localized 97% Regional 86% Distant 31% All SEER stages combined 84%",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, Key Statistics for Breast Cancer in Men",
+      "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/about/key-statistics.html",
+      "supports": "prevalence",
+      "quote": "About 2,670 men will be diagnosed with invasive breast cancer.",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "prevalence",
+      "quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Breast Cancer Survival Among Males by Race, Ethnicity, Age, Geographic Region, and Stage - United States, 2007-2016. MMWR 2020;69(41)",
+      "url": "https://www.cdc.gov/mmwr/volumes/69/wr/mm6941a2.htm",
+      "supports": "mortality",
+      "quote": "During 2007–2016, relative 1- and 5-year survival for males with diagnosed breast cancer were 96.1% and 84.7%, respectively.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stages come from CDC MMWR (NPCR, 2007-2016; 14,805 cases). The ACS figures by stage for 2015-2021 are 97%, 86% and 31%. The prevalence figure is an estimate built from the incidence ratio, not a registry count. MMWR gives no median age; about one third of cases are in men aged 60-69."
+   },
+   {
+    "name": "Non-small cell lung cancer",
+    "short": "NSCLC",
+    "parent": "Lung and bronchus",
+    "above10k": true,
+    "prevalence_low": 530000,
+    "prevalence_high": 630000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived from SEER's count of 661,853 people living with lung and bronchus cancer in 2023. The low figure is 80% of that count (NSCLC is 77-85% of new cases, per ACS). The high figure subtracts about 30,000 small cell survivors, because NSCLC survivors dominate long-term prevalence. No published NSCLC-specific US prevalence was found.",
+    "mortality5_low": 68,
+    "mortality5_high": 70.5,
+    "mortality5_point": 68,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the ACS (SEER) NSCLC 5-year relative survival of 32%, diagnoses 2015-2021. The high figure is 100 minus SEER's 29.5% for all lung and bronchus cancer (2016-2022).",
+    "median_age": null,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 24,
+      "rel_survival5": 67
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 21,
+      "rel_survival5": 40
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 51,
+      "rel_survival5": 12
+     }
+    ],
+    "sources": [
+     {
+      "cite": "American Cancer Society, Lung Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "5-year relative survival rates for non-small cell lung cancer ... These numbers are based on people diagnosed with NSCLC between 2015 and 2021. Localized 67% Regional 40% Distant 12% All SEER stages combined 32%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Lung and Bronchus Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/lungb.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 661,853 people living with lung and bronchus cancer in the United States.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, Key Statistics for Lung Cancer",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/about/key-statistics.html",
+      "supports": "prevalence",
+      "quote": "In general, about 13% of all lung cancers are SCLC, and about 77% are NSCLC.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, What Is Lung Cancer?",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/about/what-is.html",
+      "supports": "prevalence",
+      "quote": "About 80% to 85% of lung cancers are NSCLC.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stage survival is the NSCLC figure from ACS. The percent of cases by stage is SEER's split for all lung cancer (24/21/51%, with 4% unstaged), used as a stand-in. Median age at diagnosis for all lung cancer is 71; none was found for NSCLC alone."
+   },
+   {
+    "name": "Small cell lung cancer",
+    "short": "SCLC",
+    "parent": "Lung and bronchus",
+    "above10k": true,
+    "prevalence_low": 28000,
+    "prevalence_high": 54000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived as new cases times about 1.8 expected years lived per case; no published US prevalence was found. The 1.8 years assumes about 91% die within 5 years, averaging about 1 year each, and about 9% survive long term, averaging about 10 years. Low: SEER's age-adjusted incidence of 4.6 per 100,000 (2020) times 334.9 million is about 15,400 cases a year, giving 28,000. High: 13% of the 229,410 lung cancers ACS projects (about 29,800 cases) gives 54,000.",
+    "mortality5_low": 91,
+    "mortality5_high": 91,
+    "mortality5_point": 91,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the ACS (SEER) SCLC 5-year relative survival of 9%, all stages, diagnoses 2012-2018.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "American Cancer Society, Lung Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "5-year relative survival rates for small cell lung cancer ... based on people diagnosed with SCLC between 2012 and 2018. Localized 34% Regional 20% Distant 4% All SEER stages combined 9%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Uprety D, et al. Trends in the Incidence and Survival Outcomes in Patients With Small Cell Lung Cancer in the United States: An Analysis of the SEER Database. Cancer Med 2025;14(3):e70608",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1002/cam4.70608&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The age-adjusted incidence rate slowly declined, on average, by 3% (95% CI: -3.2% to -2.8%) each year from 9 per 100,000 in 2000 to 4.6 per 100,000 in 2020.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "American Cancer Society, Key Statistics for Lung Cancer",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/about/key-statistics.html",
+      "supports": "prevalence",
+      "quote": "About 229,410 new cases of lung cancer (110,910 in men and 118,500 in women) ... about 13% of all lung cancers are SCLC",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018)."
+   },
+   {
+    "name": "Glioblastoma",
+    "short": "Glioblastoma",
+    "parent": "Brain and nervous system",
+    "above10k": true,
+    "prevalence_low": 19972,
+    "prevalence_high": 21635,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: CBTRUS/SEER complete prevalence of 19,972 people in 2010 (Zhang et al. 2017). High: that paper's age-adjusted rate of 6.46 per 100,000 applied to a US population of 334.9 million.",
+    "mortality5_low": 93,
+    "mortality5_high": 93,
+    "mortality5_point": 93,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the CBTRUS 5-year relative survival for glioblastoma, all ages, of 7.0% (CBTRUS 2018-2022 report, Table 13).",
+    "median_age": 65,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Zhang AS, Ostrom QT, Kruchko C, et al. Complete prevalence of malignant primary brain tumors registry data in the United States compared with other common cancers, 2010. Neuro-Oncology 2017;19(5):726-735",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464453/",
+      "supports": "prevalence",
+      "quote": "Glioblastoma 19,972 6.46 207 0.34 1,506 1.43 18,259 12.76",
+      "how_read": "page"
+     },
+     {
+      "cite": "Price M, Ballard CAP, Benedetti JR, et al. CBTRUS Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2018-2022. Neuro-Oncology 2025;27(Suppl 4):iv1-iv66",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12527013/",
+      "supports": "mortality",
+      "quote": "Glioblastoma ... All ages 154,365 43.0 (42.7-43.2) 7.0 (6.8-7.1) 4.4 (4.2-4.5)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Price M, et al. CBTRUS Statistical Report 2018-2022. Neuro-Oncology 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12527013/",
+      "supports": "context",
+      "quote": "Glioblastoma | 67,250 | 13,450 | 13.7% | 3.28 (3.26-3.31)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The prevalence figure is for 2010. With about 13,450 cases a year and 7% 5-year survival, the current figure is probably similar. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39."
+   },
+   {
+    "name": "Hepatocellular carcinoma",
+    "short": "HCC",
+    "parent": "Liver and bile duct",
+    "above10k": true,
+    "prevalence_low": 87000,
+    "prevalence_high": 99000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. put HCC at about 80% of liver neoplasms, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers.",
+    "mortality5_low": 78.1,
+    "mortality5_high": 79.3,
+    "mortality5_point": 79.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus the NPCR adult HCC 5-year relative survival of 20.7% (95% CI 20.5-20.9), diagnoses 2001-2019 (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022).",
+    "median_age": null,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 45,
+      "rel_survival5": 37.4
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 23,
+      "rel_survival5": 13.4
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 21,
+      "rel_survival5": 3.6
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 10,
+      "rel_survival5": 11.6
+     }
+    ],
+    "sources": [
+     {
+      "cite": "Arnett A, Siegel DA, Dai S, et al. Incidence and survival of pediatric and adult hepatocellular carcinoma, United States, 2001-2020. Cancer Epidemiol 2024;92:102610",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12409671/",
+      "supports": "both",
+      "quote": "Hepatocellular carcinoma accounts for approximately 80 % of liver neoplasms. ... Relative survival ... was higher for children and adolescents (46.4 %, 95 %CI:42.4-50.3) than adults (20.7 %, 95 %CI:20.5-20.9).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Liver and Intrahepatic Bile Duct Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 116,514 people living with liver and intrahepatic bile duct cancer in the United States.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, What Is Liver Cancer?",
+      "url": "https://www.cancer.org/cancer/types/liver-cancer/about/what-is-liver-cancer.html",
+      "supports": "prevalence",
+      "quote": "About 10% to 20% of liver cancers start in the cells that line the small bile ducts",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stages are SEER's figures for all liver and intrahepatic bile duct cancer, which is about 80% HCC, used as a stand-in. Median age for all liver cancer is 68; none was found for HCC alone."
+   },
+   {
+    "name": "Intrahepatic and extrahepatic cholangiocarcinoma",
+    "short": "Cholangiocarcinoma",
+    "parent": "Liver and bile duct",
+    "above10k": true,
+    "prevalence_low": 12000,
+    "prevalence_high": 20000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived; no published US prevalence was found. ACS reports about 8,000 US diagnoses a year, intrahepatic and extrahepatic combined. Times 1.5-2.5 expected years lived per case (about 89% die within 5 years; about 11% survive long term), that gives 12,000-20,000. ACS says the true number of cases is likely higher.",
+    "mortality5_low": 87,
+    "mortality5_high": 89.6,
+    "mortality5_point": 89,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "SEER 5-year relative survival in the latest period: 10.99% for intrahepatic and 10.44% for extrahepatic (Medha et al. 2025), so mortality is about 89.0-89.6%. The low figure is 100 minus the ACS (SEER 2015-2021) extrahepatic figure of 13%, all stages.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Medha R, Sreeram PSS, Daaboul O, et al. Forty-five-year trends in intra- and extrahepatic cholangiocarcinoma: sex- and race-based insights. Ann Gastroenterol 2025;38:214-220",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928894/",
+      "supports": "mortality",
+      "quote": "ICC survival rose from 17.45% to 41.41% (1-year) and 2.83% to 10.99% (5-year), while ECC increased from 30.33% to 41.12% (1-year) and 5.96% to 10.44% (5-year).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "American Cancer Society, Survival Rates for Bile Duct Cancer",
+      "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging/survival-by-stage.html",
+      "supports": "mortality",
+      "quote": "Extrahepatic bile duct cancers ... Localized 19% Regional 20% Distant 2% All SEER stages combined 13%",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, Key Statistics for Bile Duct Cancer",
+      "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/about/key-statistics.html",
+      "supports": "prevalence",
+      "quote": "About 8,000 people in the United States are diagnosed with it each year.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty."
+   },
+   {
+    "name": "Renal cell carcinoma",
+    "short": "RCC",
+    "parent": "Kidney and renal pelvis",
+    "above10k": true,
+    "prevalence_low": 619000,
+    "prevalence_high": 654000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived from SEER's count of 687,999 people living with kidney and renal pelvis cancer in 2023, times 90-95%. ACS says about 9 in 10 kidney cancers are RCC and 5-10 in 100 are urothelial (renal pelvis).",
+    "mortality5_low": 20.8,
+    "mortality5_high": 24.8,
+    "mortality5_point": 20.8,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. The high figure is 100 minus 75.2%, which Almatari et al. 2023 attribute to RCC from SEER.",
+    "median_age": null,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 66,
+      "rel_survival5": 93.6
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 17,
+      "rel_survival5": 77.6
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 15,
+      "rel_survival5": 20.3
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 3,
+      "rel_survival5": 55.2
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer, NCI",
+      "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 687,999 people living with kidney and renal pelvis cancer in the United States.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society, What Is Kidney Cancer?",
+      "url": "https://www.cancer.org/cancer/types/kidney-cancer/about/what-is-kidney-cancer.html",
+      "supports": "prevalence",
+      "quote": "About 9 out of 10 kidney cancers are RCC.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Almatari AL, Sathe A, Wideman L, et al. Renal cell carcinoma with tumor thrombus: A review of relevant anatomy and surgical techniques for the general urologist. Urol Oncol 2023",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:36804205&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "RCC is one of the most lethal of the common cancers urologists will encounter with a 5-year relative survival of 75.2%.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "No RCC-only SEER survival figure was found. ACS states its kidney survival figures (79% overall) include all kidney cancer types. Stages are SEER's kidney and renal pelvis figures, used as a stand-in. Median age for kidney and renal pelvis cancer is 65."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Breast cancer HR+/HER2-",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "Percent of Female Breast Cases by Subtype (SEER 21, 2019-2023): HR+/HER2- 70.1054781980336%; Unknown 5.53227807808842%. [breast.html] In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+    "comment": "4,238,585 x 0.701055 = 2,971,500; x 0.701055/0.944677 = 3,145,500. The arithmetic matches. Applying the incidence share to survivors is an assumption, and the basis says so."
+   },
+   {
+    "name": "Breast cancer HR+/HER2-",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "5-Year Relative Survival by Subtype (SEER 21 Excluding IL, 2016-2022): HR+/HER2- 95.8%",
+    "comment": "100 - 95.8 = 4.2."
+   },
+   {
+    "name": "Breast cancer HR+/HER2+",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "Percent of Female Breast Cases by Subtype (SEER 21, 2019-2023): HR+/HER2+ 9.28770770817845%; Unknown 5.53227807808842%",
+    "comment": "4,238,585 x 0.092877 = 393,700; known-subtype share 9.832% gives 416,700. Matches 394,000-417,000."
+   },
+   {
+    "name": "Breast cancer HR+/HER2+",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "5-Year Relative Survival by Subtype (SEER 21 Excluding IL, 2016-2022): HR+/HER2+ 92.2%",
+    "comment": "100 - 92.2 = 7.8."
+   },
+   {
+    "name": "Breast cancer HR-/HER2+",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "Percent of Female Breast Cases by Subtype (SEER 21, 2019-2023): HR-/HER2+ 3.99034828883046%; Unknown 5.53227807808842%",
+    "comment": "4,238,585 x 0.039903 = 169,100; known-subtype share 4.224% gives 179,000. Matches."
+   },
+   {
+    "name": "Breast cancer HR-/HER2+",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "5-Year Relative Survival by Subtype (SEER 21 Excluding IL, 2016-2022): HR-/HER2+ 87.0%",
+    "comment": "100 - 87.0 = 13.0."
+   },
+   {
+    "name": "Triple-negative breast cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "Percent of Female Breast Cases by Subtype (SEER 21, 2019-2023): HR-/HER2- 10.7778319947694%; Unknown 5.53227807808842%",
+    "comment": "4,238,585 x 0.107778 = 456,800; known-subtype share 11.409% gives 483,600. Matches. The basis already notes these figures are probably high, because survival in this subtype is worse."
+   },
+   {
+    "name": "Triple-negative breast cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "5-Year Relative Survival by Subtype (SEER 21 Excluding IL, 2016-2022): HR-/HER2- 78.7%",
+    "comment": "100 - 78.7 = 21.3."
+   },
+   {
+    "name": "Male breast cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/about/key-statistics.html",
+    "evidence_quote": "About 2,670 men will be diagnosed with invasive breast cancer. [SEER breast.html] In 2026, it is estimated that there will be 321,910 new cases of female breast cancer.",
+    "comment": "Both inputs check out (2026 estimates). 2,670/321,910 = 0.829%, and 0.829% x 4,238,585 = 35,200, so the high figure of 35,000 holds. The low figure (0.5%) is the researcher's own assumption, not a sourced number. This is a derived estimate, not a published count."
+   },
+   {
+    "name": "Male breast cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "All SEER stages combined 84% ... These numbers are based on men diagnosed with cancer of the breast between 2015 and 2021. [MMWR] During 2007-2016, relative 1- and 5-year survival for males with diagnosed breast cancer were 96.1% and 84.7%, respectively.",
+    "comment": "100 - 84 = 16 (central and high); 100 - 84.7 = 15.3 (low). Both sources confirmed."
+   },
+   {
+    "name": "Non-small cell lung cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/lungb.html",
+    "evidence_quote": "In 2023, there were an estimated 661,853 people living with lung and bronchus cancer in the United States. [ACS] About 80% to 85% of lung cancers are NSCLC. ... about 13% of all lung cancers are SCLC, and about 77% are NSCLC.",
+    "comment": "0.80 x 661,853 = 529,500, which gives 530,000. 661,853 - 30,000 = 631,900, which gives 630,000. The 30,000 SCLC-survivor subtraction is the researcher's own estimate (compare the SCLC prevalence of 28,000-54,000). The derivation is reasonable."
+   },
+   {
+    "name": "Non-small cell lung cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on people diagnosed with NSCLC between 2015 and 2021. ... All SEER stages combined 32%. [SEER lungb] 5-year relative survival 29.5% (2016-2022)",
+    "comment": "100 - 32 = 68; 100 - 29.5 = 70.5. Both confirmed."
+   },
+   {
+    "name": "Small cell lung cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1002/cam4.70608&format=json&resultType=core",
+    "evidence_quote": "The age-adjusted incidence rate slowly declined, on average, by 3% (95% CI: -3.2% to -2.8%) each year from 9 per 100,000 in 2000 to 4.6 per 100,000 in 2020.",
+    "comment": "The inputs check out: 4.6/100k x 334.9M = 15,400 a year, and x 1.8 = 27,700 (28,000). ACS: 229,410 new cases (2026) and about 13% SCLC, so 29,800 x 1.8 = 53,700 (54,000). The 1.8 expected years per case is the researcher's own model. ACS's what-is page gives SCLC as 10-15%, consistent with this."
+   },
+   {
+    "name": "Small cell lung cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "Small cell lung cancer, people diagnosed 2012-2018: Localized 34%, Regional 20%, Distant 4%, All SEER stages combined 9%",
+    "comment": "100 - 9 = 91. The data are older (2012-2018) than the NSCLC data, as the basis states."
+   },
+   {
+    "name": "Glioblastoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464453/",
+    "evidence_quote": "Glioblastoma 19,972 6.46 207 0.34 1,506 1.43 18,259 12.76 ... a Proportions are per 100,000 and age-adjusted to the 2010 US standard population.",
+    "comment": "Table 3 footnote confirms the rate is age-adjusted. 6.46 x 3,349 = 21,635. Both figures are from 2010 prevalence; the high figure only rescales the 2010 rate to the 2023 population."
+   },
+   {
+    "name": "Glioblastoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12527013/",
+    "evidence_quote": "Table 13. One-, Five-, and Ten-Year Relative Survival Rates ... Glioblastoma ... All ages 154,365 43.0 (42.7-43.2) 7.0 (6.8-7.1) 4.4 (4.2-4.5)",
+    "comment": "100 - 7.0 = 93."
+   },
+   {
+    "name": "Hepatocellular carcinoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+    "evidence_quote": "In 2023, there were an estimated 116,514 people living with liver and intrahepatic bile duct cancer in the United States. [Arnett] Hepatocellular carcinoma accounts for approximately 80 % of liver neoplasms.",
+    "comment": "116,514 x 0.75 = 87,400; x 0.85 = 99,000. ACS confirms 'About 10% to 20% of liver cancers start in the cells that line the small bile ducts'. The derivation is consistent."
+   },
+   {
+    "name": "Hepatocellular carcinoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12409671/",
+    "evidence_quote": "Relative survival increased over time for both pediatric and adult ages and was higher for children and adolescents (46.4 %, 95 %CI:42.4-50.3) than adults (20.7 %, 95 %CI:20.5-20.9).",
+    "comment": "100 - 20.7 = 79.3 (NPCR 2001-2019, adults). SEER livibd gives 21.9% for 2016-2022, so the low figure is 78.1. Both confirmed. The Arnett figure spans older diagnoses, which may make mortality slightly high for current patients."
+   },
+   {
+    "name": "Intrahepatic and extrahepatic cholangiocarcinoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/about/key-statistics.html",
+    "evidence_quote": "About 8,000 people in the United States are diagnosed with it each year. But the actual number of cases is likely to be higher, because these cancers can be hard to diagnose.",
+    "comment": "8,000 x 1.5-2.5 = 12,000-20,000. The years-lived multiplier is the researcher's own assumption, not a sourced number."
+   },
+   {
+    "name": "Intrahepatic and extrahepatic cholangiocarcinoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928894/",
+    "evidence_quote": "ICC survival rose from 17.45% to 41.41% (1-year) and 2.83% to 10.99% (5-year), while ECC increased from 30.33% to 41.12% (1-year) and 5.96% to 10.44% (5-year).",
+    "comment": "100 - 10.99 = 89.0 and 100 - 10.44 = 89.6. The ACS bile duct page (diagnoses 2015-2021) gives extrahepatic 'All SEER stages combined 13%', so the low figure is 87. Both confirmed. The ACS page as fetched shows no all-stages figure for intrahepatic."
+   },
+   {
+    "name": "Renal cell carcinoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+    "evidence_quote": "In 2023, there were an estimated 687,999 people living with kidney and renal pelvis cancer in the United States. [ACS] About 9 out of 10 kidney cancers are RCC. Between 5 and 10 out of every 100 kidney cancers is a urothelial carcinoma.",
+    "comment": "687,999 x 0.90 = 619,200; x 0.95 = 653,600. Matches."
+   },
+   {
+    "name": "Renal cell carcinoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+    "evidence_quote": "5-year relative survival 79.2% (SEER 21 Excluding IL 2016-2022). [Almatari abstract] RCC is one of the most lethal of the common cancers urologists will encounter with a 5-year relative survival of 75.2%.",
+    "comment": "100 - 79.2 = 20.8 and 100 - 75.2 = 24.8; both quotes are confirmed. Caveat: Almatari's 75.2% is not an RCC-specific figure. In the same abstract they cite SEER's 2020 kidney and renal pelvis statistics (4.1% of new diagnoses, 2.4% of deaths, 73,000 cases), so the 75.2% is the older SEER kidney and renal pelvis survival (about 2010-2016). Better to call the high figure an older SEER kidney/renal pelvis estimate, or to drop it."
+   }
+  ]
+ }
+}

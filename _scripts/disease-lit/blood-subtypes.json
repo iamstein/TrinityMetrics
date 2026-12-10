@@ -1,0 +1,689 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Diffuse large B-cell lymphoma",
+    "short": "DLBCL",
+    "parent": "Non-Hodgkin lymphoma",
+    "above10k": true,
+    "prevalence_low": 145012,
+    "prevalence_high": 184530,
+    "prevalence_region": "UK (HMRN rates applied to US population)",
+    "prevalence_basis": "No published US count found (SEER Stat Facts page for DLBCL gives no prevalence). UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 43.3 per 100,000 (Smith 2015) = 145,012 (low); modelled total prevalence 55.1 per 100,000 at 31 Aug 2011 (Li 2016) = 184,530 (high).",
+    "mortality5_low": 35.2,
+    "mortality5_high": 36.2,
+    "mortality5_point": 35.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival: 64.8% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 35.2; SEER CSR 1975-2017 Table 19.29 gives 63.8% (SEER 18, 2010-2016), i.e. 36.2.",
+    "median_age": 67,
+    "stages": [
+     {
+      "label": "Stage I",
+      "pct_of_cases": 20,
+      "rel_survival5": 79.9
+     },
+     {
+      "label": "Stage II",
+      "pct_of_cases": 19,
+      "rel_survival5": 76
+     },
+     {
+      "label": "Stage III",
+      "pct_of_cases": 16,
+      "rel_survival5": 67.5
+     },
+     {
+      "label": "Stage IV",
+      "pct_of_cases": 40,
+      "rel_survival5": 56.3
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 5,
+      "rel_survival5": 54.6
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: NHL - Diffuse Large B-Cell Lymphoma (DLBCL), National Cancer Institute",
+      "url": "https://seer.cancer.gov/statfacts/html/dlbcl.html",
+      "supports": "mortality",
+      "quote": "5-Year Relative Survival 64.8% 2016–2022 ... Stage I Confined to Single Region 20% 79.9% Stage II Involving Mulitple Regions 19% 76.0% Stage III Spread to Both Sides of Diaphragm 16% 67.5% Stage IV Diffuse or Disseminated Involvement 40% 56.3%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: DLBCL, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/dlbcl.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 67 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29: SEER 5-Year Relative Survival (Percent) by Age at Diagnosis, All Races, Both Sexes, 2010-2016",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.3. Diffuse large B-cell lymphoma (DLBCL) 36,007 63.8 ( 63.2 , 64.5 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Smith A, Crouch S, Lax S, et al. Lymphoma incidence, survival and prevalence 2004-2014: sub-type analyses from the UK's Haematological Malignancy Research Network. Br J Cancer 2015;112(9):1575-1584",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+      "supports": "prevalence",
+      "quote": "Table 4. Lymphoma 3, 5 and 10 year prevalence estimates (95% confidence interval) per 100,000 ... Diffuse large B-cell 17.6 (16.2–18.9) 25.9 (24.2–27.5) 43.3 (41.1–45.5)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "prevalence",
+      "quote": "Table 2. Observed and total prevalence (per 100,000) by sex ... Diffuse large B cell lymphoma 0.57 31.5 55.1",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; UK age structure is younger than US so US prevalence may be somewhat higher."
+   },
+   {
+    "name": "Follicular lymphoma",
+    "short": "Follicular lymph.",
+    "parent": "Non-Hodgkin lymphoma",
+    "above10k": true,
+    "prevalence_low": 84395,
+    "prevalence_high": 128937,
+    "prevalence_region": "UK (HMRN rates applied to US population)",
+    "prevalence_basis": "No published US count found. UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 25.2 per 100,000 (Smith 2015) = 84,395 (low); modelled total prevalence 38.5 per 100,000 (Li 2016) = 128,937 (high).",
+    "mortality5_low": 11,
+    "mortality5_high": 11.1,
+    "mortality5_point": 11.1,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival: 88.9% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 11.1; SEER CSR Table 19.29 gives 89.0% (2010-2016), i.e. 11.0.",
+    "median_age": 64,
+    "stages": [
+     {
+      "label": "Stage I",
+      "pct_of_cases": 23,
+      "rel_survival5": 97.2
+     },
+     {
+      "label": "Stage II",
+      "pct_of_cases": 15,
+      "rel_survival5": 91.1
+     },
+     {
+      "label": "Stage III",
+      "pct_of_cases": 27,
+      "rel_survival5": 88.7
+     },
+     {
+      "label": "Stage IV",
+      "pct_of_cases": 28,
+      "rel_survival5": 82.3
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 8,
+      "rel_survival5": 88.2
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: NHL - Follicular Lymphoma, National Cancer Institute",
+      "url": "https://seer.cancer.gov/statfacts/html/follicular.html",
+      "supports": "mortality",
+      "quote": "5-Year Relative Survival 88.9% 2016–2022 ... Stage I Confined to Single Region 23% 97.2% Stage II Involving Mulitple Regions 15% 91.1% Stage III Spread to Both Sides of Diaphragm 27% 88.7% Stage IV Diffuse or Disseminated Involvement 28% 82.3%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Follicular Lymphoma, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/follicular.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 64 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29 (5-year relative survival, 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.6. Follicular lymphoma 17,771 89.0 ( 88.2 , 89.7 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Smith A, et al. Lymphoma incidence, survival and prevalence 2004-2014 (HMRN). Br J Cancer 2015;112(9):1575-1584",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+      "supports": "prevalence",
+      "quote": "Follicular 9.7 (8.7–10.7) 14.8 (13.6–16.1) 25.2 (23.5–26.9)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Li J, et al. Estimating the prevalence of hematological malignancies ... HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "prevalence",
+      "quote": "Follicular lymphoma 0.48 18.5 38.5",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found."
+   },
+   {
+    "name": "Mantle cell lymphoma",
+    "short": "Mantle cell lymph.",
+    "parent": "Non-Hodgkin lymphoma",
+    "above10k": true,
+    "prevalence_low": 10047,
+    "prevalence_high": 15000,
+    "prevalence_region": "US (high); UK HMRN rate applied to US population (low)",
+    "prevalence_basis": "High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047.",
+    "mortality5_low": 38.1,
+    "mortality5_high": 38.1,
+    "mortality5_point": 38.1,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 61.9% (SEER 18, 2010-2016, CSR Table 19.29). No MCL Stat Facts page exists.",
+    "median_age": 67,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29 (5-year relative survival, All Races, Both Sexes, 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.1.3. Mantle-cell lymphoma 4,279 61.9 ( 59.9 , 63.9 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Wang Y, Ma S. Racial differences in mantle cell lymphoma in the United States. BMC Cancer 2014;14:764",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4210548/",
+      "supports": "prevalence",
+      "quote": "In the U.S., the incidence of MCL had been increasing between 1992 and 2007 [ 4 , 5 ], and there are currently about 15,000 MCL patients in total.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Li J, et al. Estimating the prevalence of hematological malignancies ... HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "prevalence",
+      "quote": "Mantle cell lymphoma 0.90 2.7 3.0",
+      "how_read": "page"
+     },
+     {
+      "cite": "Munir M, Vaughn JL, Rimmalapudi S, Epperla N. Improving survival and narrowing age disparities in mantle cell lymphoma across therapeutic eras. Blood Cancer J 2026;16:182",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13661607/",
+      "supports": "context",
+      "quote": "Mantle cell lymphoma (MCL) is an aggressive subtype of B-cell non-Hodgkin lymphoma that predominantly affects older adults, with a median age at diagnosis of approximately 67 years",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Central estimate ~12,500, so above10k but near the line. The 15,000 figure is a 2014 statement without its own reference. Recent SEER-17 data (Munir 2026) show 3-year RS rising to 73.6% in the latest era, so 5-year mortality may now be lower than 38%."
+   },
+   {
+    "name": "Marginal zone lymphoma",
+    "short": "Marginal zone lymph.",
+    "parent": "Non-Hodgkin lymphoma",
+    "above10k": true,
+    "prevalence_low": 79706,
+    "prevalence_high": 96786,
+    "prevalence_region": "UK (HMRN rates applied to US population)",
+    "prevalence_basis": "No published US count found. UK HMRN 10-year limited-duration prevalence 23.8 per 100,000 (Smith 2015) = 79,706 (low); modelled total prevalence 28.9 per 100,000 (Li 2016) = 96,786 (high); both x 334.9 million.",
+    "mortality5_low": 8.9,
+    "mortality5_high": 8.9,
+    "mortality5_point": 8.9,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29 (5-year relative survival, All Races, Both Sexes, 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.5. Marginal-zone lymphoma (MZL) 10,369 91.1 ( 90.0 , 92.0 ) ... 2(a) 2.5.2. Extranodal MZL, MALTc type 6,523 94.7 ( 93.4 , 95.8 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Smith A, et al. Lymphoma incidence, survival and prevalence 2004-2014 (HMRN). Br J Cancer 2015;112(9):1575-1584",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+      "supports": "prevalence",
+      "quote": "Marginal Zone 10.1 (9.0–11.1) 15.2 (13.9–16.5) 23.8 (22.2–25.4)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Li J, et al. Estimating the prevalence of hematological malignancies ... HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "prevalence",
+      "quote": "Marginal zone lymphoma 0.59 17.1 28.9",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No SEER Stat Facts page for MZL. HMRN's MZL grouping may differ from SEER's (whether lymphoplasmacytic lymphoma is included was not checked). Median age not found."
+   },
+   {
+    "name": "Waldenström macroglobulinemia",
+    "short": "Waldenström",
+    "parent": "Non-Hodgkin lymphoma",
+    "above10k": true,
+    "prevalence_low": 13800,
+    "prevalence_high": 13800,
+    "prevalence_region": "Australia (rate applied to US population)",
+    "prevalence_basis": "Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Limited-duration, so likely an underestimate. No US prevalence count found.",
+    "mortality5_low": 14.6,
+    "mortality5_high": 15.9,
+    "mortality5_point": 14.6,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival: WM alone 85.4% (14.6); lymphoplasmacytic lymphoma/WM combined 84.1% (15.9). SEER 18, 2010-2016, CSR Table 19.29.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29 (5-year relative survival, All Races, Both Sexes, 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.2. Lymphoplasmacytic lymphoma/ 3,237 84.1 ( 81.7 , 86.3 ) ... 2(a) 2.2.2. Waldenstrom macroglubulinemia 1,837 85.4 ( 81.9 , 88.2 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Nguyen D, Bohingamu Mudiyanselage S, Talaulikar D, et al. Incidence, Prevalence, Survival and Mortality of CLL/SLL and Waldenström Macroglobulinaemia in Australia. Cancer Med 2026;15(2):e71582",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861573/",
+      "supports": "prevalence",
+      "quote": "A point prevalence of 412.07 per 10 7 persons was estimated for patients with WM at the end of the observed period (2009–2018).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Only one prevalence source, non-US and 10-year limited. Korean national data give a much lower 0.42 per 100,000 (Jeong 2020), not used because of a different population. Central estimate (13,800) is above 10,000 but uncertain."
+   },
+   {
+    "name": "Hairy cell leukemia",
+    "short": "Hairy cell leuk.",
+    "parent": "Leukemia and myeloid neoplasms",
+    "above10k": true,
+    "prevalence_low": 16410,
+    "prevalence_high": 16410,
+    "prevalence_region": "UK (HMRN rate applied to US population)",
+    "prevalence_basis": "UK HMRN modelled total prevalence 4.9 per 100,000 (index date 31 Aug 2011) x US population 334.9 million = 16,410. No US prevalence count found; sources found give only incidence (about 600-1,200 new US cases a year).",
+    "mortality5_low": 5.7,
+    "mortality5_high": 5.7,
+    "mortality5_point": 5.7,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 94.3% (SEER 18, 2010-2016, CSR Table 19.29).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 19.29 (5-year relative survival, All Races, Both Sexes, 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+      "supports": "mortality",
+      "quote": "2(a) 2.7. Hairy-cell leukemia 1,596 94.3 ( 91.9 , 96.0 )",
+      "how_read": "page"
+     },
+     {
+      "cite": "Li J, et al. Estimating the prevalence of hematological malignancies ... HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "prevalence",
+      "quote": "Hairy cell leukemia 0.41 2.0 4.9",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Total prevalence is modelled from 7 years of observed data with a completeness index of 0.41, so it is uncertain. Observed 7-year prevalence (2.0 per 100,000) would give about 6,700."
+   },
+   {
+    "name": "Myelodysplastic syndromes",
+    "short": "MDS",
+    "parent": "Leukemia and myeloid neoplasms",
+    "above10k": true,
+    "prevalence_low": 60000,
+    "prevalence_high": 170000,
+    "prevalence_region": "US",
+    "prevalence_basis": "US estimate of 60,000-170,000 from a review of registry and claims data (Cogle 2015). For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US.",
+    "mortality5_low": 57.7,
+    "mortality5_high": 62.4,
+    "mortality5_point": 62.4,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER-18 5-year relative survival from period analysis: 37.6% for 2014-2016 (point, 62.4) and 42.3% for 2008-2010 (low, 57.7) (Pulte 2022).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Cogle CR. Incidence and Burden of the Myelodysplastic Syndromes. Curr Hematol Malig Rep 2015;10:272-281",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4553145/",
+      "supports": "prevalence",
+      "quote": "MDS prevalence is estimated to be 60,000 and -170,000 in the USA and projected to grow.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Pulte D, Jansen L, Brenner H. Incidence and survival estimates for patients with myelodysplastic syndrome in the early 21st century: no evidence of improvement over time. Leuk Lymphoma 2022;63:1964-1969",
+      "url": "https://doi.org/10.1080/10428194.2022.2053529",
+      "supports": "mortality",
+      "quote": "Overall, one-, two-, and five-year relative survival decreased over time, going from 74.3%, 60.9%, and 42.3%, respectively, in 2008-2010 to 70.9%, 55.9%, and 37.6%, respectively, in 2014-2016.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Li J, et al. Estimating the prevalence of hematological malignancies ... HMRN. Cancer Causes Control 2016;27:1019-1026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+      "supports": "context",
+      "quote": "Myelodysplastic syndromes 0.95 9.5 10.0",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Registries are known to undercount MDS, so prevalence estimates vary widely. No SEER Stat Facts page for MDS. A 2026 SEER cross-sectional study (Fu et al.) reported 5,747 cases, apparently counted within SEER areas only; not used."
+   },
+   {
+    "name": "Polycythemia vera",
+    "short": "Polycythemia vera",
+    "parent": "Leukemia and myeloid neoplasms",
+    "above10k": true,
+    "prevalence_low": 147356,
+    "prevalence_high": 190893,
+    "prevalence_region": "US",
+    "prevalence_basis": "US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893.",
+    "mortality5_low": 19,
+    "mortality5_high": 19,
+    "mortality5_point": 19,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "5-year all-cause mortality 19.0% among 15,141 PV cases in SEER 18, 2002-2016 (Verstovsek 2022).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600",
+      "url": "https://europepmc.org/article/MED/23768070",
+      "supports": "prevalence",
+      "quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Verstovsek S, Yu J, Scherber RM, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63:694-702",
+      "url": "https://europepmc.org/article/MED/34689695",
+      "supports": "mortality",
+      "quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Price GL, Davis KL, Karve S, Pohl G, Walgren RA. Survival patterns in US Medicare enrollees with non-CML myeloproliferative neoplasms. PLoS One 2014;9:e90299",
+      "url": "https://europepmc.org/article/MED/24618579",
+      "supports": "context",
+      "quote": "Median OS was significantly (p<0.05) lower for MPN cases vs. controls (ET: 68 vs. 101 months; PV: 65 vs. 104; MF: 24 vs. 106).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Prevalence comes from claims data in two health plans, not a registry. A matched-control comparison exists only as medians in Medicare patients (mean age 76), so control_mortality5 is left null."
+   },
+   {
+    "name": "Essential thrombocythemia",
+    "short": "Essential thromb.",
+    "parent": "Leukemia and myeloid neoplasms",
+    "above10k": true,
+    "prevalence_low": 127262,
+    "prevalence_high": 190893,
+    "prevalence_region": "US",
+    "prevalence_basis": "US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893.",
+    "mortality5_low": 19.2,
+    "mortality5_high": 19.2,
+    "mortality5_point": 19.2,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "5-year all-cause mortality 19.2% among 14,676 ET cases in SEER 18, 2002-2016 (Verstovsek 2022).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600",
+      "url": "https://europepmc.org/article/MED/23768070",
+      "supports": "prevalence",
+      "quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Verstovsek S, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63:694-702",
+      "url": "https://europepmc.org/article/MED/34689695",
+      "supports": "mortality",
+      "quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "All-cause mortality in an older population, not excess mortality. Prevalence comes from claims data."
+   },
+   {
+    "name": "Primary myelofibrosis",
+    "short": "Myelofibrosis",
+    "parent": "Leukemia and myeloid neoplasms",
+    "above10k": true,
+    "prevalence_low": 13396,
+    "prevalence_high": 20094,
+    "prevalence_region": "US",
+    "prevalence_basis": "US prevalence of MF 4-6 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 13,396-20,094. This figure appears to cover all myelofibrosis; post-PV (0.3-0.7) and post-ET (0.5-1.1 per 100,000) MF are reported as subgroups, so primary MF alone may be roughly 2,000-6,000 lower.",
+    "mortality5_low": 51,
+    "mortality5_high": 51,
+    "mortality5_point": 51,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "5-year all-cause mortality 51.0% among 4,214 PMF cases in SEER 18, 2002-2016 (Verstovsek 2022).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600",
+      "url": "https://europepmc.org/article/MED/23768070",
+      "supports": "prevalence",
+      "quote": "much higher than that of MF (4-6 per 100 000) or subgroups containing MF (post-PV MF = 0.3-0.7 per 100 000; post-ET MF = 0.5-1.1 per 100 000).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Verstovsek S, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63:694-702",
+      "url": "https://europepmc.org/article/MED/34689695",
+      "supports": "mortality",
+      "quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The prevalence figure covers MF generally, and primary MF alone is probably near or just above 10,000. Mortality is for primary MF only."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Diffuse large B-cell lymphoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+    "evidence_quote": "Smith 2015 Table 4, Diffuse large B-cell: 17.6 (16.2–18.9) 25.9 (24.2–27.5) 43.3 (41.1–45.5) [3/5/10-year per 100,000]; Li 2016 (PMC4958130) Table 2: Diffuse large B cell lymphoma 0.57 31.5 55.1 (index date 31 August 2011)",
+    "comment": "Both rates verified on the pages. 43.3 x 3,349 = 145,012 and 55.1 x 3,349 = 184,530. These are UK rates applied to the US population. The SEER Stat Facts page gives no prevalence."
+   },
+   {
+    "name": "Diffuse large B-cell lymphoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/dlbcl.html",
+    "evidence_quote": "5-Year Relative Survival 64.8% 2016–2022 ... Based on data from SEER 21 (Excluding IL) 2016–2022. | CSR Table 19.29 (2010-2016): 2(a) 2.3. Diffuse large B-cell lymphoma (DLBCL) 36,007 63.8 ( 63.2 , 64.5 )",
+    "comment": "100 - 64.8 = 35.2 and 100 - 63.8 = 36.2. Both values verified: the first on the Stat Facts page, the second in the downloaded CSR PDF."
+   },
+   {
+    "name": "Follicular lymphoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+    "evidence_quote": "Smith 2015 Table 4, Follicular: 9.7 (8.7–10.7) 14.8 (13.6–16.1) 25.2 (23.5–26.9); Li 2016 Table 2: Follicular lymphoma 0.48 18.5 38.5",
+    "comment": "25.2 x 3,349 = 84,395 and 38.5 x 3,349 = 128,937. These are UK HMRN rates."
+   },
+   {
+    "name": "Follicular lymphoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/follicular.html",
+    "evidence_quote": "5-Year Relative Survival 88.9% 2016–2022 (SEER 21 Excluding IL) | CSR Table 19.29: 2(a) 2.6. Follicular lymphoma 17,771 89.0 ( 88.2 , 89.7 )",
+    "comment": "Gives 11.1 and 11.0. Both values verified."
+   },
+   {
+    "name": "Mantle cell lymphoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4210548/",
+    "evidence_quote": "In the U.S., the incidence of MCL had been increasing between 1992 and 2007 [4, 5], and there are currently about 15,000 MCL patients in total. | Li 2016 Table 2: Mantle cell lymphoma 0.90 2.7 3.0",
+    "comment": "Both figures are in the sources. The citations [4,5] support the incidence clause, not the 15,000 count, so the count is unreferenced, as the claim says. 3.0 x 3,349 = 10,047. Smith 2015 gives a 10-year limited-duration rate of 3.3 per 100,000 (about 11,050), which falls within the range."
+   },
+   {
+    "name": "Mantle cell lymphoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+    "evidence_quote": "2(a) 2.1.3. Mantle-cell lymphoma 4,279 61.9 ( 59.9 , 63.9 )",
+    "comment": "The table is SEER 5-year relative survival, All Races, Both Sexes, 2010-2016. 100 - 61.9 = 38.1."
+   },
+   {
+    "name": "Marginal zone lymphoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+    "evidence_quote": "Smith 2015 Table 4, Marginal Zone: 10.1 (9.0–11.1) 15.2 (13.9–16.5) 23.8 (22.2–25.4); Li 2016 Table 2: Marginal zone lymphoma 0.59 17.1 28.9",
+    "comment": "23.8 x 3,349 = 79,706 and 28.9 x 3,349 = 96,786."
+   },
+   {
+    "name": "Marginal zone lymphoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+    "evidence_quote": "2(a) 2.5. Marginal-zone lymphoma (MZL) 10,369 91.1 ( 90.0 , 92.0 ) ... 2.5.1. Splenic MZL 885 86.5 ... 2.5.2. Extranodal MZL, MALTc type 6,523 94.7 ... 2.5.3. Nodal MZL 2,961 84.4",
+    "comment": "100 - 91.1 = 8.9. The subtype figures are also correct."
+   },
+   {
+    "name": "Waldenström macroglobulinemia",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861573/",
+    "evidence_quote": "A point prevalence of 412.07 per 10 7 persons was estimated for patients with WM at the end of the observed period (2009–2018).",
+    "comment": "4.1207 per 100,000 x 3,349 = 13,800. The paper defines this as 10-year prevalence: patients diagnosed in 2009-2018 who were alive at the end. It is limited-duration and Australian, so likely an underestimate, as the claim notes."
+   },
+   {
+    "name": "Waldenström macroglobulinemia",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+    "evidence_quote": "2(a) 2.2. Lymphoplasmacytic lymphoma/ Waldenstrom macroglubulinemia 3,237 84.1 ( 81.7 , 86.3 ) ... 2(a) 2.2.2. Waldenstrom macroglubulinemia 1,837 85.4 ( 81.9 , 88.2 )",
+    "comment": "100 - 85.4 = 14.6 and 100 - 84.1 = 15.9. Verified."
+   },
+   {
+    "name": "Hairy cell leukemia",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+    "evidence_quote": "Table 2 ... Hairy cell leukemia 0.41 2.0 4.9 (Index date of 31 August 2011)",
+    "comment": "4.9 x 3,349 = 16,410. This is a UK modelled total prevalence. The observed rate is only 2.0, so the model more than doubles it."
+   },
+   {
+    "name": "Hairy cell leukemia",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+    "evidence_quote": "2(a) 2.7. Hairy-cell leukemia 1,596 94.3 ( 91.9 , 96.0 )",
+    "comment": "100 - 94.3 = 5.7."
+   },
+   {
+    "name": "Myelodysplastic syndromes",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4553145/",
+    "evidence_quote": "MDS prevalence is estimated to be 60,000 and -170,000 in the USA and projected to grow.",
+    "comment": "Verified in the Europe PMC abstract (PMID 26134527). The HMRN comparison is also correct: 10.0 x 3,349 = 33,490."
+   },
+   {
+    "name": "Myelodysplastic syndromes",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://doi.org/10.1080/10428194.2022.2053529",
+    "evidence_quote": "Overall, one-, two-, and five-year relative survival decreased over time, going from 74.3%, 60.9%, and 42.3%, respectively, in 2008-2010 to 70.9%, 55.9%, and 37.6%, respectively, in 2014-2016.",
+    "comment": "Verified in the Europe PMC abstract (PMID 35343360). This is SEER-18 period analysis. 100 - 37.6 = 62.4 and 100 - 42.3 = 57.7."
+   },
+   {
+    "name": "Polycythemia vera",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/23768070",
+    "evidence_quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+    "comment": "44 x 3,349 = 147,356 and 57 x 3,349 = 190,893. The data come from two US health plans, 2008-2010."
+   },
+   {
+    "name": "Polycythemia vera",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/34689695",
+    "evidence_quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+    "comment": "PV n = 15,141, SEER 18, 2002-2016. Verified in the abstract."
+   },
+   {
+    "name": "Essential thrombocythemia",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/23768070",
+    "evidence_quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+    "comment": "38 x 3,349 = 127,262 and 57 x 3,349 = 190,893."
+   },
+   {
+    "name": "Essential thrombocythemia",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/34689695",
+    "evidence_quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+    "comment": "ET n = 14,676. Verified in the abstract."
+   },
+   {
+    "name": "Primary myelofibrosis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/23768070",
+    "evidence_quote": "much higher than that of MF (4-6 per 100 000) or subgroups containing MF (post-PV MF = 0.3-0.7 per 100 000; post-ET MF = 0.5-1.1 per 100 000).",
+    "comment": "4 x 3,349 = 13,396 and 6 x 3,349 = 20,094. The 4-6 figure covers all MF, not primary MF alone, and the claim already says so. The abstract gives primary MF incidence (about 1 per 100,000 per year) but no separate primary MF prevalence."
+   },
+   {
+    "name": "Primary myelofibrosis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/34689695",
+    "evidence_quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+    "comment": "PMF n = 4,214. Verified in the abstract."
+   }
+  ]
+ }
+}

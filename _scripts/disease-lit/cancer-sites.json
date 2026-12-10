@@ -1,0 +1,1048 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Testicular cancer",
+    "short": "Testicular",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 325990,
+    "prevalence_high": 325990,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, men alive on 1 Jan 2023 with a past testicular cancer diagnosis",
+    "mortality5_low": 5.4,
+    "mortality5_high": 5.4,
+    "mortality5_point": 5.4,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 94.6% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 33,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 64.4,
+      "rel_survival5": 99
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 19.5,
+      "rel_survival5": 95.8
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 12.7,
+      "rel_survival5": 71.5
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 3.4,
+      "rel_survival5": 90.7
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Testicular Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/testis.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 325,990 men living with testicular cancer in the United States. ... 5-Year Relative Survival 94.6% Based on data from SEER 21 (Excluding IL) 2016–2022. ... Median Age At Diagnosis 33",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Testis, 5-year relative survival by stage, SEER 21 2016-2022, males (data endpoint render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=67&data_type=4&graph_type=5&compareBy=stage&chk_stage_104=104&chk_stage_105=105&chk_stage_106=106&chk_stage_107=107&sex=2&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"2_1_1_104_67_67\":{\"data_series\":[[\"99.042063\",...,17537]] ... \"2_1_1_105_67_67\":[[\"95.835806\",...,5296]] ... \"2_1_1_106_67_67\":[[\"71.544259\",...,3462]] ... \"2_1_1_107_67_67\":[[\"90.705544\",...,928]]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stat Facts page has no stage table for testis; stage survival and case counts taken from SEER*Explorer, stage % = stage cases / 27,225 survival-cohort cases (same method that reproduces the Stat Facts stage % for other sites). GBD 2023 10-year prevalence is lower (107,909)."
+   },
+   {
+    "name": "Anal cancer",
+    "short": "Anal",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 88564,
+    "prevalence_high": 88564,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, 1 Jan 2023",
+    "mortality5_low": 29.1,
+    "mortality5_high": 29.1,
+    "mortality5_point": 29.1,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 70.9% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 65,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 39,
+      "rel_survival5": 85
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 38,
+      "rel_survival5": 70.1
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 14,
+      "rel_survival5": 36.5
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 8,
+      "rel_survival5": 65.1
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Anal Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 88,564 people living with anal cancer in the United States. ... 5-Year Relative Survival 70.9% ... Localized Confined to Primary Site 39% 85.0% Regional ... 38% 70.1% Distant ... 14% 36.5% Unknown Unstaged 8% 65.1%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Anal Cancer, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 65 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER site is Anus, Anal Canal & Anorectum."
+   },
+   {
+    "name": "Small intestine cancer",
+    "short": "Small intestine",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 93952,
+    "prevalence_high": 93952,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, 1 Jan 2023",
+    "mortality5_low": 28.2,
+    "mortality5_high": 28.2,
+    "mortality5_point": 28.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 71.8% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 66,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 33,
+      "rel_survival5": 86.3
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 33,
+      "rel_survival5": 79.6
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 27,
+      "rel_survival5": 47.9
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 7,
+      "rel_survival5": 60.7
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Small Intestine Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 93,952 people living with small intestine cancer in the United States. ... 5-Year Relative Survival 71.8% ... Localized ... 33% 86.3% Regional ... 33% 79.6% Distant ... 27% 47.9% Unknown Unstaged 7% 60.7%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Small Intestine Cancer, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 66 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry."
+   },
+   {
+    "name": "Larynx cancer",
+    "short": "Larynx",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 87355,
+    "prevalence_high": 87355,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, 1 Jan 2023",
+    "mortality5_low": 37.5,
+    "mortality5_high": 37.5,
+    "mortality5_point": 37.5,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 62.5% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 67,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 49,
+      "rel_survival5": 79.8
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 30,
+      "rel_survival5": 49.4
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 15,
+      "rel_survival5": 36
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 6,
+      "rel_survival5": 57
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Laryngeal Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 87,355 people living with laryngeal cancer in the United States. ... 5-Year Relative Survival 62.5% ... Localized ... 49% 79.8% Regional ... 30% 49.4% Distant ... 15% 36.0% Unknown Unstaged 6% 57.0%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Laryngeal Cancer, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 67 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     }
+    ],
+    "notes": "GBD 2023 10-year prevalence for comparison: 105,964."
+   },
+   {
+    "name": "Bone and joint cancer",
+    "short": "Bone & joint",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 65261,
+    "prevalence_high": 65261,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, 1 Jan 2023",
+    "mortality5_low": 31.3,
+    "mortality5_high": 31.3,
+    "mortality5_point": 31.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 68.7% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 48,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 44.8,
+      "rel_survival5": 84.4
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 27.5,
+      "rel_survival5": 69.5
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 18.6,
+      "rel_survival5": 33.4
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 9.1,
+      "rel_survival5": 61.9
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Bone and Joint Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/bones.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 65,261 people living with bone and joint cancer in the United States. ... 5-Year Relative Survival 68.7% Based on data from SEER 21 (Excluding IL) 2016–2022. ... Median Age At Diagnosis 48",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Bones and Joints, 5-year relative survival by stage, SEER 21 2016-2022 (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=50&data_type=4&graph_type=5&compareBy=stage&chk_stage_104=104&chk_stage_105=105&chk_stage_106=106&chk_stage_107=107&sex=1&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"1_1_1_104_50_50\":[[\"84.376240\",...,3834]] \"1_1_1_105_50_50\":[[\"69.517403\",...,2354]] \"1_1_1_106_50_50\":[[\"33.433116\",...,1596]] \"1_1_1_107_50_50\":[[\"61.877425\",...,776]]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stat Facts page has no stage table; stage figures from SEER*Explorer, stage % = stage cases / 8,560 survival-cohort cases."
+   },
+   {
+    "name": "Soft tissue sarcoma (soft tissue including heart)",
+    "short": "Soft tissue sarc.",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 181366,
+    "prevalence_high": 181366,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER Stat Facts complete prevalence, 1 Jan 2023 (site: soft tissue including heart)",
+    "mortality5_low": 34.3,
+    "mortality5_high": 34.3,
+    "mortality5_point": 34.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 65.7% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 63,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 57,
+      "rel_survival5": 83.3
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 18,
+      "rel_survival5": 58.2
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 17,
+      "rel_survival5": 17
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 8,
+      "rel_survival5": 62.7
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Soft Tissue including Heart Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+      "supports": "both",
+      "quote": "In 2023, there were an estimated 181,366 people living with soft tissue cancer in the United States. ... 5-Year Relative Survival 65.7% ... Localized ... 57% 83.3% Regional ... 18% 58.2% Distant ... 17% 17.0% Unknown Unstaged 8% 62.7%",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Soft Tissue, median age",
+      "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+      "supports": "context",
+      "quote": "Median Age At Diagnosis 63 SEER 21 2019–2023, All Races, Both Sexes",
+      "how_read": "page"
+     }
+    ],
+    "notes": "GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139."
+   },
+   {
+    "name": "Gallbladder and other biliary cancer",
+    "short": "Gallbladder/biliary",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 14928,
+    "prevalence_high": 29810,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: SEER*Explorer complete prevalence, gallbladder only, 1 Jan 2023. High: GBD 2023 US prevalence (10-year), gallbladder and biliary tract cancer.",
+    "mortality5_low": 78.3,
+    "mortality5_high": 81.3,
+    "mortality5_point": 78.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "Point/low: 100 minus SEER*Explorer gallbladder 5-year relative survival 21.7% (SEER 21, 2016-2022). High: 100 minus SEER CSR 'Other biliary' 5-year RS 18.7% (2010-2016).",
+    "median_age": 71,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 11.5,
+      "rel_survival5": 66.5
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 37,
+      "rel_survival5": 30
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 47.4,
+      "rel_survival5": 4.1
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 4.1,
+      "rel_survival5": 19.1
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER*Explorer, Gallbladder, complete prevalence 1 Jan 2023 (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+      "supports": "prevalence",
+      "quote": "\"1_1_38\":{\"data_series\":[[14928,\"0.004450\"]],\"year_range\":12}",
+      "how_read": "page"
+     },
+     {
+      "cite": "GBD 2023 Results, United States, Prevalence, Gallbladder and biliary tract cancer, Number, 2023 (IHME download)",
+      "url": "https://vizhub.healthdata.org/gbd-results/",
+      "supports": "prevalence",
+      "quote": "5,Prevalence,102,United States of America,3,Both,22,All ages,453,Gallbladder and biliary tract cancer,1,Number,2023,29809.92148321024,36849.81815314444,22566.61714223204",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Gallbladder, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"1_1_1_101_38_38\":[[\"21.724911\",...,10941]] \"1_1_1_104_38_38\":[[\"66.488827\",...,1261]] \"1_1_1_105_38_38\":[[\"29.955702\",...,4050]] \"1_1_1_106_38_38\":[[\"4.127905\",...,5183]]; median_age \"1_1_38\":[[\"71.000000\",10742]]",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 1.4 (survival 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+      "supports": "mortality",
+      "quote": "Gallbladder 1.2 0.9 1.5 0.6 0.4 0.7 19.2 20.6 18.6 / Other biliary 1.9 2.3 1.5 0.4 0.5 0.4 18.7 19.7 17.5",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort."
+   },
+   {
+    "name": "Vulvar cancer",
+    "short": "Vulvar",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 51238,
+    "prevalence_high": 51238,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER*Explorer limited-duration (<=31 years) prevalence, women, 1 Jan 2023; complete prevalence not published for vulva",
+    "mortality5_low": 30.3,
+    "mortality5_high": 30.3,
+    "mortality5_point": 30.3,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 69.7% (SEER 21 excl. IL, 2016-2022)",
+    "median_age": 70,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 58,
+      "rel_survival5": 85.5
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 27,
+      "rel_survival5": 51.4
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 8,
+      "rel_survival5": 20.8
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 7,
+      "rel_survival5": 61
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Vulvar Cancer (NCI)",
+      "url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+      "supports": "mortality",
+      "quote": "5-Year Relative Survival 69.7% ... Localized Confined to Primary Site 58% 85.5% Regional ... 27% 51.4% Distant ... 8% 20.8% Unknown Unstaged 7% 61.0% ... Median Age At Diagnosis 70",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Vulva, prevalence 1 Jan 2023, females, prevalence duration <=31 years (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=63&data_type=5&graph_type=12&compareBy=sex&chk_sex_3=3&race=1&age_range=1&prev_duration=1",
+      "supports": "prevalence",
+      "quote": "\"3_1_1_1_63\":{\"data_series\":[[\"51238.000000000\",\"0.030248\",\"0.022053\"]],\"year_range\":12}",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Stat Facts page omits a prevalence line; the 31-year limited-duration count slightly understates complete prevalence (for anus it was 85,553 vs 88,564 complete)."
+   },
+   {
+    "name": "Mesothelioma",
+    "short": "Mesothelioma",
+    "parent": "Solid tumours",
+    "above10k": false,
+    "prevalence_low": 3855,
+    "prevalence_high": 6551,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: GBD 2023 US prevalence (10-year). High: SEER*Explorer limited-duration (<=31 years) prevalence, 1 Jan 2023.",
+    "mortality5_low": 84.4,
+    "mortality5_high": 84.4,
+    "mortality5_point": 84.4,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER*Explorer 5-year relative survival 15.6% (SEER 21, 2016-2022)",
+    "median_age": 75,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 13.7,
+      "rel_survival5": 23.3
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 21.9,
+      "rel_survival5": 15.4
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 52.6,
+      "rel_survival5": 12.1
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 11.8,
+      "rel_survival5": 21.6
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER*Explorer, Mesothelioma, prevalence 1 Jan 2023, <=31 years (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=111&data_type=5&graph_type=12&compareBy=sex&chk_sex_1=1&race=1&age_range=1&prev_duration=1",
+      "supports": "prevalence",
+      "quote": "\"1_1_1_1_111\":{\"data_series\":[[\"6551.000000000\",\"0.001953\",\"0.001571\"]],\"year_range\":12}",
+      "how_read": "page"
+     },
+     {
+      "cite": "GBD 2023 Results, United States, Prevalence, Mesothelioma, Number, 2023 (IHME download)",
+      "url": "https://vizhub.healthdata.org/gbd-results/",
+      "supports": "prevalence",
+      "quote": "5,Prevalence,102,United States of America,3,Both,22,All ages,483,Mesothelioma,1,Number,2023,3855.156874866837,4680.265195908833,3129.6067166286884",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Mesothelioma, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=111&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"1_1_1_101_111_111\":[[\"15.579014\",...,5699]] \"1_1_1_104_111_111\":[[\"23.347447\",...,778]] \"1_1_1_105_111_111\":[[\"15.379950\",...,1249]] \"1_1_1_106_111_111\":[[\"12.135241\",...,2998]]; median \"1_1_111\":[[\"75.000000\",6133]]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No Stat Facts page; SEER*Explorer gives limited-duration prevalence only. Stage % = stage cases / 5,699 survival cohort."
+   },
+   {
+    "name": "Eye and orbit cancer",
+    "short": "Eye & orbit",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 62208,
+    "prevalence_high": 62208,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER*Explorer complete prevalence, 1 Jan 2023",
+    "mortality5_low": 15.2,
+    "mortality5_high": 15.2,
+    "mortality5_point": 15.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER*Explorer 5-year relative survival 84.8% (SEER 21, 2016-2022)",
+    "median_age": 64,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 75,
+      "rel_survival5": 89.3
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 8.5,
+      "rel_survival5": 66.8
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 3.4,
+      "rel_survival5": 30.2
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 13.1,
+      "rel_survival5": 84.6
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER*Explorer, Eye and Orbit, complete prevalence 1 Jan 2023 (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+      "supports": "prevalence",
+      "quote": "\"1_1_75\":{\"data_series\":[[62208,\"0.018546\"]],\"year_range\":12}",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Eye and Orbit, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"1_1_1_101_75_75\":[[\"84.785615\",...,7335]] \"1_1_1_104_75_75\":[[\"89.283678\",...,5503]] \"1_1_1_105_75_75\":[[\"66.842935\",...,625]] \"1_1_1_106_75_75\":[[\"30.209920\",...,248]]; median \"1_1_75\":[[\"64.000000\",7030]]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No Stat Facts page. Mostly uveal melanoma in adults plus retinoblastoma. GBD 2023 10-year eye cancer prevalence is lower (31,645). Stage % = stage cases / 7,335 survival cohort."
+   },
+   {
+    "name": "Penile cancer",
+    "short": "Penile",
+    "parent": "Solid tumours",
+    "above10k": false,
+    "prevalence_low": null,
+    "prevalence_high": null,
+    "prevalence_region": "US",
+    "prevalence_basis": "No US prevalence count found: no Stat Facts page, not a SEER*Explorer site, not a GBD cause, and the CSR prevalence table omits penis.",
+    "mortality5_low": 34.6,
+    "mortality5_high": 35,
+    "mortality5_point": 35,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER 5-year relative survival 65% (ACS, diagnosed 2015-2021); SEER CSR gives 65.4% for 2010-2016.",
+    "median_age": null,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 47.4,
+      "rel_survival5": 79
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 24.45,
+      "rel_survival5": 57
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 4.63,
+      "rel_survival5": 10
+     }
+    ],
+    "sources": [
+     {
+      "cite": "American Cancer Society, Survival Rates for Penile Cancer (SEER data)",
+      "url": "https://www.cancer.org/cancer/types/penile-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "Localized 79% / Regional 57% / Distant 10% / All SEER stages combined 65%. These numbers are based on men diagnosed with penile cancer between 2015 and 2021.",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 1.4 (survival 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+      "supports": "mortality",
+      "quote": "Penis 0.4 0.9 - 0.1 0.2 - 65.4 65.4 -",
+      "how_read": "page"
+     },
+     {
+      "cite": "Trends in Incidence, Mortality, and Survival of Penile Cancer in the United States: A Population-Based Study. Front Oncol 2022 (PMC9248743)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9248743/",
+      "supports": "context",
+      "quote": "Summary stage 2 Overall (2000–2018) 6,397 (100) 3,051 (100) Localized 3,032 (47.4) 0.18 (0.18–0.19) 1,495 (49) 0.098 (0.093–0.104) Regional 1,564 (24.45) 0.09 (0.09–0.1) 964 (31.6) 0.063 (0.063–0.067) Distant 296 (4.63)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Prevalence unknown, so above10k set false by default; incidence is ~0.9 per 100,000 men (SEER CSR) so prevalence may be near 10k. Stage % (SEER 18, 2000-2018; ~23.5% unstaged) and stage survival (2015-2021) come from different sources and periods. Median age not found."
+   },
+   {
+    "name": "Ureter and other urinary organs cancer",
+    "short": "Ureter/oth urinary",
+    "parent": "Solid tumours",
+    "above10k": false,
+    "prevalence_low": null,
+    "prevalence_high": null,
+    "prevalence_region": "US",
+    "prevalence_basis": "No US prevalence count found: no Stat Facts page, not a SEER*Explorer site, GBD folds it into kidney/bladder, CSR prevalence table omits it.",
+    "mortality5_low": 51.8,
+    "mortality5_high": 52.6,
+    "mortality5_point": 52.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "SEER CSR 5-year relative survival 2010-2016: ureter 47.4%, other urinary system 48.2%; point = 100 minus incidence-weighted mean (0.5 and 0.4 per 100,000) 47.8%.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Table 1.4 (incidence 2013-2017, survival 2010-2016)",
+      "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+      "supports": "mortality",
+      "quote": "Ureter 0.5 0.8 0.4 0.1 0.2 0.1 47.4 48.9 45.3 / Other urinary system 0.4 0.7 0.2 0.1 0.2 0.1 48.2 51.5 41.7",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Prevalence unknown, above10k set false by default; combined incidence ~0.9 per 100,000 (~3,000 cases/yr), so prevalence could be near 10k. Survival figures are older (2010-2016) than the Stat Facts sites. No stage table or median age found."
+   },
+   {
+    "name": "Kaposi sarcoma",
+    "short": "Kaposi sarcoma",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 39492,
+    "prevalence_high": 39492,
+    "prevalence_region": "US",
+    "prevalence_basis": "SEER*Explorer limited-duration (<=31 years) prevalence, 1 Jan 2023; complete prevalence not published",
+    "mortality5_low": 25.2,
+    "mortality5_high": 25.2,
+    "mortality5_point": 25.2,
+    "control_mortality5": null,
+    "mortality_measure": "relative",
+    "mortality_basis": "100 minus SEER*Explorer 5-year relative survival 74.8% (SEER 21, 2016-2022)",
+    "median_age": 50,
+    "stages": [
+     {
+      "label": "Localized",
+      "pct_of_cases": 51.9,
+      "rel_survival5": 83.5
+     },
+     {
+      "label": "Regional",
+      "pct_of_cases": 14.6,
+      "rel_survival5": 62.8
+     },
+     {
+      "label": "Distant",
+      "pct_of_cases": 7.8,
+      "rel_survival5": 52.4
+     },
+     {
+      "label": "Unknown",
+      "pct_of_cases": 25.7,
+      "rel_survival5": 71.3
+     }
+    ],
+    "sources": [
+     {
+      "cite": "SEER*Explorer, Kaposi Sarcoma, prevalence 1 Jan 2023, <=31 years (render_region_5.php)",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=5&graph_type=12&compareBy=sex&chk_sex_1=1&race=1&age_range=1&prev_duration=1",
+      "supports": "prevalence",
+      "quote": "\"1_1_1_1_110\":{\"data_series\":[[\"39492.000000000\",\"0.011774\",\"0.009894\"]],\"year_range\":12}",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER*Explorer, Kaposi Sarcoma, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023",
+      "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+      "supports": "mortality",
+      "quote": "\"1_1_1_101_110_110\":[[\"74.810655\",...,3853]] \"1_1_1_104_110_110\":[[\"83.518752\",...,2000]] \"1_1_1_105_110_110\":[[\"62.754165\",...,563]] \"1_1_1_106_110_110\":[[\"52.390241\",...,301]]; median \"1_1_110\":[[\"50.000000\",3235]]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No Stat Facts page. Prevalence is 96% male (37,849) and largely HIV-associated; many survivors diagnosed in the 1990s epidemic. Stage % = stage cases / 3,853 survival cohort."
+   },
+   {
+    "name": "Neuroendocrine tumours (all sites)",
+    "short": "NETs (all sites)",
+    "parent": "Solid tumours",
+    "above10k": true,
+    "prevalence_low": 171321,
+    "prevalence_high": 214068,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: Dasari 2017, 20-year limited-duration US prevalence on 1 Jan 2014. High: Yu 2025, SEER-22 21-year limited-duration prevalence 0.06392% in 2021 applied to US population 334.9 million.",
+    "mortality5_low": 31.1,
+    "mortality5_high": 40.7,
+    "mortality5_point": 40.7,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point/high: 100 minus 5-year overall survival 59.3% (SEER-22, 2000-2021, Yu 2025). Low: derived from median OS 9.3 years (Dasari 2017) assuming constant hazard, 1 - 0.5^(5/9.3) = 31.1%.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Dasari A, et al. Trends in the Incidence, Prevalence, and Survival Outcomes in Patients With Neuroendocrine Tumors in the United States. JAMA Oncol. 2017;3:1335-1342",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824320/",
+      "supports": "both",
+      "quote": "The estimated 20-year limited-duration prevalence of NETs in the United States on January 1, 2014, was 171 321. ... The median OS time for all patients was 9.3 years (112 months).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Yu Q, et al. Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century. Cancers 2025;17(20):3323",
+      "url": "https://www.mdpi.com/2072-6694/17/20/3323/htm",
+      "supports": "both",
+      "quote": "From 2001 to 2021, the cumulative limited-duration prevalence increased from 0.0037% to 0.064% ... 1-year, 3-year, and 5-year OS for all patients diagnosed with NET were 77.4%, 66.1%, and 59.3%, respectively",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Testicular cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/testis.html",
+    "evidence_quote": "In 2023, there were an estimated 325,990 men living with testicular cancer in the United States.",
+    "comment": "Matches the Stat Facts page exactly."
+   },
+   {
+    "name": "Testicular cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/testis.html",
+    "evidence_quote": "5-Year Relative Survival 94.6% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 94.6 = 5.4. The SEER*Explorer endpoint agrees: all stages 94.647512 (n=27225), and the stage values quoted (99.04, 95.84, 71.54, 90.71) match."
+   },
+   {
+    "name": "Anal cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+    "evidence_quote": "In 2023, there were an estimated 88,564 people living with anal cancer in the United States.",
+    "comment": "Exact match."
+   },
+   {
+    "name": "Anal cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+    "evidence_quote": "5-Year Relative Survival 70.9% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 70.9 = 29.1. The stage values (85.0 / 70.1 / 36.5 / 65.1) and median age 65 also match."
+   },
+   {
+    "name": "Small intestine cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+    "evidence_quote": "In 2023, there were an estimated 93,952 people living with small intestine cancer in the United States.",
+    "comment": "Exact match."
+   },
+   {
+    "name": "Small intestine cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+    "evidence_quote": "5-Year Relative Survival 71.8% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 71.8 = 28.2. The stage values (86.3 / 79.6 / 47.9 / 60.7) and median age 66 match."
+   },
+   {
+    "name": "Larynx cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+    "evidence_quote": "In 2023, there were an estimated 87,355 people living with laryngeal cancer in the United States.",
+    "comment": "Exact match."
+   },
+   {
+    "name": "Larynx cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+    "evidence_quote": "5-Year Relative Survival 62.5% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 62.5 = 37.5. The stage values (79.8 / 49.4 / 36.0 / 57.0) and median age 67 match."
+   },
+   {
+    "name": "Bone and joint cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/bones.html",
+    "evidence_quote": "In 2023, there were an estimated 65,261 people living with bone and joint cancer in the United States.",
+    "comment": "Exact match."
+   },
+   {
+    "name": "Bone and joint cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/bones.html",
+    "evidence_quote": "5-Year Relative Survival 68.7% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 68.7 = 31.3. SEER*Explorer gives all stages 68.661436, and its stage values (84.38 / 69.52 / 33.43 / 61.88) match the quote. Median age 48 matches."
+   },
+   {
+    "name": "Soft tissue sarcoma (soft tissue including heart)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+    "evidence_quote": "In 2023, there were an estimated 181,366 people living with soft tissue cancer in the United States.",
+    "comment": "Exact match."
+   },
+   {
+    "name": "Soft tissue sarcoma (soft tissue including heart)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+    "evidence_quote": "5-Year Relative Survival 65.7% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 65.7 = 34.3. The stage values (83.3 / 58.2 / 17.0 / 62.7) and median age 63 match."
+   },
+   {
+    "name": "Gallbladder and other biliary cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_38\":{\"data_series\":[[14928,\"0.004450\"]],\"year_range\":12}",
+    "comment": "Low value confirmed from the render_region_5.php endpoint. High value confirmed in the local GBD download (data/epidemeology/IHME-GBD_2023_DATA-2d8ea621-1): '...453,Gallbladder and biliary tract cancer,1,Number,2023,29809.92148321024,...'. The two ends use different measures: complete prevalence for gallbladder only, and GBD's 10-year prevalence for gallbladder plus biliary."
+   },
+   {
+    "name": "Gallbladder and other biliary cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_1_101_38_38\":{\"data_series\":[[\"21.724911\",\"0.509885\",\"20.733672\",\"22.732008\",10941]]",
+    "comment": "100 - 21.7 = 78.3 (point/low). The high end checks against CSR 1975-2017 Table 1.4, All Races, survival 2010-2016: 'Other biliary 1.9 2.3 1.5 0.4 0.5 0.4 18.7 19.7 17.5', and 100 - 18.7 = 81.3. The high end comes from an older period (2010-2016)."
+   },
+   {
+    "name": "Vulvar cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=63&data_type=5&graph_type=12&compareBy=sex&chk_sex_3=3&race=1&age_range=1&prev_duration=1",
+    "evidence_quote": "\"3_1_1_1_63\":{\"data_series\":[[\"51238.000000000\",\"0.030248\",\"0.022053\"]],\"year_range\":12}",
+    "comment": "Confirmed from the endpoint. This is limited-duration prevalence, as the basis says. The Stat Facts page carries no 'living with' sentence for vulva."
+   },
+   {
+    "name": "Vulvar cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+    "evidence_quote": "5-Year Relative Survival 69.7% Based on data from SEER 21 (Excluding IL) 2016–2022.",
+    "comment": "100 - 69.7 = 30.3. The stage values (85.5 / 51.4 / 20.8 / 61.0) and median age 70 match."
+   },
+   {
+    "name": "Mesothelioma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=111&data_type=5&graph_type=12&compareBy=sex&chk_sex_1=1&race=1&age_range=1&prev_duration=1",
+    "evidence_quote": "\"1_1_1_1_111\":{\"data_series\":[[\"6551.000000000\",\"0.001953\",\"0.001571\"]],\"year_range\":12}",
+    "comment": "High value confirmed from the endpoint. Low value confirmed in the local GBD download: '...483,Mesothelioma,1,Number,2023,3855.156874866837,4680.265195908833,3129.6067166286884'."
+   },
+   {
+    "name": "Mesothelioma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=111&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_1_101_111_111\":{\"data_series\":[[\"15.579014\",\"0.637770\",\"14.352608\",\"16.851752\",5699]]",
+    "comment": "100 - 15.6 = 84.4. The stage values (23.35 / 15.38 / 12.14) match."
+   },
+   {
+    "name": "Eye and orbit cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_75\":{\"data_series\":[[62208,\"0.018546\"]],\"year_range\":12}",
+    "comment": "Exact match from the endpoint."
+   },
+   {
+    "name": "Eye and orbit cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_1_101_75_75\":{\"data_series\":[[\"84.785615\",\"0.691850\",\"83.373629\",\"86.087888\",7335]]",
+    "comment": "100 - 84.8 = 15.2. The stage values (89.28 / 66.84 / 30.21) match."
+   },
+   {
+    "name": "Penile cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+    "evidence_quote": "Penis 0.4 0.9 - 0.1 0.2 - 65.4 65.4 -",
+    "comment": "No figure claimed. I did not find a US prevalence count; penis is not a SEER*Explorer site in the queries used here."
+   },
+   {
+    "name": "Penile cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/penile-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "Localized 79% | Regional 57% | Distant 10% | All SEER stages combined 65% ... These numbers are based on men diagnosed with penile cancer between 2015 and 2021.",
+    "comment": "100 - 65 = 35 (point/high). Low: CSR Table 1.4 All Races, survival 2010-2016, 'Penis ... 65.4', and 100 - 65.4 = 34.6. Read through WebFetch, because the raw HTML did not contain the table text."
+   },
+   {
+    "name": "Ureter and other urinary organs cancer",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+    "evidence_quote": "Ureter 0.5 0.8 0.4 0.1 0.2 0.1 47.4 48.9 45.3",
+    "comment": "No figure claimed. I found no US prevalence count."
+   },
+   {
+    "name": "Ureter and other urinary organs cancer",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+    "evidence_quote": "Ureter 0.5 0.8 0.4 0.1 0.2 0.1 47.4 48.9 45.3 / Other urinary system 0.4 0.7 0.2 0.1 0.2 0.1 48.2 51.5 41.7",
+    "comment": "These are the All Races rows of Table 1.4 (incidence 2013-2017, survival 2010-2016). Low 100 - 48.2 = 51.8 and high 100 - 47.4 = 52.6. Point: (0.5*47.4 + 0.4*48.2)/0.9 = 47.76, and 100 - 47.76 = 52.2. The data are older (2010-2016)."
+   },
+   {
+    "name": "Kaposi sarcoma",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=5&graph_type=12&compareBy=sex&chk_sex_1=1&race=1&age_range=1&prev_duration=1",
+    "evidence_quote": "\"1_1_1_1_110\":{\"data_series\":[[\"39492.000000000\",\"0.011774\",\"0.009894\"]],\"year_range\":12}",
+    "comment": "Exact match. This is limited-duration (<=31 years) prevalence, as stated."
+   },
+   {
+    "name": "Kaposi sarcoma",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+    "evidence_quote": "\"1_1_1_101_110_110\":{\"data_series\":[[\"74.810655\",\"0.935058\",\"72.922633\",\"76.588921\",3853]]",
+    "comment": "100 - 74.8 = 25.2. The stage values (83.52 / 62.75 / 52.39) match."
+   },
+   {
+    "name": "Neuroendocrine tumours (all sites)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.mdpi.com/2072-6694/17/20/3323/htm",
+    "evidence_quote": "2020 0.06174% 98,379 138,704,580 20 2021 0.06392% 103,221 138,877,544 21",
+    "comment": "High: 0.0006392 x 334.9M = 214,068, which matches. Low confirmed in Dasari 2017 (PMC5824320): 'The estimated 20-year limited-duration prevalence of NETs in the United States on January 1, 2014, was 171 321.' Both are limited-duration estimates (20-year and 21-year), and the high end applies a SEER-22 percentage to the whole US population."
+   },
+   {
+    "name": "Neuroendocrine tumours (all sites)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.mdpi.com/2072-6694/17/20/3323/htm",
+    "evidence_quote": "According to SEER-22 data, 1-year, 3-year, and 5-year OS for all patients diagnosed with NET were 77.4%, 66.1%, and 59.3%, respectively, while the median OS time was not reached",
+    "comment": "100 - 59.3 = 40.7, confirmed from the body text and Table 3. The Yu 2025 abstract says 'Five-year OS was 77.4% overall', which contradicts its own Table 3 (77.4% is the 1-year figure), so do not cite the abstract. Low: Dasari full text has 'The median OS time for all patients was 9.3 years (112 months)', and 1 - 0.5^(5/9.3) = 31.1%. That rests on a constant-hazard assumption and on a 1973-2012 cohort."
+   }
+  ]
+ }
+}

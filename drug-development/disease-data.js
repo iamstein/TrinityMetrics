@@ -99,10 +99,30 @@
   // is not autoimmune (IPF, progressive fibrosis of other causes, fibrotic
   // sarcoidosis) joins the lung diseases under Other chronic diseases.
   var L = window.DISEASE_LIT || [];
+  var CANCER_BATCHES = ["cancer-sites", "blood-subtypes", "solid-subtypes"];
+  function isCancer(d) { return CANCER_BATCHES.indexOf(d.batch) >= 0; }
   function nonAutoimmuneILD(d) { return d.batch === "ild" && d.group === "Interstitial lung disease"; }
+
+  // Extra cancer sites join Solid tumours or Blood cancers; subtypes sit in a
+  // group under them named for their site, so the site keeps its own dot.
+  var solid = tree.children[0].children[0], blood = tree.children[0].children[1], subGroups = {};
+  L.filter(isCancer).forEach(function (d) {
+    var n = { name: d.name, short: d.short, prev: d.prev, mort: d.mort, measure: d.measure, age: d.age,
+      nonUS: d.nonUS, note: d.note, sources: d.sources, stages: d.stages };
+    if (d.mortMid != null) { n.mortMid = d.mortMid; }
+    var isBlood = d.batch === "blood-subtypes";
+    var home = isBlood ? blood : solid;
+    if (d.group === "Solid tumours" || d.group === "Breast (male)" || d.group === "Leukemia and myeloid neoplasms") {
+      home.children.push(n);
+      return;
+    }
+    var gname = d.group.replace(/ \(female\)$/, "") + " subtypes";
+    if (!subGroups[gname]) { subGroups[gname] = { name: gname, children: [] }; home.children.push(subGroups[gname]); }
+    subGroups[gname].children.push(n);
+  });
   L.forEach(function (d) { if (d.batch === "ild" && !nonAutoimmuneILD(d)) { d.group = "Autoimmune ILD (SARD-ILD)"; } });
   tree.children.push(branch("Autoimmune", "autoimmune",
-    L.filter(function (d) { return !nonAutoimmuneILD(d); }),
+    L.filter(function (d) { return !nonAutoimmuneILD(d) && !isCancer(d); }),
     function () { return true; }));
   var lungILD = branch("", "", L.filter(nonAutoimmuneILD), function () { return false; }).children;
 
@@ -136,6 +156,28 @@
       url: "https://seer.cancer.gov/statfacts/", checked: "read"
     }
   };
+
+  // Every disease carries its own list of full citations. SEER is cited one
+  // Stat Facts page per cancer, GBD once with the query that produced the
+  // figures.
+  var SEER_ACCESSED = "Accessed 10 December 2026.";
+  var GBD_CITE = "Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. " +
+    "Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024. Query: United States of America, 2023, " +
+    "all ages, both sexes, prevalence and deaths, number. Downloaded 10 December 2026.";
+  (function cite(n) {
+    (n.children || []).forEach(cite);
+    if (n.children || n.sources) { return; }
+    if (n.seer) {
+      n.sources = [{
+        cite: "National Cancer Institute. SEER Cancer Stat Facts: " + n.name + ". Surveillance, Epidemiology, and End Results " +
+          "Program, Bethesda, MD. Prevalence on 1 January 2023 (people alive who were ever diagnosed); 5-year relative survival " +
+          "for diagnoses in 2016–2022, SEER 21 excluding Illinois; stage at diagnosis and median age at diagnosis as given on the page. " + SEER_ACCESSED,
+        url: "https://seer.cancer.gov/statfacts/html/" + n.seer + ".html", supports: "both", checked: true, quote: ""
+      }];
+    } else if ((n.src || []).indexOf("gbd") >= 0) {
+      n.sources = [{ cite: GBD_CITE, url: "https://vizhub.healthdata.org/gbd-results/", supports: "both", checked: true, quote: "" }];
+    }
+  })(tree);
 
   window.DISEASE_LANDSCAPE = { tree: tree, sources: SOURCES, population: POP };
 })();

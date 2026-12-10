@@ -16,12 +16,13 @@ resources:
 
 ::: {.column-page}
 
-The map covers 24 cancers with their stages, 29 autoimmune diseases
-including autoimmune interstitial lung disease (SARD-ILD), and 45 other
+The map covers 56 cancers and cancer subtypes, 46 autoimmune diseases
+including autoimmune interstitial lung disease (SARD-ILD), and 64 other
 chronic diseases: idiopathic pulmonary fibrosis (IPF) and other fibrosing
 lung disease from published studies, and the rest from the Global Burden of
-Disease (GBD). More autoimmune diseases and cancer subtypes are
-being added. Diseases with fewer than 10,000 people in the US are left out.
+Disease (GBD). Diseases with fewer than 10,000 people in the US are left out.
+Some have only one of the two figures; they are in the list below the chart
+and have no dot.
 
 ```{=html}
 <link rel="stylesheet" href="disease-landscape.css">
@@ -66,7 +67,8 @@ cancers that are usually cured, such as breast, prostate and thyroid.
 **5-year mortality** is the share of people who die within five years of
 diagnosis. It is measured two ways here, and the two are not the same.
 
-- **Cancer** uses 100 minus SEER's 5-year *relative* survival. Relative
+- **Cancer** uses 100 minus 5-year *relative* survival, from SEER for the
+  main sites and from SEER or a cancer registry study for the subtypes. Relative
   survival divides observed survival by the survival expected in people of
   the same age and sex, so it counts only the deaths the cancer adds.
 - **Lung and autoimmune disease** use *all-cause* mortality in a patient
@@ -93,17 +95,28 @@ arise from differing case definitions or from two studies that disagree.
 
 ## Sources
 
-Cancer figures come from the National Cancer Institute's
-[SEER Cancer Stat Facts](https://seer.cancer.gov/statfacts/), one page per
-cancer, with survival for diagnoses from 2016 to 2022. The grey diseases other than IPF,
+Figures for the 24 main cancer sites come from the National Cancer
+Institute's [SEER Cancer Stat Facts](https://seer.cancer.gov/statfacts/),
+one page per cancer, with survival for diagnoses from 2016 to 2022. The
+other cancer sites and the subtypes come from SEER pages and registry
+studies, checked the same way as the autoimmune figures below. The grey diseases other than IPF,
 progressive pulmonary fibrosis and fibrotic sarcoidosis come from the [GBD 2023 Results tool](https://vizhub.healthdata.org/gbd-results/)
 (Institute for Health Metrics and Evaluation), for the United States in 2023,
 all ages; heart failure is missing because GBD counts it as a consequence of
-other diseases rather than a cause. The lung and
-autoimmune figures come from published studies, cited in the details panel
+other diseases rather than a cause. The lung,
+autoimmune and remaining cancer figures come from published studies, cited in the details panel
 with the sentence each number was taken from. One agent found each figure and
 a second opened the source and checked it; a citation is marked *✓ checked*
 when the second agent confirmed the figure in the paper or its abstract, and
 *⚠ to check* when it could not.
+
+## References
+
+Every source behind a figure on this page, with the diseases it is used
+for. The number beside a source in the details panel points here.
+
+```{=html}
+<div id="dl-refs" class="dl-app"><p class="dl-hint">The list needs JavaScript.</p></div>
+```
 
 :::

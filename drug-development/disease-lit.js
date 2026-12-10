@@ -17,39 +17,40 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 29,
 "age": 74.9,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence is the age- and sex-adjusted range across case definitions in US claims, 34.4 to 67.1 per 100,000 (Fan 2026). A meta-analysis gives 27.2 per 100,000 for North America. Mortality: Point: UK primary-care matched cohort (OPCRD, 2,210 incident IPF, 2010-2019), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range. UK abstract rounds IPF 5-year survival to 40%; Table 3 gives 39% (overall IPF clinical syndrome). median_age holds the UK mean age at diagnosis (broad IPF definition). Raghu 2014 also reports Medicare prevalence of 494.5 per 100,000 among people aged 65 and over in 2011, which would give a higher count.",
+"note": "Prevalence is the age- and sex-adjusted range across case definitions in US claims, 34.4 to 67.1 per 100,000 (Fan 2026). A meta-analysis gives 27.2 per 100,000 for North America. Mortality: Point: UK primary-care matched cohort (OPCRD, 2,210 incident IPF, 2010-2019), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range. UK abstract rounds IPF 5-year survival to 40%; Table 3 gives 39% (overall IPF clinical syndrome). The age shown is the UK mean age at diagnosis (broad IPF definition). Raghu 2014 also reports Medicare prevalence of 494.5 per 100,000 among people aged 65 and over in 2011, which would give a higher count.",
 "sources": [
 {
-"cite": "Fan Y, Bao H, Pimple P, Olson AL, Nathan SD. Incidence rate and prevalence of idiopathic pulmonary fibrosis in the United States 2017–2022. Ann Am Thorac Soc 2026;23(2):208–218.",
+"cite": "Fan Y, Bao H, Pimple P, Olson AL, Nathan SD. Incidence rate and prevalence of idiopathic pulmonary fibrosis in the United States 2017–2022. Ann Am Thorac Soc 2026;23(2):208–218. doi:10.1513/AnnalsATS.202503-262OC.",
 "url": "https://doi.org/10.1513/AnnalsATS.202503-262OC",
 "supports": "prevalence",
 "checked": true,
 "quote": ""
 },
 {
-"cite": "Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025. PMID 40040895, Table 3",
+"cite": "Gonnelli F, Eleangovan N, Smith U, Heatley H, Navarantam V, Corte TJ, et al. Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025;11(2):823-2024. doi:10.1183/23120541.00823-2024. PMID 40040895. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
 "supports": "mortality",
 "quote": "Hypersensitivity pneumonitis 103/554 66 205/1728 89 CTD-ILDs 457/1411 54 841/4629 79 IPF-CS overall 760/2210 39 1982/9010 71",
 "checked": true
 },
 {
-"cite": "Kaunisto J, et al. Demographics and survival of patients with idiopathic pulmonary fibrosis in the FinnishIPF registry. ERJ Open Res 2019;5(3):00170-2018. PMID 31304177",
+"cite": "Kaunisto J, Salomaa ER, Hodgson U, Kaarteenaho R, Kankaanranta H, Koli K, et al. Demographics and survival of patients with idiopathic pulmonary fibrosis in the FinnishIPF registry. ERJ Open Res 2019;5(3):170-2018. doi:10.1183/23120541.00170-2018. PMID 31304177.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/31304177/",
 "supports": "mortality",
 "quote": "The median overall survival time of registered IPF patients was 4.5 years. The transplant-free survival at 1, 2, 3, 4 and 5 years was 95%, 83%, 70%, 58% and 45%, respectively.",
 "checked": true
 },
 {
-"cite": "Raghu G, Chen SY, Yeh WS, et al. Idiopathic pulmonary fibrosis in US Medicare beneficiaries aged 65 years and older: incidence, prevalence, and survival, 2001-11. Lancet Respir Med 2014;2(7):566-72. PMID 24875841",
+"cite": "Raghu G, Chen SY, Yeh WS, Maroni B, Li Q, Lee YC, et al. Idiopathic pulmonary fibrosis in US Medicare beneficiaries aged 65 years and older: incidence, prevalence, and survival, 2001-11. Lancet Respir Med 2014;2(7):566-572. doi:10.1016/s2213-2600(14)70101-8. PMID 24875841.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/24875841/",
 "supports": "mortality",
 "quote": "Among newly diagnosed patients with Medicare (mean age 79.4 years [SD 7.2], 54% female, 91% white), the median survival time was 3.8 years (95% CI 3.5-3.8).",
 "checked": true
 },
 {
-"cite": "UK ILD incidence and survival, ERJ Open Res 2025, Table 1",
+"cite": "Gonnelli F, Eleangovan N, Smith U, Heatley H, Navarantam V, Corte TJ, et al. Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025;11(2):823-2024. doi:10.1183/23120541.00823-2024. PMID 40040895. Table 1.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
 "supports": "context",
 "quote": "Age at diagnosis years, mean± sd 61.9±15.0 71.1±11.8 75.7±9.6 74.9±11.1",
@@ -74,32 +75,33 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 70,
+"stages": [],
 "nonUS": "France",
 "note": "Prevalence: French national claims (SNDS) estimate of PF-ILD prevalence, 6.6 to 19.4 per 100,000 persons over 2010-2017, applied to US population 334.9 million. No US prevalence estimate found. Mortality: Point: Danish nationwide cohort of incident non-IPF fibrotic ILD (2016-2017), Kaplan-Meier 5-year survival 58% in those who developed PPF, so mortality 42% (non-PPF group: 62% survival). High is derived: French PROGRESS median overall survival 3.7 years from start of progression, constant hazard S(5) = 0.5^(5/3.7) = 0.392, so mortality 60.8%. Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival appears to run from fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard.",
 "sources": [
 {
-"cite": "Kølner-Augustson L, Knarborg M, Makholm N, et al. Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):00476-2026. PMID 42974034",
+"cite": "Kølner-Augustson L, Knarborg M, Makholm N, Prior T, Davidsen JR, Shaker SB, et al. Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):476-2026. doi:10.1183/23120541.00476-2026. PMID 42974034.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13725832/",
 "supports": "mortality",
 "quote": "In survival analyses (n=197, events=103), the overall 3-, 5- and 7-year survival rates were 73%, 58% and 48%, respectively, in the PPF group, and 75%, 62% and 49%, respectively, in the non-PPF group",
 "checked": true
 },
 {
-"cite": "Kølner-Augustson L, et al. ERJ Open Res 2026 (cohort description)",
+"cite": "Kølner-Augustson L, Knarborg M, Makholm N, Prior T, Davidsen JR, Shaker SB, et al. Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):476-2026. doi:10.1183/23120541.00476-2026. PMID 42974034.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13725832/",
 "supports": "context",
 "quote": "Participants had a mean age of 70±12 years, 118 (59.9%) were male, and 131 (66.5%) had a history of smoking.",
 "checked": true
 },
 {
-"cite": "Estimates of epidemiology, mortality and disease burden associated with progressive fibrosing interstitial lung disease in France (the PROGRESS study). Respir Res 2021. PMID 34030695",
+"cite": "Nasser M, Larrieu S, Boussel L, Si-Mohamed S, Bazin F, Marque S, et al. Estimates of epidemiology, mortality and disease burden associated with progressive fibrosing interstitial lung disease in France (the PROGRESS study). Respir Res 2021;22(1):162. doi:10.1186/s12931-021-01749-1. PMID 34030695.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/34030695/",
 "supports": "both",
 "quote": "the estimated incidence of PF-ILD ranged from 4.0 to 4.7/100,000 person-years and the estimated prevalence from 6.6 to 19.4/100,000 persons",
 "checked": true
 },
 {
-"cite": "PROGRESS study, Respir Res 2021. PMID 34030695",
+"cite": "Nasser M, Larrieu S, Boussel L, Si-Mohamed S, Bazin F, Marque S, et al. Estimates of epidemiology, mortality and disease burden associated with progressive fibrosing interstitial lung disease in France (the PROGRESS study). Respir Res 2021;22(1):162. doi:10.1186/s12931-021-01749-1. PMID 34030695.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/34030695/",
 "supports": "mortality",
 "quote": "Median overall survival using Kaplan-Meier estimation was 3.7 years from the start of progression.",
@@ -121,25 +123,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 21,
 "age": 64,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by US population 334.9 million. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate. Mortality: UK primary-care matched cohort (OPCRD, incident 2010-2019): Kaplan-Meier 5-year survival 54% in CTD-ILD vs 79% in age- and sex-matched controls, so mortality 46% vs 21%. Re-check confirmed 43.4-46.7 per 100,000 (age- and sex-adjusted to the US Census; base population is adults 18 and over). Crude MarketScan prevalence was much lower (22.1). Median age 64 is Optum EHR; MarketScan median 56. The UK table header reads cases: events/at risk, 5-year survival %; controls: events/at risk, 5-year survival %.",
 "sources": [
 {
-"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of CTD-associated ILD in the United States. Clin Rheumatol 2026;45(12):7147-7157. PMID 42909770",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "After age- and sex-adjustment, prevalence rates were similar between the Optum ® EHR population (46.7 [95% CI: 45.6, 47.8]) and the MarketScan population (43.4 [95% CI: 42.2, 44.5])",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 adjusted prevalence row (order: overall, RA, SSc, SLE, IIM, MCTD, SjD; Optum then MarketScan)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5) 3.1 (2.8, 3.4) 8.7 (8.2, 9.3)",
 "checked": true
 },
 {
-"cite": "Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025. PMID 40040895, Table 3",
+"cite": "Gonnelli F, Eleangovan N, Smith U, Heatley H, Navarantam V, Corte TJ, et al. Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025;11(2):823-2024. doi:10.1183/23120541.00823-2024. PMID 40040895. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
 "supports": "mortality",
 "quote": "CTD-ILDs 457/1411 54 841/4629 79",
@@ -160,39 +163,40 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 68.1,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by US population 334.9 million. Treat as rough. Mortality: NEREA registry, Madrid (158 autoimmune-ILD patients meeting PPF criteria, 2005-2024): overall Kaplan-Meier survival 63% at 5 years from PPF baseline, so all-cause mortality 37%. ILD-related survival was 69% at 5 years. Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). median_age holds the NEREA mean age at PPF onset.",
+"note": "Prevalence: Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by US population 334.9 million. Treat as rough. Mortality: NEREA registry, Madrid (158 autoimmune-ILD patients meeting PPF criteria, 2005-2024): overall Kaplan-Meier survival 63% at 5 years from PPF baseline, so all-cause mortality 37%. ILD-related survival was 69% at 5 years. Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). The age shown is the NEREA mean age at PPF onset.",
 "sources": [
 {
-"cite": "Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology (Oxford) 2026;keag606. PMID 42949122",
+"cite": "Vadillo C, Matesanz C, Nieto MA, Moreno-Fresneda P, Sanchez Pernaute O, Romero-Bueno F, et al. Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology (Oxford) 2026;65(11):keag606. doi:10.1093/rheumatology/keag606. PMID 42949122.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769436/",
 "supports": "mortality",
 "quote": "The overall mortality rate was 7.9 per 100 patient-years [95% CI: 5.9–10.5]. Overall survival at 1, 3, 5 and 7 years was 97%, 79%, 63% and 51%, respectively.",
 "checked": true
 },
 {
-"cite": "NEREA, Table 1",
+"cite": "Vadillo C, Matesanz C, Nieto MA, Moreno-Fresneda P, Sanchez Pernaute O, Romero-Bueno F, et al. Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology (Oxford) 2026;65(11):keag606. doi:10.1093/rheumatology/keag606. PMID 42949122. Table 1.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769436/",
 "supports": "context",
 "quote": "Mean age at ILD diagnosis ± SD, years 65.8 ± 12.1 Mean age at the time of PPF ± SD, years 68.1 ± 11.8",
 "checked": true
 },
 {
-"cite": "Occurrence of progressive pulmonary fibrosis and its association with survival in connective tissue disease-associated interstitial lung disease: an international retrospective cohort study. Rheumatol Int 2026. PMID 42799753",
+"cite": "Guiot J, Teitsma XM, Dimitroulas T, Davidsen JR, Patabendige S, Silva L, et al. Occurrence of progressive pulmonary fibrosis and its association with survival in connective tissue disease-associated interstitial lung disease: an international retrospective cohort study. Rheumatol Int 2026;46(10):266. doi:10.1007/s00296-026-06297-9. PMID 42799753.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/42799753/",
 "supports": "prevalence",
 "quote": "During a mean follow-up of 60.5 months, 147 patients (41.2%) met the PPF criteria, at a median of 30.6 months after CTD-ILD diagnosis.",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026. PMID 42909770",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "After age- and sex-adjustment, prevalence rates were similar between the Optum ® EHR population (46.7 [95% CI: 45.6, 47.8]) and the MarketScan population (43.4 [95% CI: 42.2, 44.5])",
 "checked": true
 },
 {
-"cite": "Outcomes in Progressive Pulmonary Fibrosis in Systemic Autoimmune Rheumatic Diseases: Real-World Data From the ILD-PRO Registry. Arthritis Rheumatol 2026. PMID 42549477",
+"cite": "Bracken SJ, Weber JM, Neely ML, Swaminathan AC, Palmer SM, Wilfong EM, et al. Outcomes in Progressive Pulmonary Fibrosis in Systemic Autoimmune Rheumatic Diseases: Real-World Data From the ILD-PRO Registry. Arthritis Rheumatol 2026. doi:10.1002/art.70283. PMID 42549477.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/42549477/",
 "supports": "context",
 "quote": "By 24 months, 31.3% to 62.1% of patients experienced ILD progression across SARD subtypes, and 9.3% to 37.6% experienced death or lung transplant.",
@@ -216,25 +220,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 18.2,
 "age": 67,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by US population 334.9 million. Rates are per adult enrollee, so applying them to the total population slightly overstates the count. Mortality: Danish nationwide matched cohort (679 RA-ILD patients, RA diagnosed 2004-2016): Kaplan-Meier 5-year all-cause mortality 39.0% (95% CI 34.4-43.5). Comparator is matched RA patients without ILD (18.2%), not the general population. Re-check confirmed the figure on the page. 5-year mortality of 39.0% confirmed in the abstract. median_age is for prevalent RA-ILD in Optum EHR; MarketScan median was 57.",
+"note": "Prevalence: Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by US population 334.9 million. Rates are per adult enrollee, so applying them to the total population slightly overstates the count. Mortality: Danish nationwide matched cohort (679 RA-ILD patients, RA diagnosed 2004-2016): Kaplan-Meier 5-year all-cause mortality 39.0% (95% CI 34.4-43.5). Comparator is matched RA patients without ILD (18.2%), not the general population. Re-check confirmed the figure on the page. 5-year mortality of 39.0% confirmed in the abstract. The age shown is for prevalent RA-ILD in Optum EHR; MarketScan median was 57.",
 "sources": [
 {
-"cite": "Hyldgaard C, et al. A population-based cohort study of rheumatoid arthritis-associated interstitial lung disease: comorbidity and mortality. Ann Rheum Dis 2017;76:1700. PMID 28611082",
+"cite": "Hyldgaard C, Hilberg O, Pedersen AB, Ulrichsen SP, Løkke A, Bendstrup E, et al. A population-based cohort study of rheumatoid arthritis-associated interstitial lung disease: comorbidity and mortality. Ann Rheum Dis 2017;76(10):1700-1706. doi:10.1136/annrheumdis-2017-211138. PMID 28611082.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/28611082/",
 "supports": "mortality",
 "quote": "One-year mortality was 13.9% (95% CI, 11.4% to 16.7%) in RA-ILD and 3.8% (95% CI, 3.5% to 4.2%) in non-ILD RA, 5-year mortality was 39.0% (34.4% to 43.5%) and 18.2% (17.3% to 19.1%)",
 "checked": true
 },
 {
-"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. PMID 42909770",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Age- and sex-adjusted prevalence rates varied between CTD subtypes and were highest for RA-ILD (22.8 [95% CI: 22.0, 23.5] in Optum ® EHR, and 23.4 [95% CI: 22.5, 24.2] in MarketScan)",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 1 (median age by subtype, Optum EHR)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 1.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "context",
 "quote": "In Optum ® EHR, RA-ILD patients were on average the oldest (median 67 years), and IIM-ILD and MCTD-ILD patients were the youngest (median 58 years).",
@@ -259,39 +264,40 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 7,
 "age": 61,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry, age-adjusted 5-year survival 73.3% from ILD diagnosis (Hyldgaard 2021), so mortality 26.7%. Low: Danish matched cohort, 5-year survival 78% in SSc-ILD counted from SSc diagnosis (Knarborg 2023). High: Ontario administrative cohort, 5-year survival 44.4% (Pope 2021). Control 7% is the general-population controls matched to the whole Danish SSc cohort (93% 5-year survival), not to SSc-ILD alone. Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. median_age 61 is prevalent SSc-ILD in Optum EHR (Martins Table 1).",
+"note": "Prevalence: US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry, age-adjusted 5-year survival 73.3% from ILD diagnosis (Hyldgaard 2021), so mortality 26.7%. Low: Danish matched cohort, 5-year survival 78% in SSc-ILD counted from SSc diagnosis (Knarborg 2023). High: Ontario administrative cohort, 5-year survival 44.4% (Pope 2021). Control 7% is the general-population controls matched to the whole Danish SSc cohort (93% 5-year survival), not to SSc-ILD alone. Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. The age shown, 61, is from prevalent SSc-ILD in Optum EHR (Martins Table 1).",
 "sources": [
 {
-"cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+"cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
 "supports": "mortality",
 "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
 "checked": true
 },
 {
-"cite": "Knarborg M, Hyldgaard C, Bendstrup E, et al. Comorbidity and mortality in systemic sclerosis and matched controls: impact of interstitial lung disease. Chron Respir Dis 2023;20:14799731231195041. PMID 37596992",
+"cite": "Knarborg M, Hyldgaard C, Bendstrup E, Davidsen JR, Løkke A, Shaker SB, et al. Comorbidity and mortality in systemic sclerosis and matched controls: Impact of interstitial lung disease. A population based cohort study based on health registry data. Chron Respir Dis 2023;20:14799731231195041. doi:10.1177/14799731231195041. PMID 37596992.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440053/",
 "supports": "mortality",
 "quote": "For all patients with SSc, 5-, 10- and 15-years survival was 83%, 72% and 66%, vs. 93%, 88% and 83% in controls. In non-ILD SSc, 5-, 10- and 15-years survival was 84%, 74% and 69%; and in SSc-ILD, 78%, 61% and 50%.",
 "checked": true
 },
 {
-"cite": "Pope JE, Quansah K, Hassan S, Seung SJ, Flavin J, Kolb M. Systemic sclerosis and associated interstitial lung disease in Ontario, Canada. J Rheumatol 2021;48(9):1427-1434. PMID 33795325",
+"cite": "Pope JE, Quansah K, Hassan S, Seung SJ, Flavin J, Kolb M. Systemic Sclerosis and Associated Interstitial Lung Disease in Ontario, Canada: An Examination of Prevalence and Survival Over 10 Years. J Rheumatol 2021;48(9):1427-1434. doi:10.3899/jrheum.201049. PMID 33795325.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/33795325/",
 "supports": "mortality",
 "quote": "One-, 5-, and 10-year survival rates were 85.0%, 64.5%, and 44.9% for the SSc group and 77.1%, 44.4%, and 22.0% for the SSc-ILD group, respectively.",
 "checked": true
 },
 {
-"cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12):1539-1547. PMID 32996805",
+"cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12):1539-1547. doi:10.18553/jmcp.2020.20136. PMID 32996805.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/32996805/",
 "supports": "prevalence",
 "quote": "The adjusted incidence rate of SSc-ILD was 1.1 per 100,000 person-years and the adjusted prevalence was 7.3 per 100,000 people.",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SSc-ILD is the third value in each database block)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2)",
@@ -316,25 +322,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 58,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Danish National Patient Registry (87 myositis-ILD patients, 2000-2015): age-adjusted 5-year survival 84.7% (95% CI 77.3-92.9) from ILD diagnosis, so mortality 15.3% (7.1-22.7). Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre cohort of 182). No US prevalence figure exists for antisynthetase syndrome alone, so it gets no separate entry. median_age 58 is IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5.",
+"note": "Prevalence: IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Danish National Patient Registry (87 myositis-ILD patients, 2000-2015): age-adjusted 5-year survival 84.7% (95% CI 77.3-92.9) from ILD diagnosis, so mortality 15.3% (7.1-22.7). Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre cohort of 182). No US prevalence figure exists for antisynthetase syndrome alone, so it gets no separate entry. The age shown, 58, is from IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5.",
 "sources": [
 {
-"cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+"cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
 "supports": "mortality",
 "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (IIM-ILD is the fifth value in each database block)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5)",
 "checked": true
 },
 {
-"cite": "Clinical heterogeneity of interstitial lung disease in polymyositis and dermatomyositis patients with or without specific autoantibodies. Am J Med Sci 2018. PMID 29289262",
+"cite": "Chen F, Li S, Wang T, Shi J, Wang G. Clinical Heterogeneity of Interstitial Lung Disease in Polymyositis and Dermatomyositis Patients With or Without Specific Autoantibodies. Am J Med Sci 2018;355(1):48-53. doi:10.1016/j.amjms.2017.07.013. PMID 29289262.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/29289262/",
 "supports": "context",
 "quote": "The 5-year survival rates were significantly lower in MDA5 group (50.2%) compared to ARS group (97.7%) or the MSN group (91.4%) (P < 0.001).",
@@ -359,25 +366,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 65,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18%. Single-centre Chinese and Saudi cohorts report worse outcomes (for example 56% 5-year survival in an 84-patient referral cohort); those were not used. median_age 65 is SjD-ILD in Optum EHR; mean age at ILD diagnosis in Denmark was 63.9.",
+"note": "Prevalence: SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18%. Single-centre Chinese and Saudi cohorts report worse outcomes (for example 56% 5-year survival in an 84-patient referral cohort); those were not used. The age shown, 65, is from SjD-ILD in Optum EHR; mean age at ILD diagnosis in Denmark was 63.9.",
 "sources": [
 {
-"cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+"cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
 "supports": "mortality",
 "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
 "checked": true
 },
 {
-"cite": "Meta-analysis of mortality-associated factors in primary Sjögren's syndrome patients with interstitial lung disease. Clin Rheumatol 2025. PMID 39432139",
+"cite": "Pang R, Ma X, Guo H, Qi X. Meta-analysis of mortality-associated factors in primary Sjögren's syndrome patients with interstitial lung disease. Clin Rheumatol 2025;44(1):23-31. doi:10.1007/s10067-024-07191-0. PMID 39432139.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/39432139/",
 "supports": "mortality",
 "quote": "Out of 188 articles, seven met the inclusion criteria. The meta-analysis estimated a 5-year survival rate of 82% (73%-91%).",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SjD-ILD is the seventh value in each database block)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5) 3.1 (2.8, 3.4) 8.7 (8.2, 9.3)",
@@ -402,18 +410,19 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 59,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Danish National Patient Registry (118 SLE-ILD patients): age-adjusted 5-year survival 83.5% (76.2-91.5) from ILD diagnosis, so mortality 16.5% (8.5-23.8). Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 10,400-14,100 people; Danish 5-year survival 81.0%) is borderline on prevalence and was not added.",
 "sources": [
 {
-"cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+"cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
 "supports": "mortality",
 "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
 "checked": true
 },
 {
-"cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SLE-ILD is the fourth value in each database block)",
+"cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770. Table 3.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
 "supports": "prevalence",
 "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8)",
@@ -438,53 +447,54 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": null,
 "age": 48.1,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived; no direct US count found. US sarcoidosis prevalence 35.22 per 100,000 (MarketScan 2012-2018) to 60 per 100,000 (estimate cited in the same letter), multiplied by the fibrotic share and by US population 334.9 million. Low uses 2% stage IV at diagnosis (Olmsted County); high uses 'up to 20%' developing fibrosis. A central 10% ('progresses to end stage fibrotic lung disease in 10% of patients') gives 11,795-20,094, the basis for above10k. Mortality: Point: French cohort of 142 stage IV patients, Kaplan-Meier survival 84.1% at 10 years; under constant hazard S(5) = 0.841^0.5 = 0.917, so 8.3%. High: US two-centre cohort of 240 stage IV patients, 22% death or transplant over mean 7.4 years follow-up; hazard -ln(0.78)/7.4 = 0.0336/yr, so 5-year about 15.5% (crude, includes transplant). Prevalence is highly uncertain (2,400 to 40,000) and above10k rests on the 10% figure. The French paper's full text (which may give 5-year survival directly) returned 403. median_age holds the French cohort's mean age at stage IV diagnosis; the US cohort's mean was 58.4.",
+"note": "Prevalence: Derived; no direct US count found. US sarcoidosis prevalence 35.22 per 100,000 (MarketScan 2012-2018) to 60 per 100,000 (estimate cited in the same letter), multiplied by the fibrotic share and by US population 334.9 million. Low uses 2% stage IV at diagnosis (Olmsted County); high uses 'up to 20%' developing fibrosis. A central 10% ('progresses to end stage fibrotic lung disease in 10% of patients') gives 11,795-20,094, the basis for above10k. Mortality: Point: French cohort of 142 stage IV patients, Kaplan-Meier survival 84.1% at 10 years; under constant hazard S(5) = 0.841^0.5 = 0.917, so 8.3%. High: US two-centre cohort of 240 stage IV patients, 22% death or transplant over mean 7.4 years follow-up; hazard -ln(0.78)/7.4 = 0.0336/yr, so 5-year about 15.5% (crude, includes transplant). Prevalence is highly uncertain (2,400 to 40,000) and above10k rests on the 10% figure. The French paper's full text (which may give 5-year survival directly) returned 403. The age shown is the French cohort's mean age at stage IV diagnosis; the US cohort's mean was 58.4.",
 "sources": [
 {
-"cite": "Nardi A, et al. Stage IV sarcoidosis: comparison of survival with the general population and causes of death. Eur Respir J 2011. PMID 22075486",
+"cite": "Nardi A, Brillet PY, Letoumelin P, Girard F, Brauner M, Uzunhan Y, et al. Stage IV sarcoidosis: comparison of survival with the general population and causes of death. Eur Respir J 2011;38(6):1368-1373. doi:10.1183/09031936.00187410. PMID 22075486.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/22075486/",
 "supports": "mortality",
 "quote": "This retrospective cohort included 142 sarcoid patients in radiographic stage IV (74 males; mean ± SD age 48.1 ± 12 yrs). ... Survival was 84.1% at 10 yrs, which was worse than for the general population (p = 0.013).",
 "checked": true
 },
 {
-"cite": "High-resolution CT scan fibrotic patterns in stage IV pulmonary sarcoidosis: impact on pulmonary function and survival. Chest 2024. PMID 37879560",
+"cite": "Obi ON, Alqalyoobi S, Maddipati V, Lower EE, Baughman RP. High-Resolution CT Scan Fibrotic Patterns in Stage IV Pulmonary Sarcoidosis: Impact on Pulmonary Function and Survival. Chest 2024;165(4):892-907. doi:10.1016/j.chest.2023.10.021. PMID 37879560.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/37879560/",
 "supports": "mortality",
 "quote": "The mean age was 58.4 years. Seventy-four percent were Black, 63% were female, and mean follow-up was 7.4 years. Death or LT occurred in 53 patients (22%).",
 "checked": true
 },
 {
-"cite": "Nam HH, Washington A, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. PMID 36089937",
+"cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. doi:10.1016/j.jdin.2022.07.006. PMID 36089937.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
 "supports": "prevalence",
 "quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
 "checked": true
 },
 {
-"cite": "Nam HH, et al. JAAD Int 2022 (opening sentence)",
+"cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. doi:10.1016/j.jdin.2022.07.006. PMID 36089937.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
 "supports": "prevalence",
 "quote": "Sarcoidosis is a systemic granulomatous disease with unknown etiology with an estimated prevalence of 60 per 100,000.",
 "checked": true
 },
 {
-"cite": "Outcome of pulmonary sarcoidosis: a population-based study 1976-2013 (Olmsted County). Sarcoidosis Vasc Diffuse Lung Dis 2018. PMID 32476891",
+"cite": "Ungprasert P, Crowson CS, Carmona EM, Matteson EL. Outcome of pulmonary sarcoidosis: a population-based study 1976-2013. Sarcoidosis Vasc Diffuse Lung Dis 2018;35(2):123-128. doi:10.36141/svdld.v35i2.6356. PMID 32476891.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7170084/",
 "supports": "prevalence",
 "quote": "The majority of patients had stage I disease (54%) followed by stage II (29%), III (15%) and IV (2%).",
 "checked": true
 },
 {
-"cite": "Pulmonary fibrosis in sarcoidosis. Clinical features and outcomes. Ann Am Thorac Soc 2013. PMID 23952859",
+"cite": "Patterson KC, Strek ME. Pulmonary fibrosis in sarcoidosis. Clinical features and outcomes. Ann Am Thorac Soc 2013;10(4):362-370. doi:10.1513/annalsats.201303-069fr. PMID 23952859.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/23952859/",
 "supports": "prevalence",
 "quote": "Although most patients enter remission and have good long-term outcomes, up to 20% develop fibrotic lung disease",
 "checked": true
 },
 {
-"cite": "Mortality for sarcoidosis patients on the transplant wait list in the Lung Allocation Score era. Respir Med 2019. PMID 31522032",
+"cite": "Gangemi AJ, Myers CN, Zheng M, Brown J, Butler-LeBair M, Cordova F, et al. Mortality for sarcoidosis patients on the transplant wait list in the Lung Allocation Score era: Experience from a high volume center. Respir Med 2019;157:69-76. doi:10.1016/j.rmed.2019.09.001. PMID 31522032.",
 "url": "https://pubmed.ncbi.nlm.nih.gov/31522032/",
 "supports": "prevalence",
 "quote": "Sarcoidosis progresses to end stage fibrotic lung disease in 10% of patients and may necessitate lung transplantation.",
@@ -509,32 +519,33 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 6.7,
 "age": 60.2,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: US adults with RA in 2014, projected from two commercial claims databases (MarketScan, PharMetrics Plus) using a validated algorithm (Hunter 2017). The National Arthritis Data Workgroup estimate (Helmick 2008) of 1.3 million falls inside the range. Mortality: 5-year cumulative incidence proportion of all-cause death in Danish nationwide incident RA (no prior CVD), 1:5 age/sex-matched general population. Point = 2011-2017 cohort (7.70% vs 6.67%); range spans the diagnosis periods 1996-2017 (7.56% to 9.27%). Mortality cohort excluded patients with prior cardiovascular disease, so it likely understates mortality in all incident RA. Median age is median age at diagnosis in the Danish cohort (60.2, IQR 49.8-70.1).",
 "sources": [
 {
-"cite": "Hunter TM, Boytsov NN, Zhang X, Schroeder K, Michaud K, Araujo AB. Prevalence of rheumatoid arthritis in the United States adult population in healthcare claims databases, 2004-2014. Rheumatol Int 2017;37(9):1551-1557",
+"cite": "Hunter TM, Boytsov NN, Zhang X, Schroeder K, Michaud K, Araujo AB. Prevalence of rheumatoid arthritis in the United States adult population in healthcare claims databases, 2004-2014. Rheumatol Int 2017;37(9):1551-1557. doi:10.1007/s00296-017-3726-1. PMID 28455559.",
 "url": "https://europepmc.org/article/MED/28455559",
 "supports": "prevalence",
 "quote": "The prevalence of RA in the US appeared to increase during the period from 2004 to 2014, affecting a conservative estimate of 1.28-1.36 million adults in 2014.",
 "checked": true
 },
 {
-"cite": "Helmick CG, Felson DT, Lawrence RC, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+"cite": "Helmick CG, Felson DT, Lawrence RC, Gabriel S, Hirsch R, Kwoh CK, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58(1):15-25. doi:10.1002/art.23177. PMID 18163481.",
 "url": "https://europepmc.org/article/MED/18163481",
 "supports": "context",
 "quote": "We estimated that rheumatoid arthritis affects 1.3 million adults (down from the estimate of 2.1 million for 1995)",
 "checked": true
 },
 {
-"cite": "Løgstrup BB, Ellingsen T, Pedersen AB, et al. Risks of Myocardial Infarction and Mortality in Patients with Incident Rheumatoid Arthritis Compared with a Matched General Population: A Danish Nationwide Cohort Study. Clin Epidemiol 2026;18:568967",
+"cite": "Løgstrup BB, Ellingsen T, Pedersen AB, Svane HML, Olesen KKW, Gyldenkerne C, et al. Risks of Myocardial Infarction and Mortality in Patients with Incident Rheumatoid Arthritis Compared with a Matched General Population: A Danish Nationwide Cohort Study. Clin Epidemiol 2026;18:568967. doi:10.2147/clep.s568967. PMID 41869271.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005273/",
 "supports": "mortality",
 "quote": "2011-2017 7315 (417) 7.70 (6.98–8.46) −1.57 (−2.69 - −0.45) 0.83 (0.72–0.95) 36,575 (1853) 6.67 (6.37–6.98)",
 "checked": true
 },
 {
-"cite": "Løgstrup BB et al. Clin Epidemiol 2026;18:568967 (abstract)",
+"cite": "Løgstrup BB, Ellingsen T, Pedersen AB, Svane HML, Olesen KKW, Gyldenkerne C, et al. Risks of Myocardial Infarction and Mortality in Patients with Incident Rheumatoid Arthritis Compared with a Matched General Population: A Danish Nationwide Cohort Study. Clin Epidemiol 2026;18:568967. doi:10.2147/clep.s568967. PMID 41869271.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005273/",
 "supports": "mortality",
 "quote": "Among patients with RA, the 5-year cumulative incidence proportions for MI declined from 2.6% in 1996-2000 to 1.5% in 2011-2017 (HR 0.59; 95% CI 0.45-0.78), whereas all-cause mortality decreased from 9.3% to 7.7% (HR 0.83; 95% CI 0.72-0.95).",
@@ -559,32 +570,33 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 2,
 "age": 39,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: CDC National Lupus Registry meta-analysis: an estimated 204,295 people (95% CI 160,902-261,725) met ACR SLE criteria in 2018 (Izmirly 2021). Helmick 2008 gave 161,000-322,000 adults. Mortality: Point: Norway population-based incident adult SLE (Nor-SLE 1999-2022), 5-year survival 96.4% vs 98.0% in matched controls, so mortality 3.6% vs 2.0%. High: UK THIN incident SLE 2007-14 cohort, 13.8 deaths/1000 PY, derived 1-exp(-0.0138*5)=6.7% (controls 7.0/1000 PY -> 3.4%), assuming constant hazard. Age is mean age at diagnosis (39) in the Norwegian adult-onset EA-2019 cohort; the UK cohort mean age at entry was about 51. No median reported.",
 "sources": [
 {
-"cite": "Izmirly PM, Parton H, Wang L, et al. Prevalence of Systemic Lupus Erythematosus in the United States: Estimates From a Meta-Analysis of the Centers for Disease Control and Prevention National Lupus Registries. Arthritis Rheumatol 2021;73:991-996",
+"cite": "Izmirly PM, Parton H, Wang L, McCune WJ, Lim SS, Drenkard C, et al. Prevalence of Systemic Lupus Erythematosus in the United States: Estimates From a Meta-Analysis of the Centers for Disease Control and Prevention National Lupus Registries. Arthritis Rheumatol 2021;73(6):991-996. doi:10.1002/art.41632. PMID 33474834.",
 "url": "https://europepmc.org/article/MED/33474834",
 "supports": "prevalence",
 "quote": "In 2018, an estimated 204,295 individuals (95% CI 160,902-261,725) in the US fulfilled the ACR classification criteria for SLE.",
 "checked": true
 },
 {
-"cite": "Helmick CG et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+"cite": "Helmick CG, Felson DT, Lawrence RC, Gabriel S, Hirsch R, Kwoh CK, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58(1):15-25. doi:10.1002/art.23177. PMID 18163481.",
 "url": "https://europepmc.org/article/MED/18163481",
 "supports": "context",
 "quote": "systemic lupus erythematosus affects from 161,000 to 322,000 adults",
 "checked": true
 },
 {
-"cite": "Reppe Moe S, Haukeland H, Brunborg C, et al. Persisting mortality gap in systemic lupus erythematosus; a population-based study on juvenile- and adult-onset SLE in Norway 1999-2022. Rheumatology (Oxford) 2024;63(8):2109 (online 2023)",
+"cite": "Moe SR, Haukeland H, Brunborg C, Botea A, Damjanic N, Wivestad GÅ, et al. Persisting mortality gap in systemic lupus erythematosus; a population-based study on juvenile- and adult-onset SLE in Norway 1999-2022. Rheumatology (Oxford) 2024;63(8):2109-2117. doi:10.1093/rheumatology/kead519. PMID 37769251.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11292052/",
 "supports": "mortality",
 "quote": "The survival rate was lower than in matched controls after 5 years (96.4%% vs 98.0%, P -value = 0.002), 10 years (92.8% vs 95.5%, P -value <0.001)",
 "checked": true
 },
 {
-"cite": "Jorge AM, Lu N, Zhang Y, Rai SK, Choi HK. Unchanging premature mortality trends in systemic lupus erythematosus: a general population-based study (1999-2014). Rheumatology (Oxford) 2018;57(2):337",
+"cite": "Jorge AM, Lu N, Zhang Y, Rai SK, Choi HK. Unchanging premature mortality trends in systemic lupus erythematosus: a general population-based study (1999-2014). Rheumatology (Oxford) 2018;57(2):337-344. doi:10.1093/rheumatology/kex412. PMID 29121273.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5850281/",
 "supports": "mortality",
 "quote": "SLE patients had similar levels of excess mortality compared with their matched comparators [15.9 vs 7.9 deaths/1000 person-years (PY) in the early cohort and 13.8 vs 7.0 deaths/1000 PY in the late cohort]",
@@ -609,39 +621,40 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 58.3,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: US rates applied to 334.9 million. Low: Manhattan registry, adult primary SS by physician diagnosis 13.1 per 100,000 (Izmirly 2019). High: Olmsted County 2015, physician-diagnosed primary SS 10.3 per 10,000 (Maciel 2017). Same Olmsted study by classification criteria: 2.2 per 10,000 (73,700). Adult rates applied to the total population overstate the count slightly. Mortality: Olmsted County incident primary SS 1976-2015 (n=172), Kaplan-Meier 5-year survival 93.7% (95% CI 90.0-97.6), so mortality 6.3% (2.4-10.0). The SMR vs Minnesota rates was 1.15. The paper reports no expected 5-year survival, so the control figure is null. The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted).",
 "sources": [
 {
-"cite": "Izmirly PM, Buyon JP, Wan I, et al. The Incidence and Prevalence of Adult Primary Sjögren's Syndrome in New York County. Arthritis Care Res (Hoboken) 2019;71:949-960",
+"cite": "Izmirly PM, Buyon JP, Wan I, Belmont HM, Sahl S, Salmon JE, et al. The Incidence and Prevalence of Adult Primary Sjögren's Syndrome in New York County. Arthritis Care Res (Hoboken) 2019;71(7):949-960. doi:10.1002/acr.23707. PMID 30044541.",
 "url": "https://europepmc.org/article/MED/30044541",
 "supports": "prevalence",
 "quote": "By physician diagnosis, age-adjusted overall incidence and prevalence rates of primary SS among adult Manhattan residents were 3.5 and 13.1 per 100,000 person-years, respectively.",
 "checked": true
 },
 {
-"cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Prevalence of Primary Sjögren's Syndrome in a US Population-Based Cohort. Arthritis Care Res (Hoboken) 2017;69:1612-1616",
+"cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Prevalence of Primary Sjögren's Syndrome in a US Population-Based Cohort. Arthritis Care Res (Hoboken) 2017;69(10):1612-1616. doi:10.1002/acr.23173. PMID 27998024.",
 "url": "https://europepmc.org/article/MED/27998024",
 "supports": "prevalence",
 "quote": "According to the physician diagnosis, the age- and sex-adjusted prevalence of primary SS was 10.3 per 10,000 inhabitants, but according to classification criteria, this prevalence was only 2.2 per 10,000.",
 "checked": true
 },
 {
-"cite": "Helmick CG et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+"cite": "Helmick CG, Felson DT, Lawrence RC, Gabriel S, Hirsch R, Kwoh CK, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58(1):15-25. doi:10.1002/art.23177. PMID 18163481.",
 "url": "https://europepmc.org/article/MED/18163481",
 "supports": "context",
 "quote": "primary Sjögren's syndrome affects from 0.4 million to 3.1 million adults",
 "checked": true
 },
 {
-"cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Incidence and Mortality of Physician-Diagnosed Primary Sjögren Syndrome: Time Trends Over a 40-Year Period in a Population-Based US Cohort. Mayo Clin Proc 2017;92:734-743",
+"cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Incidence and Mortality of Physician-Diagnosed Primary Sjögren Syndrome: Time Trends Over a 40-Year Period in a Population-Based US Cohort. Mayo Clin Proc 2017;92(5):734-743. doi:10.1016/j.mayocp.2017.01.020. PMID 28389066.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470777/",
 "supports": "mortality",
 "quote": "Overall, 5, 10, and 20 year survival rates were 56.7 (95% CI: 46.6–68.9%), 93.7% (95% CI: 90.0–97.6%), 81.8 (95% CI: 75.5–88.6%), and 71.8 (95% CI: 63.8–80.8%), respectively.",
 "checked": true
 },
 {
-"cite": "Pelkas C, Lester S, Vincent FB, Hill CL, Rischmueller M, Nossent J. Mortality and causes of death in patients with Sjögren disease in Western Australia: a population-based study. Rheumatology (Oxford) 2026;65:keag496",
+"cite": "Pelkas C, Lester S, Vincent FB, Hill CL, Rischmueller M, Nossent J. Mortality and causes of death in patients with Sjögren disease in Western Australia: a population-based study. Rheumatology (Oxford) 2026;65(10):keag496. doi:10.1093/rheumatology/keag496. PMID 42720937.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653333/",
 "supports": "context",
 "quote": "Deaths , n 1345 204 149 38 Follow-up (person-years) 46736.4 4527.5 2541.1 947.0",
@@ -663,39 +676,40 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 7.1,
 "age": 58.7,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: US rates applied to 334.9 million. Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020). High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults. Mortality: Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%. Age is the mean age at the start of follow-up (58.7) in the Swedish cohort. Olmsted SMR was 2.48, with no 5-year figure in the abstract.",
 "sources": [
 {
-"cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12)",
+"cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12):1539-1547. doi:10.18553/jmcp.2020.20136. PMID 32996805.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10391172/",
 "supports": "prevalence",
 "quote": "SSc had an age- and sex-adjusted incidence rate of 15.1 per 100,000 person-years and an adjusted prevalence of 25.9 per 100,000 people.",
 "checked": true
 },
 {
-"cite": "Coffey CM, Radwan YA, Sandhu AS, et al. Epidemiology and Trends in Survival of Systemic Sclerosis in Olmsted County (1980-2018): A Population-based Study. J Scleroderma Relat Disord 2021;6:264-270",
+"cite": "Coffey CM, Radwan YA, Sandhu AS, Crowson CS, Bauer PR, Matteson EL, et al. Epidemiology and Trends in Survival of Systemic Sclerosis in Olmsted County (1980-2018): A Population-based Study. J Scleroderma Relat Disord 2021;6(3):264-270. doi:10.1177/23971983211026853. PMID 35295789.",
 "url": "https://europepmc.org/article/MED/35295789",
 "supports": "prevalence",
 "quote": "The age- and sex-adjusted prevalence was 436 (95% CI: 313-558) per 1,000,000 population.",
 "checked": true
 },
 {
-"cite": "Li Q, Wallace L, et al. Disease frequency, patient characteristics, comorbidity outcomes and immunosuppressive therapy in systemic sclerosis and systemic sclerosis-associated interstitial lung disease: a US cohort study. Rheumatology (Oxford) 2021;60:1915",
+"cite": "Li Q, Wallace L, Patnaik P, Alves M, Gahlemann M, Kohlbrenner V, et al. Disease frequency, patient characteristics, comorbidity outcomes and immunosuppressive therapy in systemic sclerosis and systemic sclerosis-associated interstitial lung disease: a US cohort study. Rheumatology (Oxford) 2021;60(4):1915-1925. doi:10.1093/rheumatology/keaa547. PMID 33155024.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8023990/",
 "supports": "context",
 "quote": "Sensitivity analyses requiring two or more claims yielded much lower prevalence (SSc: 41.5; SSc-ILD: 13.3)",
 "checked": true
 },
 {
-"cite": "Bairkdar M, Chen EY, Dickman PW, Hesselstrand R, Westerlind H, Holmqvist M. Survival in Swedish patients with systemic sclerosis: a nationwide population-based matched cohort study. Rheumatology (Oxford) 2023;62:1170-1178",
+"cite": "Bairkdar M, Chen EY, Dickman PW, Hesselstrand R, Westerlind H, Holmqvist M. Survival in Swedish patients with systemic sclerosis: a nationwide population-based matched cohort study. Rheumatology (Oxford) 2023;62(3):1170-1178. doi:10.1093/rheumatology/keac474. PMID 35984290.",
 "url": "https://europepmc.org/article/MED/35984290",
 "supports": "mortality",
 "quote": "The 5-year survival was 79.8% and the 10-year survival was 67.7% among patients with SSc vs 92.9% and 84.8%, respectively, for the comparators (P < 0.0001).",
 "checked": true
 },
 {
-"cite": "Bairkdar M et al. Rheumatology (Oxford) 2023;62:1170-1178 (full text)",
+"cite": "Bairkdar M, Chen EY, Dickman PW, Hesselstrand R, Westerlind H, Holmqvist M. Survival in Swedish patients with systemic sclerosis: a nationwide population-based matched cohort study. Rheumatology (Oxford) 2023;62(3):1170-1178. doi:10.1093/rheumatology/keac474. PMID 35984290.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977125/",
 "supports": "context",
 "quote": "The mean age at the start of follow-up was 58.7 years ( s . d . 14.5) and 80% were women.",
@@ -719,25 +733,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": 5,
 "age": 57,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: MarketScan commercial/Medicare supplemental annual IIM prevalence 2004-2008 of 20.62-25.32 per 100,000 (ICD-9 DM, PM, interstitial myositis), applied to 334.9 million (Smoyer-Tomic 2012). Olmsted County dermatomyositis alone: 13 per 100,000. Mortality: Point: Olmsted County incident dermatomyositis 1995-2019, 5-year survival 74% vs expected 95% (Minnesota life tables), so 26% vs 5%. Low: Swedish nationwide IIM 2002-2011, 60 deaths/1000 PY, derived 1-exp(-0.060*5)=25.9% (general population 20/1000 PY -> 9.5%), assuming constant hazard. The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases.",
 "sources": [
 {
-"cite": "Smoyer-Tomic KE, Amato AA, Fernandes AW. Incidence and prevalence of idiopathic inflammatory myopathies among commercially insured, Medicare supplemental insured, and Medicaid enrolled populations: an administrative claims analysis. BMC Musculoskelet Disord 2012;13:103",
+"cite": "Smoyer-Tomic KE, Amato AA, Fernandes AW. Incidence and prevalence of idiopathic inflammatory myopathies among commercially insured, Medicare supplemental insured, and Medicaid enrolled populations: an administrative claims analysis. BMC Musculoskelet Disord 2012;13:103. doi:10.1186/1471-2474-13-103. PMID 22703603.",
 "url": "https://europepmc.org/article/MED/22703603",
 "supports": "prevalence",
 "quote": "There were 7,155 prevalent patients, with annual prevalence ranging from 20.62 to 25.32 per 100,000 for commercial/Medicare (83% of prevalent cases) and from 15.35 to 32.74 for Medicaid.",
 "checked": true
 },
 {
-"cite": "Kronzer VL, et al. Incidence, prevalence, and mortality of dermatomyositis: a population-based cohort study. Arthritis Care Res (Hoboken) 2023;75(2):348-355",
+"cite": "Kronzer VL, Kimbrough BA, Crowson CS, Davis JM, Holmqvist M, Ernste FC. Incidence, Prevalence, and Mortality of Dermatomyositis: A Population-Based Cohort Study. Arthritis Care Res (Hoboken) 2023;75(2):348-355. doi:10.1002/acr.24786. PMID 34549549.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934743/",
 "supports": "mortality",
 "quote": "Five-year survival was 74% (95% CI 59% to 93%) with expected survival of 95%, and 10-year survival was only 69% (95% CI 53% to 90%) with expected survival of 89%.",
 "checked": true
 },
 {
-"cite": "Dobloug GC, Svensson J, Lundberg IE, Holmqvist M. Mortality in idiopathic inflammatory myopathy: results from a Swedish nationwide population-based cohort study. Ann Rheum Dis 2018;77:40-47",
+"cite": "Dobloug GC, Svensson J, Lundberg IE, Holmqvist M. Mortality in idiopathic inflammatory myopathy: results from a Swedish nationwide population-based cohort study. Ann Rheum Dis 2018;77(1):40-47. doi:10.1136/annrheumdis-2017-211402. PMID 28814428.",
 "url": "https://europepmc.org/article/MED/28814428",
 "supports": "mortality",
 "quote": "This corresponded to a mortality rate of 60/1000 person-years in IIM and 20/1000 person-years in the general population. The cumulative mortality at 1 year after diagnosis was 9% in IIM and 1% in the general population",
@@ -762,39 +777,40 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 5.3,
 "age": 51.7,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: Low: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). High: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021) applied to 334.9 million. Mortality: Point: Clalit (Israel) newly diagnosed PsA 2003-2018 matched to controls, crude mortality 1238 vs 1096 per 100,000 PY; 1-exp(-0.01238*5)=6.0% vs 5.3%, assuming constant hazard. Low: Olmsted incident PsA, 40 deaths in 4607 PY (8.7/1000 PY) -> 4.2%. No source with a directly reported 5-year mortality was found. Both derivations average the hazard over long follow-up (7.2 years and 13 years), which overstates early mortality somewhat. Age is the mean age at index in the Israeli cohort (Olmsted incident cases: 46.4).",
 "sources": [
 {
-"cite": "Gelfand JM, Gladman DD, Mease PJ, et al. Epidemiology of psoriatic arthritis in the population of the United States. J Am Acad Dermatol 2005;53:573",
+"cite": "Gelfand JM, Gladman DD, Mease PJ, Smith N, Margolis DJ, Nijsten T, et al. Epidemiology of psoriatic arthritis in the population of the United States. J Am Acad Dermatol 2005;53(4):573. doi:10.1016/j.jaad.2005.03.046. PMID 16198775.",
 "url": "https://europepmc.org/article/MED/16198775",
 "supports": "prevalence",
 "quote": "Psoriatic arthritis affects an estimated 520,000 patients in the US population, and many rate it as a large problem in everyday life.",
 "checked": true
 },
 {
-"cite": "Karmacharya P, Crowson CS, Bekele D, et al. The Epidemiology of Psoriatic Arthritis Over Five Decades: A Population-Based Study. Arthritis Rheumatol 2021;73:1878-1885",
+"cite": "Karmacharya P, Crowson CS, Bekele D, Achenbach SJ, Davis JM, Ogdie A, et al. The Epidemiology of Psoriatic Arthritis Over Five Decades: A Population-Based Study. Arthritis Rheumatol 2021;73(10):1878-1885. doi:10.1002/art.41741. PMID 33779070.",
 "url": "https://europepmc.org/article/MED/33779070",
 "supports": "prevalence",
 "quote": "Point prevalence was 181.8 per 100,000 population (95% CI 156.5-207.1) in 2015.",
 "checked": true
 },
 {
-"cite": "Karmacharya P et al. Arthritis Rheumatol 2021;73:1878-1885 (full text)",
+"cite": "Karmacharya P, Crowson CS, Bekele D, Achenbach SJ, Davis JM, Ogdie A, et al. The Epidemiology of Psoriatic Arthritis Over Five Decades: A Population-Based Study. Arthritis Rheumatol 2021;73(10):1878-1885. doi:10.1002/art.41741. PMID 33779070.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8476658/",
 "supports": "mortality",
 "quote": "During a median of 13 years of follow-up (4607 total person-years), 40 patients with incident PsA in 1970–2017 died. Overall survival in PsA patients did not differ from that of the general population, with a standardized mortality ratio of 0.85",
 "checked": true
 },
 {
-"cite": "Haddad A, Saliba W, Lavi I, et al. The Association of Psoriatic Arthritis With All-cause Mortality and Leading Causes of Death in Psoriatic Arthritis. J Rheumatol 2022;49(2):165-170",
+"cite": "Haddad A, Saliba W, Lavi I, Batheesh A, Kasem S, Gazitt T, et al. The association of psoriatic arthritis with all-cause mortality and leading causes of death in psoriatic arthritis. J Rheumatol 2022;49(2):165-170. doi:10.3899/jrheum.210159. PMID 34266988.",
 "url": "https://www.jrheum.org/content/49/2/165",
 "supports": "mortality",
 "quote": "The crude incidence mortality rate was higher in patients with PsA (1238 per 100,000 person-years [PY]) than in controls (1096 per 100,000 PY; P = 0.007)",
 "checked": true
 },
 {
-"cite": "Haddad A et al. J Rheumatol 2022;49(2):165-170",
+"cite": "Haddad A, Saliba W, Lavi I, Batheesh A, Kasem S, Gazitt T, et al. The association of psoriatic arthritis with all-cause mortality and leading causes of death in psoriatic arthritis. J Rheumatol 2022;49(2):165-170. doi:10.3899/jrheum.210159. PMID 34266988.",
 "url": "https://www.jrheum.org/content/49/2/165",
 "supports": "context",
 "quote": "The mean age was 51.7 ± 15.4 years, and 53% were female.",
@@ -816,39 +832,40 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 5.3,
 "age": 48.5,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: Low: diagnosed AS in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to 334.9 million. High: NHANES 2009-2010 survey, SpA by Amor criteria 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million. Mortality: Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard. The mortality cohort counts AS identified at hospitalization, which likely overstates mortality relative to all diagnosed AS; the Israeli HMO cohort found a smaller excess (HR 1.19) but reports no person-years in the abstract. Age is the mean age at baseline in the WA cohort. The prevalence range spans diagnosed AS up to survey-defined SpA.",
 "sources": [
 {
-"cite": "Walsh J, Hunter T, Schroeder K, Sandoval D, Bolce R. Trends in diagnostic prevalence and treatment patterns of male and female ankylosing spondylitis patients in the United States, 2006-2016. BMC Rheumatol 2019;3:39",
+"cite": "Walsh J, Hunter T, Schroeder K, Sandoval D, Bolce R. Trends in diagnostic prevalence and treatment patterns of male and female ankylosing spondylitis patients in the United States, 2006-2016. BMC Rheumatol 2019;3:39. doi:10.1186/s41927-019-0086-3. PMID 31559383.",
 "url": "https://europepmc.org/article/MED/31559383",
 "supports": "prevalence",
 "quote": "The AS prevalence increased from 0.04 to 0.09% from 2006 to 2016.",
 "checked": true
 },
 {
-"cite": "Reveille JD, Witter JP, Weisman MH. Prevalence of axial spondylarthritis in the United States: estimates from a cross-sectional survey. Arthritis Care Res (Hoboken) 2012;64:905-910",
+"cite": "Reveille JD, Witter JP, Weisman MH. Prevalence of axial spondylarthritis in the United States: estimates from a cross-sectional survey. Arthritis Care Res (Hoboken) 2012;64(6):905-910. doi:10.1002/acr.21621. PMID 22275150.",
 "url": "https://europepmc.org/article/MED/22275150",
 "supports": "prevalence",
 "quote": "The overall age-adjusted prevalence of definite and probable SpA by the Amor criteria was 0.9% (95% confidence interval [95% CI] 0.7-1.1%), corresponding to an estimated 1.7 million persons (95% CI 1.4-2.1 million persons).",
 "checked": true
 },
 {
-"cite": "Curtis JR, Harrold LR, Asgari MM, et al. Diagnostic Prevalence of Ankylosing Spondylitis Using Computerized Health Care Data, 1996 to 2009: Underrecognition in a US Health Care Setting. Perm J 2016;20:15-151",
+"cite": "Curtis JR, Harrold LR, Asgari MM, Deodhar A, Salman C, Gelfand JM, et al. Diagnostic Prevalence of Ankylosing Spondylitis Using Computerized Health Care Data, 1996 to 2009: Underrecognition in a US Health Care Setting. Perm J 2016;20(4):15-151. doi:10.7812/tpp/15-151. PMID 27479952.",
 "url": "https://europepmc.org/article/MED/27479952",
 "supports": "context",
 "quote": "the point prevalence of these conditions, standardized to the 2000 US Census, was 2.26 per 1000 persons for axSpA and 1.07 per 1000 for ankylosing spondylitis.",
 "checked": true
 },
 {
-"cite": "Kelty E, Ognjenovic M, Raymond WD, et al. Mortality Rates in Patients With Ankylosing Spondylitis With and Without Extraarticular Manifestations and Comorbidities: A Retrospective Cohort Study. J Rheumatol 2022;49(7):688",
+"cite": "Kelty E, Ognjenovic M, Raymond WD, Inderjeeth CA, Keen HI, Preen DB, et al. Mortality rates in patients with ankylosing spondylitis with and without extraarticular manifestations and comorbidities: a retrospective cohort study. J Rheumatol 2022;49(7):688-693. doi:10.3899/jrheum.210909. PMID 35428706.",
 "url": "https://www.jrheum.org/content/49/7/688.tab-figures-data",
 "supports": "mortality",
 "quote": "All-cause mortality 285 14,257 20.0 (17.8–22.5) 795 73,742 10.8 (10.1–11.6) 1.85 (1.62–2.12)",
 "checked": true
 },
 {
-"cite": "Ben-Shabat N, Shabat A, Watad A, et al. Mortality in Ankylosing Spondylitis According to Treatment: A Nationwide Retrospective Cohort Study of 5,900 Patients From Israel. Arthritis Care Res (Hoboken) 2022;74:1614-1622",
+"cite": "Ben-Shabat N, Shabat A, Watad A, Kridin K, Bragazzi NL, McGonagle D, et al. Mortality in Ankylosing Spondylitis According to Treatment: A Nationwide Retrospective Cohort Study of 5,900 Patients From Israel. Arthritis Care Res (Hoboken) 2022;74(10):1614-1622. doi:10.1002/acr.24616. PMID 33973404.",
 "url": "https://europepmc.org/article/MED/33973404",
 "supports": "context",
 "quote": "Mortality rates were increased among AS patients compared to controls, with an age- and sex-adjusted hazard ratio (HR) of 1.19 (95% confidence interval [95% CI] 1.10-1.30).",
@@ -872,39 +889,40 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": null,
 "age": 75,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008). Mortality: Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes (my subtraction; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%. No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. median_age is the mean age (75.1) of the Danish GCA-only group, not a median.",
+"note": "Prevalence: US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008). Mortality: Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes (my subtraction; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%. No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. The age shown is the mean age (75.1) of the Danish GCA-only group, not a median.",
 "sources": [
 {
-"cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58:26-35",
+"cite": "Lawrence RC, Felson DT, Helmick CG, Arnold LM, Choi H, Deyo RA, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58(1):26-35. doi:10.1002/art.23176. PMID 18163497.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3266664/",
 "supports": "prevalence",
 "quote": "We estimated that among US adults, nearly 27 million have clinical osteoarthritis (up from the estimate of 21 million for 1995), 711,000 have polymyalgia rheumatica, 228,000 have giant cell arteritis",
 "checked": true
 },
 {
-"cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47:253-256",
+"cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47(2):253-256. doi:10.1016/j.semarthrit.2017.04.001. PMID 28551169.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
 "supports": "prevalence",
 "quote": "Based on 2015 US population estimates, an estimated 214,000 persons aged ≥50 years in the US have GCA (168,000 women and 46,000 men) and 745,000 persons have PMR (486,000 women and 259,000 men aged ≥50 years).",
 "checked": true
 },
 {
-"cite": "Sorensen MER et al. Impact of diabetes mellitus on mortality in patients with giant cell arteritis. EULAR Rheumatol Open 2026;2:100198",
+"cite": "Sørensen MER, Duch K, Uhrenholt L, Dreyer LW, Røikjer J, Ejskjaer N, et al. Impact of diabetes mellitus on mortality in patients with giant cell arteritis. EULAR Rheumatol Open 2026;2(3):100198. doi:10.1016/j.ero.2026.100198. PMID 42857291.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650334/",
 "supports": "mortality",
 "quote": "Among 3674 cases, the CIP of mortality was 8.1% (7.1-9.1) at 6 months and 34.6% (32.7-36.4) at 5 years. Compared with patients with GCA only (n = 10,311), the RD was 5.5% (4.5-6.5) at 6 months and 15.1% (13.3-17.0) at 5 years.",
 "checked": true
 },
 {
-"cite": "Therkildsen P et al. All-cause and cause-specific mortality in patients with giant cell arteritis: a nationwide, population-based cohort study. Rheumatology (Oxford) 2022;61:1195-1203",
+"cite": "Therkildsen P, Nielsen BD, de Thurah A, Hansen IT, Nørgaard M, Hauge EM. All-cause and cause-specific mortality in patients with giant cell arteritis: a nationwide, population-based cohort study. Rheumatology (Oxford) 2022;61(3):1195-1203. doi:10.1093/rheumatology/keab507. PMID 34164660.",
 "url": "https://doi.org/10.1093/rheumatology/keab507",
 "supports": "mortality",
 "quote": "Among GCA patients, the overall mortality was 6.4% (95% CI: 5.9, 6.9) 1 year after index date and 45% (95% CI: 44, 47) after 10 years.",
 "checked": true
 },
 {
-"cite": "Molina-Collada J et al. Mortality in patients with giant cell arteritis in Spain: results from the ARTESER registry. Arthritis Res Ther 2025;27:4",
+"cite": "Molina-Collada J, Domínguez-Álvaro M, Melero-González RB, de Miguel E, Silva-Díaz M, Valero Jaimes JA, et al. Mortality in patients with giant cell arteritis in Spain: results from the ARTESER registry. Arthritis Res Ther 2025;27(1):4. doi:10.1186/s13075-024-03468-6. PMID 39773317.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11705974/",
 "supports": "mortality",
 "quote": "The overall five-year cumulative mortality rate (95%CI) was 37.86 (31.75-43.96) per 1000 patients/year.",
@@ -929,53 +947,54 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": null,
 "age": 72,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: US counts of adults aged 50 and over: 711,000 in 2005 (Lawrence 2008) and 745,000 in 2015 (Olmsted County rates applied to the 2015 US population, Crowson & Matteson 2017). Mortality: Point: UK CPRD cohort (Partington 2020), 18,943 PMR patients, 6,046 deaths, mean follow-up 8.0 years. That is about 151,500 person-years, or 39.9 deaths per 1000 PY; with constant hazard, 1-exp(-0.0399*5)=18.1%. High: Olmsted County 2000-2014 (Raheel 2017), 377 patients, 107 deaths, 6.6 years mean observation, 43.0 per 1000 PY, giving 19.3%. Low: Norway (Gran 2001), 274 patients, 56 deaths, 64 months, 38.3 per 1000 PY, giving 17.4%. Person-years are approximated as N times mean follow-up. No source opened gives 5-yr survival for PMR directly. All three cohorts show PMR mortality equal to or below the general population (MRR 1.00; SMR 0.70-0.97), so a matched-control 5-yr figure would be about the same as the point estimate, but none is reported. median_age is a mean age at diagnosis (71.9 in Norway, 74.1 in Olmsted).",
+"note": "Prevalence: US counts of adults aged 50 and over: 711,000 in 2005 (Lawrence 2008) and 745,000 in 2015 (Olmsted County rates applied to the 2015 US population, Crowson & Matteson 2017). Mortality: Point: UK CPRD cohort (Partington 2020), 18,943 PMR patients, 6,046 deaths, mean follow-up 8.0 years. That is about 151,500 person-years, or 39.9 deaths per 1000 PY; with constant hazard, 1-exp(-0.0399*5)=18.1%. High: Olmsted County 2000-2014 (Raheel 2017), 377 patients, 107 deaths, 6.6 years mean observation, 43.0 per 1000 PY, giving 19.3%. Low: Norway (Gran 2001), 274 patients, 56 deaths, 64 months, 38.3 per 1000 PY, giving 17.4%. Person-years are approximated as N times mean follow-up. No source opened gives 5-yr survival for PMR directly. All three cohorts show PMR mortality equal to or below the general population (MRR 1.00; SMR 0.70-0.97), so a matched-control 5-yr figure would be about the same as the point estimate, but none is reported. The age shown is a mean age at diagnosis (71.9 in Norway, 74.1 in Olmsted).",
 "sources": [
 {
-"cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58:26-35",
+"cite": "Lawrence RC, Felson DT, Helmick CG, Arnold LM, Choi H, Deyo RA, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58(1):26-35. doi:10.1002/art.23176. PMID 18163497.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3266664/",
 "supports": "prevalence",
 "quote": "We estimated that among US adults, nearly 27 million have clinical osteoarthritis (up from the estimate of 21 million for 1995), 711,000 have polymyalgia rheumatica, 228,000 have giant cell arteritis",
 "checked": true
 },
 {
-"cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47:253-256",
+"cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47(2):253-256. doi:10.1016/j.semarthrit.2017.04.001. PMID 28551169.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
 "supports": "prevalence",
 "quote": "Based on 2015 US population estimates, an estimated 214,000 persons aged ≥50 years in the US have GCA (168,000 women and 46,000 men) and 745,000 persons have PMR (486,000 women and 259,000 men aged ≥50 years).",
 "checked": true
 },
 {
-"cite": "Partington R, Muller S, Mallen CD, Abdul Sultan A, Helliwell T. Mortality Among Patients With Polymyalgia Rheumatica: A Retrospective Cohort Study. Arthritis Care Res 2021;73:1853-1857",
+"cite": "Partington R, Muller S, Mallen CD, Abdul Sultan A, Helliwell T. Mortality Among Patients With Polymyalgia Rheumatica: A Retrospective Cohort Study. Arthritis Care Res (Hoboken) 2021;73(12):1853-1857. doi:10.1002/acr.24403. PMID 32741132.",
 "url": "https://doi.org/10.1002/acr.24403",
 "supports": "mortality",
 "quote": "A total of 18,943 patients with PMR were matched to 87,801 controls. The mean ± SD follow-up after date of diagnosis was 8.0 ± 4.4 years in patients with PMR and 7.9 ± 4.6 years in controls. PMR was not associated with an increase in the risk of death (adjusted MRR 1.00 [95% CI 0.97-1.03])",
 "checked": true
 },
 {
-"cite": "Tengesdal S et al. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27:154 (Table 2, review of prior studies)",
+"cite": "Tengesdal S, Molberg Ø, Holme Ø, Gran JT, Myklebust G. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27(1):154. doi:10.1186/s13075-025-03613-9. PMID 40691638. Table 2.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
 "supports": "mortality",
 "quote": "Partington, 2020 ( 11 ) United Kingdom 1990–2016 Retrospective cohort study National primary care database Diagnostic codes, GC prescriptions 18,943 (6,046) Matched rates 8.0 years No difference: MRR 1.00 (95% CI 0.97, 1.03).",
 "checked": true
 },
 {
-"cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154 (Table 2 rows for Raheel 2017 and Gran 2001)",
+"cite": "Tengesdal S, Molberg Ø, Holme Ø, Gran JT, Myklebust G. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27(1):154. doi:10.1186/s13075-025-03613-9. PMID 40691638. Table 2.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
 "supports": "mortality",
 "quote": "Raheel, 2017 ( 10 ) Olmsted County, Minnesota, USA 2000–2014 Retrospective cohort study Case record linkage, population based 2012 ACR/EULAR classification criteria 377 (107) Expected rates 6.6 years Lower mortality: SMR 0.70 (95% CI 0.57, 0.85).",
 "checked": true
 },
 {
-"cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154 (Table 2 row for Gran 2001)",
+"cite": "Tengesdal S, Molberg Ø, Holme Ø, Gran JT, Myklebust G. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27(1):154. doi:10.1186/s13075-025-03613-9. PMID 40691638. Table 2.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
 "supports": "mortality",
 "quote": "Gran, 2001 ( 8 ) Aust-Agder County, Southern Norway 1987–1997 Retro- and prospective cohort study Population-based, incident cases Clinical diagnosis and Bird’s criteria, 1979 315 Prospective: 274 (56) Retrospective: 41 (NR) Matched rates 64 months",
 "checked": true
 },
 {
-"cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154",
+"cite": "Tengesdal S, Molberg Ø, Holme Ø, Gran JT, Myklebust G. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27(1):154. doi:10.1186/s13075-025-03613-9. PMID 40691638.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
 "supports": "context",
 "quote": "A total of 274 patients with isolated PMR (66.1% female, mean age at diagnosis 71.9 years) and 63 patients with GCA (76.2% female, mean age at diagnosis 71.6 years) were included.",
@@ -1000,32 +1019,33 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 61,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: IQVIA claims, 2021-2023 mean projected GPA/MPA prevalence of 12.88 per 100,000 persons (excludes EGPA) x 334.9 million = 43,100. High: Olmsted County 2015, 42.1 per 100,000 adults (all AAV) x 334.9 million = 141,000. This overstates, because the rate is per adult and was applied to the whole population. Mortality: Olmsted County population-based incident cohort 1996-2015 (n=58), Kaplan-Meier 5-yr survival 81% for all AAV, i.e. 19% mortality. Low and high are the subtypes: GPA 90% survival (10% mortality) and MPA 73% survival (27% mortality); EGPA was 86%. The Olmsted cohort is small (58 cases, 20 deaths) and 98% white. Its 5-yr survival is observed survival, and expected survival from Minnesota life tables is reported only as expected deaths. The IQVIA figure is an industry conference poster, not peer reviewed. No separate subtype entries were added, because no subtype has its own clearly sourced US count above 10,000. median_age is the mean age at diagnosis.",
+"note": "Prevalence: Low: IQVIA claims, 2021-2023 mean projected GPA/MPA prevalence of 12.88 per 100,000 persons (excludes EGPA) x 334.9 million = 43,100. High: Olmsted County 2015, 42.1 per 100,000 adults (all AAV) x 334.9 million = 141,000. This overstates, because the rate is per adult and was applied to the whole population. Mortality: Olmsted County population-based incident cohort 1996-2015 (n=58), Kaplan-Meier 5-yr survival 81% for all AAV, i.e. 19% mortality. Low and high are the subtypes: GPA 90% survival (10% mortality) and MPA 73% survival (27% mortality); EGPA was 86%. The Olmsted cohort is small (58 cases, 20 deaths) and 98% white. Its 5-yr survival is observed survival, and expected survival from Minnesota life tables is reported only as expected deaths. The IQVIA figure is an industry conference poster, not peer reviewed. No separate subtype entries were added, because no subtype has its own clearly sourced US count above 10,000. The age shown is the mean age at diagnosis.",
 "sources": [
 {
-"cite": "Berti A, Cornec D, Crowson CS, Specks U, Matteson EL. The Epidemiology of ANCA-Associated Vasculitis in Olmsted County, Minnesota: A Twenty-Year US Population-Based Study. Arthritis Rheumatol 2017;69:2338-2350",
+"cite": "Berti A, Cornec D, Crowson CS, Specks U, Matteson EL. The Epidemiology of Antineutrophil Cytoplasmic Autoantibody-Associated Vasculitis in Olmsted County, Minnesota: A Twenty-Year US Population-Based Study. Arthritis Rheumatol 2017;69(12):2338-2350. doi:10.1002/art.40313. PMID 28881446.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
 "supports": "prevalence",
 "quote": "The overall prevalence of AAV was 42.1 per 100,000 (95% CI 29.6-54.6).",
 "checked": true
 },
 {
-"cite": "Berti A et al. Arthritis Rheumatol 2017;69:2338-2350 (mortality table: All AAV, GPA, MPA, EGPA columns)",
+"cite": "Berti A, Cornec D, Crowson CS, Specks U, Matteson EL. The Epidemiology of Antineutrophil Cytoplasmic Autoantibody-Associated Vasculitis in Olmsted County, Minnesota: A Twenty-Year US Population-Based Study. Arthritis Rheumatol 2017;69(12):2338-2350. doi:10.1002/art.40313. PMID 28881446.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
 "supports": "mortality",
 "quote": "5 year survival rate (95% CI) 81 (71, 92) 90 (78, 100) 73 (57, 92) 86 (63, 100)",
 "checked": true
 },
 {
-"cite": "Berti A et al. Arthritis Rheumatol 2017;69:2338-2350",
+"cite": "Berti A, Cornec D, Crowson CS, Specks U, Matteson EL. The Epidemiology of Antineutrophil Cytoplasmic Autoantibody-Associated Vasculitis in Olmsted County, Minnesota: A Twenty-Year US Population-Based Study. Arthritis Rheumatol 2017;69(12):2338-2350. doi:10.1002/art.40313. PMID 28881446.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
 "supports": "context",
 "quote": "The mean ± SD age at diagnosis was 61.1 ± 16.5 years.",
 "checked": true
 },
 {
-"cite": "Ibiloye EA, Kathe N, Multani J, et al., Wallace ZS. Incidence, Prevalence, and Economic Burden of Granulomatosis With Polyangiitis and Microscopic Polyangiitis in the United States. ISPOR 2025 poster EE28 (Amgen/IQVIA)",
+"cite": "Ibiloye EA, Kathe N, Multani J, et al. Incidence, prevalence, and economic burden of granulomatosis with polyangiitis and microscopic polyangiitis in the United States. Poster EE28, ISPOR 2025. Conference poster, not peer reviewed.",
 "url": "https://cdn.ymaws.com/mass-pa.com/resource/resmgr/events/2025/fall_2025/13._Aghavny_AndreaJeknavoria.pdf",
 "supports": "prevalence",
 "quote": "The mean projected annual incidence and prevalence of GPA/MPA is 3.12 and 12.88 per 100,000 persons, respectively",
@@ -1047,25 +1067,26 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 1.4,
 "age": 40.5,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Olmsted County point prevalence in 2000 of 5.2 per 100,000 x 334.9 million = 17,400 (high; the only US population-based estimate). A cited US range starts at 0.33 per 100,000 x 334.9 million = 1,100 (low). Mortality: Korean nationwide cohort (24,669 BD patients, mean age 40.5): 0.36 deaths per 100 person-years vs 0.29 in age/sex-matched controls. With constant hazard, 1-exp(-0.0036*5)=1.8% and controls 1-exp(-0.0029*5)=1.4%. Mortality is from Korea, not the US. Borderline on the 10,000 threshold. The Olmsted estimate rests on 13 cases (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. median_age is the Korean cohort mean age; the Olmsted mean age was 31.",
+"note": "Prevalence: Olmsted County point prevalence in 2000 of 5.2 per 100,000 x 334.9 million = 17,400 (high; the only US population-based estimate). A cited US range starts at 0.33 per 100,000 x 334.9 million = 1,100 (low). Mortality: Korean nationwide cohort (24,669 BD patients, mean age 40.5): 0.36 deaths per 100 person-years vs 0.29 in age/sex-matched controls. With constant hazard, 1-exp(-0.0036*5)=1.8% and controls 1-exp(-0.0029*5)=1.4%. Mortality is from Korea, not the US. Borderline on the 10,000 threshold. The Olmsted estimate rests on 13 cases (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. The age shown is the Korean cohort mean age; the Olmsted mean age was 31.",
 "sources": [
 {
-"cite": "Calamia KT et al. Epidemiology and clinical characteristics of Behcet's disease in the US: a population-based study. Arthritis Rheum 2009;61:600-604",
+"cite": "Calamia KT, Wilson FC, Icen M, Crowson CS, Gabriel SE, Kremers HM. Epidemiology and clinical characteristics of Behçet's disease in the US: a population-based study. Arthritis Rheum 2009;61(5):600-604. doi:10.1002/art.24423. PMID 19405011.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3024036/",
 "supports": "prevalence",
 "quote": "Point prevalence in 2000 was 5.2 per 100,000 population (95% confidence interval [95% CI] 0.64-9.84).",
 "checked": true
 },
 {
-"cite": "Hammam N et al. Epidemiology and treatment of Behcet's disease in the USA: insights from the RISE Registry. Arthritis Res Ther 2021;23:224",
+"cite": "Hammam N, Li J, Evans M, Kay JL, Izadi Z, Anastasiou C, et al. Epidemiology and treatment of Behçet's disease in the USA: insights from the Rheumatology Informatics System for Effectiveness (RISE) Registry with a comparison with other published cohorts from endemic regions. Arthritis Res Ther 2021;23(1):224. doi:10.1186/s13075-021-02615-7. PMID 34461986.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8404295/",
 "supports": "prevalence",
 "quote": "In the United States (U.S.), the estimated prevalence ranges from 0.33 to 5.2 people per 100,000 population [ 2 ].",
 "checked": true
 },
 {
-"cite": "Choi SR et al. All-cause and cause-specific mortality in patients with Behcet disease versus the general population. Br J Dermatol 2024;190:858-866",
+"cite": "Choi SR, Shin A, Ha YJ, Lee YJ, Lee EB, Lee ES, et al. All-cause and cause-specific mortality in patients with Behçet disease versus the general population. Br J Dermatol 2024;190(6):858-866. doi:10.1093/bjd/ljae051. PMID 38320213.",
 "url": "https://doi.org/10.1093/bjd/ljae051",
 "supports": "mortality",
 "quote": "During a mean follow-up of 11.9 years, the incidence rate (IR) of death per 100 person-years was 0.36 in patients with BD and 0.29 in controls [hazard ratio (HR) 1.28, 95% confidence interval (CI) 1.20-1.38].",
@@ -1089,46 +1110,47 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 5.3,
 "age": 51,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (Baughman 2016, Optum, adults) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population. Mortality: England CPRD incident cohort 2003-2023 (n=18,554, mean age 51): 14.4 deaths per 1000 PY vs 10.8 in matched comparators. With constant hazard, 1-exp(-0.0144*5)=6.9% and controls 1-exp(-0.0108*5)=5.3%. Low: Spanish SARCOGEAS registry, 10-yr survival 88.3%; constant hazard gives 1-sqrt(0.883)=6.0%. The mortality figures are from England and Spain; no US population-based 5-yr survival was found. The England rates are age/sex-adjusted. Prevalence is much higher in Black Americans (141 per 100,000 in Optum).",
 "sources": [
 {
-"cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, Helm MF. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32",
+"cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. doi:10.1016/j.jdin.2022.07.006. PMID 36089937.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
 "supports": "prevalence",
 "quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
 "checked": true
 },
 {
-"cite": "Nam HH et al. JAAD Int 2022;9:30-32 (introduction)",
+"cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. doi:10.1016/j.jdin.2022.07.006. PMID 36089937.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
 "supports": "prevalence",
 "quote": "Sarcoidosis is a systemic granulomatous disease with unknown etiology with an estimated prevalence of 60 per 100,000.",
 "checked": true
 },
 {
-"cite": "Baughman RP et al. Sarcoidosis in America. Analysis Based on Health Care Use. Ann Am Thorac Soc 2016;13:1244-1252",
+"cite": "Baughman RP, Field S, Costabel U, Crystal RG, Culver DA, Drent M, et al. Sarcoidosis in America. Analysis Based on Health Care Use. Ann Am Thorac Soc 2016;13(8):1244-1252. doi:10.1513/annalsats.201511-760oc. PMID 27509154.",
 "url": "https://doi.org/10.1513/annalsats.201511-760oc",
 "supports": "context",
 "quote": "The incidence and prevalence rates were higher for African Americans (17.8 and 141.4 per 100,000, respectively) than for white individuals (8.1 and 49.8), Hispanics (4.3 and 21.7), or Asians (3.2 and 18.9).",
 "checked": true
 },
 {
-"cite": "Bechman K et al. Incidence, prevalence, and mortality of sarcoidosis in England: a population-based study. Lancet Reg Health Eur 2025;53:101283",
+"cite": "Bechman K, Russell MD, Biddle K, Gibson M, Adas M, Yang Z, et al. Incidence, prevalence, and mortality of sarcoidosis in England: a population-based study. Lancet Reg Health Eur 2025;53:101283. doi:10.1016/j.lanepe.2025.101283. PMID 40247851.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002749/",
 "supports": "mortality",
 "quote": "The age-and sex-adjusted mortality rate was 14.4 per 1000 person-years in incident sarcoidosis cases (95% CI 13.7–15.0) and 10.8 per 1000 person-years in matched comparators (95% CI 10.5–11.0) ( Table 2 ).",
 "checked": true
 },
 {
-"cite": "Bechman K et al. Lancet Reg Health Eur 2025;53:101283",
+"cite": "Bechman K, Russell MD, Biddle K, Gibson M, Adas M, Yang Z, et al. Incidence, prevalence, and mortality of sarcoidosis in England: a population-based study. Lancet Reg Health Eur 2025;53:101283. doi:10.1016/j.lanepe.2025.101283. PMID 40247851.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002749/",
 "supports": "context",
 "quote": "The mean age of diagnosis in the incident cohort was 51 years (SD 14) and 9883 (53.2%) of these individuals were men.",
 "checked": true
 },
 {
-"cite": "Feijoo-Masso C et al. Predictors of mortality in sarcoidosis: a nationwide cohort study from the SARCOGEAS registry. Clin Exp Rheumatol 2026",
+"cite": "Feijoo-Massó C, Mayer-Fuentes A, Flores-Chávez A, Policarpo-Torres G, Gómez de la Torre R, Vallejo Grijalba J, et al. Predictors of mortality in sarcoidosis: a nationwide cohort study from the SARCOGEAS registry. Clin Exp Rheumatol 2026. doi:10.55563/clinexprheumatol/97yh00. PMID 42370502.",
 "url": "https://doi.org/10.55563/clinexprheumatol/97yh00",
 "supports": "mortality",
 "quote": "Survival was 99.2% at 1 year, 88.3% at 10 years, 73.2% at 20 years.",
@@ -1150,39 +1172,40 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 0.6,
 "age": 8,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Olmsted County JIA prevalence of 57.6 per 100,000 children (2010) x about 72.1 million US children under 18. That population is implied by the CDC MMWR's 220,000 at 305 per 100,000; it is not stated directly. High: CDC MMWR 2017-2021 parent-reported diagnosed arthritis in children under 18, 220,000 (all juvenile arthritis, broader than JIA). Mortality: Olmsted County JRA incident cohort 1960-2013: 4 deaths over 2,180.7 person-years (1.83 per 1000 PY). With constant hazard, 1-exp(-0.00183*5)=0.9%. Expected deaths were 2.7, i.e. 1.24 per 1000 PY, giving 0.6% for controls. There were no deaths in the 1994-2013 JIA cohort. Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and I could not confirm from the page text whether its denominator is children under 16 or under 19. The mortality figure comes from the older JRA definition and rests on only 4 deaths. median_age is the mean age at diagnosis (8.2).",
+"note": "Prevalence: Low: Olmsted County JIA prevalence of 57.6 per 100,000 children (2010) x about 72.1 million US children under 18. That population is implied by the CDC MMWR's 220,000 at 305 per 100,000; it is not stated directly. High: CDC MMWR 2017-2021 parent-reported diagnosed arthritis in children under 18, 220,000 (all juvenile arthritis, broader than JIA). Mortality: Olmsted County JRA incident cohort 1960-2013: 4 deaths over 2,180.7 person-years (1.83 per 1000 PY). With constant hazard, 1-exp(-0.00183*5)=0.9%. Expected deaths were 2.7, i.e. 1.24 per 1000 PY, giving 0.6% for controls. There were no deaths in the 1994-2013 JIA cohort. Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and I could not confirm from the page text whether its denominator is children under 16 or under 19. The mortality figure comes from the older JRA definition and rests on only 4 deaths. The age shown is the mean age at diagnosis (8.2).",
 "sources": [
 {
-"cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68:247-254",
+"cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68(1):247-254. doi:10.1002/art.39323. PMID 26316119.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
 "supports": "prevalence",
 "quote": "On January 1, 2010, the prevalence of JIA was 57.6 per 100,000 (95% CI 31.0–84.5)",
 "checked": true
 },
 {
-"cite": "Krause ML et al. Arthritis Rheumatol 2016;68:247-254",
+"cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68(1):247-254. doi:10.1002/art.39323. PMID 26316119.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
 "supports": "mortality",
 "quote": "Among incident JRA cases that occurred between 1960 and 2013, there were 4 deaths over 2,180.7 person-years of followup ( Figure 3 ). This was marginally higher than expected (based on age-, sex-, and calendar year–specific life tables for the US population, 2.7 deaths were expected)",
 "checked": true
 },
 {
-"cite": "Krause ML et al. Arthritis Rheumatol 2016;68:247-254",
+"cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68(1):247-254. doi:10.1002/art.39323. PMID 26316119.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
 "supports": "context",
 "quote": "The mean ± SD age at diagnosis was 8.2 ± 5.3 years.",
 "checked": true
 },
 {
-"cite": "Arthritis Among Children and Adolescents Aged <18 Years — United States, 2017–2021. MMWR 2023;72(29)",
+"cite": "Lites TD, Foster AL, Boring MA, Fallon EA, Odom EL, Seth P. Arthritis among children and adolescents aged <18 years — United States, 2017–2021. MMWR Morb Mortal Wkly Rep 2023;72:788-792. doi:10.15585/mmwr.mm7229a3.",
 "url": "https://www.cdc.gov/mmwr/volumes/72/wr/mm7229a3.htm",
 "supports": "prevalence",
 "quote": "An estimated 220,000 (95% CI = 187,000–260,000) U.S. children and adolescents aged <18 years (305 per 100,000) had diagnosed arthritis.",
 "checked": true
 },
 {
-"cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+"cite": "Helmick CG, Felson DT, Lawrence RC, Gabriel S, Hirsch R, Kwoh CK, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58(1):15-25. doi:10.1002/art.23177. PMID 18163481.",
 "url": "https://europepmc.org/article/MED/18163481",
 "supports": "context",
 "quote": "juvenile arthritis affects 294,000 children",
@@ -1206,32 +1229,33 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 54,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: MarketScan commercial/Medicare claims, 2019, 10.42 per 100,000; the authors' own US estimate is 34,000. High: Olmsted County modelled prevalence of 50 per 100,000 x 334.9 million = 167,000. The incidence behind it was measured in adults, so applying it to the whole population overstates. Mortality: Olmsted County incident cohort 2000-2015: Kaplan-Meier 5-yr survival 90% (79-100) under the Sydney criteria (n=33) and 91% under the expanded physician definition (n=40), giving 10% and 9% mortality. The two US prevalence estimates differ fivefold. The Olmsted figure is modelled from incidence assuming no excess mortality; the claims figure requires repeat antibody testing and so likely undercounts. The 5-yr survival comes from only 33 patients with 9 deaths. The cohort SMR was 1.61 (0.74-3.05), and expected survival is given only as expected deaths, so control mortality is null. median_age is the mean age (54.2).",
+"note": "Prevalence: Low: MarketScan commercial/Medicare claims, 2019, 10.42 per 100,000; the authors' own US estimate is 34,000. High: Olmsted County modelled prevalence of 50 per 100,000 x 334.9 million = 167,000. The incidence behind it was measured in adults, so applying it to the whole population overstates. Mortality: Olmsted County incident cohort 2000-2015: Kaplan-Meier 5-yr survival 90% (79-100) under the Sydney criteria (n=33) and 91% under the expanded physician definition (n=40), giving 10% and 9% mortality. The two US prevalence estimates differ fivefold. The Olmsted figure is modelled from incidence assuming no excess mortality; the claims figure requires repeat antibody testing and so likely undercounts. The 5-yr survival comes from only 33 patients with 9 deaths. The cohort SMR was 1.61 (0.74-3.05), and expected survival is given only as expected deaths, so control mortality is null. The age shown is the mean age (54.2).",
 "sources": [
 {
-"cite": "Duarte-Garcia A et al. The Epidemiology of Antiphospholipid Syndrome: A Population-Based Study. Arthritis Rheumatol 2019;71:1545-1552",
+"cite": "Duarte-García A, Pham MM, Crowson CS, Amin S, Moder KG, Pruthi RK, et al. The Epidemiology of Antiphospholipid Syndrome: A Population-Based Study. Arthritis Rheumatol 2019;71(9):1545-1552. doi:10.1002/art.40901. PMID 30957430.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
 "supports": "prevalence",
 "quote": "The estimated prevalence of APS was 50 (95% CI 42-58) per 100,000 population, and was similar in both sexes.",
 "checked": true
 },
 {
-"cite": "Duarte-Garcia A et al. Arthritis Rheumatol 2019;71:1545-1552 (Table 4, Sydney criteria and expanded cohorts)",
+"cite": "Duarte-García A, Pham MM, Crowson CS, Amin S, Moder KG, Pruthi RK, et al. The Epidemiology of Antiphospholipid Syndrome: A Population-Based Study. Arthritis Rheumatol 2019;71(9):1545-1552. doi:10.1002/art.40901. PMID 30957430. Table 4.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
 "supports": "mortality",
 "quote": "Survival rate, % (95% CI) 2 years 97 (91 - 100) 98 (93 - 100) 5 years 90 (79 - 100) 91 (82 - 100) 10 years 80 (66 - 100) 83 (70 - 98)",
 "checked": true
 },
 {
-"cite": "Duarte-Garcia A et al. Arthritis Rheumatol 2019;71:1545-1552",
+"cite": "Duarte-García A, Pham MM, Crowson CS, Amin S, Moder KG, Pruthi RK, et al. The Epidemiology of Antiphospholipid Syndrome: A Population-Based Study. Arthritis Rheumatol 2019;71(9):1545-1552. doi:10.1002/art.40901. PMID 30957430.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
 "supports": "context",
 "quote": "Among this cohort in 2000-2015, 33 cases of incident APS, as defined by the Sydney criteria, were identified (mean age of patients 54.2 years; 55% female, 97% white).",
 "checked": true
 },
 {
-"cite": "Khellaf M et al. Incidence and prevalence of antiphospholipid syndrome (APS) in the USA (2016-2019): a retrospective database study. BMJ Open 2024;14:e084563",
+"cite": "Khellaf M, Meisner P, Sarno M, Zaremba P, Jedrzejczyk A, Scowcroft A. Incidence and prevalence of antiphospholipid syndrome (APS) in the USA (2016-2019): a retrospective database study. BMJ Open 2024;14(12):e084563. doi:10.1136/bmjopen-2024-084563. PMID 39663168.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647356/",
 "supports": "prevalence",
 "quote": "In 2019, the estimated annual prevalence of APS per 100 000 persons was 10.42 per 100 000 persons (95% CI 9.96-10.90). Based on this and US census data, we have estimated that 34 000 persons in the USA were affected by APS in 2019.",
@@ -1256,18 +1280,19 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 2,
 "age": 42,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Wallin et al. 2019, a validated algorithm applied to US administrative claims, extrapolated to 2017: 337.9 to 362.6 per 100,000 (851,749 to 913,925 adults). The estimate for 2010, cumulated over 10 years, was 727,344 adults. Mortality: UK primary care cohort (GPRD, Jick et al. 2014), crude death rate 9.1 per 1,000 person-years (95% CI 7.6-10.8) vs 4.0 in matched referents. Constant hazard: 1-exp(-0.0091*5)=4.4% (CI 3.7-5.3%); referents 1-exp(-0.004*5)=2.0%. The prevalence figure counts adults only. Mortality comes from a UK cohort, not a US one. median_age is the mean age at cohort entry in the mortality cohort (42.1 years). A Finnish registry (Kuutti 2025) gives a median survival of 34.4 years from diagnosis, but under a constant hazard that would overstate early mortality, so it was not used.",
+"note": "Prevalence: Wallin et al. 2019, a validated algorithm applied to US administrative claims, extrapolated to 2017: 337.9 to 362.6 per 100,000 (851,749 to 913,925 adults). The estimate for 2010, cumulated over 10 years, was 727,344 adults. Mortality: UK primary care cohort (GPRD, Jick et al. 2014), crude death rate 9.1 per 1,000 person-years (95% CI 7.6-10.8) vs 4.0 in matched referents. Constant hazard: 1-exp(-0.0091*5)=4.4% (CI 3.7-5.3%); referents 1-exp(-0.004*5)=2.0%. The prevalence figure counts adults only. Mortality comes from a UK cohort, not a US one. The age shown is the mean age at cohort entry in the mortality cohort (42.1 years). A Finnish registry (Kuutti 2025) gives a median survival of 34.4 years from diagnosis, but under a constant hazard that would overstate early mortality, so it was not used.",
 "sources": [
 {
-"cite": "Wallin MT, Culpepper WJ, Campbell JD, et al. The prevalence of MS in the United States: a population-based estimate using health claims data. Neurology 2019;92:e1029-e1040",
+"cite": "Wallin MT, Culpepper WJ, Campbell JD, Nelson LM, Langer-Gould A, Marrie RA, et al. The prevalence of MS in the United States: A population-based estimate using health claims data. Neurology 2019;92(10):e1029-e1040. doi:10.1212/wnl.0000000000007035. PMID 30770430.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6442006/",
 "supports": "prevalence",
 "quote": "we estimated that the prevalence of MS in 2017 cumulated over 17 years would range from 337.9 per 100,000 population (n = 851,749 persons with MS) to 362.6 per 100,000 population (n = 913,925 persons with MS)",
 "checked": true
 },
 {
-"cite": "Jick SS, Li L, Falcone GJ, Vassilev ZP, Wallander MA. Mortality of patients with multiple sclerosis: a cohort study in UK primary care. J Neurol 2014;261(8):1508-1517",
+"cite": "Jick SS, Li L, Falcone GJ, Vassilev ZP, Wallander MA. Mortality of patients with multiple sclerosis: a cohort study in UK primary care. J Neurol 2014;261(8):1508-1517. doi:10.1007/s00415-014-7370-3. PMID 24838537.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119255/",
 "supports": "mortality",
 "quote": "The crude death rate for MS patients was 9.1 (95 % CI 7.6–10.8) per 1,000 person-years compared with 4.0 (95 % CI 3.6–4.3) per 1,000 person-years for the non-MS referents.",
@@ -1289,25 +1314,26 @@ window.DISEASE_LIT = [
 "measure": "allcause",
 "control": null,
 "age": 69,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: Low: Ye et al. 2024 (MarketScan), about 82,715 US adults in 2021. High: Rodrigues et al. 2024 (Clarivate claims), 37.0 per 100,000 in 2021 x 334.9 million = 123,913. A third claims study (Miller-Wilson 2025) found 35.7 per 100,000. Mortality: Ontario population-based administrative cohort (MG-REST, 2013-2020), 5-year overall survival 75% measured from MG diagnosis, so 5-year mortality is 25%. There was no matched control group. Mortality comes from Ontario, Canada. The cohort's mean age was 65.7 and its median age 69, so much of this mortality reflects age. The paper compares informally with Canadian life tables, which give 88-94% 5-year survival at age 65, but it has no matched controls.",
 "sources": [
 {
-"cite": "Ye Y, Murdock DJ, Chen C, Liedtke W, Knox CA. Epidemiology of myasthenia gravis in the United States. Front Neurol 2024;15:1339167",
+"cite": "Ye Y, Murdock DJ, Chen C, Liedtke W, Knox CA. Epidemiology of myasthenia gravis in the United States. Front Neurol 2024;15:1339167. doi:10.3389/fneur.2024.1339167. PMID 38434198.",
 "url": "https://europepmc.org/article/MED/38434198",
 "supports": "prevalence",
 "quote": "we were able to estimate that there were approximately 82,715 US adults living with MG in 2021 (or an estimated 320.2 cases per million adults in the USA)",
 "checked": true
 },
 {
-"cite": "Rodrigues E, Umeh E, Aishwarya, et al. Incidence and prevalence of myasthenia gravis in the United States: a claims-based analysis. Muscle Nerve 2024;69:166-171",
+"cite": "Rodrigues E, Umeh E, Aishwarya, Navaratnarajah N, Cole A, Moy K. Incidence and prevalence of myasthenia gravis in the United States: A claims-based analysis. Muscle Nerve 2024;69(2):166-171. doi:10.1002/mus.28006. PMID 38040629.",
 "url": "https://europepmc.org/article/MED/38040629",
 "supports": "prevalence",
 "quote": "The diagnosed prevalence and incidence of MG in the United States in 2021 were calculated to be 37.0 per 100,000 persons and 3.1 per 100,000 persons, respectively.",
 "checked": true
 },
 {
-"cite": "Barnett-Tapia C, Quansah K, Erman A, et al. Myasthenia Gravis Resource Utilization, Epidemiology, Survival, and Treatment Patterns (MG-REST) in Ontario, Canada. Eur J Neurol 2026;33:e70694",
+"cite": "Barnett-Tapia C, Quansah K, Erman A, Nath N, Golden S, Ng R, et al. Myasthenia Gravis (MG) Resource Utilization, Epidemiology, Survival, and Treatment Patterns (MG-REST): Estimating the Clinical and Economic Burden in Ontario, Canada. Eur J Neurol 2026;33(8):e70694. doi:10.1111/ene.70694. PMID 42629595.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13498700/",
 "supports": "mortality",
 "quote": "5-year overall survival was 75%, declining to 39% among those with crisis.",
@@ -1328,32 +1354,33 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 3.1,
 "age": 36,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Olmsted County, MN, 3.9 per 100,000 (Flanagan 2016) x 334.9 million = 13,061. High: the same paper's estimate of 16,000 to 17,000 people in the USA. A Colorado study (Carlson 2025) found 4.33 per 100,000 for seropositive adults, about 14,500. Mortality: UK national AQP4-Ab+ cohort, 2014-2020 (Francis 2024): mean annual mortality 1.92% vs 0.63% in a matched population. Compounded over 5 years: 1-(1-0.0192)^5 = 9.2%; controls 1-(1-0.0063)^5 = 3.1%. Mortality comes from a UK AQP4-Ab+ cohort covering prevalent patients, not only those newly diagnosed. Its SMR of 3.04 agrees with the Danish nationwide figure of 2.54. median_age is the median onset age of 35-37 years from Flanagan 2016. Prevalence is about 3x higher in Black Americans.",
+"note": "Prevalence: Low: Olmsted County, MN, 3.9 per 100,000 (Flanagan 2016) x 334.9 million = 13,061. High: the same paper's estimate of 16,000 to 17,000 people in the USA. A Colorado study (Carlson 2025) found 4.33 per 100,000 for seropositive adults, about 14,500. Mortality: UK national AQP4-Ab+ cohort, 2014-2020 (Francis 2024): mean annual mortality 1.92% vs 0.63% in a matched population. Compounded over 5 years: 1-(1-0.0192)^5 = 9.2%; controls 1-(1-0.0063)^5 = 3.1%. Mortality comes from a UK AQP4-Ab+ cohort covering prevalent patients, not only those newly diagnosed. Its SMR of 3.04 agrees with the Danish nationwide figure of 2.54. The age shown is the median onset age of 35-37 years from Flanagan 2016. Prevalence is about 3x higher in Black Americans.",
 "sources": [
 {
-"cite": "Flanagan EP, Cabre P, Weinshenker BG, et al. Epidemiology of aquaporin-4 autoimmunity and neuromyelitis optica spectrum. Ann Neurol 2016;79:775-783",
+"cite": "Flanagan EP, Cabre P, Weinshenker BG, Sauver JS, Jacobson DJ, Majed M, et al. Epidemiology of aquaporin-4 autoimmunity and neuromyelitis optica spectrum. Ann Neurol 2016;79(5):775-783. doi:10.1002/ana.24617. PMID 26891082.",
 "url": "https://europepmc.org/article/MED/26891082",
 "supports": "prevalence",
 "quote": "prevalence (10 vs 3.9/100,000 [p = 0.01]) in Martinique exceeded that in Olmsted County ... estimates it affects 16,000 to 17,000 in the USA",
 "checked": true
 },
 {
-"cite": "Carlson AM, Sollero CEV, Wolf AB, et al. The epidemiology and clinical presentation of seropositive NMOSD in a US population. Ann Clin Transl Neurol 2025;12:169-179",
+"cite": "Carlson AM, Sollero CEV, Wolf AB, Sillau S, Schmitt BL, Money KM, et al. The epidemiology and clinical presentation of seropositive neuromyelitis optica spectrum disorder in a US population. Ann Clin Transl Neurol 2025;12(1):169-179. doi:10.1002/acn3.52268. PMID 39708292.",
 "url": "https://europepmc.org/article/MED/39708292",
 "supports": "context",
 "quote": "Age and sex-adjusted prevalence (per 100,000) was 4.33, and highest among those identifying as Asian or Pacific Islander (17.72), and Black (14.74)",
 "checked": true
 },
 {
-"cite": "Francis A, Francis A, Gibbons E, et al. Characterizing mortality in patients with AQP4-Ab+ neuromyelitis optica spectrum disorder. Ann Clin Transl Neurol 2024;11:1942-1947",
+"cite": "Francis A, Francis A, Gibbons E, Yu J, Johnston K, Rochon H, et al. Characterizing mortality in patients with AQP4-Ab+ neuromyelitis optica spectrum disorder. Ann Clin Transl Neurol 2024;11(7):1942-1947. doi:10.1002/acn3.52092. PMID 38884180.",
 "url": "https://europepmc.org/article/MED/38884180",
 "supports": "mortality",
 "quote": "Mean annual mortality was 1.92% versus 0.63% in the matched population. The standardized mortality ratio was 3.04 (95% confidence interval 1.67-5.30)",
 "checked": true
 },
 {
-"cite": "Papp V, Magyari M, Möller S, et al. Mortality of the Danish Nationwide AQP4 Antibody-Seropositive NMOSD Patient Cohort. Neurology 2024;102:e209147",
+"cite": "Papp V, Magyari M, Möller S, Sellebjerg F, Battistini JL, Svendsen KB, et al. Mortality of the Danish Nationwide AQP4 Antibody-Seropositive Neuromyelitis Optica Spectrum Disorder Patient Cohort. Neurology 2024;102(5):e209147. doi:10.1212/wnl.0000000000209147. PMID 38546185.",
 "url": "https://europepmc.org/article/MED/38546185",
 "supports": "context",
 "quote": "Of 66 patients with AQP4-Ab+ NMOSD between 2008 and 2020, 15 died. Overall, the SMR was 2.54 (95% CI 1.47-4.09)",
@@ -1374,25 +1401,26 @@ window.DISEASE_LIT = [
 "measure": null,
 "control": null,
 "age": 58,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Olmsted County, MN, 8.9 per 100,000 on 1 Jan 2000 (Laughlin 2009) x 334.9 million = 29,806. High: Inovalon claims for 2023 (Gable 2026), 23.3 per 100,000, extrapolated by the authors to 77,058 US individuals. The claims figure may include misclassified cases. Mortality is null because no cohort reported absolute 5-year mortality. Evidence from Iceland suggests mortality is near the general-population level for the age group. median_age is the median age of 58 in the Olmsted cases.",
+"note": "Prevalence: Low: Olmsted County, MN, 8.9 per 100,000 on 1 Jan 2000 (Laughlin 2009) x 334.9 million = 29,806. High: Inovalon claims for 2023 (Gable 2026), 23.3 per 100,000, extrapolated by the authors to 77,058 US individuals. The claims figure may include misclassified cases. Mortality is null because no cohort reported absolute 5-year mortality. Evidence from Iceland suggests mortality is near the general-population level for the age group. The age shown is the median age of 58 in the Olmsted cases.",
 "sources": [
 {
-"cite": "Laughlin RS, Dyck PJ, Melton LJ, et al. Incidence and prevalence of CIDP and the association of diabetes mellitus. Neurology 2009;73:39-45",
+"cite": "Laughlin RS, Dyck PJ, Melton LJ, Leibson C, Ransom J, Dyck PJ. Incidence and prevalence of CIDP and the association of diabetes mellitus. Neurology 2009;73(1):39-45. doi:10.1212/wnl.0b013e3181aaea47. PMID 19564582.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2707109/",
 "supports": "prevalence",
 "quote": "The incidence of CIDP was 1.6/100,000/year. The prevalence was 8.9/100,000 persons on January 1, 2000.",
 "checked": true
 },
 {
-"cite": "Gable KL, Arackal J, Edwards Y, et al. Incidence, Prevalence, and Treatment Patterns in CIDP: Data Analysis of US Claims. Neuroepidemiology 2026:1-8",
+"cite": "Gable KL, Arackal J, Edwards Y, Schwinn J, Venker B, Miller-Wilson LA. Incidence, Prevalence, and Treatment Patterns in Chronic Inflammatory Demyelinating Polyneuropathy: Data Analysis of US Claims. Neuroepidemiology 2026;:1-8. doi:10.1159/000550418. PMID 41525422.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880827/",
 "supports": "prevalence",
 "quote": "Adjusted incidence and prevalence rates for CIDP in 2023 were 2.8 (95% CI 2.7-2.9) and 23.3 (95% CI 23.1-23.5), respectively, per 100,000 persons, yielding an estimate of 77,058 total individuals with CIDP",
 "checked": true
 },
 {
-"cite": "Hafsteinsdottir B, Olafsson E. Incidence and Natural History of Idiopathic CIDP: A Population-Based Study in Iceland. Eur Neurol 2016;75:263-268",
+"cite": "Hafsteinsdottir B, Olafsson E. Incidence and Natural History of Idiopathic Chronic Inflammatory Demyelinating Polyneuropathy: A Population-Based Study in Iceland. Eur Neurol 2016;75(5-6):263-268. doi:10.1159/000445884. PMID 27211228.",
 "url": "https://europepmc.org/article/MED/27211228",
 "supports": "context",
 "quote": "The standardized mortality ratio for the 21-year study period was 0.9 (95% CI 0.3-2.2).",
@@ -1410,18 +1438,19 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 1.8,
 "age": 36,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: CDC National Diabetes Statistics: about 2.1 million people with diagnosed type 1 diabetes (1.8 million adults aged 20 and over plus 314,000 under 20). Mortality: Swedish National Diabetes Register (Lind 2014): 8.0% died over a mean 8.0 years vs 2.9% of matched controls over a mean 8.3 years. Constant hazard: 1-exp(-(-ln(0.92)/8.0)*5) = 5.1%; controls 1-exp(-(-ln(0.971)/8.3)*5) = 1.8%. Mortality comes from Sweden and was measured from register entry, a prevalent cohort, not from diagnosis. The CDC page gives no data year for the type 1 figure. The 2.1 million total is read from the page via a fetch summary. median_age is the mean baseline age of 35.8 in the Swedish cohort.",
+"note": "Prevalence: CDC National Diabetes Statistics: about 2.1 million people with diagnosed type 1 diabetes (1.8 million adults aged 20 and over plus 314,000 under 20). Mortality: Swedish National Diabetes Register (Lind 2014): 8.0% died over a mean 8.0 years vs 2.9% of matched controls over a mean 8.3 years. Constant hazard: 1-exp(-(-ln(0.92)/8.0)*5) = 5.1%; controls 1-exp(-(-ln(0.971)/8.3)*5) = 1.8%. Mortality comes from Sweden and was measured from register entry, a prevalent cohort, not from diagnosis. The CDC page gives no data year for the type 1 figure. The 2.1 million total is read from the page via a fetch summary. The age shown is the mean baseline age of 35.8 in the Swedish cohort.",
 "sources": [
 {
-"cite": "CDC. National Diabetes Statistics Report (Diabetes data and research)",
+"cite": "Centers for Disease Control and Prevention. National Diabetes Statistics Report. Atlanta, GA: US Department of Health and Human Services. Web page, read 10 December 2026.",
 "url": "https://www.cdc.gov/diabetes/php/data-research/index.html",
 "supports": "prevalence",
 "quote": "including 1.8 million adults aged ≥20 years and 314,000 children and adolescents younger than age 20 years",
 "checked": false
 },
 {
-"cite": "Lind M, Svensson AM, Kosiborod M, et al. Glycemic control and excess mortality in type 1 diabetes. N Engl J Med 2014;371:1972-1982",
+"cite": "Lind M, Svensson AM, Kosiborod M, Gudbjörnsdottir S, Pivodic A, Wedel H, et al. Glycemic control and excess mortality in type 1 diabetes. N Engl J Med 2014;371(21):1972-1982. doi:10.1056/nejmoa1408214. PMID 25409370.",
 "url": "https://europepmc.org/article/MED/25409370",
 "supports": "mortality",
 "quote": "Overall, 2701 of 33,915 patients with diabetes (8.0%) died, as compared with 4835 of 169,249 controls (2.9%) (adjusted hazard ratio, 3.52; 95% confidence interval [CI], 3.06 to 4.04)",
@@ -1442,25 +1471,26 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 20.9,
 "age": 60,
+"stages": [],
 "nonUS": null,
 "note": "Prevalence: No US count of Hashimoto's exists; NIDDK says the number is unknown. As a proxy for its most common consequence, hypothyroidism: low, NHANES III 4.6% (0.3% clinical, 4.3% subclinical) x 334.9 million = 15.4 million; high, NIDDK's 'about 5 in 100 Americans' = 16.7 million. Mortality: Danish nationwide register, hypothyroidism of any cause (Thvilum 2013): 1062 deaths among 3587 singletons and 3771 among 14,348 matched controls, mean follow-up 5.6 years. Person-years taken as N x 5.6. Rates of 52.9 and 46.9 per 1,000 person-years give a constant-hazard 5-year mortality of 23.2% and 20.9%. Both figures are proxies. Prevalence is hypothyroidism, not Hashimoto's specifically; TPO antibodies, at 11.3%, would give about 38 million. The mortality cohort is hypothyroidism of any cause diagnosed in Danish hospital or prescription registers (mean age 60), and the paper states the cause was unknown. High absolute mortality mostly reflects age: matched controls had 20.9%, HR 1.52. The Table 2 quote was reconstructed from a fetch summary. No absolute all-cause figure was found for the Danish Hashimoto-specific cohort (Brix 2019, 111,565 cases).",
 "sources": [
 {
-"cite": "NIDDK. Hashimoto's Disease",
+"cite": "National Institute of Diabetes and Digestive and Kidney Diseases. Hashimoto's disease. Bethesda, MD: NIDDK. Patient information page, read 10 December 2026.",
 "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hashimotos-disease",
 "supports": "prevalence",
 "quote": "The number of people who have Hashimoto's disease in the United States is unknown. However, the disease is the most common cause of hypothyroidism, which affects about 5 in 100 Americans.",
 "checked": true
 },
 {
-"cite": "Hollowell JG, Staehling NW, Flanders WD, et al. Serum TSH, T4, and thyroid antibodies in the United States population (1988 to 1994): NHANES III. J Clin Endocrinol Metab 2002;87:489-499",
+"cite": "Hollowell JG, Staehling NW, Flanders WD, Hannon WH, Gunter EW, Spencer CA, et al. Serum TSH, T(4), and thyroid antibodies in the United States population (1988 to 1994): National Health and Nutrition Examination Survey (NHANES III). J Clin Endocrinol Metab 2002;87(2):489-499. doi:10.1210/jcem.87.2.8182. PMID 11836274.",
 "url": "https://europepmc.org/article/MED/11836274",
 "supports": "prevalence",
 "quote": "Hypothyroidism was found in 4.6% of the U.S. population (0.3% clinical and 4.3% subclinical) ... TgAb were positive in 10.4 +/- 0.5% and TPOAb, in 11.3 +/- 0.4%",
 "checked": true
 },
 {
-"cite": "Thvilum M, Brandt F, Almind D, et al. Excess mortality in patients diagnosed with hypothyroidism: a nationwide cohort study of singletons and twins. J Clin Endocrinol Metab 2013;98:1069-1075",
+"cite": "Thvilum M, Brandt F, Almind D, Christensen K, Hegedüs L, Brix TH. Excess mortality in patients diagnosed with hypothyroidism: a nationwide cohort study of singletons and twins. J Clin Endocrinol Metab 2013;98(3):1069-1075. doi:10.1210/jc.2012-3375. PMID 23365121.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3590474/",
 "supports": "mortality",
 "quote": "Hypothyroid: 3587 [1062]; Controls: 14348 [3771] (Table 2, deaths in brackets); The mean follow-up time was ... 5.6 years in singletons (range 0–30)",
@@ -1481,32 +1511,33 @@ window.DISEASE_LIT = [
 "measure": "derived",
 "control": 2.1,
 "age": 45,
+"stages": [],
 "nonUS": null,
-"note": "Prevalence: High: NIDDK, 'nearly 1 in 100 Americans' = 3.35 million. Low: NHANES III clinical hyperthyroidism of 0.5%, times NIDDK's statement that about 4 in 5 hyperthyroidism cases are Graves', gives 0.4% x 334.9 million = 1.34 million with active disease. Mortality: Korean NHIS national sample cohort (Choi 2023): 116 deaths in 29,712 person-years (3.90 per 1,000) vs 4.26 per 1,000 in age- and sex-matched non-GD controls. Constant hazard: 1-exp(-0.0039*5) = 1.9%; controls 2.1%. Mortality comes from Korea, where the cohort showed no excess (HR 0.86). A Danish hospital-treated cohort found HR 1.42, but it gives no absolute rate in the abstract. median_age is the mean age of 45.3 in the Korean GD group. The low prevalence bound is a derived count of active disease; the high bound includes everyone ever affected.",
+"note": "Prevalence: High: NIDDK, 'nearly 1 in 100 Americans' = 3.35 million. Low: NHANES III clinical hyperthyroidism of 0.5%, times NIDDK's statement that about 4 in 5 hyperthyroidism cases are Graves', gives 0.4% x 334.9 million = 1.34 million with active disease. Mortality: Korean NHIS national sample cohort (Choi 2023): 116 deaths in 29,712 person-years (3.90 per 1,000) vs 4.26 per 1,000 in age- and sex-matched non-GD controls. Constant hazard: 1-exp(-0.0039*5) = 1.9%; controls 2.1%. Mortality comes from Korea, where the cohort showed no excess (HR 0.86). A Danish hospital-treated cohort found HR 1.42, but it gives no absolute rate in the abstract. The age shown is the mean age of 45.3 in the Korean GD group. The low prevalence bound is a derived count of active disease; the high bound includes everyone ever affected.",
 "sources": [
 {
-"cite": "NIDDK. Graves' Disease",
+"cite": "National Institute of Diabetes and Digestive and Kidney Diseases. Graves' disease. Bethesda, MD: NIDDK. Patient information page, read 10 December 2026.",
 "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/graves-disease",
 "supports": "prevalence",
 "quote": "Graves' disease affects nearly 1 in 100 Americans. ... About 4 out of 5 cases of hyperthyroidism in the United States are caused by Graves' disease.",
 "checked": true
 },
 {
-"cite": "Hollowell JG, Staehling NW, Flanders WD, et al. Serum TSH, T4, and thyroid antibodies in the United States population (1988 to 1994): NHANES III. J Clin Endocrinol Metab 2002;87:489-499",
+"cite": "Hollowell JG, Staehling NW, Flanders WD, Hannon WH, Gunter EW, Spencer CA, et al. Serum TSH, T(4), and thyroid antibodies in the United States population (1988 to 1994): National Health and Nutrition Examination Survey (NHANES III). J Clin Endocrinol Metab 2002;87(2):489-499. doi:10.1210/jcem.87.2.8182. PMID 11836274.",
 "url": "https://europepmc.org/article/MED/11836274",
 "supports": "prevalence",
 "quote": "hyperthyroidism in 1.3% (0.5% clinical and 0.7% subclinical)",
 "checked": true
 },
 {
-"cite": "Choi YJ, Han K, Cho WK, Jung MH, Suh BK. Cancer and Mortality Risks of Graves' Disease in South Korea Based on National Data from 2010 to 2019. Clin Epidemiol 2023;15:535-546",
+"cite": "Choi YJ, Han K, Cho WK, Jung MH, Suh BK. Cancer and Mortality Risks of Graves' Disease in South Korea Based on National Data from 2010 to 2019. Clin Epidemiol 2023;15:535-546. doi:10.2147/clep.s406361. PMID 37159800.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10163882/",
 "supports": "mortality",
 "quote": "During the observation period, 116 deaths occurred in the GD group ... In total, the MRs of the GD and non-GD groups were 3.90 and 4.26 per 1000 persons, respectively.",
 "checked": true
 },
 {
-"cite": "Brandt F, Thvilum M, Almind D, et al. Graves' disease and toxic nodular goiter are both associated with increased mortality but differ with respect to the cause of death: a Danish population-based register study. Thyroid 2013;23:408-413",
+"cite": "Brandt F, Thvilum M, Almind D, Christensen K, Green A, Hegedüs L, et al. Graves' disease and toxic nodular goiter are both associated with increased mortality but differ with respect to the cause of death: a Danish population-based register study. Thyroid 2013;23(4):408-413. doi:10.1089/thy.2012.0500. PMID 23253072.",
 "url": "https://europepmc.org/article/MED/23253072",
 "supports": "context",
 "quote": "Both GD (HR=1.42 [95% confidence interval (CI) 1.25-1.60]) and TNG (HR=1.22 [CI 1.07-1.40]) were associated with increased all-cause mortality.",
@@ -1524,37 +1555,2422 @@ window.DISEASE_LIT = [
 "measure": null,
 "control": null,
 "age": null,
+"stages": [],
 "nonUS": "Norway",
-"note": "Prevalence: No US figure found. The Norwegian national registry (Erichsen 2009) gives 144 per million for autoimmune or idiopathic Addison's, applied to 334.9 million = 48,226. Prevalence uses a Norwegian rate applied to the US population. A search summary of the Erichsen full text says European prevalence is about 100 per million, which would give about 33,500, but that was not read in the source. Mortality is null because no absolute figure was found: the full text of the CPRD study was not accessible, and the Norwegian and Italian cohorts report only SMRs. median_age is null because no age at diagnosis was read in an opened source.",
+"note": "Prevalence: No US figure found. The Norwegian national registry (Erichsen 2009) gives 144 per million for autoimmune or idiopathic Addison's, applied to 334.9 million = 48,226. Prevalence uses a Norwegian rate applied to the US population. A search summary of the Erichsen full text says European prevalence is about 100 per million, which would give about 33,500, but that was not read in the source. Mortality is null because no absolute figure was found: the full text of the CPRD study was not accessible, and the Norwegian and Italian cohorts report only SMRs. The age shown is null because no age at diagnosis was read in an opened source.",
 "sources": [
 {
-"cite": "Erichsen MM, Løvås K, Skinningsrud B, et al. Clinical, immunological, and genetic features of autoimmune primary adrenal insufficiency: observations from a Norwegian registry. J Clin Endocrinol Metab 2009;94:4882-4890",
+"cite": "Erichsen MM, Løvås K, Skinningsrud B, Wolff AB, Undlien DE, Svartberg J, et al. Clinical, immunological, and genetic features of autoimmune primary adrenal insufficiency: observations from a Norwegian registry. J Clin Endocrinol Metab 2009;94(12):4882-4890. doi:10.1210/jc.2009-1368. PMID 19858318.",
 "url": "https://europepmc.org/article/MED/19858318",
 "supports": "prevalence",
 "quote": "The prevalence of autoimmune or idiopathic AD in Norway was 144 per million, and the incidence was 0.44 per 100,000 per year (1993-2007).",
 "checked": true
 },
 {
-"cite": "Erichsen MM, Løvås K, Fougner KJ, et al. Normal overall mortality rate in Addison's disease, but young patients are at risk of premature death. Eur J Endocrinol 2009;160:233-237",
+"cite": "Erichsen MM, Løvås K, Fougner KJ, Svartberg J, Hauge ER, Bollerslev J, et al. Normal overall mortality rate in Addison's disease, but young patients are at risk of premature death. Eur J Endocrinol 2009;160(2):233-237. doi:10.1530/eje-08-0550. PMID 19011006.",
 "url": "https://europepmc.org/article/MED/19011006",
 "supports": "context",
 "quote": "Totally 811 patients with Addison's disease were identified, of whom 147 were deceased. Overall SMR was 1.15 (95% CI 0.96-1.35)",
 "checked": true
 },
 {
-"cite": "Ngaosuwan K, Johnston DG, Godsland IF, et al. Increased Mortality Risk in Patients With Primary and Secondary Adrenal Insufficiency. J Clin Endocrinol Metab 2021;106:e2759-e2768",
+"cite": "Ngaosuwan K, Johnston DG, Godsland IF, Cox J, Majeed A, Quint JK, et al. Increased Mortality Risk in Patients With Primary and Secondary Adrenal Insufficiency. J Clin Endocrinol Metab 2021;106(7):e2759-e2768. doi:10.1210/clinem/dgab096. PMID 33596308.",
 "url": "https://europepmc.org/article/MED/33596308",
 "supports": "context",
 "quote": "HRs were greater in primary (1.83 [1.66-2.02]) than in secondary (1.52 [1.40-1.64]) disease",
 "checked": true
 },
 {
-"cite": "Vedolin CK, Sabbadin C, Mondin A, et al. Addison's disease in Italy: mortality and survival by etiology. J Endocrinol Invest 2026;49:1903-1917",
+"cite": "Vedolin CK, Sabbadin C, Mondin A, Masiero S, Barbot M, Cavedon E, et al. Addison's disease in Italy: mortality and survival by etiology. J Endocrinol Invest 2026;49(8):1903-1917. doi:10.1007/s40618-026-02904-5. PMID 42171676.",
 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13486020/",
 "supports": "context",
 "quote": "patients with type 2 or type 4 APS or isolated autoimmune AD (SMR 0.91, p = 0,57)",
 "checked": true
 }
 ]
+},
+{
+"name": "Crohn's disease",
+"short": "Crohn's disease",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+826000,
+1021000
+],
+"mort": [
+3.3,
+5.3
+],
+"measure": "derived",
+"control": 4.4,
+"age": 34,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: High: Lewis 2023 US claims (Medicare, Medicaid, two commercial databases), age-, sex- and insurance-standardized 305 per 100,000. Low: Olmsted County MN 2011 adjusted 246.7 per 100,000. Both rates applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): CD 1096 vs controls 902. Pre-biologic era (1984-2000): 677 vs 631. Assumed constant hazard over 5 years: 1-exp(-0.01096*5)=5.3% (controls 4.4%). The pre-biologic rate gives 3.3% (low). The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract.",
+"sources": [
+{
+"cite": "Lewis JD, Parlett LE, Jonsson Funk ML, Brensinger C, Pate V, Wu Q, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology 2023;165(5):1197-1205.e2. doi:10.1053/j.gastro.2023.07.003. PMID 37481117.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+"supports": "prevalence",
+"quote": "The age-, sex- and insurance-standardized prevalence per 100,000 population was 721 (95% CI 717 – 726) for IBD, 378 per 100,000 (95% CI 375 – 382) for ulcerative colitis and 305 (95% CI 302 – 308) for Crohn's disease.",
+"checked": true
+},
+{
+"cite": "Shivashankar R, Tremaine WJ, Harmsen WS, Loftus EV. Incidence and Prevalence of Crohn's Disease and Ulcerative Colitis in Olmsted County, Minnesota From 1970 Through 2010. Clin Gastroenterol Hepatol 2017;15(6):857-863. doi:10.1016/j.cgh.2016.10.039. PMID 27856364.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429988/",
+"supports": "prevalence",
+"quote": "On January 1, 2011, there were 380 residents with CD, with an adjusted prevalence of 246.7 cases per 100,000 persons (95% CI, 221.7-271.8 cases per 100,000 persons)",
+"checked": true
+},
+{
+"cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis 2026;20(7):jjag105. doi:10.1093/ecco-jcc/jjag105. PMID 42441820.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+"supports": "mortality",
+"quote": "crude all-cause mortality rates (per 100 000 person-years) were similar between IBD cases and matched controls in the pre-biologic era (1984-2000) (IBD: 755 vs. 764; CD: 677 vs. 631; UC: 843 vs. 918). In the biologic era (2001-2019) ... most evident in CD (1096 vs. 902)",
+"checked": true
+},
+{
+"cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis 2026;20(7):jjag105. doi:10.1093/ecco-jcc/jjag105. PMID 42441820.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+"supports": "context",
+"quote": "Persons with CD were diagnosed at a younger age (median 34 [23-49] years) than those with UC (median 40 [28-56] years).",
+"checked": true
+}
+],
+"mortMid": 5.3
+},
+{
+"name": "Ulcerative colitis",
+"short": "Ulcerative colitis",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+959000,
+1266000
+],
+"mort": [
+4.1,
+5.9
+],
+"measure": "derived",
+"control": 5.7,
+"age": 40,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: High: Lewis 2023 US claims, standardized 378 per 100,000. Low: Olmsted County MN 2011 adjusted 286.3 per 100,000. Both applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): UC 1211 vs controls 1167. Pre-biologic era: 843 vs 918. Assumed constant hazard over 5 years: 1-exp(-0.01211*5)=5.9% (controls 5.7%). The pre-biologic rate gives 4.1% (low). Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates.",
+"sources": [
+{
+"cite": "Lewis JD, Parlett LE, Jonsson Funk ML, Brensinger C, Pate V, Wu Q, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology 2023;165(5):1197-1205.e2. doi:10.1053/j.gastro.2023.07.003. PMID 37481117.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+"supports": "prevalence",
+"quote": "The age-, sex- and insurance-standardized prevalence per 100,000 population was 721 (95% CI 717 – 726) for IBD, 378 per 100,000 (95% CI 375 – 382) for ulcerative colitis",
+"checked": true
+},
+{
+"cite": "Shivashankar R, Tremaine WJ, Harmsen WS, Loftus EV. Incidence and Prevalence of Crohn's Disease and Ulcerative Colitis in Olmsted County, Minnesota From 1970 Through 2010. Clin Gastroenterol Hepatol 2017;15(6):857-863. doi:10.1016/j.cgh.2016.10.039. PMID 27856364.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429988/",
+"supports": "prevalence",
+"quote": "and 435 residents with UC, with an adjusted prevalence of 286.3 (95% CI, 259.1-313.5 cases per 100,000 persons)",
+"checked": true
+},
+{
+"cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis 2026;20(7):jjag105. doi:10.1093/ecco-jcc/jjag105. PMID 42441820.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+"supports": "mortality",
+"quote": "In the biologic era (2001-2019), crude all-cause mortality rates were higher among IBD cases than controls (IBD: 1157 vs. 1040), with this difference most evident in CD (1096 vs. 902) and less pronounced in UC (1211 vs. 1167)",
+"checked": true
+},
+{
+"cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis 2026;20(7):jjag105. doi:10.1093/ecco-jcc/jjag105. PMID 42441820.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+"supports": "context",
+"quote": "UC mortality did not differ from controls (HR 1.03, 95% CI 0.97-1.10).",
+"checked": true
+}
+],
+"mortMid": 5.9
+},
+{
+"name": "Celiac disease",
+"short": "Celiac disease",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+1942000,
+2880000
+],
+"mort": 4.7,
+"measure": "derived",
+"control": 4.2,
+"age": 32.2,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: NHANES 2009-2010 (age 6+), serologic or clinically diagnosed celiac disease: 0.71% (95% CI 0.58-0.86%). Low and high are the confidence limits and the central figure is 2.38 million, all applied to a US population of 334.9 million. Most cases (29 of 35) were undiagnosed, so the count of diagnosed people is much lower. Mortality: Swedish nationwide biopsy cohort (ESPRESSO, 1969-2017): 9.7 vs 8.6 deaths per 1000 person-years over a median of 12.5 years. Assumed constant hazard: 1-exp(-0.0097*5)=4.7% (controls 1-exp(-0.0086*5)=4.2%). The age shown is a mean age at diagnosis (32.2, Swedish cohort); no median was given. Prevalence includes undiagnosed serologic cases, while the mortality figure comes from biopsy-diagnosed patients in Sweden.",
+"sources": [
+{
+"cite": "Rubio-Tapia A, Ludvigsson JF, Brantner TL, Murray JA, Everhart JE. The prevalence of celiac disease in the United States. Am J Gastroenterol 2012;107(10):1538-44; quiz 1537, 1545. doi:10.1038/ajg.2012.219. PMID 22850429.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/22850429/",
+"supports": "prevalence",
+"quote": "The prevalence of CD in the United States was 0.71% (95% confidence interval (CI), 0.58-0.86%), with 1.01% (95% CI, 0.78-1.31%) among non-Hispanic whites.",
+"checked": true
+},
+{
+"cite": "Rubio-Tapia A, Ludvigsson JF, Brantner TL, Murray JA, Everhart JE. The prevalence of celiac disease in the United States. Am J Gastroenterol 2012;107(10):1538-44; quiz 1537, 1545. doi:10.1038/ajg.2012.219. PMID 22850429.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/22850429/",
+"supports": "context",
+"quote": "CD was found in 35 participants, 29 of whom were unaware of their diagnosis.",
+"checked": true
+},
+{
+"cite": "Lebwohl B, Green PHR, Söderling J, Roelstraete B, Ludvigsson JF. Association Between Celiac Disease and Mortality Risk in a Swedish Population. JAMA 2020;323(13):1277-1285. doi:10.1001/jama.2020.1943. PMID 32259229.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7139272/",
+"supports": "mortality",
+"quote": "Compared with controls (n = 246 426), overall mortality was increased in those with celiac disease (9.7 vs 8.6 deaths per 1000 person-years; absolute difference, 1.2 per 1000 person-years; hazard ratio [HR], 1.21 [95% CI, 1.17-1.25]).",
+"checked": true
+},
+{
+"cite": "Lebwohl B, Green PHR, Söderling J, Roelstraete B, Ludvigsson JF. Association Between Celiac Disease and Mortality Risk in a Swedish Population. JAMA 2020;323(13):1277-1285. doi:10.1001/jama.2020.1943. PMID 32259229.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7139272/",
+"supports": "context",
+"quote": "The mean (SD) age at diagnosis was 32.2 (25.2) years and 62.4% were women.",
+"checked": true
+}
+]
+},
+{
+"name": "Autoimmune hepatitis",
+"short": "Autoimmune hepatitis",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+63000,
+104500
+],
+"mort": [
+14.2,
+17.7
+],
+"measure": "derived",
+"control": 7.3,
+"age": 55.2,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: Kaiser Permanente Northern California 2019, confirmed AIH, 18.8 per 100,000 adults. High: Explorys EHR database 2014-2019, coded diagnosis, 31.2 per 100,000. Both applied to a US population of 334.9 million. The KPNC rate is per adult, so applying it to the whole population overstates the low figure slightly. Mortality: Swedish nationwide biopsy-verified cohort: 10-year cumulative incidence of death (including liver transplant) 32.3% vs 14.1% in matched references. Assumed constant hazard: 1-(1-0.323)^0.5=17.7% (references 7.3%). Low: Danish nationwide 10-year cumulative mortality 26.4%, giving 14.2%. Mortality is front-loaded (first-year HR about 5-6), so constant-hazard 5-year figures are likely underestimates. The Swedish cohort counts liver transplant as death and includes adults only, with a median age of 55.2. Both US prevalence sources are health-system or EHR databases, not national surveys.",
+"sources": [
+{
+"cite": "Yao J, Jiang SF, Kapoor C, Balasubramanian S, Ramalingam ND, Saxena V, et al. The prevalence of autoimmune hepatitis is rising: Estimates and trends from a large, multi-ethnic cohort in the United States. Hepatol Commun 2025;9(11):e0824. doi:10.1097/hc9.0000000000000824. PMID 41056496.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12506987/",
+"supports": "prevalence",
+"quote": "AIH prevalence (per 100,000 adults) increased from 9.1 in 2010 to 18.8 in 2019 (p<0.0001).",
+"checked": true
+},
+{
+"cite": "Tunio NA, Mansoor E, Sheriff MZ, Cooper GS, Sclair SN, Cohen SM. Epidemiology of Autoimmune Hepatitis (AIH) in the United States Between 2014 and 2019: A Population-based National Study. J Clin Gastroenterol 2021;55(10):903-910. doi:10.1097/mcg.0000000000001449. PMID 33074948.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050120/",
+"supports": "prevalence",
+"quote": "Of the 37,161,280 individuals active in the database from April 2014 to 2019, we identified 11,600 individuals with a diagnosis of AIH with an overall prevalence rate of 31.2/100,000.",
+"checked": true
+},
+{
+"cite": "Sharma R, Verna EC, Söderling J, Roelstraete B, Hagström H, Ludvigsson JF. Increased Mortality Risk in Autoimmune Hepatitis: A Nationwide Population-Based Cohort Study With Histopathology. Clin Gastroenterol Hepatol 2021;19(12):2636-2647.e13. doi:10.1016/j.cgh.2020.10.006. PMID 33065308.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9347643/",
+"supports": "mortality",
+"quote": "The 10-year cumulative incidence of death was 32.3% (95%CI = 31.1–33.6) for AIH individuals and 14.1% (95%CI = 13.7–14.5) for reference individuals.",
+"checked": true
+},
+{
+"cite": "Sharma R, Verna EC, Söderling J, Roelstraete B, Hagström H, Ludvigsson JF. Increased Mortality Risk in Autoimmune Hepatitis: A Nationwide Population-Based Cohort Study With Histopathology. Clin Gastroenterol Hepatol 2021;19(12):2636-2647.e13. doi:10.1016/j.cgh.2020.10.006. PMID 33065308. Table 1.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9347643/",
+"supports": "context",
+"quote": "Age, y Mean (SD) 53.5 (16.3) 53.4 (16.1) Median (IQR) 55.2 (41.1–66.4) 55.1 (41.4–66.1)",
+"checked": true
+},
+{
+"cite": "Grønbæk L, Vilstrup H, Jepsen P. Autoimmune hepatitis in Denmark: incidence, prevalence, prognosis, and causes of death. A nationwide registry-based cohort study. J Hepatol 2014;60(3):612-617. doi:10.1016/j.jhep.2013.10.020. PMID 24326217.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/24326217/",
+"supports": "mortality",
+"quote": "Their 10-year cumulative mortality was 26.4% (95% confidence interval 23.7 to 29.1).",
+"checked": true
+}
+],
+"mortMid": 17.7
+},
+{
+"name": "Primary biliary cholangitis",
+"short": "PBC",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+98100,
+137000
+],
+"mort": [
+10.8,
+16.6
+],
+"measure": "allcause",
+"control": 6.1,
+"age": 59.7,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults. Both applied to a US population of 334.9 million. Mortality: Danish nationwide biopsy-confirmed PBC cohort (1998-2020) with 5:1 matched comparators. 5-year risk of death before transplant: 34.2% with cirrhosis at diagnosis (16.2% of patients) and 9.6% without (83.8%). Weighted by group size: 0.162*34.2+0.838*9.6=13.6%. Comparators: 6.8% and 6.0%, size-weighted 6.1%. Low and high are the same weighting applied to the lower and upper 95% CI bounds of each group. Death is death before liver transplantation, with transplant as a competing risk. The 13.6% figure is a size-weighted mix of the published cirrhotic and non-cirrhotic 5-year cumulative risks, not a single published number. The Danish prevalence was 22.3 per 100,000.",
+"sources": [
+{
+"cite": "Lu M, Li J, Haller IV, Romanelli RJ, VanWormer JJ, Rodriguez CV, et al. Factors Associated With Prevalence and Treatment of Primary Biliary Cholangitis in United States Health Systems. Clin Gastroenterol Hepatol 2018;16(8):1333-1341.e6. doi:10.1016/j.cgh.2017.10.018. PMID 29066370.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/29066370/",
+"supports": "prevalence",
+"quote": "The estimated 12-year prevalence of PBC was 29.3 per 100,000 persons.",
+"checked": true
+},
+{
+"cite": "Levy C, Buchanan-Peart KA, MacEwan JP, Levine A, Nair R, Wheeler D, et al. A nationwide study of primary biliary cholangitis prevalence, geographic distribution, and health care providers. Hepatol Commun 2025;9(5):e0677. doi:10.1097/hc9.0000000000000677. PMID 40227093.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999412/",
+"supports": "prevalence",
+"quote": "The adjusted 2021 PBC prevalence was 40.9 per 100,000 adults.",
+"checked": true
+},
+{
+"cite": "Bossen L, Grønbæk H, Ott P, Jepsen P. Primary Biliary Cholangitis Increases Mortality Irrespective of Presence or Absence of Cirrhosis. Liver Int 2026;46(4):e70610. doi:10.1111/liv.70610. PMID 41846257.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+"supports": "mortality",
+"quote": "5‐ year risk of death 34.2% (27.1–41.3) 6.8% (5.2–8.6) 4.10 (2.87–5.86) ... 5‐year risk of death 9.6% (7.7–11.8) 6.0% (5.2–6.8) 1.51 (1.17–1.96)",
+"checked": true
+},
+{
+"cite": "Bossen L, Grønbæk H, Ott P, Jepsen P. Primary Biliary Cholangitis Increases Mortality Irrespective of Presence or Absence of Cirrhosis. Liver Int 2026;46(4):e70610. doi:10.1111/liv.70610. PMID 41846257.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+"supports": "context",
+"quote": "Of these 1163 patients included, 188 (16.2%) had cirrhosis at diagnosis while 975 (83.8%) did not",
+"checked": true
+},
+{
+"cite": "Bossen L, Grønbæk H, Ott P, Jepsen P. Primary Biliary Cholangitis Increases Mortality Irrespective of Presence or Absence of Cirrhosis. Liver Int 2026;46(4):e70610. doi:10.1111/liv.70610. PMID 41846257.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+"supports": "context",
+"quote": "We included 1163 PBC patients (88.1% women, median age at diagnosis = 59.7 years)",
+"checked": true
+}
+],
+"mortMid": 13.6
+},
+{
+"name": "Primary sclerosing cholangitis",
+"short": "PSC",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": [
+13900,
+45500
+],
+"mort": [
+9.1,
+15
+],
+"measure": "derived",
+"control": null,
+"age": 44,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean, about 13.6 per 100,000, is my own average. Both applied to a US population of 334.9 million. Mortality: Point and low: KPNC population-based cohort, cumulative average yearly mortality 1.9%, so 1-(1-0.019)^5=9.1%. High: Dutch population-based cohort, median survival to liver transplant or PSC-related death of 21.3 years; constant hazard gives 1-0.5^(5/21.3)=15.0%. That endpoint differs, since it counts transplant and excludes non-PSC deaths. US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Low is above 10,000 in either case. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The age shown is a mean age at diagnosis (44).",
+"sources": [
+{
+"cite": "Toy E, Balasubramanian S, Selmi C, Li CS, Bowlus CL. The prevalence, incidence and natural history of primary sclerosing cholangitis in an ethnically diverse population. BMC Gastroenterol 2011;11:83. doi:10.1186/1471-230x-11-83. PMID 21767410.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+"supports": "both",
+"quote": "We identified 169 (101 males) cases fulfilling PSC diagnostic criteria with a mean age at diagnosis of 44 years (range 11-81). The age-adjusted point prevalence was 4.15 per 100,000 on December 31, 2005.",
+"checked": true
+},
+{
+"cite": "Toy E, Balasubramanian S, Selmi C, Li CS, Bowlus CL. The prevalence, incidence and natural history of primary sclerosing cholangitis in an ethnically diverse population. BMC Gastroenterol 2011;11:83. doi:10.1186/1471-230x-11-83. PMID 21767410.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+"supports": "mortality",
+"quote": "The cumulative average yearly mortality rate was 1.9%.",
+"checked": true
+},
+{
+"cite": "Bambha K, Kim WR, Talwalkar J, Torgerson H, Benson JT, Therneau TM, et al. Incidence, clinical spectrum, and outcomes of primary sclerosing cholangitis in a United States community. Gastroenterology 2003;125(5):1364-1369. doi:10.1016/j.gastro.2003.07.011. PMID 14598252.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/14598252/",
+"supports": "prevalence",
+"quote": "The prevalence of PSC in 2000 was 20.9 per 100,000 men (95% CI, 9.5 to 32.4) and only 6.3 per 100,000 women (95% CI, 0.1 to 12.5).",
+"checked": true
+},
+{
+"cite": "Boonstra K, Weersma RK, van Erpecum KJ, Rauws EA, Spanier BW, Poen AC, et al. Population-based epidemiology, malignancy risk, and outcome of primary sclerosing cholangitis. Hepatology 2013;58(6):2045-2055. doi:10.1002/hep.26565. PMID 23775876.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/23775876/",
+"supports": "mortality",
+"quote": "Estimated median survival from diagnosis until LT or PSC-related death in the entire cohort was 21.3 years, as opposed to 13.2 years in the combined transplant centers cohort",
+"checked": true
+}
+],
+"mortMid": 9.1
+},
+{
+"name": "Eosinophilic esophagitis",
+"short": "Eosinophilic esoph.",
+"group": "Gastrointestinal and liver",
+"batch": "gi-liver",
+"prev": 477000,
+"mort": 2.3,
+"measure": "derived",
+"control": 2.3,
+"age": 39,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: MarketScan 2022 and Medicare 2017 claims, standardized to the US population: 142.5 per 100,000, applied to a US population of 334.9 million. The authors extrapolated 472,380 cases. Mortality: Swedish nationwide biopsy-verified cohort (ESPRESSO, 2005-2017): 4.60 vs 4.57 deaths per 1000 person-years in matched references (aHR 0.97). Assumed constant hazard: 1-exp(-0.0046*5)=2.3% for both. No excess mortality. The 5-year figure is the background mortality of a cohort with a median age of 39 at diagnosis. Prevalence is from a single source, so low equals high.",
+"sources": [
+{
+"cite": "Thel HL, Anderson C, Xue AZ, Jensen ET, Dellon ES. Prevalence and Costs of Eosinophilic Esophagitis in the United States. Clin Gastroenterol Hepatol 2025;23(2):272-280.e8. doi:10.1016/j.cgh.2024.09.031. PMID 39486752.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11761390/",
+"supports": "prevalence",
+"quote": "Standardized to the U.S. population, the prevalence of EoE was 142.5/100,000, extrapolating to 472,380 cases.",
+"checked": true
+},
+{
+"cite": "Röjler L, Garber JJ, Roelstraete B, Walker MM, Ludvigsson JF. Mortality in Eosinophilic Esophagitis - a nationwide, population-based matched cohort study from 2005 to 2017. Ups J Med Sci 2021;126. doi:10.48101/ujms.v126.7688. PMID 34540144.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431988/",
+"supports": "mortality",
+"quote": "Through December 2017, 34 deaths were confirmed in EoE patients (4.60 per 1,000 person-years) compared with 165 in reference individuals (4.57 per 1,000 person-years). This rate corresponds to an aHR of 0.97 (95% CI = 0.67–1.40).",
+"checked": true
+},
+{
+"cite": "Röjler L, Garber JJ, Roelstraete B, Walker MM, Ludvigsson JF. Mortality in Eosinophilic Esophagitis - a nationwide, population-based matched cohort study from 2005 to 2017. Ups J Med Sci 2021;126. doi:10.48101/ujms.v126.7688. PMID 34540144.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431988/",
+"supports": "context",
+"quote": "The median age at diagnosis was 39 years (interquartile range [IQR] 19–53).",
+"checked": true
+}
+]
+},
+{
+"name": "Psoriasis",
+"short": "Psoriasis",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+2338685,
+7550000
+],
+"mort": [
+1.7,
+7.6
+],
+"measure": "derived",
+"control": 1.6,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: High: NHANES 2011-2014 adult prevalence 3.0% applied by the authors to 2020 census = 7.55 million US adults (Armstrong 2021). Low: EHR-computed US prevalence 2,338,685 (Abend 2024 JCI supplement, three health systems scaled to 2022 census); EHR counts only people diagnosed in care. Mortality: Constant hazard from crude rates. UK THIN cohort (8,760 psoriasis, mean age 45.4): 3.35/1000 PY -> 1-exp(-5*0.00335)=1.7%; controls 3.24/1000 PY -> 1.6%. Taiwan nationwide cohort (mean age 45.1): 15.8/1000 PY -> 7.6% (controls 10.8/1000 PY -> 5.3%). Point uses the UK cohort. Excess mortality is confined to severe psoriasis (BSA >10%, adjusted HR 1.79 in UK cohort). UK cohort restricted to working-age adults, so its rate is low relative to all US patients. Taiwan control rate 10.8/1000 PY from its Table 4.",
+"sources": [
+{
+"cite": "Armstrong AW, Mehta MD, Schupp CW, Gondo GC, Bell SJ, Griffiths CEM. Psoriasis Prevalence in Adults in the United States. JAMA Dermatol 2021;157(8):940-946. doi:10.1001/jamadermatol.2021.2007. PMID 34190957.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246333/",
+"supports": "prevalence",
+"quote": "Based on the 2020 US census data, this outcome translates to an estimated 7.55 million US adults with psoriasis.",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Psoriasis 1,290,977 1,047,707 2,338,685 55% 701.7 10,498,950",
+"checked": true
+},
+{
+"cite": "Noe MH, Shin DB, Wan MT, Gelfand JM. Objective Measures of Psoriasis Severity Predict Mortality: A Prospective Population-Based Cohort Study. J Invest Dermatol 2018;138(1):228-230. doi:10.1016/j.jid.2017.07.841. PMID 28843488.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28843488/",
+"supports": "mortality",
+"quote": "Among the 8,760 patients with psoriasis there were 125 deaths, which resulted in a mortality rate of 3.35 deaths per 1,000 person-years (95% CI = 2.81-3.99). In 87,600 adults without psoriasis, there were 1,188 total deaths or 3.24 deaths per 1,000 person-years",
+"checked": true
+},
+{
+"cite": "Dai YX, Dai YX, Hsu MC, Hu HY, Chang YT, Chen TJ, et al. The Risk of Mortality among Psoriatic Patients with Varying Severity: A Nationwide Population-Based Cohort Study in Taiwan. Int J Environ Res Public Health 2018;15(12):E2622. doi:10.3390/ijerph15122622. PMID 30467301.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6313446",
+"supports": "mortality",
+"quote": "the mortality rate was 15.8 per 1000 person-years in psoriasis patients",
+"checked": true
+}
+],
+"mortMid": 1.7
+},
+{
+"name": "Vitiligo",
+"short": "Vitiligo",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+1900000,
+2800000
+],
+"mort": 1.7,
+"measure": "derived",
+"control": 2.2,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Population-based online survey of US adults with clinician adjudication of photos: 0.76% (1.9 million) to 1.11% (2.8 million) adults in 2020 (Gandhi 2022). Self-reported prevalence was 1.38%. EHR-computed count (diagnosed in care) is 290,621 (Abend 2024). Mortality: Korean nationwide cohort of 107,424 incident vitiligo patients vs 537,120 matched controls: 34.8 vs 45.3 deaths per 10,000 PY. Constant hazard: 1-exp(-5*0.00348)=1.7%; controls 1-exp(-5*0.00453)=2.2%. Mortality is lower than in matched controls (adjusted HR 0.75). Korean, not US, cohort. About 40% of US adult vitiligo may be undiagnosed.",
+"sources": [
+{
+"cite": "Gandhi K, Ezzedine K, Anastassopoulos KP, Patel R, Sikirica V, Daniel SR, et al. Prevalence of Vitiligo Among Adults in the United States. JAMA Dermatol 2022;158(1):43-50. doi:10.1001/jamadermatol.2021.4724. PMID 34787670.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34787670/",
+"supports": "prevalence",
+"quote": "is between 0.76% (1.9 million cases in 2020) and 1.11% (2.8 million cases in 2020)",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "context",
+"quote": "Vitiligo 159,906 130,714 290,621 55% 87.2 499,950 (86)",
+"checked": true
+},
+{
+"cite": "Ju HJ, Kang H, Han JH, Lee JH, Lee S, Bae JM. All-Cause and Cause-Specific Mortality among Patients with Vitiligo: A Nationwide Population-Based Study in Korea. J Invest Dermatol 2024;144(1):125-132.e3. doi:10.1016/j.jid.2023.07.007. PMID 37517513.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37517513/",
+"supports": "mortality",
+"quote": "The mortality rates were 34.8 and 45.3 per 10,000 person-years in patients and controls, respectively.",
+"checked": true
+}
+]
+},
+{
+"name": "Alopecia areata",
+"short": "Alopecia areata",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+542000,
+700000
+],
+"mort": 3.6,
+"measure": "derived",
+"control": 3.1,
+"age": 39,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: age-sex standardized prevalence 0.18% in adults and 0.10% in children (Sy 2023, US EHR data) applied to 2022 census (260.96M adults, 72.33M aged 0-17, from Abend 2024 Supplemental Table 3) = about 542,000. High: clinician-adjudicated survey point prevalence 0.21%, about 700,000 persons (Benigno 2020). EHR-computed count 270,699 (Abend 2024). Mortality: Danish registry cohort of 2,778 hospital-treated AA patients (median age 39 at entry): 178 deaths in 24,309 PY = 7.32/1000 PY; 153 deaths expected from general population (6.29/1000 PY). Constant hazard: 1-exp(-5*0.00732)=3.6%; expected 3.1%. Danish SIR for death 1.16 (1.00-1.34); hospital-treated cohort skews severe. Korean cohort (73,107 patients) found no excess all-cause mortality but gave no rates in text. Expected-death rate (153/24,309 PY) computed from Danish Table IV.",
+"sources": [
+{
+"cite": "Sy N, Mastacouris N, Strunk A, Garg A. Overall and Racial and Ethnic Subgroup Prevalences of Alopecia Areata, Alopecia Totalis, and Alopecia Universalis. JAMA Dermatol 2023;159(4):419-423. doi:10.1001/jamadermatol.2023.0016. PMID 36857044.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979079",
+"supports": "prevalence",
+"quote": "Overall age-and-sex standardized prevalences among adults and among children and adolescents were observed to be 0.18% and 0.10%, respectively.",
+"checked": true
+},
+{
+"cite": "Benigno M, Anastassopoulos KP, Mostaghimi A, Udall M, Daniel SR, Cappelleri JC, et al. A Large Cross-Sectional Survey Study of the Prevalence of Alopecia Areata in the United States. Clin Cosmet Investig Dermatol 2020;13:259-266. doi:10.2147/ccid.s245649. PMID 32280257.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/32280257/",
+"supports": "prevalence",
+"quote": "approximately 0.21% (700,000 persons)",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 3.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "context",
+"quote": "0-17 35,271,925 37,053,677 72,325,602 ... Total 168,059,348 165,228,214 333,287,562",
+"checked": true
+},
+{
+"cite": "Sørensen SBT, George P, Jagun O, Wolk R, Napatalung L, Zwillich SH, et al. Rates of Infections, Malignancies, Cardiovascular Outcomes, and Death in Individuals with Hospital-treated Alopecia Areata: A Registry-based Cohort Study in Denmark. Acta Derm Venereol 2025;105:adv42646. doi:10.2340/actadv.v105.42646. PMID 40375534.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/40375534/",
+"supports": "mortality",
+"quote": "The IR (95% CI) per 1,000 PY for all-cause death was 7.3 (6.3–8.5) in the AA cohort",
+"checked": true
+},
+{
+"cite": "Lee S, Lee YB, Kim BJ, Bae S, Lee WS. All-Cause and Cause-Specific Mortality Risks Associated With Alopecia Areata: A Korean Nationwide Population-Based Study. JAMA Dermatol 2019;155(8):922-928. doi:10.1001/jamadermatol.2019.0629. PMID 31141109.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6547083",
+"supports": "context",
+"quote": "all-cause HR of 0.97 (95% CI, 0.87-1.09)",
+"checked": true
+}
+]
+},
+{
+"name": "Pemphigus vulgaris",
+"short": "Pemphigus vulg.",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+13570,
+67349
+],
+"mort": 37.7,
+"measure": "derived",
+"control": 15.2,
+"age": 71,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: standardized point prevalence of pemphigus (all types) 5.2 per 100,000 adults (Wertenteil 2019, Explorys EHR) x 260.96M US adults (2022 census, Abend 2024 Suppl. Table 3) = 13,570. High: EHR-computed US pemphigus vulgaris count 67,349 (20.2/100,000; Abend 2024). Mortality: UK GPRD population-based cohort (138 PV patients, median age 71): crude mortality 94.64/1000 PY vs 32.89/1000 PY in matched controls. Constant hazard: 1-exp(-5*0.0946)=37.7%; controls 15.2%. One-year mortality was 12%. Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early.",
+"sources": [
+{
+"cite": "Wertenteil S, Garg A, Strunk A, Alloo A. Prevalence Estimates for Pemphigus in the United States: A Sex- and Age-Adjusted Population Analysis. JAMA Dermatol 2019;155(5):627-629. doi:10.1001/jamadermatol.2018.5954. PMID 30892569.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506879/",
+"supports": "prevalence",
+"quote": "We observed an overall standardized point prevalence of 5.2 (95% CI, 4.9-5.4; 0.005%) cases per 100 000 adults.",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Pemphigus vulgaris 39,459 27,889 67,349 59% 20.2 17,164 (67)",
+"checked": true
+},
+{
+"cite": "Langan SM, Smeeth L, Hubbard R, Fleming KM, Smith CJ, West J. Bullous pemphigoid and pemphigus vulgaris--incidence and mortality in the UK: population based cohort study. BMJ 2008;337:a180. doi:10.1136/bmj.a180. PMID 18614511.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483869/",
+"supports": "mortality",
+"quote": "an overall crude mortality of 94.64 (68.268 to 131.205) per 1000 person years ... and 32.89 (25.43 to 42.55) per 1000 person years for controls",
+"checked": true
+}
+]
+},
+{
+"name": "Bullous pemphigoid",
+"short": "Bullous pemphigoid",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+83899,
+86324
+],
+"mort": [
+48.3,
+59.9
+],
+"measure": "derived",
+"control": 40.7,
+"age": 80,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: published prevalence applied to US population in the same table, 86,324 (from Kridin and Ludwig 2018). Mortality: Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.9%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%). Median age 80 at presentation (Langan 2008 abstract). Swedish adjusted HR 2.15; UK HR 2.3. Much of the 5-year mortality reflects old age (matched controls 27-41%).",
+"sources": [
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Bullous pemphigoid 45,972 37,927 83,899 55% 25.2 86,324 (28)",
+"checked": true
+},
+{
+"cite": "Albadri Z, Häbel H, Thorslund K, Grönhagen C, Seifert O. Increased Mortality in Patients with Bullous Pemphigoid: A Nationwide Population-based Cohort Study of 5,738 Patients in Sweden. Acta Derm Venereol 2026;106:adv44309. doi:10.2340/actadv.v106.44309. PMID 42206441.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42206441/",
+"supports": "mortality",
+"quote": "1- and 10-year mortality rates were higher in BP patients (21.2% and 80.2%) than in non-BP individuals (8.0% and 65.7%), respectively",
+"checked": true
+},
+{
+"cite": "Albadri Z, Häbel H, Thorslund K, Grönhagen C, Seifert O. Increased Mortality in Patients with Bullous Pemphigoid: A Nationwide Population-based Cohort Study of 5,738 Patients in Sweden. Acta Derm Venereol 2026;106:adv44309. doi:10.2340/actadv.v106.44309. PMID 42206441.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/42206441/",
+"supports": "mortality",
+"quote": "Median survival was 3.8 years in BP patients vs 7.4 years in controls.",
+"checked": true
+},
+{
+"cite": "Langan SM, Smeeth L, Hubbard R, Fleming KM, Smith CJ, West J. Bullous pemphigoid and pemphigus vulgaris--incidence and mortality in the UK: population based cohort study. BMJ 2008;337:a180. doi:10.1136/bmj.a180. PMID 18614511.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483869/",
+"supports": "both",
+"quote": "an overall crude mortality of 131.99 (95% confidence interval 116.96 to 148.95) per 1000 person years ... 61.86 (57.12 to 66.99) per 1000 person years for controls",
+"checked": true
+}
+],
+"mortMid": 57.3
+},
+{
+"name": "Hidradenitis suppurativa",
+"short": "Hidradenitis supp.",
+"group": "Skin",
+"batch": "skin-blood-kidney",
+"prev": [
+328200,
+398196
+],
+"mort": 2.4,
+"measure": "allcause",
+"control": 2.7,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: 98 per 100,000 (0.10%) in a US EHR population sample (Garg 2017) x 334.9M = 328,200. High: EHR-computed US count 398,196 (Abend 2024, Supplemental Table 2). Mortality: US population-based cohort (Explorys): crude 5-year mortality 2.4% (321/13,289) in HS vs 2.7% (18,508/685,573) in controls; fully adjusted OR 1.14. Crude HS mortality is below controls because HS patients are younger; adjusted risk is modestly higher (OR 1.14). Abend 2024 lists HS among diseases not counted as autoimmune; its 2,283,105 'published' figure is from a non-US source.",
+"sources": [
+{
+"cite": "Garg A, Kirby JS, Lavian J, Lin G, Strunk A. Sex- and Age-Adjusted Population Analysis of Prevalence Estimates for Hidradenitis Suppurativa in the United States. JAMA Dermatol 2017;153(8):760-764. doi:10.1001/jamadermatol.2017.0201. PMID 28492923.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28492923/",
+"supports": "prevalence",
+"quote": "the overall HS prevalence in the US population sample was 0.10%, or 98 per 100 000 persons",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 2.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Hidradenitis 309,776 88,419 398,196 78% 119.5 2,283,105 suppurativa (101)",
+"checked": true
+},
+{
+"cite": "Reddy S, Strunk A, Garg A. All-cause mortality among patients with hidradenitis suppurativa: A population-based cohort study in the United States. J Am Acad Dermatol 2019;81(4):937-942. doi:10.1016/j.jaad.2019.06.016. PMID 31202872.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/31202872/",
+"supports": "mortality",
+"quote": "The crude 5-year mortality rate among patients with HS was 2.4% (321/13 289), compared with 2.7% (18 508/685 573) among control individuals",
+"checked": true
+}
+]
+},
+{
+"name": "Immune thrombocytopenia",
+"short": "ITP",
+"group": "Blood",
+"batch": "skin-blood-kidney",
+"prev": [
+31816,
+72004
+],
+"mort": 22,
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: age-adjusted prevalence 9.5 per 100,000 (Segal and Powe 2006, Maryland private claims 2002) x 334.9M = 31,816. High: 21.5 per 100,000 among Texas Medicaid beneficiaries 2012-2015 (Liang 2019) x 334.9M = 72,004. Mortality: Danish population-based cohort of adults with newly diagnosed primary ITP: 5-year mortality 22% (10-year 34%, 20-year 49%); adjusted HR 1.5 vs general population. Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract.",
+"sources": [
+{
+"cite": "Segal JB, Powe NR. Prevalence of immune thrombocytopenia: analyses of administrative data. J Thromb Haemost 2006;4(11):2377-2383. doi:10.1111/j.1538-7836.2006.02147.x. PMID 16869934.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/16869934/",
+"supports": "prevalence",
+"quote": "The age-adjusted prevalence of ITP was 9.5 per 100,000 persons",
+"checked": true
+},
+{
+"cite": "Liang Y, Rascati K. Prevalence of primary immune thrombocytopenia among Texas Medicaid beneficiaries: analyses of an administrative claims database. ISPOR 2019. Conference abstract, not peer reviewed.",
+"url": "https://www.ispor.org/heor-resources/presentations-database/presentation/intl2019-1846/89564",
+"supports": "prevalence",
+"quote": "The average annual prevalence of primary ITP was 21.5 (95% CI: 20.1 to 23.1) per 100,000 persons.",
+"checked": true
+},
+{
+"cite": "Frederiksen H, Maegbaek ML, Nørgaard M. Twenty-year mortality of adult patients with primary immune thrombocytopenia: a Danish population-based cohort study. Br J Haematol 2014;166(2):260-267. doi:10.1111/bjh.12869. PMID 24690142.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/24690142/",
+"supports": "mortality",
+"quote": "the 5-year, 10-year and 20-year mortality among the ITP patients was 22%, 34% and 49%, respectively",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "context",
+"quote": "Autoimmune 306,251 221,126 527,378 58% 158.2 23,331 (23) thrombocytopenic purpura",
+"checked": true
+}
+]
+},
+{
+"name": "Warm autoimmune hemolytic anemia",
+"short": "Warm AIHA",
+"group": "Blood",
+"batch": "skin-blood-kidney",
+"prev": [
+56967,
+121136
+],
+"mort": [
+35.4,
+57.8
+],
+"measure": "allcause",
+"control": 16.6,
+"age": null,
+"stages": [],
+"nonUS": "US (EHR) and Denmark",
+"note": "Prevalence: Low: Danish AIHA prevalence 17.01 per 100,000 in 2015 (Hansen 2020; warm AIHA, cold agglutinin disease counted separately) applied to 334.9M = 56,967. High: EHR-computed US warm AIHA count 121,136 (36.3/100,000; Abend 2024). Mortality: Danish nationwide cohort 1980-2016: 5-year survival 64.6% in primary warm AIHA (mortality 35.4%; comparators 83.4% survival, 16.6% mortality) and 42.2% in secondary AIHA (mortality 57.8%; comparators 19.3%). Primary warm AIHA mean age at diagnosis 59.1 (no median reported). Secondary AIHA 5-year survival (42.2%) and comparator survival (83.4%, 80.7%) read from Table 2. The 39,996 'published' figure in Abend 2024 is Danish (Eaton 2010).",
+"sources": [
+{
+"cite": "Hansen DL, Möller S, Andersen K, Gaist D, Frederiksen H. Increasing Incidence and Prevalence of Acquired Hemolytic Anemias in Denmark, 1980-2016. Clin Epidemiol 2020;12:497-508. doi:10.2147/clep.s250250. PMID 32547241.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/32547241/",
+"supports": "prevalence",
+"quote": "The prevalence proportion per 100 000 persons in 1980 and 2015 was 2.52 and 17.01 for AIHA",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Warm autoimmune 70,337 50,799 121,136 58% 36.3 39,996 (24) hemolytic anemia",
+"checked": true
+},
+{
+"cite": "Hansen DL, Möller S, Frederiksen H. Survival in autoimmune hemolytic anemia remains poor, results from a nationwide cohort with 37 years of follow-up. Eur J Haematol 2022;109(1):10-20. doi:10.1111/ejh.13764. PMID 35276014.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314695/",
+"supports": "mortality",
+"quote": "In our study, 1-year and 5-year survival in patients with primary AIHA were 82.7% and 64.6%, respectively.",
+"checked": true
+}
+],
+"mortMid": 35.4
+},
+{
+"name": "IgA nephropathy",
+"short": "IgA nephropathy",
+"group": "Kidney",
+"batch": "skin-blood-kidney",
+"prev": [
+110182,
+208184
+],
+"mort": [
+4.4,
+5.2
+],
+"measure": "derived",
+"control": 3.7,
+"age": 34.9,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: standardized US prevalence 329.0 per 1,000,000 (Optum EHR/claims with NLP, 2016-2020; Lerma 2023) x 334.9M = 110,182. High: 62.7 per 100,000 from claims incidence x disease duration, extrapolated by the authors to the 2021 US population = 208,184 (DeCongelio 2024). Mortality: Swedish nationwide biopsy cohort (median age 34.9): 10.67 deaths/1000 PY vs 7.45 in matched reference population. Constant hazard: 1-exp(-5*0.01067)=5.2%; reference 3.7%. Alternative from 10-year survival 91.3%: 1-sqrt(0.913)=4.4%. Abend 2024 EHR found <2,000 IgAN cases (coding too sparse), so not used. Swedish median age differs between text (34.9) and Table 1 (38.8). Mortality cohort Swedish, biopsy-proven.",
+"sources": [
+{
+"cite": "Lerma EV, Bensink ME, Thakker KM, Lieblich R, Bunke M, Rava A, et al. Impact of Proteinuria and Kidney Function Decline on Health Care Costs and Resource Utilization in Adults With IgA Nephropathy in the United States: A Retrospective Analysis. Kidney Med 2023;5(9):100693. doi:10.1016/j.xkme.2023.100693. PMID 37637862.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/37637862/",
+"supports": "prevalence",
+"quote": "The estimated standardized US prevalence of IgAN (2016-2020) was 329.0 per 1,000,000 persons.",
+"checked": true
+},
+{
+"cite": "DeCongelio M, Ali SN, Furegato M, Bhattacharjee S, Fernandes AW. The incidence and prevalence of immunoglobulin A nephropathy in the United States. Clin Nephrol 2025;103(1):19-25. doi:10.5414/cn111489. PMID 39559835.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11659967/",
+"supports": "prevalence",
+"quote": "prevalence rates of 59.9 and 62.7 per 100,000 were estimated ... total prevalence was 198,887 – 208,184 persons",
+"checked": true
+},
+{
+"cite": "Jarrick S, Lundberg S, Welander A, Carrero JJ, Höijer J, Bottai M, et al. Mortality in IgA Nephropathy: A Nationwide Population-Based Cohort Study. J Am Soc Nephrol 2019;30(5):866-876. doi:10.1681/asn.2018101017. PMID 30971457.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493992/",
+"supports": "mortality",
+"quote": "577 (1.1%) patients with IgAN died (10.67 per 1000 person-years) ... 2066 deaths (0.7%) in the reference population during a median follow-up of 14.1 years (7.45 per 1000 person-years)",
+"checked": true
+},
+{
+"cite": "Jarrick S, Lundberg S, Welander A, Carrero JJ, Höijer J, Bottai M, et al. Mortality in IgA Nephropathy: A Nationwide Population-Based Cohort Study. J Am Soc Nephrol 2019;30(5):866-876. doi:10.1681/asn.2018101017. PMID 30971457.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493992/",
+"supports": "context",
+"quote": "The median age at the time of IgAN diagnosis was 34.9 years (interquartile range [IQR], 26–52).",
+"checked": true
+}
+],
+"mortMid": 5.2
+},
+{
+"name": "Lupus nephritis",
+"short": "Lupus nephritis",
+"group": "Kidney",
+"batch": "skin-blood-kidney",
+"prev": [
+71000,
+136384
+],
+"mort": [
+11,
+19
+],
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: 21.2 per 100,000 in 2015 (Lupus Midwest Network, population-based, Minnesota/Wisconsin; Hocaoglu 2023) x 334.9M = 71,000. High: EHR-computed US count 136,384 (40.9/100,000; Abend 2024). Medicaid enrollees: 30.9 per 100,000 (Feldman 2013, via review). Mortality: US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. High: UK cohort 5-year mortality 19% (Gisca 2021, as reported in a 2026 review). Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population. UK 19% figure read only through the review, not the original paper.",
+"sources": [
+{
+"cite": "Hocaoǧlu M, Valenzuela-Almada MO, Dabit JY, Osei-Onomah SA, Chevet B, Giblon RE, et al. Incidence, Prevalence, and Mortality of Lupus Nephritis: A Population-Based Study Over Four Decades Using the Lupus Midwest Network. Arthritis Rheumatol 2023;75(4):567-573. doi:10.1002/art.42375. PMID 36227575.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36227575/",
+"supports": "prevalence",
+"quote": "Estimated LN prevalence increased from 16.8 per 100,000 in 1985 to 21.2 per 100,000 in 2015.",
+"checked": true
+},
+{
+"cite": "Hocaoǧlu M, Valenzuela-Almada MO, Dabit JY, Osei-Onomah SA, Chevet B, Giblon RE, et al. Incidence, Prevalence, and Mortality of Lupus Nephritis: A Population-Based Study Over Four Decades Using the Lupus Midwest Network. Arthritis Rheumatol 2023;75(4):567-573. doi:10.1002/art.42375. PMID 36227575.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065880/",
+"supports": "mortality",
+"quote": "The survival in our cohort was 89% at five years and 70% at ten years after diagnosis of LN.",
+"checked": true
+},
+{
+"cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
+"url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+"supports": "prevalence",
+"quote": "Lupus nephritis 114,854 21,530 136,384 84% 40.9 70,801 (56)",
+"checked": true
+},
+{
+"cite": "Barion F, Pardalidis V, Robert A, Kielar C. Understanding the Evidence Gaps in the Epidemiology and Burden of Lupus Nephritis and Membranous Nephropathy: A Targeted Literature Review. J Health Econ Outcomes Res 2026;13(2):120-134. doi:10.36469/001c.166255. PMID 42857648.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651649/",
+"supports": "mortality",
+"quote": "Mortality (5-year): 19%",
+"checked": true
+}
+],
+"mortMid": 11
+},
+{
+"name": "Testis",
+"short": "Testis",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 325990,
+"mort": 5.4,
+"measure": "relative",
+"control": null,
+"age": 33,
+"stages": [
+[
+"Localized",
+64.4,
+99
+],
+[
+"Regional",
+19.5,
+95.8
+],
+[
+"Distant",
+12.7,
+71.5
+],
+[
+"Unknown",
+3.4,
+90.7
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, men alive on 1 Jan 2023 with a past testicular cancer diagnosis Mortality: 100 minus SEER 5-year relative survival 94.6% (SEER 21 excl. IL, 2016-2022) Stat Facts page has no stage table for testis; stage survival and case counts taken from SEER*Explorer, stage % = stage cases / 27,225 survival-cohort cases (same method that reproduces the Stat Facts stage % for other sites). GBD 2023 10-year prevalence is lower (107,909).",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Testicular Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/testis.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 325,990 men living with testicular cancer in the United States. ... 5-Year Relative Survival 94.6% Based on data from SEER 21 (Excluding IL) 2016–2022. ... Median Age At Diagnosis 33",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Testis, 5-year relative survival by stage, SEER 21 2016-2022, males. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=67&data_type=4&graph_type=5&compareBy=stage&chk_stage_104=104&chk_stage_105=105&chk_stage_106=106&chk_stage_107=107&sex=2&race=1&age_range=1",
+"supports": "mortality",
+"quote": "\"2_1_1_104_67_67\":{\"data_series\":[[\"99.042063\",...,17537]] ... \"2_1_1_105_67_67\":[[\"95.835806\",...,5296]] ... \"2_1_1_106_67_67\":[[\"71.544259\",...,3462]] ... \"2_1_1_107_67_67\":[[\"90.705544\",...,928]]",
+"checked": true
+}
+]
+},
+{
+"name": "Anus",
+"short": "Anus",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 88564,
+"mort": 29.1,
+"measure": "relative",
+"control": null,
+"age": 65,
+"stages": [
+[
+"Localized",
+39,
+85
+],
+[
+"Regional",
+38,
+70.1
+],
+[
+"Distant",
+14,
+36.5
+],
+[
+"Unknown",
+8,
+65.1
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 70.9% (SEER 21 excl. IL, 2016-2022) SEER site is Anus, Anal Canal & Anorectum.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Anal Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/anus.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 88,564 people living with anal cancer in the United States. ... 5-Year Relative Survival 70.9% ... Localized Confined to Primary Site 39% 85.0% Regional ... 38% 70.1% Distant ... 14% 36.5% Unknown Unstaged 8% 65.1%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Anal Cancer, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/anus.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 65 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+}
+]
+},
+{
+"name": "Small intestine",
+"short": "Small intestine",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 93952,
+"mort": 28.2,
+"measure": "relative",
+"control": null,
+"age": 66,
+"stages": [
+[
+"Localized",
+33,
+86.3
+],
+[
+"Regional",
+33,
+79.6
+],
+[
+"Distant",
+27,
+47.9
+],
+[
+"Unknown",
+7,
+60.7
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 71.8% (SEER 21 excl. IL, 2016-2022) Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Small Intestine Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/smint.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 93,952 people living with small intestine cancer in the United States. ... 5-Year Relative Survival 71.8% ... Localized ... 33% 86.3% Regional ... 33% 79.6% Distant ... 27% 47.9% Unknown Unstaged 7% 60.7%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Small Intestine Cancer, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/smint.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 66 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+}
+]
+},
+{
+"name": "Larynx",
+"short": "Larynx",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 87355,
+"mort": 37.5,
+"measure": "relative",
+"control": null,
+"age": 67,
+"stages": [
+[
+"Localized",
+49,
+79.8
+],
+[
+"Regional",
+30,
+49.4
+],
+[
+"Distant",
+15,
+36
+],
+[
+"Unknown",
+6,
+57
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 62.5% (SEER 21 excl. IL, 2016-2022) GBD 2023 10-year prevalence for comparison: 105,964.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Laryngeal Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 87,355 people living with laryngeal cancer in the United States. ... 5-Year Relative Survival 62.5% ... Localized ... 49% 79.8% Regional ... 30% 49.4% Distant ... 15% 36.0% Unknown Unstaged 6% 57.0%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Laryngeal Cancer, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 67 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+}
+]
+},
+{
+"name": "Bone and joint",
+"short": "Bone",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 65261,
+"mort": 31.3,
+"measure": "relative",
+"control": null,
+"age": 48,
+"stages": [
+[
+"Localized",
+44.8,
+84.4
+],
+[
+"Regional",
+27.5,
+69.5
+],
+[
+"Distant",
+18.6,
+33.4
+],
+[
+"Unknown",
+9.1,
+61.9
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 68.7% (SEER 21 excl. IL, 2016-2022) Stat Facts page has no stage table; stage figures from SEER*Explorer, stage % = stage cases / 8,560 survival-cohort cases.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Bone and Joint Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/bones.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 65,261 people living with bone and joint cancer in the United States. ... 5-Year Relative Survival 68.7% Based on data from SEER 21 (Excluding IL) 2016–2022. ... Median Age At Diagnosis 48",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Bones and Joints, 5-year relative survival by stage, SEER 21 2016-2022. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=50&data_type=4&graph_type=5&compareBy=stage&chk_stage_104=104&chk_stage_105=105&chk_stage_106=106&chk_stage_107=107&sex=1&race=1&age_range=1",
+"supports": "mortality",
+"quote": "\"1_1_1_104_50_50\":[[\"84.376240\",...,3834]] \"1_1_1_105_50_50\":[[\"69.517403\",...,2354]] \"1_1_1_106_50_50\":[[\"33.433116\",...,1596]] \"1_1_1_107_50_50\":[[\"61.877425\",...,776]]",
+"checked": true
+}
+]
+},
+{
+"name": "Soft tissue sarcoma",
+"short": "Soft tissue sarcoma",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 181366,
+"mort": 34.3,
+"measure": "relative",
+"control": null,
+"age": 63,
+"stages": [
+[
+"Localized",
+57,
+83.3
+],
+[
+"Regional",
+18,
+58.2
+],
+[
+"Distant",
+17,
+17
+],
+[
+"Unknown",
+8,
+62.7
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 (site: soft tissue including heart) Mortality: 100 minus SEER 5-year relative survival 65.7% (SEER 21 excl. IL, 2016-2022) GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Soft Tissue including Heart Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/soft.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 181,366 people living with soft tissue cancer in the United States. ... 5-Year Relative Survival 65.7% ... Localized ... 57% 83.3% Regional ... 18% 58.2% Distant ... 17% 17.0% Unknown Unstaged 8% 62.7%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Soft Tissue, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/soft.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 63 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+}
+]
+},
+{
+"name": "Gallbladder and other biliary",
+"short": "Gallbladder",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": [
+14928,
+29810
+],
+"mort": [
+78.3,
+81.3
+],
+"measure": "relative",
+"control": null,
+"age": 71,
+"stages": [
+[
+"Localized",
+11.5,
+66.5
+],
+[
+"Regional",
+37,
+30
+],
+[
+"Distant",
+47.4,
+4.1
+],
+[
+"Unknown",
+4.1,
+19.1
+]
+],
+"nonUS": null,
+"note": "Prevalence: Low: SEER*Explorer complete prevalence, gallbladder only, 1 Jan 2023. High: GBD 2023 US prevalence (10-year), gallbladder and biliary tract cancer. Mortality: Point/low: 100 minus SEER*Explorer gallbladder 5-year relative survival 21.7% (SEER 21, 2016-2022). High: 100 minus SEER CSR 'Other biliary' 5-year RS 18.7% (2010-2016). No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER*Explorer: Gallbladder, complete prevalence 1 Jan 2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+"supports": "prevalence",
+"quote": "\"1_1_38\":{\"data_series\":[[14928,\"0.004450\"]],\"year_range\":12}",
+"checked": true
+},
+{
+"cite": "Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2023 (GBD 2023) Results. Seattle, United States: Institute for Health Metrics and Evaluation (IHME), 2024.",
+"url": "https://vizhub.healthdata.org/gbd-results/",
+"supports": "prevalence",
+"quote": "5,Prevalence,102,United States of America,3,Both,22,All ages,453,Gallbladder and biliary tract cancer,1,Number,2023,29809.92148321024,36849.81815314444,22566.61714223204",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Gallbladder, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=38&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+"supports": "mortality",
+"quote": "\"1_1_1_101_38_38\":[[\"21.724911\",...,10941]] \"1_1_1_104_38_38\":[[\"66.488827\",...,1261]] \"1_1_1_105_38_38\":[[\"29.955702\",...,4050]] \"1_1_1_106_38_38\":[[\"4.127905\",...,5183]]; median_age \"1_1_38\":[[\"71.000000\",10742]]",
+"checked": true
+},
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 1.4. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_merged/topic_survival.pdf",
+"supports": "mortality",
+"quote": "Gallbladder 1.2 0.9 1.5 0.6 0.4 0.7 19.2 20.6 18.6 / Other biliary 1.9 2.3 1.5 0.4 0.5 0.4 18.7 19.7 17.5",
+"checked": true
+}
+],
+"mortMid": 78.3
+},
+{
+"name": "Vulva",
+"short": "Vulva",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 51238,
+"mort": 30.3,
+"measure": "relative",
+"control": null,
+"age": 70,
+"stages": [
+[
+"Localized",
+58,
+85.5
+],
+[
+"Regional",
+27,
+51.4
+],
+[
+"Distant",
+8,
+20.8
+],
+[
+"Unknown",
+7,
+61
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER*Explorer limited-duration (<=31 years) prevalence, women, 1 Jan 2023; complete prevalence not published for vulva Mortality: 100 minus SEER 5-year relative survival 69.7% (SEER 21 excl. IL, 2016-2022) Stat Facts page omits a prevalence line; the 31-year limited-duration count slightly understates complete prevalence (for anus it was 85,553 vs 88,564 complete).",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Vulvar Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+"supports": "mortality",
+"quote": "5-Year Relative Survival 69.7% ... Localized Confined to Primary Site 58% 85.5% Regional ... 27% 51.4% Distant ... 8% 20.8% Unknown Unstaged 7% 61.0% ... Median Age At Diagnosis 70",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Vulva, prevalence 1 Jan 2023, females, prevalence duration <=31 years. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=63&data_type=5&graph_type=12&compareBy=sex&chk_sex_3=3&race=1&age_range=1&prev_duration=1",
+"supports": "prevalence",
+"quote": "\"3_1_1_1_63\":{\"data_series\":[[\"51238.000000000\",\"0.030248\",\"0.022053\"]],\"year_range\":12}",
+"checked": true
+}
+]
+},
+{
+"name": "Eye and orbit",
+"short": "Eye",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 62208,
+"mort": 15.2,
+"measure": "relative",
+"control": null,
+"age": 64,
+"stages": [
+[
+"Localized",
+75,
+89.3
+],
+[
+"Regional",
+8.5,
+66.8
+],
+[
+"Distant",
+3.4,
+30.2
+],
+[
+"Unknown",
+13.1,
+84.6
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER*Explorer complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER*Explorer 5-year relative survival 84.8% (SEER 21, 2016-2022) No Stat Facts page. Mostly uveal melanoma in adults plus retinoblastoma. GBD 2023 10-year eye cancer prevalence is lower (31,645). Stage % = stage cases / 7,335 survival cohort.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER*Explorer: Eye and Orbit, complete prevalence 1 Jan 2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=5&graph_type=11&compareBy=sex&chk_sex_1=1&race=1&age_range=1",
+"supports": "prevalence",
+"quote": "\"1_1_75\":{\"data_series\":[[62208,\"0.018546\"]],\"year_range\":12}",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Eye and Orbit, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=75&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+"supports": "mortality",
+"quote": "\"1_1_1_101_75_75\":[[\"84.785615\",...,7335]] \"1_1_1_104_75_75\":[[\"89.283678\",...,5503]] \"1_1_1_105_75_75\":[[\"66.842935\",...,625]] \"1_1_1_106_75_75\":[[\"30.209920\",...,248]]; median \"1_1_75\":[[\"64.000000\",7030]]",
+"checked": true
+}
+]
+},
+{
+"name": "Kaposi sarcoma",
+"short": "Kaposi sarcoma",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": 39492,
+"mort": 25.2,
+"measure": "relative",
+"control": null,
+"age": 50,
+"stages": [
+[
+"Localized",
+51.9,
+83.5
+],
+[
+"Regional",
+14.6,
+62.8
+],
+[
+"Distant",
+7.8,
+52.4
+],
+[
+"Unknown",
+25.7,
+71.3
+]
+],
+"nonUS": null,
+"note": "Prevalence: SEER*Explorer limited-duration (<=31 years) prevalence, 1 Jan 2023; complete prevalence not published Mortality: 100 minus SEER*Explorer 5-year relative survival 74.8% (SEER 21, 2016-2022) No Stat Facts page. Prevalence is 96% male (37,849) and largely HIV-associated; many survivors diagnosed in the 1990s epidemic. Stage % = stage cases / 3,853 survival cohort.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER*Explorer: Kaposi Sarcoma, prevalence 1 Jan 2023, <=31 years. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=5&graph_type=12&compareBy=sex&chk_sex_1=1&race=1&age_range=1&prev_duration=1",
+"supports": "prevalence",
+"quote": "\"1_1_1_1_110\":{\"data_series\":[[\"39492.000000000\",\"0.011774\",\"0.009894\"]],\"year_range\":12}",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER*Explorer: Kaposi Sarcoma, 5-year relative survival by stage, SEER 21 2016-2022; median age 2019-2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statistics-network/explorer/application.html?site=110&data_type=4&graph_type=5&compareBy=stage&sex=1&race=1&age_range=1",
+"supports": "mortality",
+"quote": "\"1_1_1_101_110_110\":[[\"74.810655\",...,3853]] \"1_1_1_104_110_110\":[[\"83.518752\",...,2000]] \"1_1_1_105_110_110\":[[\"62.754165\",...,563]] \"1_1_1_106_110_110\":[[\"52.390241\",...,301]]; median \"1_1_110\":[[\"50.000000\",3235]]",
+"checked": true
+}
+]
+},
+{
+"name": "Neuroendocrine tumours",
+"short": "NET",
+"group": "Solid tumours",
+"batch": "cancer-sites",
+"prev": [
+171321,
+214068
+],
+"mort": [
+31.1,
+40.7
+],
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: Dasari 2017, 20-year limited-duration US prevalence on 1 Jan 2014. High: Yu 2025, SEER-22 21-year limited-duration prevalence 0.06392% in 2021 applied to US population 334.9 million. Mortality: Point/high: 100 minus 5-year overall survival 59.3% (SEER-22, 2000-2021, Yu 2025). Low: derived from median OS 9.3 years (Dasari 2017) assuming constant hazard, 1 - 0.5^(5/9.3) = 31.1%. No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported.",
+"sources": [
+{
+"cite": "Dasari A, Shen C, Halperin D, Zhao B, Zhou S, Xu Y, et al. Trends in the Incidence, Prevalence, and Survival Outcomes in Patients With Neuroendocrine Tumors in the United States. JAMA Oncol 2017;3(10):1335-1342. doi:10.1001/jamaoncol.2017.0589. PMID 28448665.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824320/",
+"supports": "both",
+"quote": "The estimated 20-year limited-duration prevalence of NETs in the United States on January 1, 2014, was 171 321. ... The median OS time for all patients was 9.3 years (112 months).",
+"checked": true
+},
+{
+"cite": "Yu Q, Cao F, Hosein P, Huang B, Pinheiro PS, Wang Y, et al. Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century. Cancers (Basel) 2025;17(20):3323. doi:10.3390/cancers17203323. PMID 41154379.",
+"url": "https://www.mdpi.com/2072-6694/17/20/3323/htm",
+"supports": "both",
+"quote": "From 2001 to 2021, the cumulative limited-duration prevalence increased from 0.0037% to 0.064% ... 1-year, 3-year, and 5-year OS for all patients diagnosed with NET were 77.4%, 66.1%, and 59.3%, respectively",
+"checked": true
+}
+],
+"mortMid": 40.7
+},
+{
+"name": "Diffuse large B-cell lymphoma",
+"short": "DLBCL",
+"group": "Non-Hodgkin lymphoma",
+"batch": "blood-subtypes",
+"prev": [
+145012,
+184530
+],
+"mort": [
+35.2,
+36.2
+],
+"measure": "relative",
+"control": null,
+"age": 67,
+"stages": [
+[
+"Stage I",
+20,
+79.9
+],
+[
+"Stage II",
+19,
+76
+],
+[
+"Stage III",
+16,
+67.5
+],
+[
+"Stage IV",
+40,
+56.3
+],
+[
+"Unknown",
+5,
+54.6
+]
+],
+"nonUS": "UK (HMRN rates applied to US population)",
+"note": "Prevalence: No published US count found (SEER Stat Facts page for DLBCL gives no prevalence). UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 43.3 per 100,000 (Smith 2015) = 145,012 (low); modelled total prevalence 55.1 per 100,000 at 31 Aug 2011 (Li 2016) = 184,530 (high). Mortality: 100 minus SEER 5-year relative survival: 64.8% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 35.2; SEER CSR 1975-2017 Table 19.29 gives 63.8% (SEER 18, 2010-2016), i.e. 36.2. Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; UK age structure is younger than US so US prevalence may be somewhat higher.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: NHL - Diffuse Large B-Cell Lymphoma (DLBCL). Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/dlbcl.html",
+"supports": "mortality",
+"quote": "5-Year Relative Survival 64.8% 2016–2022 ... Stage I Confined to Single Region 20% 79.9% Stage II Involving Mulitple Regions 19% 76.0% Stage III Spread to Both Sides of Diaphragm 16% 67.5% Stage IV Diffuse or Disseminated Involvement 40% 56.3%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: DLBCL, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/dlbcl.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 67 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+},
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.3. Diffuse large B-cell lymphoma (DLBCL) 36,007 63.8 ( 63.2 , 64.5 )",
+"checked": true
+},
+{
+"cite": "Smith A, Crouch S, Lax S, Li J, Painter D, Howell D, et al. Lymphoma incidence, survival and prevalence 2004-2014: sub-type analyses from the UK's Haematological Malignancy Research Network. Br J Cancer 2015;112(9):1575-1584. doi:10.1038/bjc.2015.94. PMID 25867256.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+"supports": "prevalence",
+"quote": "Table 4. Lymphoma 3, 5 and 10 year prevalence estimates (95% confidence interval) per 100,000 ... Diffuse large B-cell 17.6 (16.2–18.9) 25.9 (24.2–27.5) 43.3 (41.1–45.5)",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "prevalence",
+"quote": "Table 2. Observed and total prevalence (per 100,000) by sex ... Diffuse large B cell lymphoma 0.57 31.5 55.1",
+"checked": true
+}
+],
+"mortMid": 35.2
+},
+{
+"name": "Follicular lymphoma",
+"short": "Follicular",
+"group": "Non-Hodgkin lymphoma",
+"batch": "blood-subtypes",
+"prev": [
+84395,
+128937
+],
+"mort": [
+11,
+11.1
+],
+"measure": "relative",
+"control": null,
+"age": 64,
+"stages": [
+[
+"Stage I",
+23,
+97.2
+],
+[
+"Stage II",
+15,
+91.1
+],
+[
+"Stage III",
+27,
+88.7
+],
+[
+"Stage IV",
+28,
+82.3
+],
+[
+"Unknown",
+8,
+88.2
+]
+],
+"nonUS": "UK (HMRN rates applied to US population)",
+"note": "Prevalence: No published US count found. UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 25.2 per 100,000 (Smith 2015) = 84,395 (low); modelled total prevalence 38.5 per 100,000 (Li 2016) = 128,937 (high). Mortality: 100 minus SEER 5-year relative survival: 88.9% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 11.1; SEER CSR Table 19.29 gives 89.0% (2010-2016), i.e. 11.0. Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: NHL - Follicular Lymphoma. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/follicular.html",
+"supports": "mortality",
+"quote": "5-Year Relative Survival 88.9% 2016–2022 ... Stage I Confined to Single Region 23% 97.2% Stage II Involving Mulitple Regions 15% 91.1% Stage III Spread to Both Sides of Diaphragm 27% 88.7% Stage IV Diffuse or Disseminated Involvement 28% 82.3%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Follicular Lymphoma, median age. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/follicular.html",
+"supports": "context",
+"quote": "Median Age At Diagnosis 64 SEER 21 2019–2023, All Races, Both Sexes",
+"checked": true
+},
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.6. Follicular lymphoma 17,771 89.0 ( 88.2 , 89.7 )",
+"checked": true
+},
+{
+"cite": "Smith A, Crouch S, Lax S, Li J, Painter D, Howell D, et al. Lymphoma incidence, survival and prevalence 2004-2014: sub-type analyses from the UK's Haematological Malignancy Research Network. Br J Cancer 2015;112(9):1575-1584. doi:10.1038/bjc.2015.94. PMID 25867256.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+"supports": "prevalence",
+"quote": "Follicular 9.7 (8.7–10.7) 14.8 (13.6–16.1) 25.2 (23.5–26.9)",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "prevalence",
+"quote": "Follicular lymphoma 0.48 18.5 38.5",
+"checked": true
+}
+],
+"mortMid": 11.1
+},
+{
+"name": "Mantle cell lymphoma",
+"short": "Mantle cell",
+"group": "Non-Hodgkin lymphoma",
+"batch": "blood-subtypes",
+"prev": [
+10047,
+15000
+],
+"mort": 38.1,
+"measure": "relative",
+"control": null,
+"age": 67,
+"stages": [],
+"nonUS": "US (high); UK HMRN rate applied to US population (low)",
+"note": "Prevalence: High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047. Mortality: 100 minus SEER 5-year relative survival 61.9% (SEER 18, 2010-2016, CSR Table 19.29). No MCL Stat Facts page exists. Central estimate ~12,500, so above10k but near the line. The 15,000 figure is a 2014 statement without its own reference. Recent SEER-17 data (Munir 2026) show 3-year RS rising to 73.6% in the latest era, so 5-year mortality may now be lower than 38%.",
+"sources": [
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.1.3. Mantle-cell lymphoma 4,279 61.9 ( 59.9 , 63.9 )",
+"checked": true
+},
+{
+"cite": "Wang Y, Ma S. Racial differences in mantle cell lymphoma in the United States. BMC Cancer 2014;14:764. doi:10.1186/1471-2407-14-764. PMID 25315847.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4210548/",
+"supports": "prevalence",
+"quote": "In the U.S., the incidence of MCL had been increasing between 1992 and 2007 [ 4 , 5 ], and there are currently about 15,000 MCL patients in total.",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "prevalence",
+"quote": "Mantle cell lymphoma 0.90 2.7 3.0",
+"checked": true
+},
+{
+"cite": "Munir M, Vaughn JL, Rimmalapudi S, Epperla N. Improving survival and narrowing age disparities in mantle cell lymphoma across therapeutic eras. Blood Cancer J 2026;16(1):182. doi:10.1038/s41408-026-01648-y. PMID 42869895.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13661607/",
+"supports": "context",
+"quote": "Mantle cell lymphoma (MCL) is an aggressive subtype of B-cell non-Hodgkin lymphoma that predominantly affects older adults, with a median age at diagnosis of approximately 67 years",
+"checked": true
+}
+]
+},
+{
+"name": "Marginal zone lymphoma",
+"short": "Marginal zone",
+"group": "Non-Hodgkin lymphoma",
+"batch": "blood-subtypes",
+"prev": [
+79706,
+96786
+],
+"mort": 8.9,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": "UK (HMRN rates applied to US population)",
+"note": "Prevalence: No published US count found. UK HMRN 10-year limited-duration prevalence 23.8 per 100,000 (Smith 2015) = 79,706 (low); modelled total prevalence 28.9 per 100,000 (Li 2016) = 96,786 (high); both x 334.9 million. Mortality: 100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%. No SEER Stat Facts page for MZL. HMRN's MZL grouping may differ from SEER's (whether lymphoplasmacytic lymphoma is included was not checked). Median age not found.",
+"sources": [
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.5. Marginal-zone lymphoma (MZL) 10,369 91.1 ( 90.0 , 92.0 ) ... 2(a) 2.5.2. Extranodal MZL, MALTc type 6,523 94.7 ( 93.4 , 95.8 )",
+"checked": true
+},
+{
+"cite": "Smith A, Crouch S, Lax S, Li J, Painter D, Howell D, et al. Lymphoma incidence, survival and prevalence 2004-2014: sub-type analyses from the UK's Haematological Malignancy Research Network. Br J Cancer 2015;112(9):1575-1584. doi:10.1038/bjc.2015.94. PMID 25867256.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4453686/",
+"supports": "prevalence",
+"quote": "Marginal Zone 10.1 (9.0–11.1) 15.2 (13.9–16.5) 23.8 (22.2–25.4)",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "prevalence",
+"quote": "Marginal zone lymphoma 0.59 17.1 28.9",
+"checked": true
+}
+]
+},
+{
+"name": "Waldenström macroglobulinemia",
+"short": "Waldenström",
+"group": "Non-Hodgkin lymphoma",
+"batch": "blood-subtypes",
+"prev": 13800,
+"mort": [
+14.6,
+15.9
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": "Australia (rate applied to US population)",
+"note": "Prevalence: Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Limited-duration, so likely an underestimate. No US prevalence count found. Mortality: 100 minus SEER 5-year relative survival: WM alone 85.4% (14.6); lymphoplasmacytic lymphoma/WM combined 84.1% (15.9). SEER 18, 2010-2016, CSR Table 19.29. Only one prevalence source, non-US and 10-year limited. Korean national data give a much lower 0.42 per 100,000 (Jeong 2020), not used because of a different population. Central estimate (13,800) is above 10,000 but uncertain.",
+"sources": [
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.2. Lymphoplasmacytic lymphoma/ 3,237 84.1 ( 81.7 , 86.3 ) ... 2(a) 2.2.2. Waldenstrom macroglubulinemia 1,837 85.4 ( 81.9 , 88.2 )",
+"checked": true
+},
+{
+"cite": "Nguyen D, Mudiyanselage SB, Talaulikar D, Zhao FL, Tang B, Kamal M, et al. Incidence, Prevalence, Survival and Mortality of Chronic Lymphocytic Leukaemia/Small Lymphocytic Lymphoma and Waldenström Macroglobulinaemia in Australia. Cancer Med 2026;15(2):e71582. doi:10.1002/cam4.71582. PMID 41621827.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861573/",
+"supports": "prevalence",
+"quote": "A point prevalence of 412.07 per 10 7 persons was estimated for patients with WM at the end of the observed period (2009–2018).",
+"checked": true
+}
+],
+"mortMid": 14.6
+},
+{
+"name": "Hairy cell leukemia",
+"short": "Hairy cell",
+"group": "Leukemia and myeloid neoplasms",
+"batch": "blood-subtypes",
+"prev": 16410,
+"mort": 5.7,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": "UK (HMRN rate applied to US population)",
+"note": "Prevalence: UK HMRN modelled total prevalence 4.9 per 100,000 (index date 31 Aug 2011) x US population 334.9 million = 16,410. No US prevalence count found; sources found give only incidence (about 600-1,200 new US cases a year). Mortality: 100 minus SEER 5-year relative survival 94.3% (SEER 18, 2010-2016, CSR Table 19.29). Total prevalence is modelled from 7 years of observed data with a completeness index of 0.41, so it is uncertain. Observed 7-year prevalence (2.0 per 100,000) would give about 6,700.",
+"sources": [
+{
+"cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
+"url": "https://seer.cancer.gov/archive/csr/1975_2017/results_single/sect_19_table.29_2pgs.pdf",
+"supports": "mortality",
+"quote": "2(a) 2.7. Hairy-cell leukemia 1,596 94.3 ( 91.9 , 96.0 )",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "prevalence",
+"quote": "Hairy cell leukemia 0.41 2.0 4.9",
+"checked": true
+}
+]
+},
+{
+"name": "Myelodysplastic syndromes",
+"short": "MDS",
+"group": "Leukemia and myeloid neoplasms",
+"batch": "blood-subtypes",
+"prev": [
+60000,
+170000
+],
+"mort": [
+57.7,
+62.4
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: US estimate of 60,000-170,000 from a review of registry and claims data (Cogle 2015). For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US. Mortality: 100 minus SEER-18 5-year relative survival from period analysis: 37.6% for 2014-2016 (point, 62.4) and 42.3% for 2008-2010 (low, 57.7) (Pulte 2022). Registries are known to undercount MDS, so prevalence estimates vary widely. No SEER Stat Facts page for MDS. A 2026 SEER cross-sectional study (Fu et al.) reported 5,747 cases, apparently counted within SEER areas only; not used.",
+"sources": [
+{
+"cite": "Cogle CR. Incidence and Burden of the Myelodysplastic Syndromes. Curr Hematol Malig Rep 2015;10(3):272-281. doi:10.1007/s11899-015-0269-y. PMID 26134527.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4553145/",
+"supports": "prevalence",
+"quote": "MDS prevalence is estimated to be 60,000 and -170,000 in the USA and projected to grow.",
+"checked": true
+},
+{
+"cite": "Pulte D, Jansen L, Brenner H. Incidence and survival estimates for patients with myelodysplastic syndrome in the early 21st century: no evidence of improvement over time. Leuk Lymphoma 2022;63(8):1964-1969. doi:10.1080/10428194.2022.2053529. PMID 35343360.",
+"url": "https://doi.org/10.1080/10428194.2022.2053529",
+"supports": "mortality",
+"quote": "Overall, one-, two-, and five-year relative survival decreased over time, going from 74.3%, 60.9%, and 42.3%, respectively, in 2008-2010 to 70.9%, 55.9%, and 37.6%, respectively, in 2014-2016.",
+"checked": true
+},
+{
+"cite": "Li J, Smith A, Crouch S, Oliver S, Roman E. Estimating the prevalence of hematological malignancies and precursor conditions using data from Haematological Malignancy Research Network (HMRN). Cancer Causes Control 2016;27(8):1019-1026. doi:10.1007/s10552-016-0780-z. PMID 27351920.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958130/",
+"supports": "context",
+"quote": "Myelodysplastic syndromes 0.95 9.5 10.0",
+"checked": true
+}
+],
+"mortMid": 62.4
+},
+{
+"name": "Polycythemia vera",
+"short": "PV",
+"group": "Leukemia and myeloid neoplasms",
+"batch": "blood-subtypes",
+"prev": [
+147356,
+190893
+],
+"mort": 19,
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893. Mortality: 5-year all-cause mortality 19.0% among 15,141 PV cases in SEER 18, 2002-2016 (Verstovsek 2022). Prevalence comes from claims data in two health plans, not a registry. A matched-control comparison exists only as medians in Medicare patients (mean age 76), so control_mortality5 is left null.",
+"sources": [
+{
+"cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
+"url": "https://europepmc.org/article/MED/23768070",
+"supports": "prevalence",
+"quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+"checked": true
+},
+{
+"cite": "Verstovsek S, Yu J, Scherber RM, Verma S, Dieyi C, Chen CC, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63(3):694-702. doi:10.1080/10428194.2021.1992756. PMID 34689695.",
+"url": "https://europepmc.org/article/MED/34689695",
+"supports": "mortality",
+"quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+"checked": true
+},
+{
+"cite": "Price GL, Davis KL, Karve S, Pohl G, Walgren RA. Survival patterns in United States (US) medicare enrollees with non-CML myeloproliferative neoplasms (MPN). PLoS One 2014;9(3):e90299. doi:10.1371/journal.pone.0090299. PMID 24618579.",
+"url": "https://europepmc.org/article/MED/24618579",
+"supports": "context",
+"quote": "Median OS was significantly (p<0.05) lower for MPN cases vs. controls (ET: 68 vs. 101 months; PV: 65 vs. 104; MF: 24 vs. 106).",
+"checked": true
+}
+]
+},
+{
+"name": "Essential thrombocythemia",
+"short": "ET",
+"group": "Leukemia and myeloid neoplasms",
+"batch": "blood-subtypes",
+"prev": [
+127262,
+190893
+],
+"mort": 19.2,
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893. Mortality: 5-year all-cause mortality 19.2% among 14,676 ET cases in SEER 18, 2002-2016 (Verstovsek 2022). All-cause mortality in an older population, not excess mortality. Prevalence comes from claims data.",
+"sources": [
+{
+"cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
+"url": "https://europepmc.org/article/MED/23768070",
+"supports": "prevalence",
+"quote": "The prevalence of PV (44-57 per 100 000) and ET (38-57 per 100 000) was much higher than that of MF (4-6 per 100 000)",
+"checked": true
+},
+{
+"cite": "Verstovsek S, Yu J, Scherber RM, Verma S, Dieyi C, Chen CC, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63(3):694-702. doi:10.1080/10428194.2021.1992756. PMID 34689695.",
+"url": "https://europepmc.org/article/MED/34689695",
+"supports": "mortality",
+"quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+"checked": true
+}
+]
+},
+{
+"name": "Primary myelofibrosis",
+"short": "Myelofibrosis",
+"group": "Leukemia and myeloid neoplasms",
+"batch": "blood-subtypes",
+"prev": [
+13396,
+20094
+],
+"mort": 51,
+"measure": "allcause",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: US prevalence of MF 4-6 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 13,396-20,094. This figure appears to cover all myelofibrosis; post-PV (0.3-0.7) and post-ET (0.5-1.1 per 100,000) MF are reported as subgroups, so primary MF alone may be roughly 2,000-6,000 lower. Mortality: 5-year all-cause mortality 51.0% among 4,214 PMF cases in SEER 18, 2002-2016 (Verstovsek 2022). The prevalence figure covers MF generally, and primary MF alone is probably near or just above 10,000. Mortality is for primary MF only.",
+"sources": [
+{
+"cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
+"url": "https://europepmc.org/article/MED/23768070",
+"supports": "prevalence",
+"quote": "much higher than that of MF (4-6 per 100 000) or subgroups containing MF (post-PV MF = 0.3-0.7 per 100 000; post-ET MF = 0.5-1.1 per 100 000).",
+"checked": true
+},
+{
+"cite": "Verstovsek S, Yu J, Scherber RM, Verma S, Dieyi C, Chen CC, et al. Changes in the incidence and overall survival of patients with myeloproliferative neoplasms between 2002 and 2016 in the United States. Leuk Lymphoma 2022;63(3):694-702. doi:10.1080/10428194.2021.1992756. PMID 34689695.",
+"url": "https://europepmc.org/article/MED/34689695",
+"supports": "mortality",
+"quote": "Five-year mortality over the study period was 19.2%, 19.0%, and 51.0% for ET, PV, and PMF, respectively.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast, HR+/HER2−",
+"short": "HR+/HER2−",
+"group": "Breast (female)",
+"batch": "solid-subtypes",
+"prev": [
+2971000,
+3145000
+],
+"mort": 4.2,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived. SEER gives 4,238,585 women living with female breast cancer in 2023 but no count by subtype. I applied the HR+/HER2- share of new cases in SEER 21 (2019-2023): 70.1% of all cases gives the low figure, and 74.2% of cases with known subtype (unknown 5.5% excluded) gives the high figure. This assumes survivors split like new cases. Mortality: 100 minus the SEER 21 (excluding IL) 5-year relative survival for HR+/HER2- of 95.8%, diagnoses 2016-2022. Stage-specific 5-year relative survival is 100.0% localized, 91.1% regional and 38.1% distant. SEER gives no stage mix by subtype, so stages are left empty. The page gives no median age by subtype; for all female breast cancer it is 64. HER2 status has been recorded only since 2010, so the subtype mix of long-term survivors is uncertain.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "both",
+"quote": "5-Year Relative Survival ... HR+/HER2- 95.8% (Localized 100.0%, Regional 91.1%, Distant 38.1%); Percent of cases HR+/HER2- 70.1%; Unknown 5.5%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "prevalence",
+"quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast, HR+/HER2+",
+"short": "HR+/HER2+",
+"group": "Breast (female)",
+"batch": "solid-subtypes",
+"prev": [
+394000,
+417000
+],
+"mort": 7.8,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR+/HER2+ share of new cases in SEER 21 (2019-2023): 9.29% of all cases for the low figure, 9.83% of cases with known subtype for the high figure. Mortality: 100 minus the SEER 21 5-year relative survival for HR+/HER2+ of 92.2%, diagnoses 2016-2022. Stage-specific survival is 99.5% localized, 91.5% regional and 48.7% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 12.3 per 100,000 women.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "both",
+"quote": "5-Year Relative Survival ... HR+/HER2+ 92.2% (Localized 99.5%, Regional 91.5%, Distant 48.7%); Percent of cases HR+/HER2+ 9.3%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "prevalence",
+"quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast, HR−/HER2+",
+"short": "HR−/HER2+",
+"group": "Breast (female)",
+"batch": "solid-subtypes",
+"prev": [
+169000,
+179000
+],
+"mort": 13,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure. Mortality: 100 minus the SEER 21 5-year relative survival for HR-/HER2+ of 87.0%, diagnoses 2016-2022. Stage-specific survival is 97.8% localized, 86.4% regional and 43.1% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 5.3 per 100,000 women.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "both",
+"quote": "5-Year Relative Survival ... HR-/HER2+ 87.0% (Localized 97.8%, Regional 86.4%, Distant 43.1%); Percent of cases HR-/HER2+ 4.0%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "prevalence",
+"quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast, triple-negative",
+"short": "TNBC",
+"group": "Breast (female)",
+"batch": "solid-subtypes",
+"prev": [
+457000,
+484000
+],
+"mort": 21.3,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2- share of new cases in SEER 21 (2019-2023): 10.78% of all cases for the low figure, 11.41% of cases with known subtype for the high figure. Because survival is worse for this subtype, its true share of survivors is probably below its share of new cases, so these figures may be high. Mortality: 100 minus the SEER 21 5-year relative survival for HR-/HER2- of 78.7%, diagnoses 2016-2022. SEER labels this subtype HR-/HER2-, the same category as triple-negative. Stage-specific survival is 92.8% localized, 68.3% regional and 14.9% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 14.3 per 100,000 women.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "both",
+"quote": "5-Year Relative Survival ... HR-/HER2- 78.7% (Localized 92.8%, Regional 68.3%, Distant 14.9%); Percent of cases HR-/HER2- 10.8%. The HR-/Her2- subtype had the worst survival.",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "prevalence",
+"quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast (male)",
+"short": "Male breast",
+"group": "Breast (male)",
+"batch": "solid-subtypes",
+"prev": [
+21000,
+35000
+],
+"mort": [
+15.3,
+16
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [
+[
+"Localized",
+45.8,
+98.7
+],
+[
+"Regional",
+41.9,
+83.7
+],
+[
+"Distant",
+8.7,
+25.9
+],
+[
+"Unknown",
+3.6,
+62.1
+]
+],
+"nonUS": null,
+"note": "Prevalence: Derived; no published US count of men living with breast cancer was found. ACS estimates 2,670 new cases in men in 2026 against 321,910 new cases in women (SEER), a ratio of 0.83%. Applied to SEER's 2023 female prevalence of 4,238,585, that ratio gives 35,000 as the high figure. The low figure, 21,000, uses a ratio of 0.5%, allowing for men being older at diagnosis and having slightly lower survival. Mortality: 100 minus ACS/SEER 5-year relative survival of 84% (diagnoses 2015-2021). The low figure is 100 minus the CDC NPCR figure of 84.7% (2007-2016). Stages come from CDC MMWR (NPCR, 2007-2016; 14,805 cases). The ACS figures by stage for 2015-2021 are 97%, 86% and 31%. The prevalence figure is an estimate built from the incidence ratio, not a registry count. MMWR gives no median age; about one third of cases are in men aged 60-69.",
+"sources": [
+{
+"cite": "American Cancer Society. Survival Rates for Breast Cancer in Men. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "Localized 97% Regional 86% Distant 31% All SEER stages combined 84%",
+"checked": true
+},
+{
+"cite": "American Cancer Society. Key Statistics for Breast Cancer in Men. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/about/key-statistics.html",
+"supports": "prevalence",
+"quote": "About 2,670 men will be diagnosed with invasive breast cancer.",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "prevalence",
+"quote": "In 2023, there were an estimated 4,238,585 women living with female breast cancer in the United States.",
+"checked": true
+},
+{
+"cite": "Ellington TD, Henley SJ, Wilson RJ, Miller JW. Breast cancer survival among males by race, ethnicity, age, geographic region, and stage — United States, 2007–2016. MMWR Morb Mortal Wkly Rep 2020;69:1481-1484. doi:10.15585/mmwr.mm6941a2.",
+"url": "https://www.cdc.gov/mmwr/volumes/69/wr/mm6941a2.htm",
+"supports": "mortality",
+"quote": "During 2007–2016, relative 1- and 5-year survival for males with diagnosed breast cancer were 96.1% and 84.7%, respectively.",
+"checked": true
+}
+],
+"mortMid": 16
+},
+{
+"name": "Non-small cell lung cancer",
+"short": "NSCLC",
+"group": "Lung and bronchus",
+"batch": "solid-subtypes",
+"prev": [
+530000,
+630000
+],
+"mort": [
+68,
+70.5
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [
+[
+"Localized",
+24,
+67
+],
+[
+"Regional",
+21,
+40
+],
+[
+"Distant",
+51,
+12
+]
+],
+"nonUS": null,
+"note": "Prevalence: Derived from SEER's count of 661,853 people living with lung and bronchus cancer in 2023. The low figure is 80% of that count (NSCLC is 77-85% of new cases, per ACS). The high figure subtracts about 30,000 small cell survivors, because NSCLC survivors dominate long-term prevalence. No published NSCLC-specific US prevalence was found. Mortality: 100 minus the ACS (SEER) NSCLC 5-year relative survival of 32%, diagnoses 2015-2021. The high figure is 100 minus SEER's 29.5% for all lung and bronchus cancer (2016-2022). Stage survival is the NSCLC figure from ACS. The percent of cases by stage is SEER's split for all lung cancer (24/21/51%, with 4% unstaged), used as a stand-in. Median age at diagnosis for all lung cancer is 71; none was found for NSCLC alone.",
+"sources": [
+{
+"cite": "American Cancer Society. Lung Cancer Survival Rates. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "5-year relative survival rates for non-small cell lung cancer ... These numbers are based on people diagnosed with NSCLC between 2015 and 2021. Localized 67% Regional 40% Distant 12% All SEER stages combined 32%",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Lung and Bronchus Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/lungb.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 661,853 people living with lung and bronchus cancer in the United States.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. Key Statistics for Lung Cancer. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/about/key-statistics.html",
+"supports": "prevalence",
+"quote": "In general, about 13% of all lung cancers are SCLC, and about 77% are NSCLC.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. What Is Lung Cancer?. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/about/what-is.html",
+"supports": "prevalence",
+"quote": "About 80% to 85% of lung cancers are NSCLC.",
+"checked": true
+}
+],
+"mortMid": 68
+},
+{
+"name": "Small cell lung cancer",
+"short": "SCLC",
+"group": "Lung and bronchus",
+"batch": "solid-subtypes",
+"prev": [
+28000,
+54000
+],
+"mort": 91,
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived as new cases times about 1.8 expected years lived per case; no published US prevalence was found. The 1.8 years assumes about 91% die within 5 years, averaging about 1 year each, and about 9% survive long term, averaging about 10 years. Low: SEER's age-adjusted incidence of 4.6 per 100,000 (2020) times 334.9 million is about 15,400 cases a year, giving 28,000. High: 13% of the 229,410 lung cancers ACS projects (about 29,800 cases) gives 54,000. Mortality: 100 minus the ACS (SEER) SCLC 5-year relative survival of 9%, all stages, diagnoses 2012-2018. Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018).",
+"sources": [
+{
+"cite": "American Cancer Society. Lung Cancer Survival Rates. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "5-year relative survival rates for small cell lung cancer ... based on people diagnosed with SCLC between 2012 and 2018. Localized 34% Regional 20% Distant 4% All SEER stages combined 9%",
+"checked": true
+},
+{
+"cite": "Uprety D, Seaton R, Niroula A, Hadid T, Parikh K, Ruterbusch JJ. Trends in the Incidence and Survival Outcomes in Patients With Small Cell Lung Cancer in the United States: An Analysis of the SEER Database. Cancer Med 2025;14(3):e70608. doi:10.1002/cam4.70608. PMID 39908169.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/39908169/",
+"supports": "prevalence",
+"quote": "The age-adjusted incidence rate slowly declined, on average, by 3% (95% CI: -3.2% to -2.8%) each year from 9 per 100,000 in 2000 to 4.6 per 100,000 in 2020.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. Key Statistics for Lung Cancer. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/about/key-statistics.html",
+"supports": "prevalence",
+"quote": "About 229,410 new cases of lung cancer (110,910 in men and 118,500 in women) ... about 13% of all lung cancers are SCLC",
+"checked": true
+}
+]
+},
+{
+"name": "Glioblastoma",
+"short": "Glioblastoma",
+"group": "Brain and nervous system",
+"batch": "solid-subtypes",
+"prev": [
+19972,
+21635
+],
+"mort": 93,
+"measure": "relative",
+"control": null,
+"age": 65,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Low: CBTRUS/SEER complete prevalence of 19,972 people in 2010 (Zhang et al. 2017). High: that paper's age-adjusted rate of 6.46 per 100,000 applied to a US population of 334.9 million. Mortality: 100 minus the CBTRUS 5-year relative survival for glioblastoma, all ages, of 7.0% (CBTRUS 2018-2022 report, Table 13). The prevalence figure is for 2010. With about 13,450 cases a year and 7% 5-year survival, the current figure is probably similar. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39.",
+"sources": [
+{
+"cite": "Zhang AS, Ostrom QT, Kruchko C, Rogers L, Peereboom DM, Barnholtz-Sloan JS. Complete prevalence of malignant primary brain tumors registry data in the United States compared with other common cancers, 2010. Neuro Oncol 2017;19(5):726-735. doi:10.1093/neuonc/now252. PMID 28039365.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5464453/",
+"supports": "prevalence",
+"quote": "Glioblastoma 19,972 6.46 207 0.34 1,506 1.43 18,259 12.76",
+"checked": true
+},
+{
+"cite": "Price M, Ballard CAP, Benedetti JR, Kruchko C, Barnholtz-Sloan JS, Ostrom QT. CBTRUS Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2018-2022. Neuro Oncol 2025;27(Supplement_4):iv1-iv66. doi:10.1093/neuonc/noaf194. PMID 41092086.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12527013/",
+"supports": "mortality",
+"quote": "Glioblastoma ... All ages 154,365 43.0 (42.7-43.2) 7.0 (6.8-7.1) 4.4 (4.2-4.5)",
+"checked": true
+},
+{
+"cite": "Price M, Ballard CAP, Benedetti JR, Kruchko C, Barnholtz-Sloan JS, Ostrom QT. CBTRUS Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2018-2022. Neuro Oncol 2025;27(Supplement_4):iv1-iv66. doi:10.1093/neuonc/noaf194. PMID 41092086.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12527013/",
+"supports": "context",
+"quote": "Glioblastoma | 67,250 | 13,450 | 13.7% | 3.28 (3.26-3.31)",
+"checked": true
+}
+]
+},
+{
+"name": "Hepatocellular carcinoma",
+"short": "HCC",
+"group": "Liver and bile duct",
+"batch": "solid-subtypes",
+"prev": [
+87000,
+99000
+],
+"mort": [
+78.1,
+79.3
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [
+[
+"Localized",
+45,
+37.4
+],
+[
+"Regional",
+23,
+13.4
+],
+[
+"Distant",
+21,
+3.6
+],
+[
+"Unknown",
+10,
+11.6
+]
+],
+"nonUS": null,
+"note": "Prevalence: Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. put HCC at about 80% of liver neoplasms, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers. Mortality: 100 minus the NPCR adult HCC 5-year relative survival of 20.7% (95% CI 20.5-20.9), diagnoses 2001-2019 (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022). Stages are SEER's figures for all liver and intrahepatic bile duct cancer, which is about 80% HCC, used as a stand-in. Median age for all liver cancer is 68; none was found for HCC alone.",
+"sources": [
+{
+"cite": "Arnett A, Siegel DA, Dai S, Thompson TD, Foster J, di Pierro EJ, et al. Incidence and survival of pediatric and adult hepatocellular carcinoma, United States, 2001-2020. Cancer Epidemiol 2024;92:102610. doi:10.1016/j.canep.2024.102610. PMID 38986355.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12409671/",
+"supports": "both",
+"quote": "Hepatocellular carcinoma accounts for approximately 80 % of liver neoplasms. ... Relative survival ... was higher for children and adolescents (46.4 %, 95 %CI:42.4-50.3) than adults (20.7 %, 95 %CI:20.5-20.9).",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Liver and Intrahepatic Bile Duct Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 116,514 people living with liver and intrahepatic bile duct cancer in the United States.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. What Is Liver Cancer?. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/liver-cancer/about/what-is-liver-cancer.html",
+"supports": "prevalence",
+"quote": "About 10% to 20% of liver cancers start in the cells that line the small bile ducts",
+"checked": true
+}
+],
+"mortMid": 79.3
+},
+{
+"name": "Cholangiocarcinoma",
+"short": "Cholangio",
+"group": "Liver and bile duct",
+"batch": "solid-subtypes",
+"prev": [
+12000,
+20000
+],
+"mort": [
+87,
+89.6
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [],
+"nonUS": null,
+"note": "Prevalence: Derived; no published US prevalence was found. ACS reports about 8,000 US diagnoses a year, intrahepatic and extrahepatic combined. Times 1.5-2.5 expected years lived per case (about 89% die within 5 years; about 11% survive long term), that gives 12,000-20,000. ACS says the true number of cases is likely higher. Mortality: SEER 5-year relative survival in the latest period: 10.99% for intrahepatic and 10.44% for extrahepatic (Medha et al. 2025), so mortality is about 89.0-89.6%. The low figure is 100 minus the ACS (SEER 2015-2021) extrahepatic figure of 13%, all stages. Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty.",
+"sources": [
+{
+"cite": "Medha R, Sreeram PSS, Daaboul O, Sophia D, Rahul S, Adejoke J, et al. Forty-five-year trends in intra- and extrahepatic cholangiocarcinoma: sex- and race-based insights. Ann Gastroenterol 2025;38(2):214-220. doi:10.20524/aog.2025.0951. PMID 40124423.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11928894/",
+"supports": "mortality",
+"quote": "ICC survival rose from 17.45% to 41.41% (1-year) and 2.83% to 10.99% (5-year), while ECC increased from 30.33% to 41.12% (1-year) and 5.96% to 10.44% (5-year).",
+"checked": true
+},
+{
+"cite": "American Cancer Society. Survival Rates for Bile Duct Cancer. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging/survival-by-stage.html",
+"supports": "mortality",
+"quote": "Extrahepatic bile duct cancers ... Localized 19% Regional 20% Distant 2% All SEER stages combined 13%",
+"checked": true
+},
+{
+"cite": "American Cancer Society. Key Statistics for Bile Duct Cancer. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/bile-duct-cancer/about/key-statistics.html",
+"supports": "prevalence",
+"quote": "About 8,000 people in the United States are diagnosed with it each year.",
+"checked": true
+}
+],
+"mortMid": 89
+},
+{
+"name": "Renal cell carcinoma",
+"short": "RCC",
+"group": "Kidney and renal pelvis",
+"batch": "solid-subtypes",
+"prev": [
+619000,
+654000
+],
+"mort": [
+20.8,
+24.8
+],
+"measure": "relative",
+"control": null,
+"age": null,
+"stages": [
+[
+"Localized",
+66,
+93.6
+],
+[
+"Regional",
+17,
+77.6
+],
+[
+"Distant",
+15,
+20.3
+],
+[
+"Unknown",
+3,
+55.2
+]
+],
+"nonUS": null,
+"note": "Prevalence: Derived from SEER's count of 687,999 people living with kidney and renal pelvis cancer in 2023, times 90-95%. ACS says about 9 in 10 kidney cancers are RCC and 5-10 in 100 are urothelial (renal pelvis). Mortality: 100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. The high figure is 100 minus 75.2%, which Almatari et al. 2023 attribute to RCC from SEER. No RCC-only SEER survival figure was found. ACS states its kidney survival figures (79% overall) include all kidney cancer types. Stages are SEER's kidney and renal pelvis figures, used as a stand-in. Median age for kidney and renal pelvis cancer is 65.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+"supports": "both",
+"quote": "In 2023, there were an estimated 687,999 people living with kidney and renal pelvis cancer in the United States.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. What Is Kidney Cancer?. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/kidney-cancer/about/what-is-kidney-cancer.html",
+"supports": "prevalence",
+"quote": "About 9 out of 10 kidney cancers are RCC.",
+"checked": true
+},
+{
+"cite": "Almatari AL, Sathe A, Wideman L, Dewan CA, Vaughan JP, Bennie IC, et al. Renal cell carcinoma with tumor thrombus: A review of relevant anatomy and surgical techniques for the general urologist. Urol Oncol 2023;41(4):153-165. doi:10.1016/j.urolonc.2022.11.021. PMID 36804205.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36804205/",
+"supports": "mortality",
+"quote": "RCC is one of the most lethal of the common cancers urologists will encounter with a 5-year relative survival of 75.2%.",
+"checked": true
+}
+],
+"mortMid": 20.8
 }
 ];

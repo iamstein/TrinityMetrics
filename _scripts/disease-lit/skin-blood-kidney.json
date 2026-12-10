@@ -1,0 +1,741 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Psoriasis",
+    "short": "Psoriasis",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 2338685,
+    "prevalence_high": 7550000,
+    "prevalence_region": "US",
+    "prevalence_basis": "High: NHANES 2011-2014 adult prevalence 3.0% applied by the authors to 2020 census = 7.55 million US adults (Armstrong 2021). Low: EHR-computed US prevalence 2,338,685 (Abend 2024 JCI supplement, three health systems scaled to 2022 census); EHR counts only people diagnosed in care.",
+    "mortality5_low": 1.7,
+    "mortality5_high": 7.6,
+    "mortality5_point": 1.7,
+    "control_mortality5": 1.6,
+    "mortality_measure": "derived",
+    "mortality_basis": "Constant hazard from crude rates. UK THIN cohort (8,760 psoriasis, mean age 45.4): 3.35/1000 PY -> 1-exp(-5*0.00335)=1.7%; controls 3.24/1000 PY -> 1.6%. Taiwan nationwide cohort (mean age 45.1): 15.8/1000 PY -> 7.6% (controls 10.8/1000 PY -> 5.3%). Point uses the UK cohort.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Armstrong AW, Mehta MD, Schupp CW, et al. Psoriasis Prevalence in Adults in the United States. JAMA Dermatol. 2021;157(8):940-946",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246333/",
+      "supports": "prevalence",
+      "quote": "Based on the 2020 US census data, this outcome translates to an estimated 7.55 million US adults with psoriasis.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Abend AH, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Psoriasis 1,290,977 1,047,707 2,338,685 55% 701.7 10,498,950",
+      "how_read": "page"
+     },
+     {
+      "cite": "Noe MH, et al. Objective Measures of Psoriasis Severity Predict Mortality: A Prospective Population-Based Cohort Study. J Invest Dermatol. 2018;138:228-230",
+      "url": "https://www.med.upenn.edu/gelfand/assets/user-content/objective-measures-of-psoriasis-severity-predict-mortality-a-prospective-population-based-cohort-study.pdf",
+      "supports": "mortality",
+      "quote": "Among the 8,760 patients with psoriasis there were 125 deaths, which resulted in a mortality rate of 3.35 deaths per 1,000 person-years (95% CI = 2.81-3.99). In 87,600 adults without psoriasis, there were 1,188 total deaths or 3.24 deaths per 1,000 person-years",
+      "how_read": "page"
+     },
+     {
+      "cite": "Dai YX, Hsu MC, Hu HY, et al. The Risk of Mortality among Psoriatic Patients with Varying Severity: A Nationwide Population-Based Cohort Study in Taiwan. Int J Environ Res Public Health. 2018;15(12):2622",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6313446",
+      "supports": "mortality",
+      "quote": "the mortality rate was 15.8 per 1000 person-years in psoriasis patients",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Excess mortality is confined to severe psoriasis (BSA >10%, adjusted HR 1.79 in UK cohort). UK cohort restricted to working-age adults, so its rate is low relative to all US patients. Taiwan control rate 10.8/1000 PY from its Table 4."
+   },
+   {
+    "name": "Vitiligo",
+    "short": "Vitiligo",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 1900000,
+    "prevalence_high": 2800000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Population-based online survey of US adults with clinician adjudication of photos: 0.76% (1.9 million) to 1.11% (2.8 million) adults in 2020 (Gandhi 2022). Self-reported prevalence was 1.38%. EHR-computed count (diagnosed in care) is 290,621 (Abend 2024).",
+    "mortality5_low": 1.7,
+    "mortality5_high": 1.7,
+    "mortality5_point": 1.7,
+    "control_mortality5": 2.2,
+    "mortality_measure": "derived",
+    "mortality_basis": "Korean nationwide cohort of 107,424 incident vitiligo patients vs 537,120 matched controls: 34.8 vs 45.3 deaths per 10,000 PY. Constant hazard: 1-exp(-5*0.00348)=1.7%; controls 1-exp(-5*0.00453)=2.2%.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Gandhi K, Ezzedine K, Anastassopoulos KP, et al. Prevalence of Vitiligo Among Adults in the United States. JAMA Dermatol. 2022;158(1):43-50",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20Vitiligo%20Among%20Adults%20in%20the%20United%20States%22&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "is between 0.76% (1.9 million cases in 2020) and 1.11% (2.8 million cases in 2020)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "context",
+      "quote": "Vitiligo 159,906 130,714 290,621 55% 87.2 499,950 (86)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Ju HJ, Kang H, Han JH, et al. All-Cause and Cause-Specific Mortality among Patients with Vitiligo: A Nationwide Population-Based Study in Korea. J Invest Dermatol. 2024;144(1):125-132.e3",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22mortality%20among%20patients%20with%20vitiligo%22&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "The mortality rates were 34.8 and 45.3 per 10,000 person-years in patients and controls, respectively.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Mortality is lower than in matched controls (adjusted HR 0.75). Korean, not US, cohort. About 40% of US adult vitiligo may be undiagnosed."
+   },
+   {
+    "name": "Alopecia areata",
+    "short": "Alopecia areata",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 542000,
+    "prevalence_high": 700000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: age-sex standardized prevalence 0.18% in adults and 0.10% in children (Sy 2023, US EHR data) applied to 2022 census (260.96M adults, 72.33M aged 0-17, from Abend 2024 Supplemental Table 3) = about 542,000. High: clinician-adjudicated survey point prevalence 0.21%, about 700,000 persons (Benigno 2020). EHR-computed count 270,699 (Abend 2024).",
+    "mortality5_low": 3.6,
+    "mortality5_high": 3.6,
+    "mortality5_point": 3.6,
+    "control_mortality5": 3.1,
+    "mortality_measure": "derived",
+    "mortality_basis": "Danish registry cohort of 2,778 hospital-treated AA patients (median age 39 at entry): 178 deaths in 24,309 PY = 7.32/1000 PY; 153 deaths expected from general population (6.29/1000 PY). Constant hazard: 1-exp(-5*0.00732)=3.6%; expected 3.1%.",
+    "median_age": 39,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Sy N, Mastacouris N, Strunk A, Garg A. Overall and Racial and Ethnic Subgroup Prevalences of Alopecia Areata, Alopecia Totalis, and Alopecia Universalis. JAMA Dermatol. 2023;159(4):419-423",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979079",
+      "supports": "prevalence",
+      "quote": "Overall age-and-sex standardized prevalences among adults and among children and adolescents were observed to be 0.18% and 0.10%, respectively.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Benigno M, Anastassopoulos KP, Mostaghimi A, et al. A Large Cross-Sectional Survey Study of the Prevalence of Alopecia Areata in the United States. Clin Cosmet Investig Dermatol. 2020;13:259-266",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Large%20Cross-Sectional%20Survey%20Study%20of%20the%20Prevalence%20of%20Alopecia%20Areata%22&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "approximately 0.21% (700,000 persons)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 3 (US Census population in 2022)",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "context",
+      "quote": "0-17 35,271,925 37,053,677 72,325,602 ... Total 168,059,348 165,228,214 333,287,562",
+      "how_read": "page"
+     },
+     {
+      "cite": "Toft Sørensen SB, George P, Jagun O, et al. Rates of Infections, Malignancies, Cardiovascular Outcomes, and Death in Individuals with Hospital-treated Alopecia Areata: A Registry-based Cohort Study in Denmark. Acta Derm Venereol. 2025;105",
+      "url": "https://medicaljournalssweden.se/actadv/article/download/42646/50282?inline=1",
+      "supports": "mortality",
+      "quote": "The IR (95% CI) per 1,000 PY for all-cause death was 7.3 (6.3–8.5) in the AA cohort",
+      "how_read": "page"
+     },
+     {
+      "cite": "Lee S, Lee YB, Kim BJ, Bae S, Lee WS. All-Cause and Cause-Specific Mortality Risks Associated With Alopecia Areata: A Korean Nationwide Population-Based Study. JAMA Dermatol. 2019;155(8):922-928",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6547083",
+      "supports": "context",
+      "quote": "all-cause HR of 0.97 (95% CI, 0.87-1.09)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Danish SIR for death 1.16 (1.00-1.34); hospital-treated cohort skews severe. Korean cohort (73,107 patients) found no excess all-cause mortality but gave no rates in text. Expected-death rate (153/24,309 PY) computed from Danish Table IV."
+   },
+   {
+    "name": "Pemphigus vulgaris",
+    "short": "Pemphigus vulg.",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 13570,
+    "prevalence_high": 67349,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: standardized point prevalence of pemphigus (all types) 5.2 per 100,000 adults (Wertenteil 2019, Explorys EHR) x 260.96M US adults (2022 census, Abend 2024 Suppl. Table 3) = 13,570. High: EHR-computed US pemphigus vulgaris count 67,349 (20.2/100,000; Abend 2024).",
+    "mortality5_low": 37.7,
+    "mortality5_high": 37.7,
+    "mortality5_point": 37.7,
+    "control_mortality5": 15.2,
+    "mortality_measure": "derived",
+    "mortality_basis": "UK GPRD population-based cohort (138 PV patients, median age 71): crude mortality 94.64/1000 PY vs 32.89/1000 PY in matched controls. Constant hazard: 1-exp(-5*0.0946)=37.7%; controls 15.2%. One-year mortality was 12%.",
+    "median_age": 71,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Wertenteil S, Garg A, Strunk A, Alloo A. Prevalence Estimates for Pemphigus in the United States: A Sex- and Age-Adjusted Population Analysis. JAMA Dermatol. 2019;155(5):627-629",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506879/",
+      "supports": "prevalence",
+      "quote": "We observed an overall standardized point prevalence of 5.2 (95% CI, 4.9-5.4; 0.005%) cases per 100 000 adults.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Pemphigus vulgaris 39,459 27,889 67,349 59% 20.2 17,164 (67)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Langan SM, Smeeth L, Hubbard R, et al. Bullous pemphigoid and pemphigus vulgaris: incidence and mortality in the UK: population based cohort study. BMJ. 2008;337:a180",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483869/",
+      "supports": "mortality",
+      "quote": "an overall crude mortality of 94.64 (68.268 to 131.205) per 1000 person years ... and 32.89 (25.43 to 42.55) per 1000 person years for controls",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early."
+   },
+   {
+    "name": "Bullous pemphigoid",
+    "short": "Bullous pemphigoid",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 83899,
+    "prevalence_high": 86324,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: published prevalence applied to US population in the same table, 86,324 (from Kridin and Ludwig 2018).",
+    "mortality5_low": 48.3,
+    "mortality5_high": 59.9,
+    "mortality5_point": 57.3,
+    "control_mortality5": 40.7,
+    "mortality_measure": "derived",
+    "mortality_basis": "Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.9%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%).",
+    "median_age": 80,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Bullous pemphigoid 45,972 37,927 83,899 55% 25.2 86,324 (28)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Albadri Z, Häbel H, Thorslund K, Grönhagen C, Seifert O. Increased Mortality in Patients with Bullous Pemphigoid: A Nationwide Population-based Cohort Study of 5,738 Patients in Sweden. Acta Derm Venereol. 2026;106:adv44309",
+      "url": "https://medicaljournalssweden.se/actadv/article/download/44309/54212?inline=1",
+      "supports": "mortality",
+      "quote": "1- and 10-year mortality rates were higher in BP patients (21.2% and 80.2%) than in non-BP individuals (8.0% and 65.7%), respectively",
+      "how_read": "page"
+     },
+     {
+      "cite": "Albadri Z, et al. Acta Derm Venereol. 2026;106:adv44309",
+      "url": "https://medicaljournalssweden.se/actadv/article/download/44309/54212?inline=1",
+      "supports": "mortality",
+      "quote": "Median survival was 3.8 years in BP patients vs 7.4 years in controls.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Langan SM, Smeeth L, Hubbard R, et al. Bullous pemphigoid and pemphigus vulgaris: incidence and mortality in the UK: population based cohort study. BMJ. 2008;337:a180",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483869/",
+      "supports": "both",
+      "quote": "an overall crude mortality of 131.99 (95% confidence interval 116.96 to 148.95) per 1000 person years ... 61.86 (57.12 to 66.99) per 1000 person years for controls",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Median age 80 at presentation (Langan 2008 abstract). Swedish adjusted HR 2.15; UK HR 2.3. Much of the 5-year mortality reflects old age (matched controls 27-41%)."
+   },
+   {
+    "name": "Hidradenitis suppurativa",
+    "short": "Hidradenitis supp.",
+    "parent": "Skin",
+    "above10k": true,
+    "prevalence_low": 328200,
+    "prevalence_high": 398196,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: 98 per 100,000 (0.10%) in a US EHR population sample (Garg 2017) x 334.9M = 328,200. High: EHR-computed US count 398,196 (Abend 2024, Supplemental Table 2).",
+    "mortality5_low": 2.4,
+    "mortality5_high": 2.4,
+    "mortality5_point": 2.4,
+    "control_mortality5": 2.7,
+    "mortality_measure": "allcause",
+    "mortality_basis": "US population-based cohort (Explorys): crude 5-year mortality 2.4% (321/13,289) in HS vs 2.7% (18,508/685,573) in controls; fully adjusted OR 1.14.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Garg A, Kirby JS, Lavian J, Lin G, Strunk A. Sex- and Age-Adjusted Population Analysis of Prevalence Estimates for Hidradenitis Suppurativa in the United States. JAMA Dermatol. 2017;153(8):760-764",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20Estimates%20for%20Hidradenitis%20Suppurativa%20in%20the%20United%20States%22&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "the overall HS prevalence in the US population sample was 0.10%, or 98 per 100 000 persons",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 2",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Hidradenitis 309,776 88,419 398,196 78% 119.5 2,283,105 suppurativa (101)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Reddy S, Strunk A, Garg A. All-cause mortality among patients with hidradenitis suppurativa: A population-based cohort study in the United States. J Am Acad Dermatol. 2019;81(4):937-942",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22hidradenitis%20suppurativa%22%20AND%20%22all-cause%20mortality%22%20AND%20AUTH:%22Garg%20A%22&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "The crude 5-year mortality rate among patients with HS was 2.4% (321/13 289), compared with 2.7% (18 508/685 573) among control individuals",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Crude HS mortality is below controls because HS patients are younger; adjusted risk is modestly higher (OR 1.14). Abend 2024 lists HS among diseases not counted as autoimmune; its 2,283,105 'published' figure is from a non-US source."
+   },
+   {
+    "name": "Immune thrombocytopenia",
+    "short": "ITP",
+    "parent": "Blood",
+    "above10k": true,
+    "prevalence_low": 31816,
+    "prevalence_high": 72004,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: age-adjusted prevalence 9.5 per 100,000 (Segal and Powe 2006, Maryland private claims 2002) x 334.9M = 31,816. High: 21.5 per 100,000 among Texas Medicaid beneficiaries 2012-2015 (Liang 2019) x 334.9M = 72,004.",
+    "mortality5_low": 22,
+    "mortality5_high": 22,
+    "mortality5_point": 22,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish population-based cohort of adults with newly diagnosed primary ITP: 5-year mortality 22% (10-year 34%, 20-year 49%); adjusted HR 1.5 vs general population.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Segal JB, Powe NR. Prevalence of immune thrombocytopenia: analyses of administrative data. J Thromb Haemost. 2006;4(11):2377-2383",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20immune%20thrombocytopenia%22%20AND%20AUTH:%22Segal%22&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The age-adjusted prevalence of ITP was 9.5 per 100,000 persons",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Liang Y, Rascati K. Prevalence of Primary Immune Thrombocytopenia Among Texas Medicaid Beneficiaries: Analyses of an Administrative Claims Database. ISPOR 2019 abstract",
+      "url": "https://www.ispor.org/heor-resources/presentations-database/presentation/intl2019-1846/89564",
+      "supports": "prevalence",
+      "quote": "The average annual prevalence of primary ITP was 21.5 (95% CI: 20.1 to 23.1) per 100,000 persons.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Frederiksen H, Maegbaek ML, Nørgaard M. Twenty-year mortality of adult patients with primary immune thrombocytopenia: a Danish population-based cohort study. Br J Haematol. 2014;166(2):260-267",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Twenty-year%20mortality%20of%20adult%20patients%20with%20primary%20immune%20thrombocytopenia%22&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "the 5-year, 10-year and 20-year mortality among the ITP patients was 22%, 34% and 49%, respectively",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "context",
+      "quote": "Autoimmune 306,251 221,126 527,378 58% 158.2 23,331 (23) thrombocytopenic purpura",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract."
+   },
+   {
+    "name": "Warm autoimmune hemolytic anemia",
+    "short": "Warm AIHA",
+    "parent": "Blood",
+    "above10k": true,
+    "prevalence_low": 56967,
+    "prevalence_high": 121136,
+    "prevalence_region": "US (EHR) and Denmark",
+    "prevalence_basis": "Low: Danish AIHA prevalence 17.01 per 100,000 in 2015 (Hansen 2020; warm AIHA, cold agglutinin disease counted separately) applied to 334.9M = 56,967. High: EHR-computed US warm AIHA count 121,136 (36.3/100,000; Abend 2024).",
+    "mortality5_low": 35.4,
+    "mortality5_high": 57.8,
+    "mortality5_point": 35.4,
+    "control_mortality5": 16.6,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish nationwide cohort 1980-2016: 5-year survival 64.6% in primary warm AIHA (mortality 35.4%; comparators 83.4% survival, 16.6% mortality) and 42.2% in secondary AIHA (mortality 57.8%; comparators 19.3%).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hansen DL, Möller S, Andersen K, Gaist D, Frederiksen H. Increasing Incidence and Prevalence of Acquired Hemolytic Anemias in Denmark, 1980-2016. Clin Epidemiol. 2020;12:497-508",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=AUTH:%22Hansen%20DL%22%20AND%20%22autoimmune%20hemolytic%20anemia%22%20AND%20prevalence%20AND%20Denmark&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The prevalence proportion per 100 000 persons in 1980 and 2015 was 2.52 and 17.01 for AIHA",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Warm autoimmune 70,337 50,799 121,136 58% 36.3 39,996 (24) hemolytic anemia",
+      "how_read": "page"
+     },
+     {
+      "cite": "Hansen DL, Möller S, Frederiksen H. Survival in autoimmune hemolytic anemia remains poor, results from a nationwide cohort with 37 years of follow-up. Eur J Haematol. 2022;109(1):10-20",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314695/",
+      "supports": "mortality",
+      "quote": "In our study, 1-year and 5-year survival in patients with primary AIHA were 82.7% and 64.6%, respectively.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Primary warm AIHA mean age at diagnosis 59.1 (no median reported). Secondary AIHA 5-year survival (42.2%) and comparator survival (83.4%, 80.7%) read from Table 2. The 39,996 'published' figure in Abend 2024 is Danish (Eaton 2010)."
+   },
+   {
+    "name": "IgA nephropathy",
+    "short": "IgA nephropathy",
+    "parent": "Kidney",
+    "above10k": true,
+    "prevalence_low": 110182,
+    "prevalence_high": 208184,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: standardized US prevalence 329.0 per 1,000,000 (Optum EHR/claims with NLP, 2016-2020; Lerma 2023) x 334.9M = 110,182. High: 62.7 per 100,000 from claims incidence x disease duration, extrapolated by the authors to the 2021 US population = 208,184 (DeCongelio 2024).",
+    "mortality5_low": 4.4,
+    "mortality5_high": 5.2,
+    "mortality5_point": 5.2,
+    "control_mortality5": 3.7,
+    "mortality_measure": "derived",
+    "mortality_basis": "Swedish nationwide biopsy cohort (median age 34.9): 10.67 deaths/1000 PY vs 7.45 in matched reference population. Constant hazard: 1-exp(-5*0.01067)=5.2%; reference 3.7%. Alternative from 10-year survival 91.3%: 1-sqrt(0.913)=4.4%.",
+    "median_age": 34.9,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lerma EV, Bensink ME, Thakker KM, et al. Impact of Proteinuria and Kidney Function Decline on Health Care Costs and Resource Utilization in Adults With IgA Nephropathy in the United States: A Retrospective Analysis. Kidney Med. 2023;5(9):100693",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22IgA%20nephropathy%22%20AND%20Optum%20AND%20prevalence%20AND%20%22natural%20language%20processing%22&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The estimated standardized US prevalence of IgAN (2016-2020) was 329.0 per 1,000,000 persons.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "DeCongelio M, Ali SN, Furegato M, Bhattacharjee S, Fernandes AW. The incidence and prevalence of immunoglobulin A nephropathy in the United States. Clin Nephrol. 2024;103(1):19-25",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11659967/",
+      "supports": "prevalence",
+      "quote": "prevalence rates of 59.9 and 62.7 per 100,000 were estimated ... total prevalence was 198,887 – 208,184 persons",
+      "how_read": "page"
+     },
+     {
+      "cite": "Jarrick S, Lundberg S, Welander A, et al. Mortality in IgA Nephropathy: A Nationwide Population-Based Cohort Study. J Am Soc Nephrol. 2019;30(5):866-876",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493992/",
+      "supports": "mortality",
+      "quote": "577 (1.1%) patients with IgAN died (10.67 per 1000 person-years) ... 2066 deaths (0.7%) in the reference population during a median follow-up of 14.1 years (7.45 per 1000 person-years)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Jarrick S, et al. J Am Soc Nephrol. 2019;30(5):866-876",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493992/",
+      "supports": "context",
+      "quote": "The median age at the time of IgAN diagnosis was 34.9 years (interquartile range [IQR], 26–52).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Abend 2024 EHR found <2,000 IgAN cases (coding too sparse), so not used. Swedish median age differs between text (34.9) and Table 1 (38.8). Mortality cohort Swedish, biopsy-proven."
+   },
+   {
+    "name": "Membranous nephropathy",
+    "short": "Membranous neph.",
+    "parent": "Kidney",
+    "above10k": false,
+    "prevalence_low": null,
+    "prevalence_high": null,
+    "prevalence_region": "US",
+    "prevalence_basis": "No US or other population prevalence found. Sources give incidence only (about 1.2 per 100,000 adults per year); a 2026 targeted review found no US population prevalence per 100,000. A US claims study identified 2,689 commercially insured adults with MN, which is a sample count, not a prevalence.",
+    "mortality5_low": 3,
+    "mortality5_high": 10,
+    "mortality5_point": 6,
+    "control_mortality5": 3,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Dutch single-centre cohort of 254 idiopathic MN patients (mean age 53): 5-year mortality 6% (95% CI 3-10%) vs 3% in the general Dutch population of mean age 54. Low/high are the CI.",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Nazareth TA, Kariburyo F, Kirkemo A, et al. Patients with Idiopathic Membranous Nephropathy: A Real-World Clinical and Economic Analysis of U.S. Claims Data. J Manag Care Spec Pharm. 2019;25(9):1011-1020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10397828",
+      "supports": "context",
+      "quote": "overall incidence in adults is estimated at 1.2 per 100,000 per year.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Barion F, Pardalidis V, Robert A, Kielar C. Understanding the Evidence Gaps in the Epidemiology and Burden of Lupus Nephritis and Membranous Nephropathy: A Targeted Literature Review. J Health Econ Outcomes Res. 2026;13(2):120-134",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651649/",
+      "supports": "context",
+      "quote": "Prevalence: 329 of 1741",
+      "how_read": "page"
+     },
+     {
+      "cite": "van den Brand JAJG, van Dijk PR, Hofstra JM, Wetzels JFM. Long-Term Outcomes in Idiopathic Membranous Nephropathy Using a Restrictive Treatment Strategy. J Am Soc Nephrol. 2014;25(1):150-158",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3871776",
+      "supports": "mortality",
+      "quote": "the 5- and 10-year mortality rates were 6% (95% CI, 3% to 10%) and 10% (95% CI, 5% to 17%) ... for the general Dutch population with a mean age of 54 years were 3% and 7%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Prevalence null: no sourced count found (Clarivate estimates are paywalled). With incidence of about 1.2/100,000/yr and a multi-year course, the US count is probably above 10,000, but no source states it, so above10k is set false pending a figure. Mortality cohort is single-centre, not population-based. The 'Prevalence: 329 of 1741' quote is MN within a glomerular disease cohort, not a population rate."
+   },
+   {
+    "name": "Lupus nephritis",
+    "short": "Lupus nephritis",
+    "parent": "Kidney",
+    "above10k": true,
+    "prevalence_low": 71000,
+    "prevalence_high": 136384,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: 21.2 per 100,000 in 2015 (Lupus Midwest Network, population-based, Minnesota/Wisconsin; Hocaoglu 2023) x 334.9M = 71,000. High: EHR-computed US count 136,384 (40.9/100,000; Abend 2024). Medicaid enrollees: 30.9 per 100,000 (Feldman 2013, via review).",
+    "mortality5_low": 11,
+    "mortality5_high": 19,
+    "mortality5_point": 11,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. High: UK cohort 5-year mortality 19% (Gisca 2021, as reported in a 2026 review).",
+    "median_age": null,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hocaoğlu M, Valenzuela-Almada MO, Dabit JY, et al. Incidence, Prevalence, and Mortality of Lupus Nephritis: A Population-Based Study Over Four Decades Using the Lupus Midwest Network. Arthritis Rheumatol. 2023;75(4):567-573",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=Hocaoglu%20AND%20%22lupus%20nephritis%22%20AND%20prevalence%20AND%20incidence&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "Estimated LN prevalence increased from 16.8 per 100,000 in 1985 to 21.2 per 100,000 in 2015.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Hocaoğlu M, et al. Arthritis Rheumatol. 2023;75(4):567-573",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065880/",
+      "supports": "mortality",
+      "quote": "The survival in our cohort was 89% at five years and 70% at ten years after diagnosis of LN.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Abend AH, et al. J Clin Invest. 2024; e178722. Supplemental Table 1",
+      "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+      "supports": "prevalence",
+      "quote": "Lupus nephritis 114,854 21,530 136,384 84% 40.9 70,801 (56)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Barion F, Pardalidis V, Robert A, Kielar C. Understanding the Evidence Gaps in the Epidemiology and Burden of Lupus Nephritis and Membranous Nephropathy: A Targeted Literature Review. J Health Econ Outcomes Res. 2026;13(2):120-134",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651649/",
+      "supports": "mortality",
+      "quote": "Mortality (5-year): 19%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population. UK 19% figure read only through the review, not the original paper."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Psoriasis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8246333/",
+    "evidence_quote": "Psoriasis prevalence among US adults 20 years or older was 3.0% (95% CI, 2.6%-3.4%). ... Based on the 2020 US census data, this outcome translates to an estimated 7.55 million US adults with psoriasis.",
+    "comment": "The high figure checks out against Armstrong. The low figure checks out against Abend Supplemental Table 1 (downloaded PDF): 'Psoriasis 1,290,977 1,047,707 2,338,685 55% 701.7 10,498,950 (73)'. Note that Armstrong's 3.0% covers adults aged 20 and over, not all adults."
+   },
+   {
+    "name": "Psoriasis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.med.upenn.edu/gelfand/assets/user-content/objective-measures-of-psoriasis-severity-predict-mortality-a-prospective-population-based-cohort-study.pdf",
+    "evidence_quote": "3.35 deaths per 1,000 person-years (95% CI = 2.81-3.99). In 87,600 adults without psoriasis, there were 1,188 total deaths or 3.24 deaths per 1,000 person-years",
+    "comment": "Noe PDF read through pdftotext; Table 1 gives mean age 45.4. 1-exp(-5*0.00335)=1.66%, which rounds to 1.7%. Taiwan (PMC6313446): 'the mortality rate was 15.8 per 1000 person-years in psoriasis patients', with controls at 10.8. 1-exp(-0.079)=7.6% and controls 5.3%. Mean age 45.1. The arithmetic checks out."
+   },
+   {
+    "name": "Vitiligo",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20Vitiligo%20Among%20Adults%20in%20the%20United%20States%22&format=json&resultType=core",
+    "evidence_quote": "the current US population-based prevalence estimate of overall (diagnosed and undiagnosed combined) vitiligo in adults is between 0.76% (1.9 million cases in 2020) and 1.11% (2.8 million cases in 2020)",
+    "comment": "Read from the abstract. The self-reported 1.38% also checks out. The Abend EHR count of 290,621 checks out against Supplemental Table 1."
+   },
+   {
+    "name": "Vitiligo",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22mortality%20among%20patients%20with%20vitiligo%22&format=json&resultType=core",
+    "evidence_quote": "In total, 107,424 patients with incident vitiligo and 537,120 matched controls were included. The mortality rates were 34.8 and 45.3 per 10,000 person-years in patients and controls, respectively.",
+    "comment": "Read from the abstract. 1-exp(-5*0.00348)=1.72% and controls 2.24%. The arithmetic checks out. Adjusted HR 0.75."
+   },
+   {
+    "name": "Alopecia areata",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9979079",
+    "evidence_quote": "Overall age-and-sex standardized prevalences among adults and among children and adolescents were observed to be 0.18% and 0.10%, respectively.",
+    "comment": "The 2022 census from Abend Supplemental Table 3 gives 333,287,562 total and 72,325,602 aged 0-17, so 260.96M adults. 0.18%*260.96M + 0.10%*72.33M = 542,058. Benigno abstract: 'approximately 0.21% (700,000 persons)', which checks out. The Abend count of 270,699 also checks out."
+   },
+   {
+    "name": "Alopecia areata",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://medicaljournalssweden.se/actadv/article/download/42646/50282?inline=1",
+    "evidence_quote": "The alopecia areata cohort included 2,778 individuals ... The median age at cohort entry date was 39 years ... Table IV, Any AA: 178 deaths, 24,309 PY, IR 7.32 (6.29-8.48), expected 153",
+    "comment": "1-exp(-5*0.00732)=3.59% and expected 3.1%. The arithmetic checks out. The paper reports the observed-to-expected ratio as an SIR of 1.16 (1.00-1.34)."
+   },
+   {
+    "name": "Pemphigus vulgaris",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6506879/",
+    "evidence_quote": "We observed an overall standardized point prevalence of 5.2 (95% CI, 4.9-5.4; 0.005%) cases per 100 000 adults.",
+    "comment": "5.2e-5*260.96M = 13,570. Wertenteil covers all pemphigus types (ICD-9 694.4) with no breakdown by subtype, as the basis already says. The high figure checks out against Abend Supplemental Table 1: 'Pemphigus vulgaris 39,459 27,889 67,349 59% 20.2 17,164 (67)'."
+   },
+   {
+    "name": "Pemphigus vulgaris",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483869/",
+    "evidence_quote": "Thirty six deaths occurred in the pemphigus vulgaris cohort and 58 deaths in controls, corresponding to an overall crude mortality of 94.64 (68.268 to 131.205) per 1000 person years for pemphigus vulgaris and 32.89 (25.43 to 42.55)",
+    "comment": "1-exp(-0.4732)=37.7% and controls 15.2%. Median age is 71, and the paper states one-year mortality of 12% (8% to 19%). Langan says it computed five-year survival, but the text gives no figure for it."
+   },
+   {
+    "name": "Bullous pemphigoid",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.jci.org/articles/view/178722/sd/pdf/render/1",
+    "evidence_quote": "Bullous pemphigoid 45,972 37,927 83,899 55% 25.2 86,324 (28)",
+    "comment": "Abend Supplemental Table 1, from the downloaded PDF. 86,324 is the published-prevalence column and cites reference 28, Kridin and Ludwig."
+   },
+   {
+    "name": "Bullous pemphigoid",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://medicaljournalssweden.se/actadv/article/download/44309/54212?inline=1",
+    "evidence_quote": "1- and 10-year mortality rates were higher in BP patients (21.2% and 80.2%) than in non-BP individuals (8.0% and 65.7%), respectively ... Median survival was 3.8 years in BP patients vs 7.4 years in controls.",
+    "comment": "The paper gives no 5-year figure, so the value is derived. Recomputing: S5=0.788*exp(-4*ln(0.788/0.198)/9) gives 57.4% mortality (claimed 57.3) and controls 40.7%. The exponential from a median of 3.8 years gives 59.8% (claimed 59.9). Langan (PMC2483869): crude 131.99/1000 PY, so 1-exp(-0.66)=48.3%, and controls 61.86, so 26.6%. All within rounding. Mean age 78.6."
+   },
+   {
+    "name": "Hidradenitis suppurativa",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20Estimates%20for%20Hidradenitis%20Suppurativa%20in%20the%20United%20States%22&format=json&resultType=core",
+    "evidence_quote": "the overall HS prevalence in the US population sample was 0.10%, or 98 per 100 000 persons (95% CI, 97-99 per 100 000 persons)",
+    "comment": "98e-5*334.9M = 328,202. The high figure checks out against Abend Supplemental Table 2: 'Hidradenitis 309,776 88,419 398,196 78% 119.5 2,283,105 suppurativa (101)'."
+   },
+   {
+    "name": "Hidradenitis suppurativa",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22hidradenitis%20suppurativa%22%20AND%20%22all-cause%20mortality%22%20AND%20AUTH:%22Garg%20A%22&format=json&resultType=core",
+    "evidence_quote": "The crude 5-year mortality rate among patients with HS was 2.4% (321/13 289), compared with 2.7% (18 508/685 573) among control individuals. In the fully adjusted model ... (odds ratio [OR], 1.14",
+    "comment": "Reddy 2019 JAAD abstract."
+   },
+   {
+    "name": "Immune thrombocytopenia",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Prevalence%20of%20immune%20thrombocytopenia%22%20AND%20AUTH:%22Segal%22&format=json&resultType=core",
+    "evidence_quote": "The age-adjusted prevalence of ITP was 9.5 per 100,000 persons (10.5 per 100,000 when requiring a minimum 14-day interval and 4.5 per 100,000 with a 180-day interval).",
+    "comment": "9.5e-5*334.9M = 31,816. The ISPOR page reads: 'The average annual prevalence of primary ITP was 21.5 (95% CI: 20.1 to 23.1) per 100,000 persons.' The population is Texas Medicaid, 2012-2015. 21.5e-5*334.9M = 72,004. Context: Abend's EHR count for autoimmune thrombocytopenic purpura is much higher, at 527,378."
+   },
+   {
+    "name": "Immune thrombocytopenia",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Twenty-year%20mortality%20of%20adult%20patients%20with%20primary%20immune%20thrombocytopenia%22&format=json&resultType=core",
+    "evidence_quote": "the 5-year, 10-year and 20-year mortality among the ITP patients was 22%, 34% and 49%, respectively. ... adjusted hazard ratio (HR) of 1·5 [95% confidence interval (CI): 1·2-1·8]",
+    "comment": "Frederiksen 2014 abstract."
+   },
+   {
+    "name": "Warm autoimmune hemolytic anemia",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Increasing%20Incidence%20and%20Prevalence%20of%20Acquired%20Hemolytic%20Anemias%20in%20Denmark%22&format=json&resultType=core",
+    "evidence_quote": "The prevalence proportion per 100 000 persons in 1980 and 2015 was 2.52 and 17.01 for AIHA, 0.80 and 1.50 for DIHA, and 0.18 and 1.04 for PNH. CAD prevalence in 2015 was 1.04/100 000 persons.",
+    "comment": "17.01e-5*334.9M = 56,967. CAD is counted separately. The AIHA figure covers primary and secondary AIHA, not only warm AIHA. The high figure checks out against Abend Supplemental Table 1: 'Warm autoimmune 70,337 50,799 121,136 58% 36.3 39,996 (24)'."
+   },
+   {
+    "name": "Warm autoimmune hemolytic anemia",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9314695/",
+    "evidence_quote": "In our study, 1-year and 5-year survival in patients with primary AIHA were 82.7% and 64.6%, respectively.",
+    "comment": "Table 2 gives 5-year survival of 64.6% for primary AIHA (comparators 83.4%) and 42.2% for secondary AIHA (comparators 80.7%). Mortality is therefore 35.4%, 16.6%, 57.8% and 19.3%. The paper does not label primary AIHA 'warm' outright, but CAD is analysed as a separate group."
+   },
+   {
+    "name": "IgA nephropathy",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22IgA%20nephropathy%22%20AND%20Optum%20AND%20prevalence%20AND%20%22natural%20language%20processing%22&format=json&resultType=core",
+    "evidence_quote": "The estimated standardized US prevalence of IgAN (2016-2020) was 329.0 per 1,000,000 persons.",
+    "comment": "329e-6*334.9M = 110,182. DeCongelio (PMC11659967): 'Extrapolating the findings to the U.S. population for 2021, total prevalence was 198,887 – 208,184 persons', using 62.7 per 100,000 from Oracle claims. Both figures check out."
+   },
+   {
+    "name": "IgA nephropathy",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493992/",
+    "evidence_quote": "577 (1.1%) patients with IgAN died (10.67 per 1000 person-years) ... 2066 deaths (0.7%) in the reference population ... (7.45 per 1000 person-years)",
+    "comment": "1-exp(-5*0.01067)=5.2% and reference 3.7%. The paper gives 10-year survival of 91.3% (95% CI 90.3-92.2), and 1-sqrt(0.913)=4.4%. The arithmetic checks out. The text gives a median age at diagnosis of 34.9, while Table 1 reportedly lists 38.8."
+   },
+   {
+    "name": "Membranous nephropathy",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10397828",
+    "evidence_quote": "overall incidence in adults is estimated at 1.2 per 100,000 per year.",
+    "comment": "No figure claimed. A quick search found no public US population prevalence, only incidence; Clarivate's US estimate is behind a paywall. The Barion 'Prevalence: 329 of 1741' (Glenn 2020) is an MN share within a glomerular-disease cohort (19%), not a population prevalence, so the basis is right not to use it."
+   },
+   {
+    "name": "Membranous nephropathy",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3871776",
+    "evidence_quote": "Additionally, the 5- and 10-year mortality rates were 6% (95% CI, 3% to 10%) and 10% (95% CI, 5% to 17%). By comparison, 5- and 10-year mortality rates for the general Dutch population with a mean age of 54 years were 3% and 7%.",
+    "comment": "254 patients, mean age 53. It is a single-centre cohort."
+   },
+   {
+    "name": "Lupus nephritis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=TITLE:%22Incidence,%20Prevalence,%20and%20Mortality%20of%20Lupus%20Nephritis%22&format=json&resultType=core",
+    "evidence_quote": "Estimated LN prevalence increased from 16.8 per 100,000 in 1985 to 21.2 per 100,000 in 2015.",
+    "comment": "21.2e-5*334.9M = 70,999. The high figure checks out against Abend Supplemental Table 1: 'Lupus nephritis 114,854 21,530 136,384 84% 40.9 70,801 (56)'. The Feldman Medicaid figure of 30.9 was not checked; it is context only."
+   },
+   {
+    "name": "Lupus nephritis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065880/",
+    "evidence_quote": "The survival in our cohort was 89% at five years and 70% at ten years after diagnosis of LN.",
+    "comment": "SMR 6.33 (3.81-9.89) checks out. The high figure, 19% from Barion (PMC13651649), checks out as 'Mortality (5-year): 19%'. It comes from Gisca 2021, a UK single-centre retrospective cohort of 219 patients, not a population-based study."
+   }
+  ]
+ }
+}

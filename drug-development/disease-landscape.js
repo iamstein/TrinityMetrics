@@ -411,6 +411,46 @@
     drawTree();
   });
 
+  // ---- references -----------------------------------------------------
+
+  // One numbered list of every source on the page, alphabetical, each with
+  // the diseases whose figures it supports.
+  // Sources are merged by link, so a paper cited for two of its tables is
+  // one reference; the table stays in the details panel.
+  var refIndex = {};
+  (function () {
+    var refs = {}, order = [];
+    function plain(c) { return c.replace(/(\s(?:Table|Figure|Fig\.)\s*\w+[.,]?)+\s*$/, "").trim(); }
+    nodes.forEach(function (n) {
+      (n.sources || []).forEach(function (s) {
+        var r = refs[s.url];
+        if (!r) { r = refs[s.url] = { url: s.url, cites: {}, diseases: [] }; order.push(s.url); }
+        var c = plain(s.cite);
+        r.cites[c] = (r.cites[c] || 0) + 1;
+        if (r.diseases.indexOf(n.name) < 0) { r.diseases.push(n.name); }
+      });
+    });
+    order.forEach(function (u) {
+      var r = refs[u], best = null;
+      Object.keys(r.cites).forEach(function (c) { if (!best || r.cites[c] > r.cites[best]) { best = c; } });
+      r.cite = best;
+    });
+    order.sort(function (a, b) { return refs[a].cite.localeCompare(refs[b].cite); });
+    order.forEach(function (u, i) { refIndex[u] = i + 1; });
+    // The list sits further down the page than this script, so it is
+    // filled in once the page has loaded.
+    function fill() {
+      var listEl = document.getElementById("dl-refs");
+      if (!listEl) { return; }
+      listEl.innerHTML = '<ol class="dl-reflist">' + order.map(function (u, i) {
+        var r = refs[u];
+        return '<li id="dl-ref-' + (i + 1) + '">' + esc(r.cite) + ' <a href="' + esc(u) + '">Link</a>' +
+          '<br><span class="dl-sub">Used for: ' + esc(r.diseases.join("; ")) + "</span></li>";
+      }).join("") + "</ol>";
+    }
+    if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fill); } else { fill(); }
+  })();
+
   // ---- details --------------------------------------------------------
 
   var detailEl = root.querySelector(".dl-detail");
@@ -448,19 +488,12 @@
     if (n.sources) {
       html += '<p class="dl-srchead">Sources</p><ul class="dl-sources">' + n.sources.map(function (s) {
         var what = { prevalence: "prevalence", mortality: "mortality", both: "prevalence and mortality", context: "context" }[s.supports] || "";
-        return "<li>" + mark(s.checked) + ' <span class="dl-sub">' + esc(what) + "</span> " + esc(s.cite) +
+        var num = refIndex[s.url];
+        return "<li>" + mark(s.checked) + ' <span class="dl-sub">' + esc(what) + "</span> " +
+          (num ? '<a class="dl-refnum" href="#dl-ref-' + num + '">[' + num + "]</a> " : "") + esc(s.cite) +
           ' <a href="' + esc(s.url) + '">Link</a>' + (s.quote ? '<br><q class="dl-quote">' + esc(s.quote) + "</q>" : "") + "</li>";
       }).join("") + "</ul>";
-      detailEl.innerHTML = html;
-      return;
     }
-    html += '<p class="dl-srchead">Sources</p><ul class="dl-sources">' + (n.src || []).map(function (k) {
-      var s = D.sources[k];
-      var url = k === "seer" && n.seer ? "https://seer.cancer.gov/statfacts/html/" + n.seer + ".html" : s.url;
-      var mark = s.checked === "read" ? '<span class="dl-check is-read">✓ read</span>' :
-        '<span class="dl-check is-summary">⚠ from a summary, to check</span>';
-      return "<li>" + mark + " " + esc(s.cite) + ' <a href="' + esc(url) + '">Link</a></li>';
-    }).join("") + "</ul>";
     detailEl.innerHTML = html;
   }
 

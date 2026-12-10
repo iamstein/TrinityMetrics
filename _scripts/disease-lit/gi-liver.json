@@ -1,0 +1,500 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Crohn's disease",
+    "short": "Crohn's disease",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 826000,
+    "prevalence_high": 1021000,
+    "prevalence_region": "US",
+    "prevalence_basis": "High: Lewis 2023 US claims (Medicare, Medicaid, two commercial databases), age-, sex- and insurance-standardized 305 per 100,000. Low: Olmsted County MN 2011 adjusted 246.7 per 100,000. Both rates applied to a US population of 334.9 million.",
+    "mortality5_low": 3.3,
+    "mortality5_high": 5.3,
+    "mortality5_point": 5.3,
+    "control_mortality5": 4.4,
+    "mortality_measure": "derived",
+    "mortality_basis": "Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): CD 1096 vs controls 902. Pre-biologic era (1984-2000): 677 vs 631. Assumed constant hazard over 5 years: 1-exp(-0.01096*5)=5.3% (controls 4.4%). The pre-biologic rate gives 3.3% (low).",
+    "median_age": 34,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lewis JD, Parlett LE, Jonsson Funk ML, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology. 2023;165(5):1197-1205.e2. PMID 37481117",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+      "supports": "prevalence",
+      "quote": "The age-, sex- and insurance-standardized prevalence per 100,000 population was 721 (95% CI 717 – 726) for IBD, 378 per 100,000 (95% CI 375 – 382) for ulcerative colitis and 305 (95% CI 302 – 308) for Crohn's disease.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Shivashankar R, Tremaine WJ, Harmsen WS, Loftus EV Jr. Incidence and Prevalence of Crohn's Disease and Ulcerative Colitis in Olmsted County, Minnesota From 1970 Through 2010. Clin Gastroenterol Hepatol. 2017;15(6):857-863. PMID 27856364",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429988/",
+      "supports": "prevalence",
+      "quote": "On January 1, 2011, there were 380 residents with CD, with an adjusted prevalence of 246.7 cases per 100,000 persons (95% CI, 221.7-271.8 cases per 100,000 persons)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN, et al. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis. 2026;20:jjag105. PMID 42441820",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+      "supports": "mortality",
+      "quote": "crude all-cause mortality rates (per 100 000 person-years) were similar between IBD cases and matched controls in the pre-biologic era (1984-2000) (IBD: 755 vs. 764; CD: 677 vs. 631; UC: 843 vs. 918). In the biologic era (2001-2019) ... most evident in CD (1096 vs. 902)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Sattayalertyanyong O, et al. J Crohns Colitis. 2026 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+      "supports": "context",
+      "quote": "Persons with CD were diagnosed at a younger age (median 34 [23-49] years) than those with UC (median 40 [28-56] years).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract."
+   },
+   {
+    "name": "Ulcerative colitis",
+    "short": "Ulcerative colitis",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 959000,
+    "prevalence_high": 1266000,
+    "prevalence_region": "US",
+    "prevalence_basis": "High: Lewis 2023 US claims, standardized 378 per 100,000. Low: Olmsted County MN 2011 adjusted 286.3 per 100,000. Both applied to a US population of 334.9 million.",
+    "mortality5_low": 4.1,
+    "mortality5_high": 5.9,
+    "mortality5_point": 5.9,
+    "control_mortality5": 5.7,
+    "mortality_measure": "derived",
+    "mortality_basis": "Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): UC 1211 vs controls 1167. Pre-biologic era: 843 vs 918. Assumed constant hazard over 5 years: 1-exp(-0.01211*5)=5.9% (controls 5.7%). The pre-biologic rate gives 4.1% (low).",
+    "median_age": 40,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lewis JD, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology. 2023;165(5):1197-1205.e2. PMID 37481117",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+      "supports": "prevalence",
+      "quote": "The age-, sex- and insurance-standardized prevalence per 100,000 population was 721 (95% CI 717 – 726) for IBD, 378 per 100,000 (95% CI 375 – 382) for ulcerative colitis",
+      "how_read": "page"
+     },
+     {
+      "cite": "Shivashankar R, et al. Incidence and Prevalence of Crohn's Disease and Ulcerative Colitis in Olmsted County, Minnesota From 1970 Through 2010. Clin Gastroenterol Hepatol. 2017;15(6):857-863. PMID 27856364",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429988/",
+      "supports": "prevalence",
+      "quote": "and 435 residents with UC, with an adjusted prevalence of 286.3 (95% CI, 259.1-313.5 cases per 100,000 persons)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Sattayalertyanyong O, Nugent Z, Bernstein CN, et al. All-cause and cause-specific mortality in inflammatory bowel disease across the biologic era: a population-based matched cohort study. J Crohns Colitis. 2026;20:jjag105. PMID 42441820",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+      "supports": "mortality",
+      "quote": "In the biologic era (2001-2019), crude all-cause mortality rates were higher among IBD cases than controls (IBD: 1157 vs. 1040), with this difference most evident in CD (1096 vs. 902) and less pronounced in UC (1211 vs. 1167)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Sattayalertyanyong O, et al. J Crohns Colitis. 2026 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+      "supports": "context",
+      "quote": "UC mortality did not differ from controls (HR 1.03, 95% CI 0.97-1.10).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates."
+   },
+   {
+    "name": "Celiac disease",
+    "short": "Celiac disease",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 1942000,
+    "prevalence_high": 2880000,
+    "prevalence_region": "US",
+    "prevalence_basis": "NHANES 2009-2010 (age 6+), serologic or clinically diagnosed celiac disease: 0.71% (95% CI 0.58-0.86%). Low and high are the confidence limits and the central figure is 2.38 million, all applied to a US population of 334.9 million. Most cases (29 of 35) were undiagnosed, so the count of diagnosed people is much lower.",
+    "mortality5_low": 4.7,
+    "mortality5_high": 4.7,
+    "mortality5_point": 4.7,
+    "control_mortality5": 4.2,
+    "mortality_measure": "derived",
+    "mortality_basis": "Swedish nationwide biopsy cohort (ESPRESSO, 1969-2017): 9.7 vs 8.6 deaths per 1000 person-years over a median of 12.5 years. Assumed constant hazard: 1-exp(-0.0097*5)=4.7% (controls 1-exp(-0.0086*5)=4.2%).",
+    "median_age": 32.2,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Rubio-Tapia A, Ludvigsson JF, Brantner TL, Murray JA, Everhart JE. The prevalence of celiac disease in the United States. Am J Gastroenterol. 2012;107(10):1538-44. PMID 22850429",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22850429&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The prevalence of CD in the United States was 0.71% (95% confidence interval (CI), 0.58-0.86%), with 1.01% (95% CI, 0.78-1.31%) among non-Hispanic whites.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Rubio-Tapia A, et al. Am J Gastroenterol. 2012 (as above)",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22850429&format=json&resultType=core",
+      "supports": "context",
+      "quote": "CD was found in 35 participants, 29 of whom were unaware of their diagnosis.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Lebwohl B, Green PHR, Söderling J, Roelstraete B, Ludvigsson JF. Association Between Celiac Disease and Mortality Risk in a Swedish Population. JAMA. 2020;323(13):1277-1285. PMID 32259229",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7139272/",
+      "supports": "mortality",
+      "quote": "Compared with controls (n = 246 426), overall mortality was increased in those with celiac disease (9.7 vs 8.6 deaths per 1000 person-years; absolute difference, 1.2 per 1000 person-years; hazard ratio [HR], 1.21 [95% CI, 1.17-1.25]).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Lebwohl B, et al. JAMA. 2020 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7139272/",
+      "supports": "context",
+      "quote": "The mean (SD) age at diagnosis was 32.2 (25.2) years and 62.4% were women.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The median_age field holds a mean age at diagnosis (32.2, Swedish cohort); no median was given. Prevalence includes undiagnosed serologic cases, while the mortality figure comes from biopsy-diagnosed patients in Sweden."
+   },
+   {
+    "name": "Autoimmune hepatitis",
+    "short": "Autoimmune hepatitis",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 63000,
+    "prevalence_high": 104500,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: Kaiser Permanente Northern California 2019, confirmed AIH, 18.8 per 100,000 adults. High: Explorys EHR database 2014-2019, coded diagnosis, 31.2 per 100,000. Both applied to a US population of 334.9 million. The KPNC rate is per adult, so applying it to the whole population overstates the low figure slightly.",
+    "mortality5_low": 14.2,
+    "mortality5_high": 17.7,
+    "mortality5_point": 17.7,
+    "control_mortality5": 7.3,
+    "mortality_measure": "derived",
+    "mortality_basis": "Swedish nationwide biopsy-verified cohort: 10-year cumulative incidence of death (including liver transplant) 32.3% vs 14.1% in matched references. Assumed constant hazard: 1-(1-0.323)^0.5=17.7% (references 7.3%). Low: Danish nationwide 10-year cumulative mortality 26.4%, giving 14.2%. Mortality is front-loaded (first-year HR about 5-6), so constant-hazard 5-year figures are likely underestimates.",
+    "median_age": 55.2,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Yao Q, Jiang L, Kapoor N, et al. The prevalence of autoimmune hepatitis is rising: Estimates and trends from a large, multi-ethnic cohort in the United States. Hepatol Commun. 2025;9:e0824. PMID 41056496",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12506987/",
+      "supports": "prevalence",
+      "quote": "AIH prevalence (per 100,000 adults) increased from 9.1 in 2010 to 18.8 in 2019 (p<0.0001).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Tunio NA, Mansoor E, Sheriff MZ, et al. Epidemiology of Autoimmune Hepatitis (AIH) in the United States Between 2014 and 2019: A Population-based National Study. J Clin Gastroenterol. 2021;55(10):903-910. PMID 33074948",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050120/",
+      "supports": "prevalence",
+      "quote": "Of the 37,161,280 individuals active in the database from April 2014 to 2019, we identified 11,600 individuals with a diagnosis of AIH with an overall prevalence rate of 31.2/100,000.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Sharma R, Verna EC, Söderling J, et al. Increased Mortality Risk in Autoimmune Hepatitis: A Nationwide Population-Based Cohort Study With Histopathology. Clin Gastroenterol Hepatol. 2021;19(12):2636-2647.e13. PMID 33065308",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9347643/",
+      "supports": "mortality",
+      "quote": "The 10-year cumulative incidence of death was 32.3% (95%CI = 31.1–33.6) for AIH individuals and 14.1% (95%CI = 13.7–14.5) for reference individuals.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Sharma R, et al. Clin Gastroenterol Hepatol. 2021 (as above), Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9347643/",
+      "supports": "context",
+      "quote": "Age, y Mean (SD) 53.5 (16.3) 53.4 (16.1) Median (IQR) 55.2 (41.1–66.4) 55.1 (41.4–66.1)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Grønbæk L, Vilstrup H, Jepsen P. Autoimmune hepatitis in Denmark: incidence, prevalence, prognosis, and causes of death. A nationwide registry-based cohort study. J Hepatol. 2014;60(3):612-617. PMID 24326217",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24326217&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "Their 10-year cumulative mortality was 26.4% (95% confidence interval 23.7 to 29.1).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The Swedish cohort counts liver transplant as death and includes adults only, with a median age of 55.2. Both US prevalence sources are health-system or EHR databases, not national surveys."
+   },
+   {
+    "name": "Primary biliary cholangitis",
+    "short": "PBC",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 98100,
+    "prevalence_high": 137000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults. Both applied to a US population of 334.9 million.",
+    "mortality5_low": 10.8,
+    "mortality5_high": 16.6,
+    "mortality5_point": 13.6,
+    "control_mortality5": 6.1,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish nationwide biopsy-confirmed PBC cohort (1998-2020) with 5:1 matched comparators. 5-year risk of death before transplant: 34.2% with cirrhosis at diagnosis (16.2% of patients) and 9.6% without (83.8%). Weighted by group size: 0.162*34.2+0.838*9.6=13.6%. Comparators: 6.8% and 6.0%, size-weighted 6.1%. Low and high are the same weighting applied to the lower and upper 95% CI bounds of each group.",
+    "median_age": 59.7,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lu M, Li J, Haller IV, et al. Factors Associated With Prevalence and Treatment of Primary Biliary Cholangitis in United States Health Systems. Clin Gastroenterol Hepatol. 2018;16(8):1333-1341.e6. PMID 29066370",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29066370&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The estimated 12-year prevalence of PBC was 29.3 per 100,000 persons.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Levy C, Buchanan-Peart KA, MacEwan JP, et al. A nationwide study of primary biliary cholangitis prevalence, geographic distribution, and health care providers. Hepatol Commun. 2025;9:e0677. PMID 40227093",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999412/",
+      "supports": "prevalence",
+      "quote": "The adjusted 2021 PBC prevalence was 40.9 per 100,000 adults.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Bossen L, Grønbæk L, Ott P, et al. Primary Biliary Cholangitis Increases Mortality Irrespective of Presence or Absence of Cirrhosis. Liver Int. 2026;46:e70610. PMID 41846257",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+      "supports": "mortality",
+      "quote": "5‐ year risk of death 34.2% (27.1–41.3) 6.8% (5.2–8.6) 4.10 (2.87–5.86) ... 5‐year risk of death 9.6% (7.7–11.8) 6.0% (5.2–6.8) 1.51 (1.17–1.96)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Bossen L, et al. Liver Int. 2026 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+      "supports": "context",
+      "quote": "Of these 1163 patients included, 188 (16.2%) had cirrhosis at diagnosis while 975 (83.8%) did not",
+      "how_read": "page"
+     },
+     {
+      "cite": "Bossen L, et al. Liver Int. 2026 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+      "supports": "context",
+      "quote": "We included 1163 PBC patients (88.1% women, median age at diagnosis = 59.7 years)",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Death is death before liver transplantation, with transplant as a competing risk. The 13.6% figure is a size-weighted mix of the published cirrhotic and non-cirrhotic 5-year cumulative risks, not a single published number. The Danish prevalence was 22.3 per 100,000."
+   },
+   {
+    "name": "Primary sclerosing cholangitis",
+    "short": "PSC",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 13900,
+    "prevalence_high": 45500,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean, about 13.6 per 100,000, is my own average. Both applied to a US population of 334.9 million.",
+    "mortality5_low": 9.1,
+    "mortality5_high": 15,
+    "mortality5_point": 9.1,
+    "control_mortality5": null,
+    "mortality_measure": "derived",
+    "mortality_basis": "Point and low: KPNC population-based cohort, cumulative average yearly mortality 1.9%, so 1-(1-0.019)^5=9.1%. High: Dutch population-based cohort, median survival to liver transplant or PSC-related death of 21.3 years; constant hazard gives 1-0.5^(5/21.3)=15.0%. That endpoint differs, since it counts transplant and excludes non-PSC deaths.",
+    "median_age": 44,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Toy E, Balasubramanian S, Selmi C, Li CS, Bowlus CL. The prevalence, incidence and natural history of primary sclerosing cholangitis in an ethnically diverse population. BMC Gastroenterol. 2011;11:83. PMID 21767410",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+      "supports": "both",
+      "quote": "We identified 169 (101 males) cases fulfilling PSC diagnostic criteria with a mean age at diagnosis of 44 years (range 11-81). The age-adjusted point prevalence was 4.15 per 100,000 on December 31, 2005.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Toy E, et al. BMC Gastroenterol. 2011 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+      "supports": "mortality",
+      "quote": "The cumulative average yearly mortality rate was 1.9%.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Bambha K, Kim WR, Talwalkar J, et al. Incidence, clinical spectrum, and outcomes of primary sclerosing cholangitis in a United States community. Gastroenterology. 2003;125(5):1364-1369. PMID 14598252",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:14598252&format=json&resultType=core",
+      "supports": "prevalence",
+      "quote": "The prevalence of PSC in 2000 was 20.9 per 100,000 men (95% CI, 9.5 to 32.4) and only 6.3 per 100,000 women (95% CI, 0.1 to 12.5).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Boonstra K, Weersma RK, van Erpecum KJ, et al. Population-based epidemiology, malignancy risk, and outcome of primary sclerosing cholangitis. Hepatology. 2013;58(6):2045-2055. PMID 23775876",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:23775876&format=json&resultType=core",
+      "supports": "mortality",
+      "quote": "Estimated median survival from diagnosis until LT or PSC-related death in the entire cohort was 21.3 years, as opposed to 13.2 years in the combined transplant centers cohort",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Low is above 10,000 in either case. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The median_age field holds a mean age at diagnosis (44)."
+   },
+   {
+    "name": "Eosinophilic esophagitis",
+    "short": "Eosinophilic esoph.",
+    "parent": "Gastrointestinal and liver",
+    "above10k": true,
+    "prevalence_low": 477000,
+    "prevalence_high": 477000,
+    "prevalence_region": "US",
+    "prevalence_basis": "MarketScan 2022 and Medicare 2017 claims, standardized to the US population: 142.5 per 100,000, applied to a US population of 334.9 million. The authors extrapolated 472,380 cases.",
+    "mortality5_low": 2.3,
+    "mortality5_high": 2.3,
+    "mortality5_point": 2.3,
+    "control_mortality5": 2.3,
+    "mortality_measure": "derived",
+    "mortality_basis": "Swedish nationwide biopsy-verified cohort (ESPRESSO, 2005-2017): 4.60 vs 4.57 deaths per 1000 person-years in matched references (aHR 0.97). Assumed constant hazard: 1-exp(-0.0046*5)=2.3% for both.",
+    "median_age": 39,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Thel HL, Anderson C, Xue AZ, et al. Prevalence and Costs of Eosinophilic Esophagitis in the United States. Clin Gastroenterol Hepatol. 2025;23(2):272-280.e8. PMID 39486752",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11761390/",
+      "supports": "prevalence",
+      "quote": "Standardized to the U.S. population, the prevalence of EoE was 142.5/100,000, extrapolating to 472,380 cases.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Röjler L, Garber JJ, Roelstraete B, et al. Mortality in Eosinophilic Esophagitis - a nationwide, population-based matched cohort study from 2005 to 2017. Ups J Med Sci. 2021;126. PMID 34540144",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431988/",
+      "supports": "mortality",
+      "quote": "Through December 2017, 34 deaths were confirmed in EoE patients (4.60 per 1,000 person-years) compared with 165 in reference individuals (4.57 per 1,000 person-years). This rate corresponds to an aHR of 0.97 (95% CI = 0.67–1.40).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Röjler L, et al. Ups J Med Sci. 2021 (as above)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431988/",
+      "supports": "context",
+      "quote": "The median age at diagnosis was 39 years (interquartile range [IQR] 19–53).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No excess mortality. The 5-year figure is the background mortality of a cohort with a median age of 39 at diagnosis. Prevalence is from a single source, so low equals high."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Crohn's disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+    "evidence_quote": "The age-, sex- and insurance-standardized prevalence per 100,000 population was 721 (95% CI 717 – 726) for IBD, 378 per 100,000 (95% CI 375 – 382) for ulcerative colitis and 305 (95% CI 302 – 308) for Crohn's disease. | Olmsted (PMC5429988): the age- and sex-adjusted prevalence for CD and UC were 246.7 cases per 100,000 persons and 286.3 per 100,000 persons",
+    "comment": "Both pages opened. 305 x 3349 = 1,021,445 and 246.7 x 3349 = 826,198, so the range of 826,000 to 1,021,000 checks out."
+   },
+   {
+    "name": "Crohn's disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+    "evidence_quote": "in the pre-biologic era (1984-2000) (IBD: 755 vs. 764; CD: 677 vs. 631; UC: 843 vs. 918) ... with this difference most evident in CD (1096 vs. 902) and less pronounced in UC (1211 vs. 1167)",
+    "comment": "The rates match the page. 1-exp(-0.01096*5) = 5.33% and 1-exp(-0.00677*5) = 3.33%, so the derivation is correct. Overall CD HR is 1.28 (1.19-1.37)."
+   },
+   {
+    "name": "Ulcerative colitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10592313/",
+    "evidence_quote": "378 per 100,000 (95% CI 375 – 382) for ulcerative colitis | Olmsted (PMC5429988): the age- and sex-adjusted prevalence for CD and UC were 246.7 cases per 100,000 persons and 286.3 per 100,000 persons",
+    "comment": "378 x 3349 = 1,265,922 and 286.3 x 3349 = 958,819, so the figures are correct. The Olmsted Discussion section gives 286.2 instead of 286.3, which makes no material difference."
+   },
+   {
+    "name": "Ulcerative colitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/",
+    "evidence_quote": "In the biologic era (2001-2019), crude all-cause mortality rates were higher among IBD cases than controls (IBD: 1157 vs. 1040), with this difference most evident in CD (1096 vs. 902) and less pronounced in UC (1211 vs. 1167)",
+    "comment": "1-exp(-0.01211*5) = 5.88% and the pre-biologic 1-exp(-0.00843*5) = 4.13%, so both are correct. The UC HR is 1.03 (0.97-1.10), which does not differ from controls."
+   },
+   {
+    "name": "Celiac disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:22850429&format=json&resultType=core",
+    "evidence_quote": "The prevalence of CD in the United States was 0.71% (95% confidence interval (CI), 0.58-0.86%), with 1.01% (95% CI, 0.78-1.31%) among non-Hispanic whites.",
+    "comment": "Abstract read. 0.58% and 0.86% of 334.9M give 1.942M and 2.880M, which is correct. The sample was age 6+, and the 29 of 35 undiagnosed figure is confirmed in the abstract."
+   },
+   {
+    "name": "Celiac disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7139272/",
+    "evidence_quote": "overall mortality was increased in those with celiac disease (9.7 vs 8.6 deaths per 1000 person-years ... During a median follow-up time of 12.5 years",
+    "comment": "1-exp(-0.0097*5) = 4.73%, so the figure is correct."
+   },
+   {
+    "name": "Autoimmune hepatitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12506987/",
+    "evidence_quote": "AIH prevalence (per 100,000 adults) increased from 9.1 in 2010 to 18.8 in 2019 (p<0.0001). | Tunio (PMC8050120): The overall prevalence of AIH was estimated as 31.2/100,000.",
+    "comment": "18.8 x 3349 = 62,961 and 31.2 x 3349 = 104,489, so the figures are correct. As already noted in the basis, the KPNC rate is per adult."
+   },
+   {
+    "name": "Autoimmune hepatitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9347643/",
+    "evidence_quote": "The 10-year cumulative incidence of death was 32.3% (95% CI, 31.1%–33.6%) for AIH individuals ... 14.1% ... for reference individuals. | Danish abstract: Their 10-year cumulative mortality was 26.4% (95% confidence interval 23.7 to 29.1).",
+    "comment": "The paper confirms that 'Liver transplant was included in our main outcome of death' and reports no 5-year figure. 1-sqrt(0.677) = 17.7%, 1-sqrt(0.736) = 14.2% and references 1-sqrt(0.859) = 7.3%, all correct. The Danish abstract confirms six-fold mortality in the first year, which supports the underestimate caveat."
+   },
+   {
+    "name": "Primary biliary cholangitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11999412/",
+    "evidence_quote": "The adjusted 2021 PBC prevalence was 40.9 per 100,000 adults. | FOLD abstract (PMID 29066370): The estimated 12-year prevalence of PBC was 29.3 per 100,000 persons.",
+    "comment": "29.3 x 3349 = 98,126 and 40.9 x 3349 = 136,974, so the figures are correct. The 40.9 is a per-adult rate applied to the whole population, which slightly overstates the high figure."
+   },
+   {
+    "name": "Primary biliary cholangitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12996748/",
+    "evidence_quote": "Of these 1163 patients included, 188 (16.2%) had cirrhosis at diagnosis while 975 (83.8%) did not ... 5-year risk of death 34.2% (27.1–41.3) ... 9.6% (7.7–11.8)",
+    "comment": "Weighted point 13.59%, low 10.84% and high 16.58%, all correct. These are risks of death before liver transplant, with transplant treated as a competing risk. The paper gives no pooled overall figure, so the weighted figure is derived and the 'allcause' label slightly overstates it."
+   },
+   {
+    "name": "Primary sclerosing cholangitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+    "evidence_quote": "The age-adjusted point prevalence was 4.15 per 100,000 on December 31, 2005. | Bambha abstract: The prevalence of PSC in 2000 was 20.9 per 100,000 men (95% CI, 9.5 to 32.4) and only 6.3 per 100,000 women (95% CI, 0.1 to 12.5).",
+    "comment": "4.15 x 3349 = 13,898 and 13.6 x 3349 = 45,546, so the figures are correct. The Toy Results section gives 4.03 rather than the abstract's 4.15, a minor difference."
+   },
+   {
+    "name": "Primary sclerosing cholangitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3160402/",
+    "evidence_quote": "The cumulative average yearly mortality rate was 1.9%. | Boonstra abstract: Estimated median survival from diagnosis until LT or PSC-related death in the entire cohort was 21.3 years",
+    "comment": "1-0.981^5 = 9.14% and 1-0.5^(5/21.3) = 15.0%, so both are correct. Toy does not define the endpoint, but the deaths it lists include non-liver causes, so it reads as all-cause."
+   },
+   {
+    "name": "Eosinophilic esophagitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11761390/",
+    "evidence_quote": "Standardized to the U.S. population, the prevalence of EoE was 142.5/100,000, extrapolating to 472,380 cases.",
+    "comment": "142.5 x 3349 = 477,233, which is correct. The authors' 472,380 implies a population of about 331.5M."
+   },
+   {
+    "name": "Eosinophilic esophagitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8431988/",
+    "evidence_quote": "34 deaths were confirmed in EoE patients (4.60 per 1,000 person-years) compared with 165 in reference individuals (4.57 per 1,000 person-years). This rate corresponds to an aHR of 0.97 (95% CI = 0.67–1.40).",
+    "comment": "1-exp(-0.0046*5) = 2.27%, which is correct."
+   }
+  ]
+ }
+}
