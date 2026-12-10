@@ -1,0 +1,1179 @@
+{
+ "research": {
+  "entries": [
+   {
+    "parent": "Testis",
+    "name": "Testicular cancer, metastatic (distant)",
+    "short": "Testis met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 17918,
+    "prevalence_high": 17918,
+    "prevalence_basis": "9,810 new cases (2026) x 12% distant x 15.22 mean years [-5/ln(0.72)] = 17,918. Counts only people metastatic at diagnosis, so it is a lower bound on that count. But most men with metastatic germ-cell tumours are cured, so a constant hazard is a poor fit here, and this figure mostly counts survivors of a metastatic diagnosis rather than people living with active metastatic disease.",
+    "new_cases_per_year": 9810,
+    "distant_share_pct": 12,
+    "distant_rel_survival5": 72,
+    "mortality5": 28,
+    "mortality_basis": "100 - 72% (distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS). The SEER CSR gives 72.5% for 2010-2016.",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Testicular Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/testis.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 9,810",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Section 25 Testis, Table 25.9",
+      "url": "https://seer.cancer.gov/csr/1975_2017/results_merged/sect_25_testis.pdf",
+      "supports": "both",
+      "quote": "Stage Distribution (%) 2010-2016 ... Distant 12 ... 5-Year Relative Survival ... Distant 72.5",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Testicular Cancer",
+      "url": "https://www.cancer.org/cancer/types/testicular-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on people diagnosed with cancer of the testicle between 2015 and 2021. ... Distant 72%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted."
+   },
+   {
+    "parent": "Anus",
+    "name": "Anal cancer, metastatic (distant)",
+    "short": "Anus met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 7827,
+    "prevalence_high": 7827,
+    "prevalence_basis": "11,270 new cases (2026) x 14% distant x 4.96 mean years [-5/ln(0.365)] = 7,827. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 11270,
+    "distant_share_pct": 14,
+    "distant_rel_survival5": 36.5,
+    "mortality5": 63.5,
+    "mortality_basis": "100 - 36.5% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Anal Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+      "supports": "both",
+      "quote": "Estimated New Cases in 2026 11,270 ... Distant 14% ... 36.5%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No published US prevalence of metastatic anal cancer found."
+   },
+   {
+    "parent": "Small intestine",
+    "name": "Small intestine cancer, metastatic (distant)",
+    "short": "Small int. met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 26503,
+    "prevalence_high": 26503,
+    "prevalence_basis": "14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 14450,
+    "distant_share_pct": 27,
+    "distant_rel_survival5": 47.9,
+    "mortality5": 52.1,
+    "mortality_basis": "100 - 47.9% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Small Intestine Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+      "supports": "both",
+      "quote": "Estimated New Cases in 2026 14,450 ... Distant 27% ... 47.9%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The small intestine site includes neuroendocrine (carcinoid) tumours, which drive the relatively high distant-stage survival. Those patients overlap with the Neuroendocrine tumours entry."
+   },
+   {
+    "parent": "Larynx",
+    "name": "Laryngeal cancer, metastatic (distant)",
+    "short": "Larynx met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 9022,
+    "prevalence_high": 9022,
+    "prevalence_basis": "12,290 new cases (2026) x 15% distant x 4.89 mean years [-5/ln(0.360)] = 9,022. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 12290,
+    "distant_share_pct": 15,
+    "distant_rel_survival5": 36,
+    "mortality5": 64,
+    "mortality_basis": "100 - 36.0% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Laryngeal Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+      "supports": "both",
+      "quote": "Estimated New Cases in 2026 12,290 ... Distant 15% ... 36.0%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER summary stage 'distant' for larynx includes some nodal spread beyond the regional nodes. No published prevalence found."
+   },
+   {
+    "parent": "Bone and joint",
+    "name": "Bone and joint cancer, metastatic (distant)",
+    "short": "Bone met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 1485,
+    "prevalence_high": 1485,
+    "prevalence_basis": "4,110 new cases (2026) x 17.7% distant (1,102 of 6,234 SEER 18 cases) x 2.04 mean years = 1,485. With no 5-year relative survival for distant bone and joint cancer available, mean years = median overall survival 17 months / ln 2 (constant hazard). Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 4110,
+    "distant_share_pct": 17.7,
+    "distant_rel_survival5": null,
+    "mortality5": null,
+    "mortality_basis": "Not found. SEER Stat Facts gives no stage-specific survival for bone and joint, and no source opened gives a distant-stage 5-year relative survival for the whole site.",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Bone and Joint Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/bones.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 4,110",
+      "how_read": "page"
+     },
+     {
+      "cite": "Yapar D, Yapar A, Tokgoz MA, Bilge U. Decision tree-based data mining approach for the evaluation of survival in primary malignant bone tumors: a SEER database study. J Orthop Surg (Hong Kong) 2023;31:10225536231189780",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37548295/",
+      "supports": "prevalence",
+      "quote": "This search algorithm resulted in a dataset comprising 6234 cases. ... The terminal node with the shortest number of surviving patients included 801 (72.3%) deaths in 1102 patients with distant stage ... These patients had a median survival of only 17 months.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Ewing Tumors",
+      "url": "https://www.cancer.org/cancer/types/ewing-tumor/detection-diagnosis-staging/survival-rates.html",
+      "supports": "context",
+      "quote": "These numbers are based on people diagnosed with Ewing tumors between 2015 and 2021. ... Distant 41%",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Bone Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/bone-cancer/detection-diagnosis-staging/survival-statistics.html",
+      "supports": "context",
+      "quote": "Chondrosarcoma ... Distant 28% ... Chordoma ... Distant 54%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Mortality left null. Distant 5-year relative survival by histology (ACS, SEER 2015-2021): Ewing 41%, chondrosarcoma 28%, chordoma 54%, giant cell tumour 39%; ACS gives metastatic osteosarcoma as 5-30%. A constant hazard fitted to the 17-month median would imply about 91% 5-year mortality, which is inconsistent with those figures, so it is not reported. The distant share comes from a SEER 18 cohort restricted to cases with complete data, a different source from the case count."
+   },
+   {
+    "parent": "Soft tissue sarcoma",
+    "name": "Soft tissue sarcoma, metastatic (distant)",
+    "short": "STS met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 6673,
+    "prevalence_high": 6673,
+    "prevalence_basis": "13,910 new cases (2026) x 17% distant x 2.82 mean years [-5/ln(0.170)] = 6,673. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 13910,
+    "distant_share_pct": 17,
+    "distant_rel_survival5": 17,
+    "mortality5": 83,
+    "mortality_basis": "100 - 17.0% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Soft Tissue including Heart Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+      "supports": "both",
+      "quote": "In 2026, it is estimated that there will be 13,910 new cases of soft tissue cancer. ... Distant 17% ... 17.0%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER site 'soft tissue including heart' (excludes Kaposi sarcoma and visceral sarcomas such as GIST and uterine sarcoma, which SEER codes by organ site)."
+   },
+   {
+    "parent": "Gallbladder and other biliary",
+    "name": "Gallbladder and other biliary cancer, metastatic (distant)",
+    "short": "Gallbladder met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 8718,
+    "prevalence_high": 8718,
+    "prevalence_basis": "12,640 new cases (2026) x 44.4% distant x 1.55 mean years [-5/ln(0.04)] = 8,718. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 12640,
+    "distant_share_pct": 44.4,
+    "distant_rel_survival5": 4,
+    "mortality5": 96,
+    "mortality_basis": "100 - 4% (gallbladder cancer, distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Key Statistics for Gallbladder Cancer",
+      "url": "https://www.cancer.org/cancer/types/gallbladder-cancer/about/key-statistics.html",
+      "supports": "context",
+      "quote": "About 12,640 new cases diagnosed: 5,950 in men and 6,690 in women",
+      "how_read": "page"
+     },
+     {
+      "cite": "Ellington TD et al. Incidence and Mortality of Cancers of the Biliary Tract, Gallbladder, and Liver by Sex, Age, Race/Ethnicity, and Stage at Diagnosis: United States, 2013 to 2017. Cancer Epidemiol Biomarkers Prev 2021;30:1607-1614",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351546/",
+      "supports": "prevalence",
+      "quote": "For gallbladder cancer 38.7% of cases were diagnosed at regional stage and 44.4% were diagnosed at distant stage.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Gallbladder Cancer",
+      "url": "https://www.cancer.org/cancer/types/gallbladder-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on people diagnosed with cancers of the gallbladder between 2015 and 2021. ... Distant 4%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER Stat Facts has no gallbladder page. The case count (ACS Facts & Figures site 'gallbladder & other biliary') includes extrahepatic bile ducts, but the distant share (US Cancer Statistics 2013-2017) and the survival are for gallbladder alone. Intrahepatic cholangiocarcinoma is counted separately under Cholangiocarcinoma."
+   },
+   {
+    "parent": "Vulva",
+    "name": "Vulvar cancer, metastatic (distant)",
+    "short": "Vulva met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 1816,
+    "prevalence_high": 1816,
+    "prevalence_basis": "7,130 new cases (2026) x 8% distant x 3.18 mean years [-5/ln(0.208)] = 1,816. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 7130,
+    "distant_share_pct": 8,
+    "distant_rel_survival5": 20.8,
+    "mortality5": 79.2,
+    "mortality_basis": "100 - 20.8% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Vulvar Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+      "supports": "both",
+      "quote": "Estimated New Cases in 2026 7,130 ... Distant 8% ... 20.8%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No published prevalence found."
+   },
+   {
+    "parent": "Eye and orbit",
+    "name": "Eye and orbit cancer, metastatic (distant)",
+    "short": "Eye met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 154,
+    "prevalence_high": 154,
+    "prevalence_basis": "3,200 new cases (2026) x 1.6% distant x 3.01 mean years [-5/ln(0.19)] = 154. Counts only people metastatic at diagnosis, so it is a lower bound, and here a severe one: uveal melanoma usually metastasises after diagnosis.",
+    "new_cases_per_year": 3200,
+    "distant_share_pct": 1.6,
+    "distant_rel_survival5": 19,
+    "mortality5": 81,
+    "mortality_basis": "100 - 19% (eye cancer, mainly uveal melanoma, distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Key Statistics for Eye Cancer",
+      "url": "https://www.cancer.org/cancer/types/eye-cancer/about/key-statistics.html",
+      "supports": "context",
+      "quote": "About 3,200 new cancers (mainly melanomas) of the eye and orbit (eye socket) (1,720 in males and 1,480 in females).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Mahendraraj K, Lau CS, Lee I, Chamberlain RS. Trends in incidence, survival, and management of uveal melanoma: a population-based study of 7,516 patients from the SEER database (1973-2012). Clin Ophthalmol 2016;10:2113-2119",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5087706/",
+      "supports": "prevalence",
+      "quote": "A total of 90.9% (N=6,126) of UM cancer were localized at presentation, 7.5% (N=506) had regional disease, and 1.6% (N=109) had distant metastasis",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Eye Cancer",
+      "url": "https://www.cancer.org/cancer/types/eye-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "between 2015 and 2021 ... Distant 19%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The distant share is for uveal melanoma (SEER 1973-2012), applied to all eye and orbit cancers. ACS notes that up to about half of uveal melanomas metastasise later, so the true number living with metastatic disease is far higher than this de novo figure. No published prevalence found."
+   },
+   {
+    "parent": "Kaposi sarcoma",
+    "name": "Kaposi sarcoma, distant stage",
+    "short": "Kaposi met.",
+    "above10k": false,
+    "prevalence_method": "none",
+    "prevalence_low": null,
+    "prevalence_high": null,
+    "prevalence_basis": "Not computed: no source opened gives the share of US Kaposi sarcoma diagnosed at SEER distant stage. The SEER Cancer Statistics Review chapter on Kaposi sarcoma gives no stage distribution, and SEER has no Stat Facts page for it.",
+    "new_cases_per_year": 1700,
+    "distant_share_pct": null,
+    "distant_rel_survival5": 50,
+    "mortality5": 50,
+    "mortality_basis": "100 - 50% (distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Statistics Review 1975-2017, Section 10 Kaposi Sarcoma",
+      "url": "https://seer.cancer.gov/csr/1975_2017/results_merged/sect_10_kaposi_sarcoma.pdf",
+      "supports": "context",
+      "quote": "Age-Adjusted Rates, 2013-2017 All ages 0.5",
+      "how_read": "page"
+     },
+     {
+      "cite": "US Census Bureau press release, December 2024",
+      "url": "https://www.census.gov/newsroom/press-releases/2024/population-estimates-international-migration.html",
+      "supports": "context",
+      "quote": "As the nation's population surpasses 340 million",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Kaposi Sarcoma",
+      "url": "https://www.cancer.org/cancer/types/kaposi-sarcoma/detection-diagnosis-staging/survival.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on people diagnosed with KS from 2015 to 2021. ... Distant 50%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "New cases are approximate: 0.5 per 100,000 (SEER 2013-2017 age-adjusted rate) x 340 million = about 1,700 a year. Anatomic staging fits Kaposi sarcoma poorly (the ACTG system is used clinically). Prevalence is null because the distant share was not found."
+   },
+   {
+    "parent": "Neuroendocrine tumours",
+    "name": "Neuroendocrine tumours, metastatic (distant)",
+    "short": "NET met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 18984,
+    "prevalence_high": 18984,
+    "prevalence_basis": "New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 27880,
+    "distant_share_pct": 18.3,
+    "distant_rel_survival5": 26.1,
+    "mortality5": 73.9,
+    "mortality_basis": "100 - 26.1% (5-year OVERALL survival for distant-stage NETs, SEER 22, 2000-2021; Yu et al. 2025). No relative survival available.",
+    "sources": [
+     {
+      "cite": "Yu Q et al. Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century. Cancers (Basel) 2025;17:3323",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563563/",
+      "supports": "both",
+      "quote": "From 2000 to 2021, NET incidence nearly doubled, from 4.6 to 8.2 per 100,000 persons. ... it increased from 0.98 to 1.4 and 1.2 to 1.5 per 100,000 in regional and distant diseases, respectively ... Localized NETs demonstrated the most promising 5-year OS of 82.3%, compared to the 66.9% of regional disease and 26.1% of distant disease.",
+      "how_read": "page"
+     },
+     {
+      "cite": "US Census Bureau press release, December 2024",
+      "url": "https://www.census.gov/newsroom/press-releases/2024/population-estimates-international-migration.html",
+      "supports": "context",
+      "quote": "As the nation's population surpasses 340 million",
+      "how_read": "page"
+     },
+     {
+      "cite": "Dasari A et al. Epidemiology of Neuroendocrine Neoplasms in the US. JAMA Netw Open 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12188367/",
+      "supports": "context",
+      "quote": "For distant stage disease, the median OS for all sites was 6.7 years, ranging from 33.7 months at stomach to 102.9 months at small bowel.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. For well-differentiated distant NETs only, Dasari 2025 gives a median OS of 6.7 years, which would imply a much larger prevalence. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found."
+   },
+   {
+    "parent": "Breast, HR+/HER2−",
+    "name": "Breast cancer HR+/HER2−, metastatic (stage IV)",
+    "short": "HR+/HER2− met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 51448,
+    "prevalence_high": 51448,
+    "prevalence_basis": "321,910 female cases (2026) x 70.1% HR+/HER2− = 225,659; x 4.4% stage IV = 9,929; x 5.18 mean years [-5/ln(0.381)] = 51,448. Counts only de novo stage IV, so it is a lower bound. Most metastatic HR+ disease is recurrent.",
+    "new_cases_per_year": 225659,
+    "distant_share_pct": 4.4,
+    "distant_rel_survival5": 38.1,
+    "mortality5": 61.9,
+    "mortality_basis": "100 - 38.1% (HR+/HER2− distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 321,910",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "mortality",
+      "quote": "HR+/HER2- 70.1054781980336% ... 5-year relative survival ... HR+/HER2- ... Distant 38.1%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Avila J et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9:e2612042",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+      "supports": "prevalence",
+      "quote": "The percentages of stages I to III vs stage IV breast cancer varied significantly by tumor subtype: 95.4% vs 4.4% in HR-positive/ ERBB2 -negative tumors",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give about 169,000 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'."
+   },
+   {
+    "parent": "Breast, HR+/HER2+",
+    "name": "Breast cancer HR+/HER2+, metastatic (stage IV)",
+    "short": "HR+/HER2+ met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 16834,
+    "prevalence_high": 16834,
+    "prevalence_basis": "321,910 female cases (2026) x 9.29% HR+/HER2+ = 29,905; x 8.1% stage IV = 2,422; x 6.95 mean years [-5/ln(0.487)] = 16,834. Counts only de novo stage IV, so it is a lower bound.",
+    "new_cases_per_year": 29905,
+    "distant_share_pct": 8.1,
+    "distant_rel_survival5": 48.7,
+    "mortality5": 51.3,
+    "mortality_basis": "100 - 48.7% (HR+/HER2+ distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 321,910",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "mortality",
+      "quote": "HR+/HER2+ 9.28770770817845% ... HR+/HER2+ ... Distant 48.7%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Avila J et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9:e2612042",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+      "supports": "prevalence",
+      "quote": "91.6% vs 8.1% in HR-positive/ ERBB2 -positive breast cancer",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No subtype-specific published prevalence found. The stage IV share is AJCC stage IV (SEER 2010-2021). The survival figure uses SEER summary stage 'distant'."
+   },
+   {
+    "parent": "Breast, HR−/HER2+",
+    "name": "Breast cancer HR−/HER2+, metastatic (stage IV)",
+    "short": "HR−/HER2+ met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 7936,
+    "prevalence_high": 7936,
+    "prevalence_basis": "321,910 female cases (2026) x 3.99% HR−/HER2+ = 12,844; x 10.4% stage IV = 1,336; x 5.94 mean years [-5/ln(0.431)] = 7,936. Counts only de novo stage IV, so it is a lower bound.",
+    "new_cases_per_year": 12844,
+    "distant_share_pct": 10.4,
+    "distant_rel_survival5": 43.1,
+    "mortality5": 56.9,
+    "mortality_basis": "100 - 43.1% (HR−/HER2+ distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 321,910",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "mortality",
+      "quote": "HR-/HER2+ 3.99034828883046% ... HR-/HER2+ ... Distant 43.1%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Avila J et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9:e2612042",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+      "supports": "prevalence",
+      "quote": "89.4% vs 10.4% in HR-negative/ ERBB2 -positive disease",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No subtype-specific published prevalence found."
+   },
+   {
+    "parent": "Breast, triple-negative",
+    "name": "Triple-negative breast cancer, metastatic (stage IV)",
+    "short": "TNBC met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 6106,
+    "prevalence_high": 6106,
+    "prevalence_basis": "321,910 female cases (2026) x 10.78% HR−/HER2− = 34,702; x 6.7% stage IV = 2,325; x 2.63 mean years [-5/ln(0.149)] = 6,106. Counts only de novo stage IV, so it is a lower bound.",
+    "new_cases_per_year": 34702,
+    "distant_share_pct": 6.7,
+    "distant_rel_survival5": 14.9,
+    "mortality5": 85.1,
+    "mortality_basis": "100 - 14.9% (HR−/HER2− distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/breast.html",
+      "supports": "context",
+      "quote": "Estimated New Cases in 2026 321,910",
+      "how_read": "page"
+     },
+     {
+      "cite": "SEER Cancer Stat Facts: Female Breast Cancer Subtypes",
+      "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+      "supports": "mortality",
+      "quote": "HR-/HER2- 10.7778319947694% ... HR-/HER2- ... Distant 14.9%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Avila J et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9:e2612042",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+      "supports": "prevalence",
+      "quote": "92.9% vs 6.7%, respectively, for individuals with triple-negative breast cancer",
+      "how_read": "page"
+     }
+    ],
+    "notes": "SEER labels the subtype HR-/HER2-, used here as triple-negative. No subtype-specific published prevalence found."
+   },
+   {
+    "parent": "Breast (male)",
+    "name": "Male breast cancer, metastatic (distant)",
+    "short": "Male breast met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 1140,
+    "prevalence_high": 1140,
+    "prevalence_basis": "2,670 new cases (2026) x 10% distant x 4.27 mean years [-5/ln(0.31)] = 1,140. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 2670,
+    "distant_share_pct": 10,
+    "distant_rel_survival5": 31,
+    "mortality5": 69,
+    "mortality_basis": "100 - 31% (male breast cancer, distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Key Statistics for Breast Cancer in Men",
+      "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/about/key-statistics.html",
+      "supports": "context",
+      "quote": "About 2,670 men will be diagnosed with invasive breast cancer.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Breast Cancer Facts & Figures 2024-2025, Figure 10B",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/breast-cancer-facts-and-figures/2024/breast-cancer-facts-and-figures-2024.pdf",
+      "supports": "prevalence",
+      "quote": "Male Versus Female Stage at Diagnosis of Breast Cancer, 2017-2021 ... Male: Localized 47, Regional 39, Distant 10, Unstaged 5. Compared to women, men are more likely to be diagnosed with advanced (regional- or distant-stage) disease (48% versus 31%; Figure 10B)",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Survival Rates for Breast Cancer in Men",
+      "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on men diagnosed with cancer of the breast between 2015 and 2021. ... Distant 31%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The 10% distant share was read from bar-chart labels in Figure 10B (SEER 22, 2017-2021), so the quote above is assembled from figure values. No published prevalence found."
+   },
+   {
+    "parent": "Non-small cell lung cancer",
+    "name": "Non-small cell lung cancer, metastatic (stage IV)",
+    "short": "NSCLC met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 199625,
+    "prevalence_high": 199625,
+    "prevalence_basis": "229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high.",
+    "new_cases_per_year": 176646,
+    "distant_share_pct": 47.9,
+    "distant_rel_survival5": 12,
+    "mortality5": 88,
+    "mortality_basis": "100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Cancer Facts & Figures 2026",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+      "supports": "context",
+      "quote": "In 2026, an estimated 229,410 new cases of lung cancer will be diagnosed in the US ... Most lung cancers are classified as either non-small cell lung cancer (NSCLC, 77%) or small cell lung cancer (SCLC, 13%).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Ganti AK, Klein AB, Cotarla I, Seal B, Chou E. Update of Incidence, Prevalence, Survival, and Initial Treatment in Patients With Non-Small Cell Lung Cancer in the US. JAMA Oncol 2021;7:1824-1832",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34673888/",
+      "supports": "prevalence",
+      "quote": "From 2010 to 2017, NSCLC incidence per 100 000 decreased from 46.4 to 40.9 overall ... and stage IV decreased slightly from 21.7 to 19.6",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "American Cancer Society. Lung Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on people diagnosed with NSCLC between 2015 and 2021. ... Distant 12%",
+      "how_read": "page"
+     },
+     {
+      "cite": "Gallicchio L et al. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. JNCI 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+      "supports": "context",
+      "quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: breast, 169 347; lung, 160 743; prostate, 156 812",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017)."
+   },
+   {
+    "parent": "Small cell lung cancer",
+    "name": "Small cell lung cancer, extensive stage / distant",
+    "short": "SCLC met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 30884,
+    "prevalence_high": 30884,
+    "prevalence_basis": "229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x 1.55 mean years [-5/ln(0.04)] = 30,884. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival (median survival in extensive SCLC is around a year), so this figure is probably too high.",
+    "new_cases_per_year": 29823,
+    "distant_share_pct": 66.7,
+    "distant_rel_survival5": 4,
+    "mortality5": 96,
+    "mortality_basis": "100 - 4% (SCLC distant-stage 5-year relative survival, SEER, diagnosed 2012-2018, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Cancer Facts & Figures 2026",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+      "supports": "context",
+      "quote": "In 2026, an estimated 229,410 new cases of lung cancer ... non-small cell lung cancer (NSCLC, 77%) or small cell lung cancer (SCLC, 13%).",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Small Cell Lung Cancer Stages",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/staging-sclc.html",
+      "supports": "prevalence",
+      "quote": "About 2 out of 3 people with SCLC have extensive disease when their cancer is first found.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Lung Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+      "supports": "mortality",
+      "quote": "These numbers are based on people diagnosed with SCLC between 2012 and 2018. ... Distant 4%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Extensive stage is used as a proxy for distant. It is close but not identical, since extensive stage also includes some disease confined to the chest. No SCLC-specific published prevalence found. Gallicchio et al. 2022 give 160,743 for all metastatic lung cancer (2025 projection)."
+   },
+   {
+    "parent": "Hepatocellular carcinoma",
+    "name": "Hepatocellular carcinoma, metastatic (distant)",
+    "short": "HCC met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 9228,
+    "prevalence_high": 9228,
+    "prevalence_basis": "42,340 liver and intrahepatic bile duct cases (2026) x 69% HCC = 29,215; x 21% distant = 6,135; x 1.50 mean years [-5/ln(0.036)] = 9,228. The distant share and survival are for all liver and intrahepatic bile duct cancer, not HCC alone. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 29215,
+    "distant_share_pct": 21,
+    "distant_rel_survival5": 3.6,
+    "mortality5": 96.4,
+    "mortality_basis": "100 - 3.6% (liver and intrahepatic bile duct, distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022; used as a proxy for HCC)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Liver and Intrahepatic Bile Duct Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+      "supports": "both",
+      "quote": "In 2026, it is estimated that there will be 42,340 new cases of liver and intrahepatic bile duct cancer ... Distant 21% ... 3.6%",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Cancer Facts & Figures 2026",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+      "supports": "context",
+      "quote": "The most common types of liver cancer are hepatocellular carcinoma (HCC, 69%) and cholangiocarcinoma (intrahepatic bile duct cancer, 22%).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No HCC-specific US distant share was found in a source I opened. Ellington et al. 2021 give liver (excluding intrahepatic bile duct) as 48.1% localized and 25.2% regional, but report the distant share only in a figure. The combined 21% includes intrahepatic cholangiocarcinoma (37.1% distant), so the HCC share is probably somewhat lower. No published prevalence found."
+   },
+   {
+    "parent": "Cholangiocarcinoma",
+    "name": "Intrahepatic cholangiocarcinoma, metastatic (distant)",
+    "short": "Cholangio met.",
+    "above10k": false,
+    "prevalence_method": "derived",
+    "prevalence_low": 5368,
+    "prevalence_high": 5368,
+    "prevalence_basis": "42,340 liver and intrahepatic bile duct cases (2026) x 22% cholangiocarcinoma = 9,315; x 37.1% distant = 3,456; x 1.55 mean years [-5/ln(0.04)] = 5,368. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "new_cases_per_year": 9315,
+    "distant_share_pct": 37.1,
+    "distant_rel_survival5": 4,
+    "mortality5": 96,
+    "mortality_basis": "100 - 4% (intrahepatic bile duct cancer, distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "sources": [
+     {
+      "cite": "American Cancer Society. Cancer Facts & Figures 2026",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+      "supports": "context",
+      "quote": "In 2026, an estimated 42,340 new cases of liver cancer ... cholangiocarcinoma (intrahepatic bile duct cancer, 22%)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Ellington TD et al. Cancer Epidemiol Biomarkers Prev 2021;30:1607-1614",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351546/",
+      "supports": "prevalence",
+      "quote": "For intrahepatic bile duct cancer, 27.7% of cases were diagnosed at regional stage and 37.1% were diagnosed at distant stage.",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Bile Duct Cancer Survival Rates",
+      "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging/survival-by-stage.html",
+      "supports": "mortality",
+      "quote": "Intrahepatic bile duct cancer ... Distant: 4% ... Extrahepatic bile duct cancer ... Distant: 2%",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Intrahepatic only. Extrahepatic cholangiocarcinoma (distant 5-year relative survival 2%) falls under the ACS site 'gallbladder & other biliary', and is left out here so it is not counted twice. ACS separately says about 8,000 bile duct cancers a year, which does not match 22% of liver cases. No published prevalence found."
+   },
+   {
+    "parent": "Renal cell carcinoma",
+    "name": "Renal cell carcinoma, metastatic (distant)",
+    "short": "RCC met.",
+    "above10k": true,
+    "prevalence_method": "derived",
+    "prevalence_low": 35569,
+    "prevalence_high": 35569,
+    "prevalence_basis": "80,450 kidney and renal pelvis cases (2026) x ~94% RCC (excluding renal pelvis 5% and Wilms 1%) = 75,623; x 15% distant = 11,343; x 3.14 mean years [-5/ln(0.203)] = 35,569. Counts only people metastatic at diagnosis, so it is a lower bound. About a third of localised RCC later relapses.",
+    "new_cases_per_year": 75623,
+    "distant_share_pct": 15,
+    "distant_rel_survival5": 20.3,
+    "mortality5": 79.7,
+    "mortality_basis": "100 - 20.3% (kidney and renal pelvis, distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022; used as a proxy for RCC)",
+    "sources": [
+     {
+      "cite": "SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer",
+      "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+      "supports": "both",
+      "quote": "Estimated New Cases in 2026 80,450 ... Distant Cancer Has Metastasized | 15% | 20.3%",
+      "how_read": "page"
+     },
+     {
+      "cite": "American Cancer Society. Cancer Facts & Figures 2026",
+      "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+      "supports": "context",
+      "quote": "Most kidney cancers are renal cell carcinomas; other types include cancer of the renal pelvis (5%), which behaves more like bladder cancer, and Wilms tumor (1%)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Testicular cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/csr/1975_2017/results_merged/sect_25_testis.pdf",
+    "evidence_quote": "Stage Distribution (%) 2010-2016 ... Distant 12 12 14 ... [SEER Stat Facts:] In 2026, it is estimated that there will be 9,810 new cases of testicular cancer.",
+    "comment": "9,810 (SEER Stat Facts and ACS CF&F 2026 Table 1), 12% distant (CSR Table 25.9, SEER 18, 2010-2016), S5=0.72 (ACS). 9810 x 0.12 x 15.221 = 17,918. Arithmetic correct. Stat Facts gives no stage breakdown, as the notes say."
+   },
+   {
+    "name": "Testicular cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/testicular-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on people diagnosed with cancer of the testicle between 2015 and 2021 ... Distant 72%",
+    "comment": "100-72 = 28. CSR Table 25.9 cross-check also confirmed: 'Distant 72.5' (5-year relative survival, 2010-2016, all races, total)."
+   },
+   {
+    "name": "Anal cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+    "evidence_quote": "Estimated new cases in 2026: 11,270 ... Distant (metastasized) 14% 36.5%",
+    "comment": "Inputs match (SEER 21 excl. IL, 2016-2022). 11270 x 0.14 x 4.961 = 7,827. Arithmetic correct."
+   },
+   {
+    "name": "Anal cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/anus.html",
+    "evidence_quote": "Distant (metastasized) | 14% | 36.5% [5-year relative survival, SEER 21 (Excluding IL), 2016-2022]",
+    "comment": "100-36.5 = 63.5."
+   },
+   {
+    "name": "Small intestine cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+    "evidence_quote": "Estimated new cases in 2026: 14,450 ... Distant (cancer has metastasized) | 27% | 47.9%",
+    "comment": "14450 x 0.27 x 6.793 = 26,503. Arithmetic correct."
+   },
+   {
+    "name": "Small intestine cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/smint.html",
+    "evidence_quote": "Distant (cancer has metastasized) | 27% | 47.9% [SEER 21 (Excluding IL), 2016-2022, 5-year relative survival]",
+    "comment": "100-47.9 = 52.1."
+   },
+   {
+    "name": "Laryngeal cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+    "evidence_quote": "Estimated new cases in 2026: 12,290 ... Distant | 15% | 36.0%",
+    "comment": "12290 x 0.15 x 4.894 = 9,022. Arithmetic correct."
+   },
+   {
+    "name": "Laryngeal cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/laryn.html",
+    "evidence_quote": "Distant | 15% | 36.0% [SEER 21 (Excluding IL), 2016-2022, by SEER Combined Summary Stage]",
+    "comment": "100-36.0 = 64."
+   },
+   {
+    "name": "Bone and joint cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37548295/",
+    "evidence_quote": "This search algorithm resulted in a dataset comprising 6234 cases. ... The terminal node with the shortest number of surviving patients included 801 (72.3%) deaths in 1102 patients with distant stage ... These patients had a median survival of only 17 months.",
+    "comment": "4,110 confirmed on SEER Stat Facts. 1102/6234 = 17.68%; 17/12/ln2 = 2.044 y; 4110 x 0.1768 x 2.044 = 1,485. Arithmetic correct. Caveat: the abstract calls this a decision-tree terminal node; it does not say outright that it holds every distant-stage case in the cohort, though stage was the top split."
+   },
+   {
+    "name": "Bone and joint cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "unverified",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/bones.html",
+    "evidence_quote": "[Page gives only] an overall 5-year relative survival of 68.7% (2016-2022), which is not broken down by stage.",
+    "comment": "Null is appropriate. SEER Stat Facts has no stage-specific survival, and the SEER CSR 1975-2017 has no bone and joint chapter. A web search turned up only a secondary blog figure (~30% distant), which is not citable. No change suggested."
+   },
+   {
+    "name": "Soft tissue sarcoma, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+    "evidence_quote": "Estimated new cases in 2026: 13,910 ... Distant (cancer has metastasized) | 17% | 17.0%",
+    "comment": "13910 x 0.17 x 2.822 = 6,673. Arithmetic correct."
+   },
+   {
+    "name": "Soft tissue sarcoma, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/soft.html",
+    "evidence_quote": "Distant (cancer has metastasized) | 17% | 17.0% [SEER 21 (Excluding IL) 2016-2022]",
+    "comment": "100-17.0 = 83."
+   },
+   {
+    "name": "Gallbladder and other biliary cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351546/",
+    "evidence_quote": "For gallbladder cancer 38.7% of cases were diagnosed at regional stage and 44.4% were diagnosed at distant stage.",
+    "comment": "12,640 confirmed (ACS key statistics; CF&F 2026 Table 1 'Gallbladder & other biliary 12,640'). S5=0.04 confirmed. 12640 x 0.444 x 1.553 = 8,718. Arithmetic correct. The site mismatch (case count includes extrahepatic bile ducts) is disclosed in the notes."
+   },
+   {
+    "name": "Gallbladder and other biliary cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/gallbladder-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on people diagnosed with cancers of the gallbladder between 2015 and 2021. ... Distant: 4%",
+    "comment": "100-4 = 96."
+   },
+   {
+    "name": "Vulvar cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+    "evidence_quote": "Estimated new cases in 2026: 7,130 ... Distant (metastasized) | 8% | 20.8%",
+    "comment": "7130 x 0.08 x 3.184 = 1,816. Arithmetic correct."
+   },
+   {
+    "name": "Vulvar cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/vulva.html",
+    "evidence_quote": "Distant (metastasized) | 8% | 20.8% [SEER 21 (Excluding IL) 2016-2022, Females]",
+    "comment": "100-20.8 = 79.2."
+   },
+   {
+    "name": "Eye and orbit cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5087706/",
+    "evidence_quote": "A total of 90.9% (N=6,126) of UM cancer were localized at presentation, 7.5% (N=506) had regional disease, and 1.6% (N=109) had distant metastasis",
+    "comment": "3,200 confirmed (ACS key statistics: 'About 3,200 new cancers (mainly melanomas) of the eye and orbit'). S5=0.19 confirmed. 3200 x 0.016 x 3.011 = 154. Arithmetic correct."
+   },
+   {
+    "name": "Eye and orbit cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/eye-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "based on people diagnosed ... between 2015 and 2021 ... Distant: 19%",
+    "comment": "100-19 = 81. The ACS table is labelled for eye melanoma specifically; the mortality_basis wording 'mainly uveal melanoma' is fair, but it could say 'eye melanoma'."
+   },
+   {
+    "name": "Kaposi sarcoma, distant stage",
+    "figure": "prevalence",
+    "status": "unverified",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/csr/1975_2017/results_merged/sect_10_kaposi_sarcoma.pdf",
+    "evidence_quote": "Age-Adjusted Rates, 2013-2017 All ages 0.5 0.9 0.1",
+    "comment": "No prevalence is claimed (method none). Checked that the CSR Kaposi chapter gives the 0.5 rate and no stage distribution, which supports the stated reason. 0.5/100,000 x 340M = 1,700 is correct."
+   },
+   {
+    "name": "Kaposi sarcoma, distant stage",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/kaposi-sarcoma/detection-diagnosis-staging/survival.html",
+    "evidence_quote": "These numbers are based on people diagnosed with KS from 2015 to 2021. ... Distant 50%",
+    "comment": "100-50 = 50."
+   },
+   {
+    "name": "Neuroendocrine tumours, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563563/",
+    "evidence_quote": "The annual age-adjusted incidence of NETs increased from 4.6 per 100,000 in 2000 to 8.2 per 100,000 in 2021 ... increased from 0.98 to 1.4 and 1.2 to 1.5 per 100,000 in regional and distant diseases, respectively",
+    "comment": "1.5e-5 x 340M = 5,100; 1.5/8.2 = 18.3%; 8.2e-5 x 340M = 27,880; 5100 x 3.722 = 18,984. Arithmetic correct. Notes: the stage series runs 2004-2021, not 2000-2021; the Discussion gives 8.1 rather than 8.2 for 2021; an age-adjusted rate is applied to the crude population."
+   },
+   {
+    "name": "Neuroendocrine tumours, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563563/",
+    "evidence_quote": "Localized NETs demonstrated the most promising 5-year OS of 82.3%, compared to the 66.9% of regional disease and 26.1% of distant disease.",
+    "comment": "100-26.1 = 73.9. The paper confirms this is observed (Kaplan-Meier) overall survival, SEER-22, 2000-2021, not relative survival, as the entry discloses."
+   },
+   {
+    "name": "Breast cancer HR+/HER2−, metastatic (stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+    "evidence_quote": "The percentages of stages I to III vs stage IV breast cancer varied significantly by tumor subtype: 95.4% vs 4.4% in HR-positive/ERBB2-negative tumors",
+    "comment": "321,910 and 70.1054781980336% confirmed on SEER pages; 38.1% confirmed. 321910 x 0.701 x 0.044 x 5.182 = 51,448 (using 70.1%). The unrounded 70.105% gives 51,452, a negligible difference. Avila uses SEER 17, 2010-2021, AJCC 7th."
+   },
+   {
+    "name": "Breast cancer HR+/HER2−, metastatic (stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "5-Year Relative Survival by Stage (SEER 21, Excluding IL, 2016-2022): HR+/HER2- 100.0% | 91.1% | 38.1%",
+    "comment": "100-38.1 = 61.9."
+   },
+   {
+    "name": "Breast cancer HR+/HER2+, metastatic (stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+    "evidence_quote": "91.6% vs 8.1% in HR-positive/ERBB2-positive breast cancer",
+    "comment": "9.28770770817845% confirmed on SEER subtypes. Using 9.29%: 29,905 x 0.081 x 6.949 = 16,834. The unrounded share gives 29,898 and 16,830, which is negligible."
+   },
+   {
+    "name": "Breast cancer HR+/HER2+, metastatic (stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "HR+/HER2+ | 99.5% | 91.5% | 48.7% [Localized | Regional | Distant, SEER 21 excl. IL, 2016-2022]",
+    "comment": "100-48.7 = 51.3."
+   },
+   {
+    "name": "Breast cancer HR−/HER2+, metastatic (stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+    "evidence_quote": "89.4% vs 10.4% in HR-negative/ERBB2-positive disease",
+    "comment": "3.99034828883046% confirmed on SEER. 321910 x 0.0399 = 12,845; x 0.104 x 5.941 = 7,936. Arithmetic correct."
+   },
+   {
+    "name": "Breast cancer HR−/HER2+, metastatic (stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "HR-/HER2+ | 97.8% | 86.4% | 43.1% [Localized | Regional | Distant]",
+    "comment": "100-43.1 = 56.9."
+   },
+   {
+    "name": "Triple-negative breast cancer, metastatic (stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+    "evidence_quote": "92.9% vs 6.7%, respectively, for individuals with triple-negative breast cancer",
+    "comment": "10.7778319947694% confirmed on SEER. Using 10.78%: 34,702 x 0.067 x 2.626 = 6,106. The unrounded share gives 6,105, which is negligible."
+   },
+   {
+    "name": "Triple-negative breast cancer, metastatic (stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+    "evidence_quote": "HR-/HER2- | 92.8% | 68.3% | 14.9% [Localized | Regional | Distant]",
+    "comment": "100-14.9 = 85.1."
+   },
+   {
+    "name": "Male breast cancer, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/breast-cancer-facts-and-figures/2024/breast-cancer-facts-and-figures-2024.pdf",
+    "evidence_quote": "Compared to women, men are more likely to be diagnosed with advanced (regional- or distant-stage) disease (48% versus 31%; Figure 10B)",
+    "comment": "The Figure 10B bar labels in the PDF text layer read Female/Male 66/47 localized, 25/39 regional, 6/10 distant, 3/5 unstaged, so the male distant share is 10%. 2,670 confirmed (ACS key statistics 2026; CF&F 2026 Table 1 'Breast 324,580 2,670'). 2670 x 0.10 x 4.269 = 1,140. Arithmetic correct."
+   },
+   {
+    "name": "Male breast cancer, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/breast-cancer-in-men/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on men diagnosed with cancer of the breast between 2015 and 2021. ... Distant 31%",
+    "comment": "100-31 = 69."
+   },
+   {
+    "name": "Non-small cell lung cancer, metastatic (stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34673888/",
+    "evidence_quote": "From 2010 to 2017, NSCLC incidence per 100 000 decreased from 46.4 to 40.9 overall ... and stage IV decreased slightly from 21.7 to 19.6",
+    "comment": "CF&F 2026 confirms 229,410 and 'NSCLC, 77%'. 19.6/40.9 = 47.9%. 176,646 x 0.479 x 2.358 = 199,625. The inputs and arithmetic check out. As the entry says, the result exceeds Gallicchio's all-lung metastatic estimate (160,743), so the figure is an overstatement, but the inputs are as cited."
+   },
+   {
+    "name": "Non-small cell lung cancer, metastatic (stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on people diagnosed with NSCLC between 2015 and 2021. ... Distant 12%",
+    "comment": "100-12 = 88."
+   },
+   {
+    "name": "Small cell lung cancer, extensive stage / distant",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/staging-sclc.html",
+    "evidence_quote": "About 2 out of 3 people with SCLC have extensive disease when their cancer is first found.",
+    "comment": "CF&F 2026 confirms 229,410 and 'SCLC, 13%'. 229410 x 0.13 = 29,823; x 2/3 = 19,882; x 1.553 = 30,884. Arithmetic correct."
+   },
+   {
+    "name": "Small cell lung cancer, extensive stage / distant",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+    "evidence_quote": "These numbers are based on people diagnosed with SCLC between 2012 and 2018. ... Distant 4%",
+    "comment": "100-4 = 96. The SCLC table is on the older 2012-2018 period, as stated."
+   },
+   {
+    "name": "Hepatocellular carcinoma, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+    "evidence_quote": "Estimated new cases in 2026: 42,340 ... Distant (metastasized) | 21% | 3.6%",
+    "comment": "CF&F 2026: 'hepatocellular carcinoma (HCC, 69%) and cholangiocarcinoma (intrahepatic bile duct cancer, 22%)'. 42340 x 0.69 = 29,215; x 0.21 x 1.504 = 9,228. Arithmetic correct. Ellington gives no liver distant % in the text (only localized 48.1%, regional 25.2%), as the notes say."
+   },
+   {
+    "name": "Hepatocellular carcinoma, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+    "evidence_quote": "Distant (metastasized) | 21% | 3.6% [SEER 21 (Excluding IL), 2016-2022]",
+    "comment": "100-3.6 = 96.4. This is a whole-site proxy, as disclosed."
+   },
+   {
+    "name": "Intrahepatic cholangiocarcinoma, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351546/",
+    "evidence_quote": "For intrahepatic bile duct cancer, 27.7% of cases were diagnosed at regional stage and 37.1% were diagnosed at distant stage.",
+    "comment": "42,340 x 22% (CF&F 2026) = 9,315; x 0.371 = 3,456; x 1.553 = 5,368. Arithmetic correct."
+   },
+   {
+    "name": "Intrahepatic cholangiocarcinoma, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cancer.org/cancer/types/bile-duct-cancer/detection-diagnosis-staging/survival-by-stage.html",
+    "evidence_quote": "based on people diagnosed with cancers of the bile duct between 2015 and 2021. ... Intrahepatic ... Distant: 4% ... Extrahepatic ... Distant: 2%",
+    "comment": "100-4 = 96."
+   },
+   {
+    "name": "Renal cell carcinoma, metastatic (distant)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+    "evidence_quote": "Estimated new cases in 2026: 80,450 ... Distant (metastasized) | 15% | 20.3%",
+    "comment": "CF&F 2026: 'other types include cancer of the renal pelvis (5%), which behaves more like bladder cancer, and Wilms tumor (1%)'. The 94% residual follows. 80450 x 0.94 = 75,623; x 0.15 x 3.136 = 35,569. Arithmetic correct."
+   },
+   {
+    "name": "Renal cell carcinoma, metastatic (distant)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+    "evidence_quote": "Distant (metastasized) | 15% | 20.3% [SEER 21 (Excluding IL) 2016-2022]",
+    "comment": "100-20.3 = 79.7. This is a whole-site proxy, as disclosed."
+   }
+  ]
+ }
+}

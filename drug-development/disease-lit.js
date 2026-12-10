@@ -3972,5 +3972,646 @@ window.DISEASE_LIT = [
 }
 ],
 "mortMid": 20.8
+},
+{
+"name": "Lung and bronchus, metastatic",
+"short": "Lung met.",
+"parentName": "Lung and bronchus",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+160743,
+174090
+],
+"mort": 89.5,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), de novo plus recurrent: 174,090 living with metastatic lung cancer on 1 Jan 2018; 160,743 projected for 1 Jan 2025 (latest year, preferred; the paper projects a decline). Derived check from SEER inputs: 229,410 x 0.51 = 116,999 de novo/yr; mean years = -5/ln(0.105) = 2.22; 116,999 x 2.22 = 259,560. The derived figure overshoots the published one because constant hazard overstates years lived when deaths cluster in the first year. Mortality: 100 - 10.5 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 89.5; measure: relative. A 2026 JNCI update (2022 estimates, 2030 projections) exists, but only its abstract was readable, and the abstract gives the six-cancer total, not per-cancer counts; per-cancer figures here are from the 2022 paper. Update abstract: only 4.8% of 2022 metastatic lung survivors progressed from early stage (vs 30% in 2018 in the first paper).",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: breast, 169 347; lung, 160 743; prostate, 156 812; colorectal, 149 840; melanoma, 38 691; and bladder, 18 019 (Table 2). Table 1 row: Lung and bronchus 326 687 501 142 211 142 069 95 723 148 533 121 943 174 090",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Lung and Bronchus Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/lungb.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 229,410 new cases of lung and bronchus cancer ... Distant Cancer Has Metastasized 51% 10.5% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+},
+{
+"cite": "Gallicchio L, Devasia TP, Doose M, Mollica MA, Tonorezos E, Mariotto A. Prevalence of individuals living with metastatic cancer in the United States: an update. J Natl Cancer Inst 2026;:djag474. doi:10.1093/jnci/djag474. PMID 43116584.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/43116584/",
+"supports": "context",
+"quote": "It is estimated that, in 2022, 700,182 individuals were living with metastatic breast, prostate, lung, colorectal, or bladder cancer, or metastatic melanoma in the US. This number is expected to increase to 754,166 in 2030.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast (female), metastatic",
+"short": "Breast met.",
+"parentName": "Breast (female)",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+140230,
+169347
+],
+"mort": 66.2,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), women, de novo plus recurrent: 140,230 on 1 Jan 2018; 169,347 projected for 1 Jan 2025 (latest, preferred). Earlier Mariotto et al. 2017: 154,794 by 1 Jan 2017. Derived check (de novo only): 321,910 x 0.06 = 19,315/yr; mean years = -5/ln(0.338) = 4.61; 19,315 x 4.61 = 89,031, well below the published figure because about 60% of prevalent cases are recurrences. Mortality: 100 - 33.8 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 66.2; measure: relative. Gogate et al. 2021 (PMC8364673, abstract) projected 158,997 prevalent mBC cases in 2015 and 246,194 in 2030 with a stock/flow model; not used, since it is a projection model rather than a registry back-calculation. The 2026 JNCI update has 2022 figures but per-cancer counts were not readable.",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: breast, 169 347; ... Table 1 row: Breast (female) 165 801 767 39 974 40 029 15 800 46 666 54 117 140 230",
+"checked": true
+},
+{
+"cite": "Mariotto AB, Etzioni R, Hurlbert M, Penberthy L, Mayer M. Estimation of the Number of Women Living with Metastatic Breast Cancer in the United States. Cancer Epidemiol Biomarkers Prev 2017;26(6):809-815. doi:10.1158/1055-9965.epi-16-0889. PMID 28522448.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/28522448/",
+"supports": "context",
+"quote": "We estimate that by January 1, 2017, there will be 154,794 women living with MBC in the United States, three in four initially diagnosed with stage I-III breast cancer who later progressed to MBC.",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 321,910 new cases of female breast cancer ... Distant Cancer Has Metastasized 6% 33.8% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Prostate, metastatic",
+"short": "Prostate met.",
+"parentName": "Prostate",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+120368,
+156812
+],
+"mort": 59.9,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation, de novo plus recurrent: 120,368 on 1 Jan 2018 and 156,812 projected for 1 Jan 2025 (Gallicchio et al., JNCI 2022; 2025 is the latest year, preferred). Devasia et al. 2023 independently gave 120,400 in 2018 (45% de novo, 55% recurrent) and 192,500 by 2030. Derived check (de novo only): 333,830 x 0.09 = 30,045/yr; mean years = -5/ln(0.401) = 5.47; 30,045 x 5.47 = 164,395. Mortality: 100 - 40.1 (SEER distant-stage 5-year relative survival, males, SEER 21 excl. IL 2016-2022) = 59.9; measure: relative. Range spans 2018 estimate to 2025 projection; Devasia 2023 projects 192,500 by 2030, so the 2026 figure probably sits around the top of the range. 2026 JNCI update abstract: 40.6% of metastatic prostate survivors progressed from early stage (figure from secondary news coverage, not used).",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: ... prostate, 156 812 ... Table 1 row: Prostate (male) 160 885 734 26 172 25 881 18 469 40 388 54 207 120 368",
+"checked": true
+},
+{
+"cite": "Devasia TP, Mariotto AB, Nyame YA, Etzioni R. Estimating the Number of Men Living with Metastatic Prostate Cancer in the United States. Cancer Epidemiol Biomarkers Prev 2023;32(5):659-665. doi:10.1158/1055-9965.epi-22-1038. PMID 36716178.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/36716178/",
+"supports": "prevalence",
+"quote": "On January 1, 2018, we estimated 120,400 U.S. men living with MPC (45% de novo, 55% recurrent). ... By 2030, 192,500 men are expected to be living with MPC",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Prostate Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/prost.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 333,830 new cases of prostate cancer ... Distant Cancer Has Metastasized 9% 40.1% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Colorectal, metastatic",
+"short": "Colorectal met.",
+"parentName": "Colorectal",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+133234,
+149840
+],
+"mort": 83.1,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), de novo plus recurrent: 133,234 on 1 Jan 2018; 149,840 projected for 1 Jan 2025 (latest, preferred). Derived check (de novo only): 158,850 x 0.23 = 36,536/yr; mean years = -5/ln(0.169) = 2.81; 36,536 x 2.81 = 102,752. Mortality: 100 - 16.9 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 83.1; measure: relative. Per-cancer 2022 figures from the 2026 JNCI update were not readable (abstract gives six-cancer total only).",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: ... colorectal, 149 840 ... Table 1 row: Colon and rectum 326 687 501 48 154 47 857 32 015 55 162 74 784 133 234",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Colorectal Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/colorect.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 158,850 new cases of colorectal cancer ... Distant Cancer Has Metastasized 23% 16.9% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Pancreas, metastatic",
+"short": "Pancreas met.",
+"parentName": "Pancreas",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 50926,
+"mort": 96.6,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 67,530 new cases x 0.51 distant = 34,440 de novo metastatic/yr; mean years = -5/ln(0.034) = 1.48; 34,440 x 1.48 = 50,926. Counts only people metastatic at diagnosis (excludes recurrences), so in that sense a lower bound; but constant hazard overstates years lived when most deaths come in the first months, so this may overstate the de novo pool. Mortality: 100 - 3.4 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.6; measure: relative. No published US estimate of people living with metastatic pancreatic cancer found (Europe PMC and web search). For lung, the same formula gave 259,560 against a published 160,743-174,090, so for very lethal cancers the derived figure is probably too high rather than a lower bound.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Pancreatic Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/pancreas.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 67,530 new cases of pancreatic cancer ... Distant Cancer Has Metastasized 51% 3.4% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Liver and intrahepatic bile duct, metastatic",
+"short": "Liver met.",
+"parentName": "Liver and bile duct",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 13374,
+"mort": 96.4,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 42,340 new cases x 0.21 distant = 8,891 de novo metastatic/yr; mean years = -5/ln(0.036) = 1.50; 8,891 x 1.50 = 13,374. Counts only people metastatic at diagnosis, so a lower bound on that account; constant hazard likely overstates years lived for a cancer this lethal. Mortality: 100 - 3.6 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.4; measure: relative. SEER site is liver and intrahepatic bile duct only; extrahepatic bile duct is not included. No published metastatic prevalence estimate found. Close to the 10,000 line: above10k is true only because the derived central value is 13,374, and the constant-hazard caveat could take it below.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Liver and Intrahepatic Bile Duct Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/livibd.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 42,340 new cases of liver and intrahepatic bile duct cancer ... Distant Cancer Has Metastasized 21% 3.6% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Stomach, metastatic",
+"short": "Stomach met.",
+"parentName": "Stomach",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 21940,
+"mort": 91.9,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 31,510 new cases x 0.35 distant = 11,028 de novo metastatic/yr; mean years = -5/ln(0.081) = 1.99; 11,028 x 1.99 = 21,940. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 8.1 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 91.9; measure: relative. No published US metastatic prevalence estimate found.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Stomach Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/stomach.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 31,510 new cases of stomach cancer ... Distant Cancer Has Metastasized 35% 8.1% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Esophagus, metastatic",
+"short": "Esophagus met.",
+"parentName": "Esophagus",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 14956,
+"mort": 94.7,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 22,530 new cases x 0.39 distant = 8,787 de novo metastatic/yr; mean years = -5/ln(0.053) = 1.70; 8,787 x 1.70 = 14,956. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 5.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 94.7; measure: relative. No published US metastatic prevalence estimate found. Near the 10,000 line given the constant-hazard caveat.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Esophageal Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/esoph.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 22,530 new cases of esophageal cancer ... Distant Cancer Has Metastasized 39% 5.3% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Ovary, metastatic",
+"short": "Ovary met.",
+"parentName": "Ovary",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 49107,
+"mort": 68.5,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 21,010 new cases x 0.54 distant = 11,345 de novo metastatic/yr; mean years = -5/ln(0.315) = 4.33; 11,345 x 4.33 = 49,107. Counts only people with distant-stage disease at diagnosis, so it leaves out recurrences (lower bound on that account). Mortality: 100 - 31.5 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 68.5; measure: relative. No published US estimate of women living with metastatic or recurrent ovarian cancer found. SEER summary-stage 'distant' for ovary includes peritoneal spread beyond the pelvis, so it covers much of FIGO stage III as well as stage IV; this entry is broader than strict stage IV.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Ovarian Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/ovary.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 21,010 new cases of ovarian cancer ... Distant Cancer Has Metastasized 54% 31.5% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Uterus, metastatic",
+"short": "Uterus met.",
+"parentName": "Uterus",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 23258,
+"mort": 80.1,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 68,270 new cases x 0.11 distant = 7,510 de novo metastatic/yr; mean years = -5/ln(0.199) = 3.10; 7,510 x 3.10 = 23,258. Counts only people metastatic at diagnosis, so a lower bound on that account. Mortality: 100 - 19.9 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 80.1; measure: relative. SEER site is corpus and uterus, NOS. No published metastatic prevalence estimate found.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Uterine Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/corp.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 68,270 new cases of uterine cancer ... Distant Cancer Has Metastasized 11% 19.9% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Kidney and renal pelvis, metastatic",
+"short": "Kidney met.",
+"parentName": "Kidney and renal pelvis",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 37840,
+"mort": 79.7,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 80,450 new cases x 0.15 distant = 12,068 de novo metastatic/yr; mean years = -5/ln(0.203) = 3.14; 12,068 x 3.14 = 37,840. Counts only people metastatic at diagnosis, so a lower bound on that account (recurrence after nephrectomy is common in RCC). Mortality: 100 - 20.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 79.7; measure: relative. Searched specifically for a US published estimate of people living with metastatic RCC (Europe PMC, web); none found. The Gallicchio back-calculation papers cover only breast, prostate, lung, colorectal, bladder and melanoma.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 80,450 new cases of kidney and renal pelvis cancer ... Distant Cancer Has Metastasized 15% 20.3% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Bladder, metastatic",
+"short": "Bladder met.",
+"parentName": "Bladder",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+15767,
+18019
+],
+"mort": 90.4,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), de novo plus recurrent: 15,767 on 1 Jan 2018; 18,019 projected for 1 Jan 2025 (latest, preferred). Derived check (de novo only): 84,530 x 0.06 = 5,072/yr; mean years = -5/ln(0.096) = 2.13; 5,072 x 2.13 = 10,821. Mortality: 100 - 9.6 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 90.4; measure: relative. SEER's bladder stage distribution includes in situ cases (50%), so the 6% distant share is of all cases including in situ. In 2018, 72% of prevalent metastatic bladder cases were recurrences (Gallicchio 2022 abstract).",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: ... and bladder, 18 019 (Table 2). Table 1 row: Bladder 326 687 501 14 193 14 140 4070 15 874 4446 15 767",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Bladder Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/urinb.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 84,530 new cases of bladder cancer ... In Situ Only in Originating Layer of Cells 50% 98.0% ... Distant Cancer Has Metastasized 6% 9.6% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Melanoma of the skin, metastatic",
+"short": "Melanoma met.",
+"parentName": "Melanoma of the skin",
+"batch": "met-major",
+"met": true,
+"prevMethod": "published",
+"prev": [
+38691,
+39716
+],
+"mort": 66,
+"measure": "relative",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), de novo plus recurrent: 39,716 on 1 Jan 2018; 38,691 projected for 1 Jan 2025 (latest, preferred; projected to fall slightly). Derived check (de novo only): 112,000 x 0.05 = 5,600/yr; mean years = -5/ln(0.340) = 4.63; 5,600 x 4.63 = 25,955. Mortality: 100 - 34.0 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 66.0; measure: relative. 2026 JNCI update abstract: 69.2% of metastatic melanoma survivors in 2022 had progressed from early-stage disease, and 32.5% were 10 or more years from diagnosis; per-cancer 2022 counts not readable.",
+"sources": [
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "prevalence",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: ... melanoma, 38 691 ... Table 1 row: Melanoma 326 687 501 7693 7586 3928 9468 11 979 39 716",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Melanoma of the Skin. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/melan.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 112,000 new cases of melanoma of the skin ... Distant Cancer Has Metastasized 5% 34.0% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Oral cavity and pharynx, metastatic",
+"short": "Oral/pharynx met.",
+"parentName": "Oral cavity and pharynx",
+"batch": "met-major",
+"met": true,
+"prevMethod": "derived",
+"prev": 35519,
+"mort": 64,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Derived: 60,480 new cases x 0.12 distant = 7,258 de novo metastatic/yr; mean years = -5/ln(0.360) = 4.89; 7,258 x 4.89 = 35,519. Counts only people with distant stage at diagnosis, so a lower bound on that account. Mortality: 100 - 36.0 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 64.0; measure: relative. No published estimate found. SEER summary-stage 'distant' for head and neck sites can include some extensive nodal or local spread, not only distant organ metastasis, which may explain the fairly high 36% 5-year survival; treat as broader than strict M1.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Oral Cavity and Pharynx Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/oralcav.html",
+"supports": "both",
+"quote": "In 2026, it is estimated that there will be 60,480 new cases of oral cavity and pharynx cancer ... Distant Cancer Has Metastasized 12% 36.0% ... SEER 21 (Excluding IL) 2016-2022",
+"checked": true
+}
+]
+},
+{
+"name": "Testicular cancer, metastatic (distant)",
+"short": "Testis met.",
+"parentName": "Testis",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 17918,
+"mort": 28,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 9,810 new cases (2026) x 12% distant x 15.22 mean years [-5/ln(0.72)] = 17,918. Counts only people metastatic at diagnosis, so it is a lower bound on that count. But most men with metastatic germ-cell tumours are cured, so a constant hazard is a poor fit here, and this figure mostly counts survivors of a metastatic diagnosis rather than people living with active metastatic disease. Mortality: 100 - 72% (distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS). The SEER CSR gives 72.5% for 2010-2016. The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Testicular Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/testis.html",
+"supports": "context",
+"quote": "Estimated New Cases in 2026 9,810",
+"checked": true
+},
+{
+"cite": "SEER Cancer Statistics Review 1975-2017, Section 25 Testis, Table 25.9",
+"url": "https://seer.cancer.gov/csr/1975_2017/results_merged/sect_25_testis.pdf",
+"supports": "both",
+"quote": "Stage Distribution (%) 2010-2016 ... Distant 12 ... 5-Year Relative Survival ... Distant 72.5",
+"checked": true
+},
+{
+"cite": "American Cancer Society. American Cancer Society. Survival Rates for Testicular Cancer. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/testicular-cancer/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "These numbers are based on people diagnosed with cancer of the testicle between 2015 and 2021. ... Distant 72%",
+"checked": true
+}
+]
+},
+{
+"name": "Small intestine cancer, metastatic (distant)",
+"short": "Small int. met.",
+"parentName": "Small intestine",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 26503,
+"mort": 52.1,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, so it is a lower bound. Mortality: 100 - 47.9% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) The small intestine site includes neuroendocrine (carcinoid) tumours, which drive the relatively high distant-stage survival. Those patients overlap with the Neuroendocrine tumours entry.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Small Intestine Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/smint.html",
+"supports": "both",
+"quote": "Estimated New Cases in 2026 14,450 ... Distant 27% ... 47.9%",
+"checked": true
+}
+]
+},
+{
+"name": "Neuroendocrine tumours, metastatic (distant)",
+"short": "NET met.",
+"parentName": "Neuroendocrine tumours",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 18984,
+"mort": 73.9,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, so it is a lower bound. Mortality: 100 - 26.1% (5-year OVERALL survival for distant-stage NETs, SEER 22, 2000-2021; Yu et al. 2025). No relative survival available. Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. For well-differentiated distant NETs only, Dasari 2025 gives a median OS of 6.7 years, which would imply a much larger prevalence. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found.",
+"sources": [
+{
+"cite": "Yu Q, Cao F, Hosein P, Huang B, Pinheiro PS, Wang Y, et al. Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century. Cancers (Basel) 2025;17(20):3323. doi:10.3390/cancers17203323. PMID 41154379.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563563/",
+"supports": "both",
+"quote": "From 2000 to 2021, NET incidence nearly doubled, from 4.6 to 8.2 per 100,000 persons. ... it increased from 0.98 to 1.4 and 1.2 to 1.5 per 100,000 in regional and distant diseases, respectively ... Localized NETs demonstrated the most promising 5-year OS of 82.3%, compared to the 66.9% of regional disease and 26.1% of distant disease.",
+"checked": true
+},
+{
+"cite": "US Census Bureau press release, December 2024",
+"url": "https://www.census.gov/newsroom/press-releases/2024/population-estimates-international-migration.html",
+"supports": "context",
+"quote": "As the nation's population surpasses 340 million",
+"checked": true
+},
+{
+"cite": "Dasari A, Wallace K, Halperin DM, Maxwell J, Kunz P, Singh S, et al. Epidemiology of Neuroendocrine Neoplasms in the US. JAMA Netw Open 2025;8(6):e2515798. doi:10.1001/jamanetworkopen.2025.15798. PMID 40553474.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12188367/",
+"supports": "context",
+"quote": "For distant stage disease, the median OS for all sites was 6.7 years, ranging from 33.7 months at stomach to 102.9 months at small bowel.",
+"checked": true
+}
+]
+},
+{
+"name": "Breast cancer HR+/HER2−, metastatic (stage IV)",
+"short": "HR+/HER2− met.",
+"parentName": "Breast, HR+/HER2−",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 51448,
+"mort": 61.9,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 70.1% HR+/HER2− = 225,659; x 4.4% stage IV = 9,929; x 5.18 mean years [-5/ln(0.381)] = 51,448. Counts only de novo stage IV, so it is a lower bound. Most metastatic HR+ disease is recurrent. Mortality: 100 - 38.1% (HR+/HER2− distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give about 169,000 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "context",
+"quote": "Estimated New Cases in 2026 321,910",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "mortality",
+"quote": "HR+/HER2- 70.1054781980336% ... 5-year relative survival ... HR+/HER2- ... Distant 38.1%",
+"checked": true
+},
+{
+"cite": "Avila J, Leone J, Tayob N, Regan MM, Vallejo CT, Hassett MJ, et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9(5):e2612042. doi:10.1001/jamanetworkopen.2026.12042. PMID 42118535.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+"supports": "prevalence",
+"quote": "The percentages of stages I to III vs stage IV breast cancer varied significantly by tumor subtype: 95.4% vs 4.4% in HR-positive/ ERBB2 -negative tumors",
+"checked": true
+}
+]
+},
+{
+"name": "Breast cancer HR+/HER2+, metastatic (stage IV)",
+"short": "HR+/HER2+ met.",
+"parentName": "Breast, HR+/HER2+",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 16834,
+"mort": 51.3,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 9.29% HR+/HER2+ = 29,905; x 8.1% stage IV = 2,422; x 6.95 mean years [-5/ln(0.487)] = 16,834. Counts only de novo stage IV, so it is a lower bound. Mortality: 100 - 48.7% (HR+/HER2+ distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No subtype-specific published prevalence found. The stage IV share is AJCC stage IV (SEER 2010-2021). The survival figure uses SEER summary stage 'distant'.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast.html",
+"supports": "context",
+"quote": "Estimated New Cases in 2026 321,910",
+"checked": true
+},
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/breast-subtypes.html",
+"supports": "mortality",
+"quote": "HR+/HER2+ 9.28770770817845% ... HR+/HER2+ ... Distant 48.7%",
+"checked": true
+},
+{
+"cite": "Avila J, Leone J, Tayob N, Regan MM, Vallejo CT, Hassett MJ, et al. Stage IV Breast Cancer Incidence and Survival, 2010-2021. JAMA Netw Open 2026;9(5):e2612042. doi:10.1001/jamanetworkopen.2026.12042. PMID 42118535.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/",
+"supports": "prevalence",
+"quote": "91.6% vs 8.1% in HR-positive/ ERBB2 -positive breast cancer",
+"checked": true
+}
+]
+},
+{
+"name": "Non-small cell lung cancer, metastatic (stage IV)",
+"short": "NSCLC met.",
+"parentName": "Non-small cell lung cancer",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 199625,
+"mort": 88,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high. Mortality: 100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017).",
+"sources": [
+{
+"cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+"supports": "context",
+"quote": "In 2026, an estimated 229,410 new cases of lung cancer will be diagnosed in the US ... Most lung cancers are classified as either non-small cell lung cancer (NSCLC, 77%) or small cell lung cancer (SCLC, 13%).",
+"checked": true
+},
+{
+"cite": "Ganti AK, Klein AB, Cotarla I, Seal B, Chou E. Update of Incidence, Prevalence, Survival, and Initial Treatment in Patients With Non-Small Cell Lung Cancer in the US. JAMA Oncol 2021;7(12):1824-1832. doi:10.1001/jamaoncol.2021.4932. PMID 34673888.",
+"url": "https://pubmed.ncbi.nlm.nih.gov/34673888/",
+"supports": "prevalence",
+"quote": "From 2010 to 2017, NSCLC incidence per 100 000 decreased from 46.4 to 40.9 overall ... and stage IV decreased slightly from 21.7 to 19.6",
+"checked": true
+},
+{
+"cite": "American Cancer Society. American Cancer Society. Lung Cancer Survival Rates. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "These numbers are based on people diagnosed with NSCLC between 2015 and 2021. ... Distant 12%",
+"checked": true
+},
+{
+"cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/",
+"supports": "context",
+"quote": "By January 1, 2025, the following numbers of individuals are projected to be living with metastatic cancer in the United States: breast, 169 347; lung, 160 743; prostate, 156 812",
+"checked": true
+}
+]
+},
+{
+"name": "Small cell lung cancer, extensive stage / distant",
+"short": "SCLC met.",
+"parentName": "Small cell lung cancer",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 30884,
+"mort": 96,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x 1.55 mean years [-5/ln(0.04)] = 30,884. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival (median survival in extensive SCLC is around a year), so this figure is probably too high. Mortality: 100 - 4% (SCLC distant-stage 5-year relative survival, SEER, diagnosed 2012-2018, via ACS) Extensive stage is used as a proxy for distant. It is close but not identical, since extensive stage also includes some disease confined to the chest. No SCLC-specific published prevalence found. Gallicchio et al. 2022 give 160,743 for all metastatic lung cancer (2025 projection).",
+"sources": [
+{
+"cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+"supports": "context",
+"quote": "In 2026, an estimated 229,410 new cases of lung cancer ... non-small cell lung cancer (NSCLC, 77%) or small cell lung cancer (SCLC, 13%).",
+"checked": true
+},
+{
+"cite": "American Cancer Society. American Cancer Society. Small Cell Lung Cancer Stages. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/staging-sclc.html",
+"supports": "prevalence",
+"quote": "About 2 out of 3 people with SCLC have extensive disease when their cancer is first found.",
+"checked": true
+},
+{
+"cite": "American Cancer Society. American Cancer Society. Lung Cancer Survival Rates. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/cancer/types/lung-cancer/detection-diagnosis-staging/survival-rates.html",
+"supports": "mortality",
+"quote": "These numbers are based on people diagnosed with SCLC between 2012 and 2018. ... Distant 4%",
+"checked": true
+}
+]
+},
+{
+"name": "Renal cell carcinoma, metastatic (distant)",
+"short": "RCC met.",
+"parentName": "Renal cell carcinoma",
+"batch": "met-other",
+"met": true,
+"prevMethod": "derived",
+"prev": 35569,
+"mort": 79.7,
+"measure": "relative",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 80,450 kidney and renal pelvis cases (2026) x ~94% RCC (excluding renal pelvis 5% and Wilms 1%) = 75,623; x 15% distant = 11,343; x 3.14 mean years [-5/ln(0.203)] = 35,569. Counts only people metastatic at diagnosis, so it is a lower bound. About a third of localised RCC later relapses. Mortality: 100 - 20.3% (kidney and renal pelvis, distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022; used as a proxy for RCC) No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site.",
+"sources": [
+{
+"cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
+"url": "https://seer.cancer.gov/statfacts/html/kidrp.html",
+"supports": "both",
+"quote": "Estimated New Cases in 2026 80,450 ... Distant Cancer Has Metastasized | 15% | 20.3%",
+"checked": true
+},
+{
+"cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
+"url": "https://www.cancer.org/content/dam/cancer-org/research/cancer-facts-and-statistics/annual-cancer-facts-and-figures/2026/2026-cancer-facts-and-figures.pdf",
+"supports": "context",
+"quote": "Most kidney cancers are renal cell carcinomas; other types include cancer of the renal pelvis (5%), which behaves more like bladder cancer, and Wilms tumor (1%)",
+"checked": true
+}
+]
 }
 ];

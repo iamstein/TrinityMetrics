@@ -161,7 +161,7 @@
       transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")" }, svg);
     yl.textContent = "5-year mortality";
 
-    var shown = nodes.filter(function (n) { return plotted(n) && !state.hidden[n.cat]; });
+    var shown = nodes.filter(function (n) { return plotted(n) && !state.hidden[n.cat] && !(n.met && state.hidden.met); });
     var marks = el("g", {}, svg);
     // Search matches and the selected disease draw last, on top.
     function top(n) { return (n === state.selected ? 2 : 0) + (searching() && matches(n) ? 1 : 0) - (n.cat === "other" ? 1 : 0); }
@@ -179,7 +179,7 @@
         el("line", { x1: x, x2: x, y1: sy(n.mort[0]), y2: sy(n.mort[1]), "class": "dl-range" }, g);
       }
       el("circle", { cx: x, cy: y, r: 14, "class": "dl-hit" }, g);
-      el("circle", { cx: x, cy: y, r: n === state.selected || hitQ ? 7 : 5, "class": "dl-dot" }, g);
+      el("circle", { cx: x, cy: y, r: n === state.selected || hitQ ? 7 : 5, "class": "dl-dot" + (n.met ? " is-met" : "") }, g);
     });
 
     // Every dot gets a label, using its short name. Each label tries
@@ -290,6 +290,21 @@
       });
       legend.appendChild(b);
     });
+    // Metastatic and stage IV entries share their cancer's colour and are
+    // drawn as rings; one button shows or hides all of them.
+    if (nodes.some(function (n) { return n.met; })) {
+      var m = document.createElement("button");
+      m.type = "button";
+      m.className = "dl-key";
+      m.setAttribute("aria-pressed", state.hidden.met ? "false" : "true");
+      m.innerHTML = '<span class="dl-swatch is-met"></span>Metastatic or stage IV';
+      m.addEventListener("click", function () {
+        state.hidden.met = !state.hidden.met;
+        drawLegend();
+        drawChart();
+      });
+      legend.appendChild(m);
+    }
   }
 
   // ---- the tree -------------------------------------------------------

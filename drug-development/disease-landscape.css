@@ -161,3 +161,6 @@
 .dl-reflist { font-size: 0.88rem; padding-left: 2.2rem; }
 .dl-reflist li { margin-bottom: 0.45rem; }
 .dl-refnum { font-size: 0.82rem; text-decoration: none; }
+.dl-dot.is-met { fill: var(--dl-surface); stroke: var(--c); stroke-width: 2.5; }
+.dl-pt.is-selected .dl-dot.is-met, .dl-pt.is-match .dl-dot.is-met { fill: var(--c); fill-opacity: 0.25; stroke: var(--c); stroke-width: 3; }
+.dl-swatch.is-met { background: #fff; border: 2px solid var(--dl-series-1); box-sizing: border-box; }

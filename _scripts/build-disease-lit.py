@@ -128,7 +128,7 @@ OVERRIDE = {
 # Batches in the order their groups appear in the tree, and diseases to put
 # first within a batch.
 BATCH_ORDER = ["ild", "rheumatic", "vasculitis-other", "neuro-endocrine", "gi-liver", "skin-blood-kidney",
-               "cancer-sites", "blood-subtypes", "solid-subtypes"]
+               "cancer-sites", "blood-subtypes", "solid-subtypes", "met-major", "met-other", "met-lymphoma"]
 FIRST = ["Idiopathic pulmonary fibrosis (IPF)", "Progressive pulmonary fibrosis, not IPF",
          "SARD-ILD, all", "Progressive SARD-ILD"]
 
@@ -192,7 +192,53 @@ def rng(lo, hi):
     return [lo, hi]
 
 
+def build_met(batch_key, data, cites):
+    """Metastatic (or stage IV) entries, one per cancer, attached on the page
+    right after the cancer named in parent."""
+    checks = {(c["name"], c["figure"]): c for c in data["verify"]["checks"]}
+    out = []
+    for d in data["research"]["entries"]:
+        if not d["above10k"] or d["prevalence_method"] == "none":
+            continue
+        cp, cm = checks.get((d["name"], "prevalence")), checks.get((d["name"], "mortality"))
+        prev = rng(d["prevalence_low"], d["prevalence_high"])
+        mort = d["mortality5"]
+        if cp and cp["status"] == "corrected":
+            prev = rng(cp["corrected_low"], cp["corrected_high"])
+        if cp and cp["status"] == "wrong":
+            prev = None
+        if cm and cm["status"] == "corrected":
+            mort = rng(cm["corrected_low"], cm["corrected_high"])
+        if cm and cm["status"] == "wrong":
+            mort = None
+        if prev is None:
+            continue
+        ok = {"prevalence": bool(cp and cp["status"] in ("confirmed", "corrected")),
+              "mortality": bool(cm and cm["status"] in ("confirmed", "corrected"))}
+        sources = []
+        for s in d["sources"]:
+            sup = s["supports"]
+            checked = (ok["prevalence"] and ok["mortality"]) if sup == "both" else ok.get(sup, s["how_read"] != "search_summary")
+            rec = cites.get(s["url"]) or {}
+            link = rec.get("link") if rec.get("link") and "webservices" in s["url"] else s["url"]
+            sources.append({"cite": cite_text(s, rec or None), "url": link, "supports": sup, "quote": s["quote"], "checked": checked})
+        how = ("Prevalence is a published estimate of people living with it. " if d["prevalence_method"] == "published" else
+               "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, "
+               "from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, "
+               "not those whose cancer spread later, which makes it too low; a constant rate overstates "
+               "years lived when most deaths come early, which makes it too high. Read it as a rough size. ")
+        notes = [how, "Prevalence: " + d["prevalence_basis"], "Mortality: " + d["mortality_basis"]]
+        if d["notes"]:
+            notes.append(d["notes"])
+        out.append({"name": d["name"], "short": d["short"], "parentName": d["parent"], "batch": batch_key, "met": True,
+                    "prevMethod": d["prevalence_method"], "prev": prev, "mort": mort,
+                    "measure": "relative" if mort is not None else None, "note": " ".join(notes), "sources": sources})
+    return out
+
+
 def build(batch_key, data, cites):
+    if "entries" in data["research"]:
+        return build_met(batch_key, data, cites)
     checks = {}
     for c in data["verify"]["checks"]:
         checks[(c["name"], c["figure"])] = c

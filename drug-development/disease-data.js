@@ -101,6 +101,7 @@
   var L = window.DISEASE_LIT || [];
   var CANCER_BATCHES = ["cancer-sites", "blood-subtypes", "solid-subtypes"];
   function isCancer(d) { return CANCER_BATCHES.indexOf(d.batch) >= 0; }
+  function isMet(d) { return !!d.met; }
   function nonAutoimmuneILD(d) { return d.batch === "ild" && d.group === "Interstitial lung disease"; }
 
   // Extra cancer sites join Solid tumours or Blood cancers; subtypes sit in a
@@ -122,9 +123,28 @@
   });
   L.forEach(function (d) { if (d.batch === "ild" && !nonAutoimmuneILD(d)) { d.group = "Autoimmune ILD (SARD-ILD)"; } });
   tree.children.push(branch("Autoimmune", "autoimmune",
-    L.filter(function (d) { return !nonAutoimmuneILD(d) && !isCancer(d); }),
+    L.filter(function (d) { return !nonAutoimmuneILD(d) && !isCancer(d) && !isMet(d); }),
     function () { return true; }));
   var lungILD = branch("", "", L.filter(nonAutoimmuneILD), function () { return false; }).children;
+
+  // Metastatic (or stage IV) entries go right after their cancer, in the
+  // same group, so the two sit together in the list.
+  L.filter(isMet).forEach(function (d) {
+    var n = { name: d.name, short: d.short, prev: d.prev, mort: d.mort, measure: d.measure, met: true,
+      note: d.note, sources: d.sources, prevMethod: d.prevMethod };
+    var placed = false;
+    (function find(g) {
+      if (placed || !g.children) { return; }
+      for (var i = 0; i < g.children.length; i++) {
+        if (g.children[i].name === d.parentName && !g.children[i].children) {
+          g.children.splice(i + 1, 0, n); placed = true; return;
+        }
+        find(g.children[i]);
+        if (placed) { return; }
+      }
+    })(tree.children[0]);
+    if (!placed) { tree.children[0].children[0].children.push(n); }
+  });
 
   // Other chronic diseases from the Global Burden of Disease, built by
   // _scripts/build-gbd-diseases.py into disease-gbd.js.

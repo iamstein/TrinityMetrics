@@ -72,9 +72,17 @@ def by_title(cite):
 def fetch(query):
     # curl rather than urllib: the macOS system Python's SSL stalls on this host.
     q = urllib.parse.urlencode({"query": query, "format": "json", "resultType": "core", "pageSize": 1})
-    out = subprocess.run(["curl", "-s", "-m", "30", "-A", "disease-landscape-citations/1.0", API + "?" + q],
-                         capture_output=True, text=True, check=True).stdout
-    res = json.loads(out)["resultList"]["result"]
+    # Three tries; a record that still fails is left for the next run.
+    for attempt in range(3):
+        r = subprocess.run(["curl", "-s", "-m", "30", "-A", "disease-landscape-citations/1.0", API + "?" + q],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            break
+        time.sleep(5)
+    else:
+        print("  gave up on", query, file=sys.stderr)
+        return None
+    res = json.loads(r.stdout)["resultList"]["result"]
     if not res:
         return None
     x = res[0]
@@ -101,12 +109,12 @@ def main(src_dir):
     urls = []
     for f in sorted(os.listdir(src_dir)):
         if f.endswith(".json") and f != "citations.json":
-            for d in json.load(open(os.path.join(src_dir, f), encoding="utf-8"))["research"]["diseases"]:
+            for d in (lambda r: r.get("diseases") or r.get("entries") or [])(json.load(open(os.path.join(src_dir, f), encoding="utf-8"))["research"]):
                 urls += [s["url"] for s in d["sources"]]
     cite_of = {}
     for f in sorted(os.listdir(src_dir)):
         if f.endswith(".json") and f != "citations.json":
-            for d in json.load(open(os.path.join(src_dir, f), encoding="utf-8"))["research"]["diseases"]:
+            for d in (lambda r: r.get("diseases") or r.get("entries") or [])(json.load(open(os.path.join(src_dir, f), encoding="utf-8"))["research"]):
                 for x in d["sources"]:
                     cite_of.setdefault(x["url"], x["cite"])
     missing = []

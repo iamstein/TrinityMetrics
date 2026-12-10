@@ -649,6 +649,19 @@
   "volume": "53",
   "year": 2025
  },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC12188367/": {
+  "authors": "Dasari A, Wallace K, Halperin DM, Maxwell J, Kunz P, Singh S, Chasen B, Yao JC.",
+  "doi": "10.1001/jamanetworkopen.2025.15798",
+  "issue": "6",
+  "journal": "JAMA Netw Open",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/40553474/",
+  "pages": "e2515798",
+  "pmcid": "PMC12188367",
+  "pmid": "40553474",
+  "title": "Epidemiology of Neuroendocrine Neoplasms in the US",
+  "volume": "8",
+  "year": 2025
+ },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/": {
   "authors": "Tengesdal S, Molberg Ø, Holme Ø, Gran JT, Myklebust G.",
   "doi": "10.1186/s13075-025-03613-9",
@@ -697,6 +710,19 @@
   "volume": "27",
   "year": 2025
  },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC12563563/": {
+  "authors": "Yu Q, Cao F, Hosein P, Huang B, Pinheiro PS, Wang Y, Del Rivero J, Lopes G, Chauhan A.",
+  "doi": "10.3390/cancers17203323",
+  "issue": "20",
+  "journal": "Cancers (Basel)",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/41154379/",
+  "pages": "3323",
+  "pmcid": "PMC12563563",
+  "pmid": "41154379",
+  "title": "Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century",
+  "volume": "17",
+  "year": 2025
+ },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12861573/": {
   "authors": "Nguyen D, Mudiyanselage SB, Talaulikar D, Zhao FL, Tang B, Kamal M, Gao L.",
   "doi": "10.1002/cam4.71582",
@@ -743,6 +769,19 @@
   "pmid": "41869271",
   "title": "Risks of Myocardial Infarction and Mortality in Patients with Incident Rheumatoid Arthritis Compared with a Matched General Population: A Danish Nationwide Cohort Study",
   "volume": "18",
+  "year": 2026
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC13169397/": {
+  "authors": "Avila J, Leone J, Tayob N, Regan MM, Vallejo CT, Hassett MJ, Lin NU, Tolaney SM, Leone JP.",
+  "doi": "10.1001/jamanetworkopen.2026.12042",
+  "issue": "5",
+  "journal": "JAMA Netw Open",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/42118535/",
+  "pages": "e2612042",
+  "pmcid": "PMC13169397",
+  "pmid": "42118535",
+  "title": "Stage IV Breast Cancer Incidence and Survival, 2010-2021",
+  "volume": "9",
   "year": 2026
  },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361712/": {
@@ -1019,6 +1058,19 @@
   "pmid": "26316119",
   "title": "Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013",
   "volume": "68",
+  "year": 2016
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC5087706/": {
+  "authors": "Mahendraraj K, Lau CS, Lee I, Chamberlain RS.",
+  "doi": "10.2147/opth.s113623",
+  "issue": "",
+  "journal": "Clin Ophthalmol",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/27822007/",
+  "pages": "2113-2119",
+  "pmcid": "PMC5087706",
+  "pmid": "27822007",
+  "title": "Trends in incidence, survival, and management of uveal melanoma: a population-based study of 7,516 patients from the Surveillance, Epidemiology, and End Results database (1973-2012)",
+  "volume": "10",
   "year": 2016
  },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5429988/": {
@@ -1333,6 +1385,19 @@
   "volume": "19",
   "year": 2021
  },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351546/": {
+  "authors": "Ellington TD, Momin B, Wilson RJ, Henley SJ, Wu M, Ryerson AB.",
+  "doi": "10.1158/1055-9965.epi-21-0265",
+  "issue": "9",
+  "journal": "Cancer Epidemiol Biomarkers Prev",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/34244156/",
+  "pages": "1607-1614",
+  "pmcid": "PMC9351546",
+  "pmid": "34244156",
+  "title": "Incidence and Mortality of Cancers of the Biliary Tract, Gallbladder, and Liver by Sex, Age, Race/Ethnicity, and Stage at Diagnosis: United States, 2013 to 2017",
+  "volume": "30",
+  "year": 2021
+ },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/": {
   "authors": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, Helm MF.",
   "doi": "10.1016/j.jdin.2022.07.006",
@@ -1343,6 +1408,19 @@
   "pmid": "36089937",
   "title": "The prevalence and geographic distribution of sarcoidosis in the United States",
   "volume": "9",
+  "year": 2022
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC9949565/": {
+  "authors": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A.",
+  "doi": "10.1093/jnci/djac158",
+  "issue": "11",
+  "journal": "J Natl Cancer Inst",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/35993614/",
+  "pages": "1476-1483",
+  "pmcid": "PMC9949565",
+  "pmid": "35993614",
+  "title": "Estimation of the Number of Individuals Living With Metastatic Cancer in the United States",
+  "volume": "114",
   "year": 2022
  },
  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977125/": {
@@ -1404,6 +1482,19 @@
   "title": "Idiopathic pulmonary fibrosis in US Medicare beneficiaries aged 65 years and older: incidence, prevalence, and survival, 2001-11",
   "volume": "2",
   "year": 2014
+ },
+ "https://pubmed.ncbi.nlm.nih.gov/28522448/": {
+  "authors": "Mariotto AB, Etzioni R, Hurlbert M, Penberthy L, Mayer M.",
+  "doi": "10.1158/1055-9965.epi-16-0889",
+  "issue": "6",
+  "journal": "Cancer Epidemiol Biomarkers Prev",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/28522448/",
+  "pages": "809-815",
+  "pmcid": "PMC5833304",
+  "pmid": "28522448",
+  "title": "Estimation of the Number of Women Living with Metastatic Breast Cancer in the United States",
+  "volume": "26",
+  "year": 2017
  },
  "https://pubmed.ncbi.nlm.nih.gov/28611082/": {
   "authors": "Hyldgaard C, Hilberg O, Pedersen AB, Ulrichsen SP, Løkke A, Bendstrup E, Ellingsen T.",
@@ -1501,6 +1592,19 @@
   "volume": "22",
   "year": 2021
  },
+ "https://pubmed.ncbi.nlm.nih.gov/34673888/": {
+  "authors": "Ganti AK, Klein AB, Cotarla I, Seal B, Chou E.",
+  "doi": "10.1001/jamaoncol.2021.4932",
+  "issue": "12",
+  "journal": "JAMA Oncol",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/34673888/",
+  "pages": "1824-1832",
+  "pmcid": "PMC8532041",
+  "pmid": "34673888",
+  "title": "Update of Incidence, Prevalence, Survival, and Initial Treatment in Patients With Non-Small Cell Lung Cancer in the US",
+  "volume": "7",
+  "year": 2021
+ },
  "https://pubmed.ncbi.nlm.nih.gov/35141326/": {
   "authors": "Nishida T, Kawate E, Ishiguro T, Kanauchi T, Shimizu Y, Takayanagi N.",
   "doi": "10.1183/23120541.00474-2021",
@@ -1513,6 +1617,19 @@
   "volume": "8",
   "year": 2022
  },
+ "https://pubmed.ncbi.nlm.nih.gov/36716178/": {
+  "authors": "Devasia TP, Mariotto AB, Nyame YA, Etzioni R.",
+  "doi": "10.1158/1055-9965.epi-22-1038",
+  "issue": "5",
+  "journal": "Cancer Epidemiol Biomarkers Prev",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/36716178/",
+  "pages": "659-665",
+  "pmcid": "PMC10159917",
+  "pmid": "36716178",
+  "title": "Estimating the Number of Men Living with Metastatic Prostate Cancer in the United States",
+  "volume": "32",
+  "year": 2023
+ },
  "https://pubmed.ncbi.nlm.nih.gov/37025957/": {
   "authors": "Oh JH, Kang J, Song JW.",
   "doi": "10.3389/fmed.2023.1131070",
@@ -1523,6 +1640,19 @@
   "pmid": "37025957",
   "title": "Fibrosis score predicts mortality in patients with fibrotic hypersensitivity pneumonitis",
   "volume": "10",
+  "year": 2023
+ },
+ "https://pubmed.ncbi.nlm.nih.gov/37548295/": {
+  "authors": "Yapar D, Yapar A, Tokgöz MA, Bilge U.",
+  "doi": "10.1177/10225536231189780",
+  "issue": "2",
+  "journal": "J Orthop Surg (Hong Kong)",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/37548295/",
+  "pages": "10225536231189780",
+  "pmcid": "",
+  "pmid": "37548295",
+  "title": "Decision tree-based data mining approach for the evaluation of survival in primary malignant bone tumors: A surveillance, epidemiology and end results database study",
+  "volume": "31",
   "year": 2023
  },
  "https://pubmed.ncbi.nlm.nih.gov/37879560/": {
@@ -1583,6 +1713,19 @@
   "pmid": "42799753",
   "title": "Occurrence of progressive pulmonary fibrosis and its association with survival in connective tissue disease-associated interstitial lung disease: an international retrospective cohort study",
   "volume": "46",
+  "year": 2026
+ },
+ "https://pubmed.ncbi.nlm.nih.gov/43116584/": {
+  "authors": "Gallicchio L, Devasia TP, Doose M, Mollica MA, Tonorezos E, Mariotto A.",
+  "doi": "10.1093/jnci/djag474",
+  "issue": "",
+  "journal": "J Natl Cancer Inst",
+  "link": "https://pubmed.ncbi.nlm.nih.gov/43116584/",
+  "pages": "djag474",
+  "pmcid": "",
+  "pmid": "43116584",
+  "title": "Prevalence of individuals living with metastatic cancer in the United States: an update",
+  "volume": "",
   "year": 2026
  },
  "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22IgA%20nephropathy%22%20AND%20Optum%20AND%20prevalence%20AND%20%22natural%20language%20processing%22&format=json&resultType=core": {
