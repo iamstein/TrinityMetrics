@@ -1,0 +1,82 @@
+---
+title: "Flashcards"
+description: >
+  Self-graded flashcards on the statistics of drug development, from type I
+  error and power to PPV, NPV and bioequivalence, with the formula on each
+  card.
+toc: false
+html-math-method: katex
+resources:
+  - flashcards.js
+  - flashcards-statistics.js
+  - flashcards.css
+---
+
+```{=html}
+<link rel="stylesheet" href="flashcards.css">
+<div id="fc-app" class="fc-app">
+  <div class="fc-board">
+    <div class="fc-bar">
+      <span class="fc-count" aria-live="polite"></span>
+      <div class="fc-meter" aria-hidden="true"><span></span></div>
+    </div>
+    <div class="fc-card" role="button" tabindex="0"></div>
+    <div class="fc-done" aria-live="polite" hidden></div>
+    <div class="fc-actions">
+      <button type="button" class="fc-flip">Turn over</button>
+      <button type="button" class="fc-miss" hidden>Not yet</button>
+      <button type="button" class="fc-got" hidden>Got it</button>
+    </div>
+  </div>
+  <div class="fc-actions fc-below">
+    <button type="button" class="fc-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="fc-options" class="fc-app fc-settings"></div>
+<script src="flashcards-statistics.js"></script>
+<script src="flashcards.js"></script>
+```
+
+- **Modules** turn sets of cards on and off. The statistics modules cover
+  hypothesis tests, estimates and sample size, multiple testing, diagnostic
+  tests, and treatment effects.
+- **Show first** picks the side of the card shown first. *The term* asks for
+  the definition and formula. *The definition* shows the definition and
+  formula and asks for the term. *Either* picks one at random for each card.
+- **Cards per round** sets the length of a round.
+- **Forget my progress** clears the record this browser keeps of which cards
+  were seen and which were missed.
+
+## How a Round Goes
+
+A card shows a term, such as *Positive predictive value*. Say the definition
+and formula aloud or write them down, then tap the card, or press Space, to
+turn it over. Mark the card **Got it** or **Not yet**. On a keyboard, the left
+and right arrow keys do the same. A card marked *Not yet* comes back three
+cards later, and the round ends when every card has been marked *Got it*.
+
+The page remembers which cards were missed, in this browser only. The next
+round draws those first, then cards not yet seen, then the cards seen longest
+ago.
+
+## The 2×2 Table
+
+The diagnostic test cards use the counts in this table, with $N$ people
+tested in all.
+
+|                | Has the condition | Does not have it |
+|----------------|-------------------|------------------|
+| Tests positive | TP                | FP               |
+| Tests negative | FN                | TN               |
+
+Sensitivity reads down the first column, $\text{TP}/(\text{TP}+\text{FN})$,
+and positive predictive value reads across the first row,
+$\text{TP}/(\text{TP}+\text{FP})$. A trial fits the same table when the
+condition is that the drug works and a positive result is $p < \alpha$. Its
+power, $1-\beta$, is then the sensitivity, and $\alpha$ is the false positive
+rate.

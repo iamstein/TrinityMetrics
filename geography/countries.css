@@ -1,0 +1,128 @@
+/* Countries of the World. Sea blue, quiz countries in sand, everything else
+   grey; green for right first time, yellow for right after a miss, red for
+   shown after three misses, and orange for the country to name. */
+.geo-app {
+  --geo-ink: #1f4e79;
+  --geo-accent: #2780e3;
+  max-width: 60rem;
+  margin: 1rem auto;
+}
+.geo-app button {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border: 2px solid var(--geo-accent);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--geo-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.geo-app button[hidden] { display: none; }
+.geo-app button:disabled { opacity: 0.5; cursor: default; }
+
+.geo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.4rem;
+}
+.geo-prompt { font-size: 1.35rem; color: var(--geo-ink); }
+.geo-prompt strong { color: #c45a00; }
+.geo-score { font-size: 0.9rem; color: #555; }
+
+.geo-mapwrap {
+  position: relative;
+  border: 1px solid #b9d3e8;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #cfe6f5;
+}
+.geo-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.geo-sea { fill: #cfe6f5; }
+.geo-c path, .geo-c circle {
+  fill: #d9d9d9;
+  stroke: #fff;
+  stroke-width: 0.6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.geo-c.is-set path, .geo-c.is-set circle { fill: #f1e6c8; stroke: #9c8f6e; }
+.geo-c .geo-dot { fill-opacity: 0.55; stroke-width: 1px; }
+.geo-c.is-set:hover path, .geo-c.is-set:hover circle { fill: #e8d8aa; }
+.geo-c.is-target path, .geo-c.is-target circle { fill: #f08c00; stroke: #7a4300; }
+.geo-c.is-target .geo-dot { fill-opacity: 1; animation: geo-pulse 1.2s ease-in-out infinite; }
+.geo-c.is-good path, .geo-c.is-good circle { fill: #5cb87a; stroke: #2f6b43; }
+.geo-c.is-late path, .geo-c.is-late circle { fill: #f2c14e; stroke: #8a6a12; }
+.geo-c.is-shown path, .geo-c.is-shown circle { fill: #e06666; stroke: #7d2020; }
+.geo-c.is-wrong path, .geo-c.is-wrong circle { fill: #b23b3b; }
+.geo-c.is-good .geo-dot, .geo-c.is-late .geo-dot, .geo-c.is-shown .geo-dot { fill-opacity: 1; }
+@keyframes geo-pulse {
+  0%, 100% { stroke-width: 1px; }
+  50% { stroke-width: 4px; }
+}
+
+.geo-zoom {
+  position: absolute;
+  right: 0.4rem;
+  top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.geo-app .geo-zoom button {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.2rem;
+  border-width: 1px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.geo-answer { margin-top: 0.6rem; }
+.geo-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+}
+.geo-app .geo-choices button.is-right { background: #e3f4e8; border-color: #2e9e5b; }
+.geo-app .geo-choices button.is-wrong { background: #fbe4e4; border-color: #c43c3c; }
+.geo-type { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.geo-type input {
+  flex: 1 1 12rem;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid #b9d3e8;
+  border-radius: 0.5rem;
+}
+.geo-feedback { min-height: 1.6rem; margin: 0.5rem 0 0.2rem; color: #444; }
+.geo-feedback.is-ok { color: #23774a; }
+.geo-feedback.is-bad { color: #b23b3b; }
+.geo-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.4rem; }
+.geo-done {
+  margin-top: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid #b9d3e8;
+  border-radius: 0.6rem;
+  background: #fff;
+}
+.geo-done[hidden] { display: none; }
+
+.geo-settings .geo-row { border: 0; padding: 0; margin: 0 0 0.9rem; }
+.geo-settings legend { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.geo-choice { display: inline-block; margin: 0 1.2rem 0.3rem 0; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .geo-c.is-target .geo-dot { animation: none; stroke-width: 3px; }
+}

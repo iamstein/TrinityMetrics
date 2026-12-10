@@ -1,0 +1,13 @@
+---
+title: "Lessons"
+toc: false
+---
+
+::: {.lesson-buttons}
+[🔢 **Math** Games, worksheets and curriculum notes](math-with-kids/index.qmd)
+[📖 **Reading** Phonics games for early readers](reading-with-kids/index.qmd)
+[🎵 **Music** Ear training and note reading](https://belementaryschool.com)
+[🌍 **Geography** Map quizzes on the countries of the world](geography/index.qmd)
+[🪐 **Physics** Simulations to play with](physics/index.qmd)
+[🎲 **Other Games** Games to play at home with a child](games-with-kids/index.qmd)
+:::

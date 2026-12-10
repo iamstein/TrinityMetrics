@@ -1,0 +1,79 @@
+---
+title: "Disease Landscape"
+description: >
+  How many people in the US live with a disease against its 5-year mortality,
+  for 24 cancers and the main fibrosing lung diseases, with sources for every
+  figure.
+toc: false
+page-layout: full
+resources:
+  - disease-data.js
+  - disease-landscape.js
+  - disease-landscape.css
+---
+
+::: {.column-page}
+
+The map covers 24 cancers, with their stages, and the interstitial lung
+diseases (ILD) for which a source was found. It is not yet a map of every
+disease.
+
+```{=html}
+<link rel="stylesheet" href="disease-landscape.css">
+<div id="dl-app" class="dl-app">
+  <div class="dl-controls">
+    <div class="dl-legend" role="group" aria-label="Show or hide a category"></div>
+  </div>
+  <div class="dl-chart">
+    <svg role="img" aria-label="Scatter plot of US prevalence against 5-year mortality. The list below holds the same figures."></svg>
+    <div class="dl-tip" hidden></div>
+  </div>
+  <div class="dl-detail" aria-live="polite"></div>
+  <div class="dl-treebar">
+    <label for="dl-sort">Order</label>
+    <select id="dl-sort" class="dl-sort">
+      <option value="listed">As grouped</option>
+      <option value="mort">5-year mortality, highest first</option>
+      <option value="prev">People in the US, most first</option>
+    </select>
+  </div>
+  <div class="dl-tree"></div>
+</div>
+<script src="disease-data.js"></script>
+<script src="disease-landscape.js"></script>
+```
+
+## What the Numbers Mean
+
+**People in the US** is prevalence: the number living with the disease at one
+time, and its share of the US population of 334.9 million in 2023. For
+cancer it is the SEER count for 2023 of everyone alive who was ever
+diagnosed, which includes people cured years ago, so it runs high for
+cancers that are usually cured, such as breast, prostate and thyroid.
+
+**5-year mortality** is the share of people who die within five years of
+diagnosis. It is measured two ways here, and the two are not the same.
+
+- **Cancer** uses 100 minus SEER's 5-year *relative* survival. Relative
+  survival divides observed survival by the survival expected in people of
+  the same age and sex, so it counts only the deaths the cancer adds.
+- **Lung disease** uses *all-cause* mortality in a patient cohort, which also
+  counts deaths from other causes. In people around 70, background mortality
+  over five years is on the order of 10 to 15%, so an all-cause figure reads
+  higher than a relative one would for the same disease.
+
+A range is drawn as a line through the point, and the point sits at its
+middle (the geometric middle, on the log scale, for prevalence). Ranges
+arise from differing case definitions or from two studies that disagree.
+
+## Sources
+
+Cancer figures come from the National Cancer Institute's
+[SEER Cancer Stat Facts](https://seer.cancer.gov/statfacts/), one page per
+cancer, with survival for diagnoses from 2016 to 2022. The lung disease
+figures come from single studies, cited in the details panel for each
+disease. Each citation is marked *✓ read*, when the figure was checked in
+the paper or its abstract, or *⚠ from a summary, to check*, when it still has
+to be checked against the paper.
+
+:::

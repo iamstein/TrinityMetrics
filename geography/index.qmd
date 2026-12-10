@@ -1,0 +1,10 @@
+---
+title: "Geography"
+toc: false
+---
+
+Map quizzes, played in a browser on a phone, a tablet or a computer.
+
+- [Countries of the World](countries.qmd). Find a named country on the map,
+  or name the country shown in orange, for the whole world or one continent
+  at a time.

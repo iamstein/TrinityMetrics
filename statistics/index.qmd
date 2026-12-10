@@ -1,0 +1,10 @@
+---
+title: "Statistics"
+toc: false
+---
+
+Material for learning the statistics used in drug development.
+
+- [Flashcards](flashcards.qmd). Self-graded cards on hypothesis tests, sample
+  size, multiple testing, diagnostic tests and treatment effects, with the
+  formula on each card. Modules can be turned on and off.

@@ -1,0 +1,10 @@
+---
+title: "Drug Development"
+toc: false
+---
+
+::: {.lesson-buttons}
+[🧰 **PMX Tools** Checklists and cheat sheets for modelling work](../pmx-tools.qmd)
+[🗺️ **Disease Landscape** Prevalence against 5-year mortality, cancer and lung disease](disease-landscape.qmd)
+[📊 **Statistics Flashcards** Type I error to bioequivalence, with formulas](../statistics/flashcards.qmd)
+:::

@@ -1,0 +1,73 @@
+---
+title: "Countries of the World"
+description: >
+  A map quiz on the world's 197 countries, by continent: find a named country
+  on the map, or name the country shown in orange.
+toc: false
+resources:
+  - world-countries.js
+  - countries.js
+  - countries.css
+---
+
+```{=html}
+<link rel="stylesheet" href="countries.css">
+<div id="geo-app" class="geo-app">
+  <div class="geo-top">
+    <div class="geo-prompt" aria-live="polite"></div>
+    <div class="geo-score"></div>
+  </div>
+  <div class="geo-mapwrap">
+    <svg class="geo-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of the countries in this round"></svg>
+    <div class="geo-zoom">
+      <button type="button" class="geo-zin" aria-label="Zoom in">+</button>
+      <button type="button" class="geo-zout" aria-label="Zoom out">−</button>
+      <button type="button" class="geo-zreset" aria-label="Show the whole map">⟲</button>
+    </div>
+  </div>
+  <div class="geo-answer"></div>
+  <p class="geo-feedback" aria-live="polite"></p>
+  <div class="geo-done" hidden></div>
+  <div class="geo-actions">
+    <button type="button" class="geo-next" hidden>Next</button>
+    <button type="button" class="geo-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="geo-options" class="geo-app geo-settings"></div>
+<script src="world-countries.js"></script>
+<script src="countries.js"></script>
+```
+
+- **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
+  are asked in both Europe and Asia.
+- **Game** picks the way to play. *Find it* names a country and you tap it.
+  *Name it* colours a country orange and you name it.
+- **Naming** applies to *Name it*. *Choose from four* offers the right name
+  and three countries near it. *Type the name* takes a typed answer and
+  forgives a typo of a letter or two.
+- **Countries per round** sets the length of a round.
+
+## How a Game Goes
+
+Each country is coloured once it is done: green if it was right the first
+time, yellow if it took more than one try, and red if it was shown after
+three misses. A wrong tap says which country was tapped. Small countries,
+such as Malta and the Caribbean islands, carry a circle that can be tapped.
+Drag the map to move it, and pinch, scroll or use the buttons to zoom. On a
+phone, the smallest countries on the world map need a zoom before they can
+be tapped; each continent's map works without one.
+
+The round ends with a list of the countries that were missed, and a button
+to practise just those.
+
+The quiz has 197 countries: the 193 members of the United Nations, the two
+observer states (the Vatican and Palestine), and Kosovo and Taiwan. Grey land,
+such as Greenland and Western Sahara, is not in the quiz, and tapping it says
+what it is. The map comes from [Natural Earth](https://www.naturalearthdata.com/),
+whose maps are in the public domain, and shows borders as Natural Earth draws
+them.

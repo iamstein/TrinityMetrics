@@ -9,6 +9,9 @@ project:
     - "reading-with-kids/**/*.qmd"
     - "games-with-kids/**/*.qmd"
     - "physics/**/*.qmd"
+    - "geography/**/*.qmd"
+    - "statistics/**/*.qmd"
+    - "drug-development/**/*.qmd"
     - "guides/**/*.qmd"
     - "notes/**/*.qmd"
     - "!drafts/**"
@@ -36,8 +39,17 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: pmx-tools.qmd
-        text: PMX Tools
+      - text: Drug Development
+        menu:
+          - href: drug-development/index.qmd
+            text: All
+          - text: "---"
+          - href: pmx-tools.qmd
+            text: PMX Tools
+          - href: drug-development/disease-landscape.qmd
+            text: Disease Landscape
+          - href: statistics/flashcards.qmd
+            text: Statistics Flashcards
       - href: guides/index.qmd
         text: Learning Guides
       - href: talks.qmd
@@ -48,12 +60,17 @@ website:
         text: Blog
       - text: Lessons
         menu:
+          - href: lessons.qmd
+            text: All
+          - text: "---"
           - href: math-with-kids/index.qmd
             text: Math
           - href: reading-with-kids/index.qmd
             text: Reading
           - href: "https://belementaryschool.com"
             text: Music
+          - href: geography/index.qmd
+            text: Geography
           - href: physics/index.qmd
             text: Physics
           - href: games-with-kids/index.qmd

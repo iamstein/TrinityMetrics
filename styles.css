@@ -250,3 +250,34 @@
 .game-buttons p:last-child > :nth-child(7n+7) { --gb: #a24bb0; --gb-tint: #f4e3f6; }
 .game-buttons p:last-child > .is-current { background: var(--gb); color: #fff; }
 .game-buttons p:last-child > .is-current:nth-child(7n+3) { color: #2a2a2a; }
+
+/* The Lessons page: one large button per section, an emoji, the name in
+   bold, and a line saying what is there. */
+.lesson-buttons p {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.lesson-buttons a {
+  display: block;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid #2780e3;
+  border-radius: 0.8rem;
+  background: #f3f8fd;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.lesson-buttons a strong {
+  display: block;
+  font-size: 1.25rem;
+  color: #1f4e79;
+  margin: 0.2rem 0 0.15rem;
+}
+.lesson-buttons a:hover,
+.lesson-buttons a:focus-visible {
+  background: #e1eefb;
+  border-color: #1a5fb4;
+}

@@ -23,6 +23,8 @@ TrinityMetrics combines a lifetime love of teaching and learning, [17]{#pmx-year
 Tools, guides, checklists and talks I've developed and contributed to, that support model-informed drug development.
 
 - [PMX Tools](pmx-tools.qmd)
+- [Disease Landscape](drug-development/disease-landscape.qmd)
+- [Statistics Flashcards](statistics/flashcards.qmd)
 - [Talks](talks.qmd)
 - [Ongoing Projects](projects/index.qmd#pharmacometrics-methods)
 
@@ -34,7 +36,7 @@ Tools, guides, checklists and talks I've developed and contributed to, that supp
 
 ## Education {.leg-title}
 
-Guides for learning and career development, math, reading and music to do with kids, and physics simulations.
+Guides for learning and career development, math, reading and music to do with kids, geography quizzes, and physics simulations.
 
 - [Learning Guides](guides/index.qmd)
 - [Career Advice](guides/career-advice.qmd)
@@ -42,6 +44,7 @@ Guides for learning and career development, math, reading and music to do with k
 - [Math with Kids](math-with-kids/index.qmd)
 - [Reading with Kids](reading-with-kids/index.qmd)
 - [Music with Kids](https://belementaryschool.com)
+- [Geography](geography/index.qmd)
 - [Physics](physics/index.qmd)
 
 ::::
