@@ -47,7 +47,9 @@
     var v = n.mort;
     return Array.isArray(v) ? (v[0] + v[1]) / 2 : v;
   }
-  function plotted(n) { return !n.children && n.prev != null && n.mort != null; }
+  // A dot needs both figures, and the middle of its prevalence range must be
+  // on the axis, which starts at 10,000.
+  function plotted(n) { return !n.children && n.prev != null && n.mort != null && prevMid(n) >= X0; }
 
   // A search matches a disease by its name or short name, or by the name of
   // any group it sits in, so "lymphoma" or "SARD" finds the whole group.
@@ -172,7 +174,7 @@
       g.style.setProperty("--c", CATS[n.cat].color);
       var x = sx(prevMid(n)), y = sy(mortMid(n));
       if (Array.isArray(n.prev)) {
-        el("line", { x1: sx(n.prev[0]), x2: sx(n.prev[1]), y1: y, y2: y, "class": "dl-range" }, g);
+        el("line", { x1: sx(Math.max(X0, n.prev[0])), x2: sx(Math.min(X1, n.prev[1])), y1: y, y2: y, "class": "dl-range" }, g);
       }
       if (Array.isArray(n.mort)) {
         el("line", { x1: x, x2: x, y1: sy(n.mort[0]), y2: sy(n.mort[1]), "class": "dl-range" }, g);
@@ -199,7 +201,7 @@
     shown.forEach(function (n) {
       var x = sx(prevMid(n)), y = sy(mortMid(n));
       boxes.push({ x0: x - 6, x1: x + 6, y0: y - 6, y1: y + 6 });
-      if (Array.isArray(n.prev)) { boxes.push({ x0: sx(n.prev[0]), x1: sx(n.prev[1]), y0: y - 2, y1: y + 2 }); }
+      if (Array.isArray(n.prev)) { boxes.push({ x0: sx(Math.max(X0, n.prev[0])), x1: sx(Math.min(X1, n.prev[1])), y0: y - 2, y1: y + 2 }); }
       if (Array.isArray(n.mort)) { boxes.push({ x0: x - 2, x1: x + 2, y0: sy(n.mort[1]), y1: sy(n.mort[0]) }); }
     });
     function overlap(b) {
@@ -427,15 +429,31 @@
       (n.prev != null ? " (" + esc(fmtPct(n)) + " of the population)" : "") + "</dd>";
     html += "<dt>5-year mortality</dt><dd>" + esc(fmtMort(n)) +
       (n.mort != null ? '<br><span class="dl-sub">' + esc(measureText(n.measure)) + "</span>" : "") + "</dd>";
+    if (n.control != null && n.mort != null) {
+      html += "<dt>5-year mortality in matched people without it</dt><dd>" + n.control + "%</dd>";
+    }
     if (n.deaths) { html += "<dt>Deaths a year from it in the US</dt><dd>" + Math.round(n.deaths).toLocaleString("en-US") + "</dd>"; }
-    if (n.age) { html += "<dt>Median age at diagnosis</dt><dd>" + n.age + "</dd>"; }
+    if (n.age) { html += "<dt>Typical age at diagnosis</dt><dd>" + n.age + "</dd>"; }
     html += "</dl>";
-    if (n.note) { html += "<p>" + esc(n.note) + "</p>"; }
+    if (n.nonUS) { html += '<p class="dl-warn">Prevalence is a rate from ' + esc(n.nonUS) + ", applied to the US population.</p>"; }
+    if (n.note) { html += '<p class="dl-note">' + esc(n.note) + "</p>"; }
     if (n.stages && n.stages.length) {
       html += '<table class="dl-stages"><thead><tr><th>Stage at diagnosis</th><th>Share of new cases</th><th>5-year mortality</th></tr></thead><tbody>' +
         n.stages.map(function (s) {
           return "<tr><td>" + esc(s[0]) + "</td><td>" + s[1] + "%</td><td>" + (Math.round((100 - s[2]) * 10) / 10) + "%</td></tr>";
         }).join("") + "</tbody></table>";
+    }
+    var mark = function (ok) {
+      return ok ? '<span class="dl-check is-read">✓ checked</span>' : '<span class="dl-check is-summary">⚠ to check</span>';
+    };
+    if (n.sources) {
+      html += '<p class="dl-srchead">Sources</p><ul class="dl-sources">' + n.sources.map(function (s) {
+        var what = { prevalence: "prevalence", mortality: "mortality", both: "prevalence and mortality", context: "context" }[s.supports] || "";
+        return "<li>" + mark(s.checked) + ' <span class="dl-sub">' + esc(what) + "</span> " + esc(s.cite) +
+          ' <a href="' + esc(s.url) + '">Link</a>' + (s.quote ? '<br><q class="dl-quote">' + esc(s.quote) + "</q>" : "") + "</li>";
+      }).join("") + "</ul>";
+      detailEl.innerHTML = html;
+      return;
     }
     html += '<p class="dl-srchead">Sources</p><ul class="dl-sources">' + (n.src || []).map(function (k) {
       var s = D.sources[k];

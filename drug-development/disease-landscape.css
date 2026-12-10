@@ -153,3 +153,8 @@
   white-space: nowrap;
 }
 .dl-empty { color: var(--dl-text-2); margin: 0.6rem 0.3rem; }
+.dl-quote { display: block; margin: 0.15rem 0 0.4rem; color: var(--dl-text-2); font-size: 0.82rem; font-style: italic; }
+.dl-quote::before, .dl-quote::after { content: none; }
+.dl-note { font-size: 0.9rem; }
+.dl-warn { font-size: 0.9rem; color: #7a5200; }
+.dl-sources li { margin-bottom: 0.3rem; }

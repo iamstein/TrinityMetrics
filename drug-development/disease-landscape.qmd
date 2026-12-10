@@ -8,6 +8,7 @@ toc: false
 page-layout: full
 resources:
   - disease-gbd.js
+  - disease-lit.js
   - disease-data.js
   - disease-landscape.js
   - disease-landscape.css
@@ -15,10 +16,10 @@ resources:
 
 ::: {.column-page}
 
-The map covers 24 cancers with their stages, the interstitial lung diseases
-(ILD) for which a source was found, and 42 other chronic diseases from the
-Global Burden of Disease (GBD). Autoimmune diseases and more cancers are being
-added. Diseases with fewer than 10,000 people in the US are left out.
+The map covers 24 cancers with their stages, 10 interstitial lung diseases
+(ILD), 22 autoimmune diseases, and 42 other chronic diseases from the Global
+Burden of Disease (GBD). More autoimmune diseases and cancer subtypes are
+being added. Diseases with fewer than 10,000 people in the US are left out.
 
 ```{=html}
 <link rel="stylesheet" href="disease-landscape.css">
@@ -47,6 +48,7 @@ added. Diseases with fewer than 10,000 people in the US are left out.
   <div class="dl-tree"></div>
 </div>
 <script src="disease-gbd.js"></script>
+<script src="disease-lit.js"></script>
 <script src="disease-data.js"></script>
 <script src="disease-landscape.js"></script>
 ```
@@ -65,10 +67,15 @@ diagnosis. It is measured two ways here, and the two are not the same.
 - **Cancer** uses 100 minus SEER's 5-year *relative* survival. Relative
   survival divides observed survival by the survival expected in people of
   the same age and sex, so it counts only the deaths the cancer adds.
-- **Lung disease** uses *all-cause* mortality in a patient cohort, which also
-  counts deaths from other causes. In people around 70, background mortality
-  over five years is on the order of 10 to 15%, so an all-cause figure reads
-  higher than a relative one would for the same disease.
+- **Lung and autoimmune disease** use *all-cause* mortality in a patient
+  cohort, which also counts deaths from other causes. In people around 70,
+  background mortality over five years is on the order of 10 to 15%, so an
+  all-cause figure reads higher than a relative one would for the same
+  disease. Where the cohort had matched people without the disease, the
+  details panel gives their mortality too, and the gap between the two is
+  the part the disease adds. Where a study gave only a yearly death rate or a
+  median survival, the 5-year figure is derived from it at a constant rate,
+  and the details panel says so.
 - **Other chronic diseases** (grey) use GBD's deaths a year attributed to the
   disease, divided by the number living with it, carried over five years at a
   constant rate. This counts only deaths from the disease, among everyone who
@@ -90,10 +97,11 @@ cancer, with survival for diagnoses from 2016 to 2022. The grey diseases come
 from the [GBD 2023 Results tool](https://vizhub.healthdata.org/gbd-results/)
 (Institute for Health Metrics and Evaluation), for the United States in 2023,
 all ages; heart failure is missing because GBD counts it as a consequence of
-other diseases rather than a cause. The lung disease
-figures come from single studies, cited in the details panel for each
-disease. Each citation is marked *✓ read*, when the figure was checked in
-the paper or its abstract, or *⚠ from a summary, to check*, when it still has
-to be checked against the paper.
+other diseases rather than a cause. The lung and
+autoimmune figures come from published studies, cited in the details panel
+with the sentence each number was taken from. One agent found each figure and
+a second opened the source and checked it; a citation is marked *✓ checked*
+when the second agent confirmed the figure in the paper or its abstract, and
+*⚠ to check* when it could not.
 
 :::

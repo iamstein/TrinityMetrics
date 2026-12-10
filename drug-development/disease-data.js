@@ -76,61 +76,32 @@
             ]
           }
         ]
-      },
-      {
-        name: "Interstitial lung disease", cat: "ild",
-        children: [
-          {
-            name: "Idiopathic pulmonary fibrosis (IPF)", short: "IPF",
-            prev: [34.4e-5 * POP, 67.1e-5 * POP], mort: [50, 70], measure: "allcause",
-            src: ["fan2026", "chen2021"],
-            note: "Prevalence is the age- and sex-adjusted range across case definitions in US claims, " +
-              "34.4 to 67.1 per 100,000. Mortality is derived from the median survival of 3 to 5 years " +
-              "that Fan and colleagues cite, assuming a constant death rate; the Shanghai cohort's IPF " +
-              "group had 43.9% 5-year survival, or 56% mortality, inside that range."
-          },
-          {
-            name: "Progressive pulmonary fibrosis, any cause",
-            mort: [42, 52], measure: "allcause",
-            src: ["denmark2026", "chen2021"],
-            note: "Fibrotic ILD of any cause that progresses despite treatment. The Danish cohort reports " +
-              "58% 5-year survival with PPF, and the Shanghai cohort 48.1% with progressive fibrosing ILD. " +
-              "No US prevalence estimate was found."
-          },
-          {
-            name: "Autoimmune (SARD) ILD",
-            children: [
-              {
-                name: "SARD-ILD, all",
-                prev: [43.4e-5 * POP, 46.7e-5 * POP],
-                src: ["martins2026"],
-                note: "Interstitial lung disease with a systemic autoimmune rheumatic disease, also called " +
-                  "connective tissue disease ILD (CTD-ILD). Prevalence of 43.4 to 46.7 per 100,000 in two " +
-                  "US claims databases. Mortality depends on the disease and on progression; see below."
-              },
-              {
-                name: "Progressive SARD-ILD", short: "Progressive SARD-ILD",
-                prev: [0.23 * 43.4e-5 * POP, 0.40 * 46.7e-5 * POP], mort: [37, 38], measure: "allcause",
-                src: ["nerea2026", "chen2021", "martins2026"],
-                note: "Prevalence is derived: 23 to 40% of autoimmune ILD meets progressive pulmonary " +
-                  "fibrosis criteria (cited by the NEREA registry), applied to the SARD-ILD prevalence. " +
-                  "Mortality: the NEREA registry reports 63% all-cause 5-year survival, and the Shanghai " +
-                  "cohort 62.3% for progressive CTD-ILD with IPAF."
-              },
-              {
-                name: "Rheumatoid arthritis ILD",
-                mort: [34.4, 43.5], mortMid: 39.0, measure: "allcause",
-                src: ["hyldgaard2017", "denis2022"],
-                note: "Danish population-based cohort: 39.0% 5-year mortality (95% CI 34.4 to 43.5), " +
-                  "against 18.2% in rheumatoid arthritis without ILD. In a Belgian cohort, 54% of RA-ILD " +
-                  "was progressive. No US prevalence estimate was read."
-              }
-            ]
-          }
-        ]
       }
     ]
   };
+
+  // Interstitial lung disease and autoimmune diseases, from the checked
+  // literature batches built by _scripts/build-disease-lit.py into
+  // disease-lit.js. Each carries its own sources.
+  function branch(name, cat, list, sub) {
+    var top = { name: name, cat: cat, children: [] }, groups = {};
+    list.forEach(function (d) {
+      var n = { name: d.name, short: d.short, prev: d.prev, mort: d.mort, measure: d.measure, control: d.control,
+        age: d.age, nonUS: d.nonUS, note: d.note, sources: d.sources };
+      if (d.mortMid != null) { n.mortMid = d.mortMid; }
+      if (!sub(d)) { top.children.push(n); return; }
+      if (!groups[d.group]) { groups[d.group] = { name: d.group, children: [] }; top.children.push(groups[d.group]); }
+      groups[d.group].children.push(n);
+    });
+    return top;
+  }
+  var L = window.DISEASE_LIT || [];
+  tree.children.push(branch("Interstitial lung disease", "ild",
+    L.filter(function (d) { return d.batch === "ild"; }),
+    function (d) { return d.group !== "Interstitial lung disease"; }));
+  tree.children.push(branch("Autoimmune", "autoimmune",
+    L.filter(function (d) { return d.batch !== "ild"; }),
+    function () { return true; }));
 
   // Other chronic diseases from the Global Burden of Disease, built by
   // _scripts/build-gbd-diseases.py into disease-gbd.js.
@@ -159,34 +130,6 @@
     seer: {
       cite: "National Cancer Institute, SEER Cancer Stat Facts. Prevalence 2023; 5-year relative survival for diagnoses in 2016–2022.",
       url: "https://seer.cancer.gov/statfacts/", checked: "read"
-    },
-    fan2026: {
-      cite: "Fan Y, Bao H, Pimple P, Olson AL, Nathan SD. Incidence rate and prevalence of idiopathic pulmonary fibrosis in the United States 2017–2022. Ann Am Thorac Soc 2026;23(2):208–218.",
-      url: "https://doi.org/10.1513/AnnalsATS.202503-262OC", checked: "read"
-    },
-    chen2021: {
-      cite: "Chen X, Guo J, Yu D, Jie B, Zhou Y. Predictors of mortality in progressive fibrosing interstitial lung diseases. Front Pharmacol 2021;12:754851. Single centre, Shanghai.",
-      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8546258/", checked: "read"
-    },
-    nerea2026: {
-      cite: "Vadillo C, et al. Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology 2026;65(11):keag606. Madrid, 158 patients.",
-      url: "https://academic.oup.com/rheumatology/article/65/11/keag606/9003581", checked: "summary"
-    },
-    denmark2026: {
-      cite: "Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):00476-2026.",
-      url: "https://publications.ersnet.org/content/erjor/12/6/00476-2026", checked: "summary"
-    },
-    martins2026: {
-      cite: "Martins D, et al. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026. PMID 42909770.",
-      url: "https://pubmed.ncbi.nlm.nih.gov/42909770/", checked: "summary"
-    },
-    hyldgaard2017: {
-      cite: "Hyldgaard C, et al. A population-based cohort study of rheumatoid arthritis-associated interstitial lung disease: comorbidity and mortality. Ann Rheum Dis 2017;76(10):1700–1706.",
-      url: "https://ard.bmj.com/content/76/10/1700", checked: "summary"
-    },
-    denis2022: {
-      cite: "Denis A, et al. Progressive fibrosing interstitial lung disease in rheumatoid arthritis: a retrospective study. Front Med 2022;9:1024298. Single centre, Liège.",
-      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9748274/", checked: "read"
     }
   };
 

@@ -1,0 +1,535 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Giant cell arteritis",
+    "short": "GCA",
+    "parent": "Vasculitis",
+    "above10k": true,
+    "prevalence_low": 214000,
+    "prevalence_high": 228000,
+    "prevalence_region": "US",
+    "prevalence_basis": "US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008).",
+    "mortality5_low": 17.2,
+    "mortality5_high": 25.8,
+    "mortality5_point": 19.5,
+    "control_mortality5": null,
+    "mortality_measure": "derived",
+    "mortality_basis": "Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes (my subtraction; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%.",
+    "median_age": 75,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58:26-35",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3266664/",
+      "supports": "prevalence",
+      "quote": "We estimated that among US adults, nearly 27 million have clinical osteoarthritis (up from the estimate of 21 million for 1995), 711,000 have polymyalgia rheumatica, 228,000 have giant cell arteritis",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47:253-256",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
+      "supports": "prevalence",
+      "quote": "Based on 2015 US population estimates, an estimated 214,000 persons aged ≥50 years in the US have GCA (168,000 women and 46,000 men) and 745,000 persons have PMR (486,000 women and 259,000 men aged ≥50 years).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Sorensen MER et al. Impact of diabetes mellitus on mortality in patients with giant cell arteritis. EULAR Rheumatol Open 2026;2:100198",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650334/",
+      "supports": "mortality",
+      "quote": "Among 3674 cases, the CIP of mortality was 8.1% (7.1-9.1) at 6 months and 34.6% (32.7-36.4) at 5 years. Compared with patients with GCA only (n = 10,311), the RD was 5.5% (4.5-6.5) at 6 months and 15.1% (13.3-17.0) at 5 years.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Therkildsen P et al. All-cause and cause-specific mortality in patients with giant cell arteritis: a nationwide, population-based cohort study. Rheumatology (Oxford) 2022;61:1195-1203",
+      "url": "https://doi.org/10.1093/rheumatology/keab507",
+      "supports": "mortality",
+      "quote": "Among GCA patients, the overall mortality was 6.4% (95% CI: 5.9, 6.9) 1 year after index date and 45% (95% CI: 44, 47) after 10 years.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Molina-Collada J et al. Mortality in patients with giant cell arteritis in Spain: results from the ARTESER registry. Arthritis Res Ther 2025;27:4",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11705974/",
+      "supports": "mortality",
+      "quote": "The overall five-year cumulative mortality rate (95%CI) was 37.86 (31.75-43.96) per 1000 patients/year.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. median_age is the mean age (75.1) of the Danish GCA-only group, not a median."
+   },
+   {
+    "name": "Polymyalgia rheumatica",
+    "short": "PMR",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 711000,
+    "prevalence_high": 745000,
+    "prevalence_region": "US",
+    "prevalence_basis": "US counts of adults aged 50 and over: 711,000 in 2005 (Lawrence 2008) and 745,000 in 2015 (Olmsted County rates applied to the 2015 US population, Crowson & Matteson 2017).",
+    "mortality5_low": 17.4,
+    "mortality5_high": 19.3,
+    "mortality5_point": 18.1,
+    "control_mortality5": null,
+    "mortality_measure": "derived",
+    "mortality_basis": "Point: UK CPRD cohort (Partington 2020), 18,943 PMR patients, 6,046 deaths, mean follow-up 8.0 years. That is about 151,500 person-years, or 39.9 deaths per 1000 PY; with constant hazard, 1-exp(-0.0399*5)=18.1%. High: Olmsted County 2000-2014 (Raheel 2017), 377 patients, 107 deaths, 6.6 years mean observation, 43.0 per 1000 PY, giving 19.3%. Low: Norway (Gran 2001), 274 patients, 56 deaths, 64 months, 38.3 per 1000 PY, giving 17.4%. Person-years are approximated as N times mean follow-up.",
+    "median_age": 72,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58:26-35",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3266664/",
+      "supports": "prevalence",
+      "quote": "We estimated that among US adults, nearly 27 million have clinical osteoarthritis (up from the estimate of 21 million for 1995), 711,000 have polymyalgia rheumatica, 228,000 have giant cell arteritis",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Crowson CS, Matteson EL. Contemporary prevalence estimates for giant cell arteritis and polymyalgia rheumatica, 2015. Semin Arthritis Rheum 2017;47:253-256",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
+      "supports": "prevalence",
+      "quote": "Based on 2015 US population estimates, an estimated 214,000 persons aged ≥50 years in the US have GCA (168,000 women and 46,000 men) and 745,000 persons have PMR (486,000 women and 259,000 men aged ≥50 years).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Partington R, Muller S, Mallen CD, Abdul Sultan A, Helliwell T. Mortality Among Patients With Polymyalgia Rheumatica: A Retrospective Cohort Study. Arthritis Care Res 2021;73:1853-1857",
+      "url": "https://doi.org/10.1002/acr.24403",
+      "supports": "mortality",
+      "quote": "A total of 18,943 patients with PMR were matched to 87,801 controls. The mean ± SD follow-up after date of diagnosis was 8.0 ± 4.4 years in patients with PMR and 7.9 ± 4.6 years in controls. PMR was not associated with an increase in the risk of death (adjusted MRR 1.00 [95% CI 0.97-1.03])",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Tengesdal S et al. Mortality in polymyalgia rheumatica: a 38-year prospective population-based cohort study from Southern Norway. Arthritis Res Ther 2025;27:154 (Table 2, review of prior studies)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
+      "supports": "mortality",
+      "quote": "Partington, 2020 ( 11 ) United Kingdom 1990–2016 Retrospective cohort study National primary care database Diagnostic codes, GC prescriptions 18,943 (6,046) Matched rates 8.0 years No difference: MRR 1.00 (95% CI 0.97, 1.03).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154 (Table 2 rows for Raheel 2017 and Gran 2001)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
+      "supports": "mortality",
+      "quote": "Raheel, 2017 ( 10 ) Olmsted County, Minnesota, USA 2000–2014 Retrospective cohort study Case record linkage, population based 2012 ACR/EULAR classification criteria 377 (107) Expected rates 6.6 years Lower mortality: SMR 0.70 (95% CI 0.57, 0.85).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154 (Table 2 row for Gran 2001)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
+      "supports": "mortality",
+      "quote": "Gran, 2001 ( 8 ) Aust-Agder County, Southern Norway 1987–1997 Retro- and prospective cohort study Population-based, incident cases Clinical diagnosis and Bird’s criteria, 1979 315 Prospective: 274 (56) Retrospective: 41 (NR) Matched rates 64 months",
+      "how_read": "page"
+     },
+     {
+      "cite": "Tengesdal S et al. Arthritis Res Ther 2025;27:154",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
+      "supports": "context",
+      "quote": "A total of 274 patients with isolated PMR (66.1% female, mean age at diagnosis 71.9 years) and 63 patients with GCA (76.2% female, mean age at diagnosis 71.6 years) were included.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "No source opened gives 5-yr survival for PMR directly. All three cohorts show PMR mortality equal to or below the general population (MRR 1.00; SMR 0.70-0.97), so a matched-control 5-yr figure would be about the same as the point estimate, but none is reported. median_age is a mean age at diagnosis (71.9 in Norway, 74.1 in Olmsted)."
+   },
+   {
+    "name": "ANCA-associated vasculitis (GPA, MPA, EGPA)",
+    "short": "ANCA vasculitis",
+    "parent": "Vasculitis",
+    "above10k": true,
+    "prevalence_low": 43100,
+    "prevalence_high": 141000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: IQVIA claims, 2021-2023 mean projected GPA/MPA prevalence of 12.88 per 100,000 persons (excludes EGPA) x 334.9 million = 43,100. High: Olmsted County 2015, 42.1 per 100,000 adults (all AAV) x 334.9 million = 141,000. This overstates, because the rate is per adult and was applied to the whole population.",
+    "mortality5_low": 10,
+    "mortality5_high": 27,
+    "mortality5_point": 19,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Olmsted County population-based incident cohort 1996-2015 (n=58), Kaplan-Meier 5-yr survival 81% for all AAV, i.e. 19% mortality. Low and high are the subtypes: GPA 90% survival (10% mortality) and MPA 73% survival (27% mortality); EGPA was 86%.",
+    "median_age": 61,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Berti A, Cornec D, Crowson CS, Specks U, Matteson EL. The Epidemiology of ANCA-Associated Vasculitis in Olmsted County, Minnesota: A Twenty-Year US Population-Based Study. Arthritis Rheumatol 2017;69:2338-2350",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
+      "supports": "prevalence",
+      "quote": "The overall prevalence of AAV was 42.1 per 100,000 (95% CI 29.6-54.6).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Berti A et al. Arthritis Rheumatol 2017;69:2338-2350 (mortality table: All AAV, GPA, MPA, EGPA columns)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
+      "supports": "mortality",
+      "quote": "5 year survival rate (95% CI) 81 (71, 92) 90 (78, 100) 73 (57, 92) 86 (63, 100)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Berti A et al. Arthritis Rheumatol 2017;69:2338-2350",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
+      "supports": "context",
+      "quote": "The mean ± SD age at diagnosis was 61.1 ± 16.5 years.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Ibiloye EA, Kathe N, Multani J, et al., Wallace ZS. Incidence, Prevalence, and Economic Burden of Granulomatosis With Polyangiitis and Microscopic Polyangiitis in the United States. ISPOR 2025 poster EE28 (Amgen/IQVIA)",
+      "url": "https://cdn.ymaws.com/mass-pa.com/resource/resmgr/events/2025/fall_2025/13._Aghavny_AndreaJeknavoria.pdf",
+      "supports": "prevalence",
+      "quote": "The mean projected annual incidence and prevalence of GPA/MPA is 3.12 and 12.88 per 100,000 persons, respectively",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The Olmsted cohort is small (58 cases, 20 deaths) and 98% white. Its 5-yr survival is observed survival, and expected survival from Minnesota life tables is reported only as expected deaths. The IQVIA figure is an industry conference poster, not peer reviewed. No separate subtype entries were added, because no subtype has its own clearly sourced US count above 10,000. median_age is the mean age at diagnosis."
+   },
+   {
+    "name": "Behçet's disease",
+    "short": "Behçet's",
+    "parent": "Vasculitis",
+    "above10k": true,
+    "prevalence_low": 1100,
+    "prevalence_high": 17400,
+    "prevalence_region": "US",
+    "prevalence_basis": "Olmsted County point prevalence in 2000 of 5.2 per 100,000 x 334.9 million = 17,400 (high; the only US population-based estimate). A cited US range starts at 0.33 per 100,000 x 334.9 million = 1,100 (low).",
+    "mortality5_low": null,
+    "mortality5_high": null,
+    "mortality5_point": 1.8,
+    "control_mortality5": 1.4,
+    "mortality_measure": "derived",
+    "mortality_basis": "Korean nationwide cohort (24,669 BD patients, mean age 40.5): 0.36 deaths per 100 person-years vs 0.29 in age/sex-matched controls. With constant hazard, 1-exp(-0.0036*5)=1.8% and controls 1-exp(-0.0029*5)=1.4%. Mortality is from Korea, not the US.",
+    "median_age": 40.5,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Calamia KT et al. Epidemiology and clinical characteristics of Behcet's disease in the US: a population-based study. Arthritis Rheum 2009;61:600-604",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3024036/",
+      "supports": "prevalence",
+      "quote": "Point prevalence in 2000 was 5.2 per 100,000 population (95% confidence interval [95% CI] 0.64-9.84).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Hammam N et al. Epidemiology and treatment of Behcet's disease in the USA: insights from the RISE Registry. Arthritis Res Ther 2021;23:224",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8404295/",
+      "supports": "prevalence",
+      "quote": "In the United States (U.S.), the estimated prevalence ranges from 0.33 to 5.2 people per 100,000 population [ 2 ].",
+      "how_read": "page"
+     },
+     {
+      "cite": "Choi SR et al. All-cause and cause-specific mortality in patients with Behcet disease versus the general population. Br J Dermatol 2024;190:858-866",
+      "url": "https://doi.org/10.1093/bjd/ljae051",
+      "supports": "mortality",
+      "quote": "During a mean follow-up of 11.9 years, the incidence rate (IR) of death per 100 person-years was 0.36 in patients with BD and 0.29 in controls [hazard ratio (HR) 1.28, 95% confidence interval (CI) 1.20-1.38].",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Borderline on the 10,000 threshold. The Olmsted estimate rests on 13 cases (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. median_age is the Korean cohort mean age; the Olmsted mean age was 31."
+   },
+   {
+    "name": "Sarcoidosis",
+    "short": "Sarcoidosis",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 118000,
+    "prevalence_high": 201000,
+    "prevalence_region": "US",
+    "prevalence_basis": "US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (Baughman 2016, Optum, adults) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population.",
+    "mortality5_low": 6,
+    "mortality5_high": 6.9,
+    "mortality5_point": 6.9,
+    "control_mortality5": 5.3,
+    "mortality_measure": "derived",
+    "mortality_basis": "England CPRD incident cohort 2003-2023 (n=18,554, mean age 51): 14.4 deaths per 1000 PY vs 10.8 in matched comparators. With constant hazard, 1-exp(-0.0144*5)=6.9% and controls 1-exp(-0.0108*5)=5.3%. Low: Spanish SARCOGEAS registry, 10-yr survival 88.3%; constant hazard gives 1-sqrt(0.883)=6.0%.",
+    "median_age": 51,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, Helm MF. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+      "supports": "prevalence",
+      "quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Nam HH et al. JAAD Int 2022;9:30-32 (introduction)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+      "supports": "prevalence",
+      "quote": "Sarcoidosis is a systemic granulomatous disease with unknown etiology with an estimated prevalence of 60 per 100,000.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Baughman RP et al. Sarcoidosis in America. Analysis Based on Health Care Use. Ann Am Thorac Soc 2016;13:1244-1252",
+      "url": "https://doi.org/10.1513/annalsats.201511-760oc",
+      "supports": "context",
+      "quote": "The incidence and prevalence rates were higher for African Americans (17.8 and 141.4 per 100,000, respectively) than for white individuals (8.1 and 49.8), Hispanics (4.3 and 21.7), or Asians (3.2 and 18.9).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Bechman K et al. Incidence, prevalence, and mortality of sarcoidosis in England: a population-based study. Lancet Reg Health Eur 2025;53:101283",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002749/",
+      "supports": "mortality",
+      "quote": "The age-and sex-adjusted mortality rate was 14.4 per 1000 person-years in incident sarcoidosis cases (95% CI 13.7–15.0) and 10.8 per 1000 person-years in matched comparators (95% CI 10.5–11.0) ( Table 2 ).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Bechman K et al. Lancet Reg Health Eur 2025;53:101283",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002749/",
+      "supports": "context",
+      "quote": "The mean age of diagnosis in the incident cohort was 51 years (SD 14) and 9883 (53.2%) of these individuals were men.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Feijoo-Masso C et al. Predictors of mortality in sarcoidosis: a nationwide cohort study from the SARCOGEAS registry. Clin Exp Rheumatol 2026",
+      "url": "https://doi.org/10.55563/clinexprheumatol/97yh00",
+      "supports": "mortality",
+      "quote": "Survival was 99.2% at 1 year, 88.3% at 10 years, 73.2% at 20 years.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The mortality figures are from England and Spain; no US population-based 5-yr survival was found. The England rates are age/sex-adjusted. Prevalence is much higher in Black Americans (141 per 100,000 in Optum)."
+   },
+   {
+    "name": "Juvenile idiopathic arthritis",
+    "short": "JIA",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 41500,
+    "prevalence_high": 220000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: Olmsted County JIA prevalence of 57.6 per 100,000 children (2010) x about 72.1 million US children under 18. That population is implied by the CDC MMWR's 220,000 at 305 per 100,000; it is not stated directly. High: CDC MMWR 2017-2021 parent-reported diagnosed arthritis in children under 18, 220,000 (all juvenile arthritis, broader than JIA).",
+    "mortality5_low": null,
+    "mortality5_high": null,
+    "mortality5_point": 0.9,
+    "control_mortality5": 0.6,
+    "mortality_measure": "derived",
+    "mortality_basis": "Olmsted County JRA incident cohort 1960-2013: 4 deaths over 2,180.7 person-years (1.83 per 1000 PY). With constant hazard, 1-exp(-0.00183*5)=0.9%. Expected deaths were 2.7, i.e. 1.24 per 1000 PY, giving 0.6% for controls. There were no deaths in the 1994-2013 JIA cohort.",
+    "median_age": 8,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68:247-254",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
+      "supports": "prevalence",
+      "quote": "On January 1, 2010, the prevalence of JIA was 57.6 per 100,000 (95% CI 31.0–84.5)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Krause ML et al. Arthritis Rheumatol 2016;68:247-254",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
+      "supports": "mortality",
+      "quote": "Among incident JRA cases that occurred between 1960 and 2013, there were 4 deaths over 2,180.7 person-years of followup ( Figure 3 ). This was marginally higher than expected (based on age-, sex-, and calendar year–specific life tables for the US population, 2.7 deaths were expected)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Krause ML et al. Arthritis Rheumatol 2016;68:247-254",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
+      "supports": "context",
+      "quote": "The mean ± SD age at diagnosis was 8.2 ± 5.3 years.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Arthritis Among Children and Adolescents Aged <18 Years — United States, 2017–2021. MMWR 2023;72(29)",
+      "url": "https://www.cdc.gov/mmwr/volumes/72/wr/mm7229a3.htm",
+      "supports": "prevalence",
+      "quote": "An estimated 220,000 (95% CI = 187,000–260,000) U.S. children and adolescents aged <18 years (305 per 100,000) had diagnosed arthritis.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Lawrence RC et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+      "url": "https://europepmc.org/article/MED/18163481",
+      "supports": "context",
+      "quote": "juvenile arthritis affects 294,000 children",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and I could not confirm from the page text whether its denominator is children under 16 or under 19. The mortality figure comes from the older JRA definition and rests on only 4 deaths. median_age is the mean age at diagnosis (8.2)."
+   },
+   {
+    "name": "Antiphospholipid syndrome",
+    "short": "Antiphospholipid",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 34000,
+    "prevalence_high": 167000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: MarketScan commercial/Medicare claims, 2019, 10.42 per 100,000; the authors' own US estimate is 34,000. High: Olmsted County modelled prevalence of 50 per 100,000 x 334.9 million = 167,000. The incidence behind it was measured in adults, so applying it to the whole population overstates.",
+    "mortality5_low": 9,
+    "mortality5_high": 10,
+    "mortality5_point": 10,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Olmsted County incident cohort 2000-2015: Kaplan-Meier 5-yr survival 90% (79-100) under the Sydney criteria (n=33) and 91% under the expanded physician definition (n=40), giving 10% and 9% mortality.",
+    "median_age": 54,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Duarte-Garcia A et al. The Epidemiology of Antiphospholipid Syndrome: A Population-Based Study. Arthritis Rheumatol 2019;71:1545-1552",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
+      "supports": "prevalence",
+      "quote": "The estimated prevalence of APS was 50 (95% CI 42-58) per 100,000 population, and was similar in both sexes.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Duarte-Garcia A et al. Arthritis Rheumatol 2019;71:1545-1552 (Table 4, Sydney criteria and expanded cohorts)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
+      "supports": "mortality",
+      "quote": "Survival rate, % (95% CI) 2 years 97 (91 - 100) 98 (93 - 100) 5 years 90 (79 - 100) 91 (82 - 100) 10 years 80 (66 - 100) 83 (70 - 98)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Duarte-Garcia A et al. Arthritis Rheumatol 2019;71:1545-1552",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
+      "supports": "context",
+      "quote": "Among this cohort in 2000-2015, 33 cases of incident APS, as defined by the Sydney criteria, were identified (mean age of patients 54.2 years; 55% female, 97% white).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Khellaf M et al. Incidence and prevalence of antiphospholipid syndrome (APS) in the USA (2016-2019): a retrospective database study. BMJ Open 2024;14:e084563",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647356/",
+      "supports": "prevalence",
+      "quote": "In 2019, the estimated annual prevalence of APS per 100 000 persons was 10.42 per 100 000 persons (95% CI 9.96-10.90). Based on this and US census data, we have estimated that 34 000 persons in the USA were affected by APS in 2019.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The two US prevalence estimates differ fivefold. The Olmsted figure is modelled from incidence assuming no excess mortality; the claims figure requires repeat antibody testing and so likely undercounts. The 5-yr survival comes from only 33 patients with 9 deaths. The cohort SMR was 1.61 (0.74-3.05), and expected survival is given only as expected deaths, so control mortality is null. median_age is the mean age (54.2)."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Giant cell arteritis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
+    "evidence_quote": "Based on 2015 US population estimates, an estimated 214,000 persons aged ≥50 years in the US have GCA (168,000 women and 46,000 men)",
+    "comment": "Low end checked against Crowson & Matteson 2017. High end checked against the Lawrence 2008 Part II abstract (PMC3266664): '711,000 have polymyalgia rheumatica, 228,000 have giant cell arteritis'. The Methods there use 2005 Census figures, and the rates are Olmsted County rates for people aged 50 and over."
+   },
+   {
+    "name": "Giant cell arteritis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13650334/",
+    "evidence_quote": "the CIP of mortality was 8.1% (7.1-9.1) at 6 months and 34.6% (32.7-36.4) at 5 years. Compared with patients with GCA only (n = 10,311), the RD was 5.5% (4.5-6.5) at 6 months and 15.1% (13.3-17.0) at 5 years.",
+    "comment": "Point: 34.6 - 15.1 = 19.5%. The paper does not report the GCA-only cumulative incidence itself, so this is the researcher's subtraction. Controls were matched up to 3:1 on sex and birth year and censored if they developed diabetes. Low: ARTESER (PMC11705974) says 'The overall five-year cumulative mortality rate (95%CI) was 37.86 (31.75-43.96) per 1000 patients/year', and 1-exp(-0.1893) = 17.2%. That paper gives KM survival only as curves. High: Therkildsen 2022 (academic.oup.com) says '45% (95% CI: 44, 47) after 10 years', and 1-sqrt(0.55) = 25.8%. All three pieces of arithmetic check out."
+   },
+   {
+    "name": "Polymyalgia rheumatica",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5623160/",
+    "evidence_quote": "and 745,000 persons have PMR (486,000 women and 259,000 men aged ≥50 years).",
+    "comment": "High end checked against Crowson & Matteson 2017 (2015 population). Low end checked against the Lawrence 2008 abstract (PMC3266664): '711,000 have polymyalgia rheumatica', based on 2005 Census figures."
+   },
+   {
+    "name": "Polymyalgia rheumatica",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12278481/",
+    "evidence_quote": "Partington, 2020 ... 18,943 (6,046) Matched rates 8.0 years ... Raheel, 2017 ... 377 (107) Expected rates 6.6 years ... Gran, 2001 ... Prospective: 274 (56) ... 64 months",
+    "comment": "The Tengesdal 2025 Table 2 rows match. The Partington abstract (Europe PMC) confirms 'The mean ± SD follow-up after date of diagnosis was 8.0 ± 4.4 years'. Arithmetic: 6046/(18943*8.0) = 39.9/1000 PY, giving 18.1%. 107/(377*6.6) = 43.0, giving 19.3%. 56/(274*64/12) = 38.3, giving 17.4%. All match. Caveat: the table does not say whether 6.6 years and 64 months are means or medians, so treating person-years as N times follow-up is an approximation, as the basis already states."
+   },
+   {
+    "name": "ANCA-associated vasculitis (GPA, MPA, EGPA)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
+    "evidence_quote": "Overall prevalence of AAV was 42.1/100,000 (95%CI: 29.6–54.6).",
+    "comment": "42.1 x 3349 = 141,000. According to the Methods, the denominator is adults aged 18 and over on 1 Jan 2015, so the high end overstates, as the basis notes. Low: the IQVIA/Amgen poster PDF (text extracted) says 'The mean projected annual incidence and prevalence of GPA/MPA is 3.12 and 12.88 per 100,000 persons, respectively'. 12.88 x 3349 = 43,100. Confirmed."
+   },
+   {
+    "name": "ANCA-associated vasculitis (GPA, MPA, EGPA)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5711593/",
+    "evidence_quote": "5-year survival rate (95% CI), Table 3: All AAV 81% (71–92); GPA 90% (78–100); MPA 73% (57–92); EGPA 86% (63–100)",
+    "comment": "Wording as WebFetch summarized Table 3 (58 incident cases, 1996-2015). Mortality is 19% for all AAV, 10% for GPA and 27% for MPA, as claimed."
+   },
+   {
+    "name": "Behçet's disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3024036/",
+    "evidence_quote": "Point prevalence in 2000 was 5.2 per 100,000 population (95% confidence interval [95% CI] 0.64–9.84).",
+    "comment": "5.2 x 3349 = 17,400. Low end from Hammam 2021 (PMC8404295): 'In the United States (U.S.), the estimated prevalence ranges from 0.33 to 5.2 people per 100,000 population.' 0.33 x 3349 = 1,100. Confirmed."
+   },
+   {
+    "name": "Behçet's disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://doi.org/10.1093/bjd/ljae051",
+    "evidence_quote": "During a mean follow-up of 11.9 years, the incidence rate (IR) of death per 100 person-years was 0.36 in patients with BD and 0.29 in controls [hazard ratio (HR) 1.28, 95% confidence interval (CI) 1.20-1.38].",
+    "comment": "Read from the Europe PMC abstract (Korea NHIS, 24,669 BD patients, mean age 40.5). 1-exp(-0.018) = 1.8%. Confirmed. The data are Korean, not US, as the basis states. The abstract also says risk peaks in the first year after diagnosis (HR 2.66), so a constant hazard may slightly understate early 5-year mortality."
+   },
+   {
+    "name": "Sarcoidosis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+    "evidence_quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
+    "comment": "35.22 x 3349 = 118,000. The case definition is adults in MarketScan with 2 or more claims at least 1 year apart. High end: Nam's introduction says 'estimated prevalence of 60 per 100,000', and 60 x 3349 = 201,000. Attribution caveat: Nam gives no citation for the 60. The Baughman 2016 abstract (Europe PMC) reports only race-specific prevalence (141.4, 49.8, 21.7, 18.9 per 100,000), not an overall 60. Secondary reviews attribute 60 to Baughman 2016. I could not see this in Baughman's own text, so the basis should not say Baughman reported it unless the full text is checked."
+   },
+   {
+    "name": "Sarcoidosis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12002749/",
+    "evidence_quote": "The age-and sex-adjusted mortality rate was 14.4 per 1000 person-years in incident sarcoidosis cases ... and 10.8 per 1000 person-years in matched comparators",
+    "comment": "1-exp(-0.072) = 6.9%. The paper gives no 5-year figure. The cohort is given variously as 18,554, 18,556 and 18,564, and the mean age is 51. Low: the SARCOGEAS abstract (Europe PMC) says 'Survival was 99.2% at 1 year, 88.3% at 10 years, 73.2% at 20 years.' 1-sqrt(0.883) = 6.0%. Confirmed."
+   },
+   {
+    "name": "Juvenile idiopathic arthritis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.cdc.gov/mmwr/volumes/72/wr/mm7229a3.htm",
+    "evidence_quote": "During 2017–2021, an estimated 220,000 U.S. children and adolescents aged <18 years had arthritis ... equating to a prevalence of 305 per 100,000",
+    "comment": "High end confirmed. Low end: Krause 2016 (PMC5024534) says 'On January 1, 2010, the prevalence of JIA was 57.6 per 100,000 (95% CI 31.0–84.5)'. The abstract gives the upper CI as 94.5. 220,000/0.00305 implies 72.1M children, and 57.6 x 721 = 41,500. The arithmetic is right. Caveat: the paper does not state that the denominator is children. The Methods say only 'Olmsted County population size was used as the denominator', and cases were residents aged 18 or under. Applying the rate to children is plausible, since the incidence of 10.3/100,000 is typical of a per-child rate, but it is not explicit."
+   },
+   {
+    "name": "Juvenile idiopathic arthritis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5024534/",
+    "evidence_quote": "Among incident JRA cases that occurred between 1960 and 2013, there were 4 deaths over 2,180.7 person-years of followup ... 2.7 deaths were expected",
+    "comment": "4/2180.7 = 1.83/1000 PY, and 1-exp(-0.00917) = 0.9%. The paper gives SMR 1.50 (0.41-3.83). It also confirms 'No deaths occurred in our more recent cohort (1994–2013).'"
+   },
+   {
+    "name": "Antiphospholipid syndrome",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11647356/",
+    "evidence_quote": "In 2019, the estimated annual prevalence of APS per 100 000 persons was 10.42 per 100 000 persons (95% CI 9.96–10.90). Based on this and US census data, we have estimated that 34 000 persons in the USA were affected by APS in 2019.",
+    "comment": "Low end confirmed. High end: Duarte-Garcia 2019 (PMC6717037) says 'The estimated prevalence of APS was 50 per 100,000 (95% CI: 42-58)'. 50 x 3349 = 167,000. The abstract gives incidence 'per 100,000 population aged ≥ 18 years', so the basis's caveat about overstatement holds."
+   },
+   {
+    "name": "Antiphospholipid syndrome",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6717037/",
+    "evidence_quote": "Table 4 survival rate % (95% CI): 5 years 90 (79-100) Sydney criteria cohort (n=33); 91 (82-100) expanded cohort (n=40)",
+    "comment": "Wording as WebFetch summarized Table 4. Mortality is 10% and 9%, as claimed."
+   }
+  ]
+ }
+}

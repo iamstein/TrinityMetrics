@@ -1,0 +1,769 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Rheumatoid arthritis-associated interstitial lung disease",
+    "short": "RA-ILD",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 76357,
+    "prevalence_high": 78367,
+    "prevalence_region": "US",
+    "prevalence_basis": "Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by US population 334.9 million. Rates are per adult enrollee, so applying them to the total population slightly overstates the count.",
+    "mortality5_low": 34.4,
+    "mortality5_high": 43.5,
+    "mortality5_point": 39,
+    "control_mortality5": 18.2,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish nationwide matched cohort (679 RA-ILD patients, RA diagnosed 2004-2016): Kaplan-Meier 5-year all-cause mortality 39.0% (95% CI 34.4-43.5). Comparator is matched RA patients without ILD (18.2%), not the general population. Re-check confirmed the figure on the page.",
+    "median_age": 67,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hyldgaard C, et al. A population-based cohort study of rheumatoid arthritis-associated interstitial lung disease: comorbidity and mortality. Ann Rheum Dis 2017;76:1700. PMID 28611082",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28611082/",
+      "supports": "mortality",
+      "quote": "One-year mortality was 13.9% (95% CI, 11.4% to 16.7%) in RA-ILD and 3.8% (95% CI, 3.5% to 4.2%) in non-ILD RA, 5-year mortality was 39.0% (34.4% to 43.5%) and 18.2% (17.3% to 19.1%)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. PMID 42909770",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Age- and sex-adjusted prevalence rates varied between CTD subtypes and were highest for RA-ILD (22.8 [95% CI: 22.0, 23.5] in Optum ® EHR, and 23.4 [95% CI: 22.5, 24.2] in MarketScan)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 1 (median age by subtype, Optum EHR)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "context",
+      "quote": "In Optum ® EHR, RA-ILD patients were on average the oldest (median 67 years), and IIM-ILD and MCTD-ILD patients were the youngest (median 58 years).",
+      "how_read": "page"
+     }
+    ],
+    "notes": "5-year mortality of 39.0% confirmed in the abstract. median_age is for prevalent RA-ILD in Optum EHR; MarketScan median was 57."
+   },
+   {
+    "name": "Connective tissue disease-associated ILD (all subtypes)",
+    "short": "CTD-ILD (all)",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 145347,
+    "prevalence_high": 156398,
+    "prevalence_region": "US",
+    "prevalence_basis": "Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by US population 334.9 million. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate.",
+    "mortality5_low": 46,
+    "mortality5_high": 46,
+    "mortality5_point": 46,
+    "control_mortality5": 21,
+    "mortality_measure": "allcause",
+    "mortality_basis": "UK primary-care matched cohort (OPCRD, incident 2010-2019): Kaplan-Meier 5-year survival 54% in CTD-ILD vs 79% in age- and sex-matched controls, so mortality 46% vs 21%.",
+    "median_age": 64,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of CTD-associated ILD in the United States. Clin Rheumatol 2026;45(12):7147-7157. PMID 42909770",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "After age- and sex-adjustment, prevalence rates were similar between the Optum ® EHR population (46.7 [95% CI: 45.6, 47.8]) and the MarketScan population (43.4 [95% CI: 42.2, 44.5])",
+      "how_read": "page"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 adjusted prevalence row (order: overall, RA, SSc, SLE, IIM, MCTD, SjD; Optum then MarketScan)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5) 3.1 (2.8, 3.4) 8.7 (8.2, 9.3)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025. PMID 40040895, Table 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+      "supports": "mortality",
+      "quote": "CTD-ILDs 457/1411 54 841/4629 79",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Re-check confirmed 43.4-46.7 per 100,000 (age- and sex-adjusted to the US Census; base population is adults 18 and over). Crude MarketScan prevalence was much lower (22.1). Median age 64 is Optum EHR; MarketScan median 56. The UK table header reads cases: events/at risk, 5-year survival %; controls: events/at risk, 5-year survival %."
+   },
+   {
+    "name": "Systemic sclerosis-associated interstitial lung disease",
+    "short": "SSc-ILD",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 24448,
+    "prevalence_high": 32820,
+    "prevalence_region": "US",
+    "prevalence_basis": "US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by US population 334.9 million.",
+    "mortality5_low": 22,
+    "mortality5_high": 55.6,
+    "mortality5_point": 26.7,
+    "control_mortality5": 7,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: Danish National Patient Registry, age-adjusted 5-year survival 73.3% from ILD diagnosis (Hyldgaard 2021), so mortality 26.7%. Low: Danish matched cohort, 5-year survival 78% in SSc-ILD counted from SSc diagnosis (Knarborg 2023). High: Ontario administrative cohort, 5-year survival 44.4% (Pope 2021). Control 7% is the general-population controls matched to the whole Danish SSc cohort (93% 5-year survival), not to SSc-ILD alone.",
+    "median_age": 61,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+      "supports": "mortality",
+      "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Knarborg M, Hyldgaard C, Bendstrup E, et al. Comorbidity and mortality in systemic sclerosis and matched controls: impact of interstitial lung disease. Chron Respir Dis 2023;20:14799731231195041. PMID 37596992",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10440053/",
+      "supports": "mortality",
+      "quote": "For all patients with SSc, 5-, 10- and 15-years survival was 83%, 72% and 66%, vs. 93%, 88% and 83% in controls. In non-ILD SSc, 5-, 10- and 15-years survival was 84%, 74% and 69%; and in SSc-ILD, 78%, 61% and 50%.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Pope JE, Quansah K, Hassan S, Seung SJ, Flavin J, Kolb M. Systemic sclerosis and associated interstitial lung disease in Ontario, Canada. J Rheumatol 2021;48(9):1427-1434. PMID 33795325",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33795325/",
+      "supports": "mortality",
+      "quote": "One-, 5-, and 10-year survival rates were 85.0%, 64.5%, and 44.9% for the SSc group and 77.1%, 44.4%, and 22.0% for the SSc-ILD group, respectively.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12):1539-1547. PMID 32996805",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32996805/",
+      "supports": "prevalence",
+      "quote": "The adjusted incidence rate of SSc-ILD was 1.1 per 100,000 person-years and the adjusted prevalence was 7.3 per 100,000 people.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SSc-ILD is the third value in each database block)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. median_age 61 is prevalent SSc-ILD in Optum EHR (Martins Table 1)."
+   },
+   {
+    "name": "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)",
+    "short": "Myositis ILD",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 13731,
+    "prevalence_high": 15405,
+    "prevalence_region": "US",
+    "prevalence_basis": "IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "mortality5_low": 7.1,
+    "mortality5_high": 22.7,
+    "mortality5_point": 15.3,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish National Patient Registry (87 myositis-ILD patients, 2000-2015): age-adjusted 5-year survival 84.7% (95% CI 77.3-92.9) from ILD diagnosis, so mortality 15.3% (7.1-22.7).",
+    "median_age": 58,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+      "supports": "mortality",
+      "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (IIM-ILD is the fifth value in each database block)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Clinical heterogeneity of interstitial lung disease in polymyositis and dermatomyositis patients with or without specific autoantibodies. Am J Med Sci 2018. PMID 29289262",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29289262/",
+      "supports": "context",
+      "quote": "The 5-year survival rates were significantly lower in MDA5 group (50.2%) compared to ARS group (97.7%) or the MSN group (91.4%) (P < 0.001).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre cohort of 182). No US prevalence figure exists for antisynthetase syndrome alone, so it gets no separate entry. median_age 58 is IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5."
+   },
+   {
+    "name": "Sjögren's disease-associated ILD",
+    "short": "Sjögren's ILD",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 29136,
+    "prevalence_high": 30811,
+    "prevalence_region": "US",
+    "prevalence_basis": "SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "mortality5_low": 15.3,
+    "mortality5_high": 18,
+    "mortality5_point": 15.3,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18%.",
+    "median_age": 65,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+      "supports": "mortality",
+      "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Meta-analysis of mortality-associated factors in primary Sjögren's syndrome patients with interstitial lung disease. Clin Rheumatol 2025. PMID 39432139",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39432139/",
+      "supports": "mortality",
+      "quote": "Out of 188 articles, seven met the inclusion criteria. The meta-analysis estimated a 5-year survival rate of 82% (73%-91%).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SjD-ILD is the seventh value in each database block)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8) 4.1 (3.8, 4.5) 3.1 (2.8, 3.4) 8.7 (8.2, 9.3)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Single-centre Chinese and Saudi cohorts report worse outcomes (for example 56% 5-year survival in an 84-patient referral cohort); those were not used. median_age 65 is SjD-ILD in Optum EHR; mean age at ILD diagnosis in Denmark was 63.9."
+   },
+   {
+    "name": "Systemic lupus erythematosus-associated ILD",
+    "short": "SLE-ILD",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 24783,
+    "prevalence_high": 28801,
+    "prevalence_region": "US",
+    "prevalence_basis": "SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "mortality5_low": 8.5,
+    "mortality5_high": 23.8,
+    "mortality5_point": 16.5,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Danish National Patient Registry (118 SLE-ILD patients): age-adjusted 5-year survival 83.5% (76.2-91.5) from ILD diagnosis, so mortality 16.5% (8.5-23.8).",
+    "median_age": 59,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hyldgaard C, et al. Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. J Clin Med 2021;10(21):4830. PMID 34768349",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+      "supports": "mortality",
+      "quote": "Five-year survival was 73.3% (66.7–80.6) in SSc-ILD, 81.0% (69.0–95.1) in MCTD-ILD, 84.7% (77.3–92.9) in myositis-ILD, 83.5% (76.2–91.5) in SLE-ILD, and 84.7 (78.4–91.6) in Sjögren-associated ILD.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026, Table 3 (SLE-ILD is the fourth value in each database block)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "Adjusted prevalence, b (95% CI) 46.7 (45.6, 47.8) 22.8 (22.0, 23.5) 9.8 (9.3, 10.3) 8.6 (8.1, 9.0) 4.6 (4.3, 5.0) 4.2 (3.8, 4.5) 9.2 (8.7, 9.7) 43.4 (42.2, 44.5) 23.4 (22.5, 24.2) 7.7 (7.2, 8.2) 7.4 (6.9, 7.8)",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 10,400-14,100 people; Danish 5-year survival 81.0%) is borderline on prevalence and was not added."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis in autoimmune (SARD) ILD",
+    "short": "SARD-ILD PPF",
+    "parent": "Autoimmune (SARD) ILD",
+    "above10k": true,
+    "prevalence_low": 59883,
+    "prevalence_high": 64436,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by US population 334.9 million. Treat as rough.",
+    "mortality5_low": 37,
+    "mortality5_high": 37,
+    "mortality5_point": 37,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "NEREA registry, Madrid (158 autoimmune-ILD patients meeting PPF criteria, 2005-2024): overall Kaplan-Meier survival 63% at 5 years from PPF baseline, so all-cause mortality 37%. ILD-related survival was 69% at 5 years.",
+    "median_age": 68.1,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology (Oxford) 2026;keag606. PMID 42949122",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769436/",
+      "supports": "mortality",
+      "quote": "The overall mortality rate was 7.9 per 100 patient-years [95% CI: 5.9–10.5]. Overall survival at 1, 3, 5 and 7 years was 97%, 79%, 63% and 51%, respectively.",
+      "how_read": "page"
+     },
+     {
+      "cite": "NEREA, Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769436/",
+      "supports": "context",
+      "quote": "Mean age at ILD diagnosis ± SD, years 65.8 ± 12.1 Mean age at the time of PPF ± SD, years 68.1 ± 11.8",
+      "how_read": "page"
+     },
+     {
+      "cite": "Occurrence of progressive pulmonary fibrosis and its association with survival in connective tissue disease-associated interstitial lung disease: an international retrospective cohort study. Rheumatol Int 2026. PMID 42799753",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42799753/",
+      "supports": "prevalence",
+      "quote": "During a mean follow-up of 60.5 months, 147 patients (41.2%) met the PPF criteria, at a median of 30.6 months after CTD-ILD diagnosis.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Martins D, et al. Clin Rheumatol 2026. PMID 42909770",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+      "supports": "prevalence",
+      "quote": "After age- and sex-adjustment, prevalence rates were similar between the Optum ® EHR population (46.7 [95% CI: 45.6, 47.8]) and the MarketScan population (43.4 [95% CI: 42.2, 44.5])",
+      "how_read": "page"
+     },
+     {
+      "cite": "Outcomes in Progressive Pulmonary Fibrosis in Systemic Autoimmune Rheumatic Diseases: Real-World Data From the ILD-PRO Registry. Arthritis Rheumatol 2026. PMID 42549477",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42549477/",
+      "supports": "context",
+      "quote": "By 24 months, 31.3% to 62.1% of patients experienced ILD progression across SARD subtypes, and 9.3% to 37.6% experienced death or lung transplant.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). median_age holds the NEREA mean age at PPF onset."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis (non-IPF fibrotic ILD)",
+    "short": "PPF (non-IPF)",
+    "parent": "Interstitial lung disease",
+    "above10k": true,
+    "prevalence_low": 22103,
+    "prevalence_high": 64971,
+    "prevalence_region": "France",
+    "prevalence_basis": "French national claims (SNDS) estimate of PF-ILD prevalence, 6.6 to 19.4 per 100,000 persons over 2010-2017, applied to US population 334.9 million. No US prevalence estimate found.",
+    "mortality5_low": 42,
+    "mortality5_high": 60.8,
+    "mortality5_point": 42,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: Danish nationwide cohort of incident non-IPF fibrotic ILD (2016-2017), Kaplan-Meier 5-year survival 58% in those who developed PPF, so mortality 42% (non-PPF group: 62% survival). High is derived: French PROGRESS median overall survival 3.7 years from start of progression, constant hazard S(5) = 0.5^(5/3.7) = 0.392, so mortality 60.8%.",
+    "median_age": 70,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Kølner-Augustson L, Knarborg M, Makholm N, et al. Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):00476-2026. PMID 42974034",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13725832/",
+      "supports": "mortality",
+      "quote": "In survival analyses (n=197, events=103), the overall 3-, 5- and 7-year survival rates were 73%, 58% and 48%, respectively, in the PPF group, and 75%, 62% and 49%, respectively, in the non-PPF group",
+      "how_read": "page"
+     },
+     {
+      "cite": "Kølner-Augustson L, et al. ERJ Open Res 2026 (cohort description)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13725832/",
+      "supports": "context",
+      "quote": "Participants had a mean age of 70±12 years, 118 (59.9%) were male, and 131 (66.5%) had a history of smoking.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Estimates of epidemiology, mortality and disease burden associated with progressive fibrosing interstitial lung disease in France (the PROGRESS study). Respir Res 2021. PMID 34030695",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34030695/",
+      "supports": "both",
+      "quote": "the estimated incidence of PF-ILD ranged from 4.0 to 4.7/100,000 person-years and the estimated prevalence from 6.6 to 19.4/100,000 persons",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "PROGRESS study, Respir Res 2021. PMID 34030695",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34030695/",
+      "supports": "mortality",
+      "quote": "Median overall survival using Kaplan-Meier estimation was 3.7 years from the start of progression.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival appears to run from fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard."
+   },
+   {
+    "name": "Idiopathic pulmonary fibrosis",
+    "short": "IPF",
+    "parent": "Interstitial lung disease",
+    "above10k": true,
+    "prevalence_low": 70329,
+    "prevalence_high": 111857,
+    "prevalence_region": "US",
+    "prevalence_basis": "Meta-analysis pooled North America prevalence 27.2 (95% CI 21.0-33.4) per 100,000 (6 studies, adults), multiplied by US population 334.9 million (central about 91,100). Collected for context; the re-check covered mortality only.",
+    "mortality5_low": 55,
+    "mortality5_high": 61,
+    "mortality5_point": 61,
+    "control_mortality5": 29,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: UK primary-care matched cohort (OPCRD, 2,210 incident IPF, 2010-2019), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range.",
+    "median_age": 74.9,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025. PMID 40040895, Table 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+      "supports": "mortality",
+      "quote": "Hypersensitivity pneumonitis 103/554 66 205/1728 89 CTD-ILDs 457/1411 54 841/4629 79 IPF-CS overall 760/2210 39 1982/9010 71",
+      "how_read": "page"
+     },
+     {
+      "cite": "Kaunisto J, et al. Demographics and survival of patients with idiopathic pulmonary fibrosis in the FinnishIPF registry. ERJ Open Res 2019;5(3):00170-2018. PMID 31304177",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31304177/",
+      "supports": "mortality",
+      "quote": "The median overall survival time of registered IPF patients was 4.5 years. The transplant-free survival at 1, 2, 3, 4 and 5 years was 95%, 83%, 70%, 58% and 45%, respectively.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Raghu G, Chen SY, Yeh WS, et al. Idiopathic pulmonary fibrosis in US Medicare beneficiaries aged 65 years and older: incidence, prevalence, and survival, 2001-11. Lancet Respir Med 2014;2(7):566-72. PMID 24875841",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24875841/",
+      "supports": "mortality",
+      "quote": "Among newly diagnosed patients with Medicare (mean age 79.4 years [SD 7.2], 54% female, 91% white), the median survival time was 3.8 years (95% CI 3.5-3.8).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Incidence and prevalence of idiopathic pulmonary fibrosis: a systematic literature review and meta-analysis. BMC Pulm Med 2025. PMID 40775309",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40775309/",
+      "supports": "prevalence",
+      "quote": "Pooled prevalence (per 100,000) was 17.7 (14.0, 21.5; 20 studies) globally, 14.8 (7.1, 22.6; 6 studies) in Asia, 14.6 (9.4, 19.7; 9 studies) in Europe, and 27.2 (21.0, 33.4; 6 studies) in North America.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "UK ILD incidence and survival, ERJ Open Res 2025, Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+      "supports": "context",
+      "quote": "Age at diagnosis years, mean± sd 61.9±15.0 71.1±11.8 75.7±9.6 74.9±11.1",
+      "how_read": "page"
+     }
+    ],
+    "notes": "UK abstract rounds IPF 5-year survival to 40%; Table 3 gives 39% (overall IPF clinical syndrome). median_age holds the UK mean age at diagnosis (broad IPF definition). Raghu 2014 also reports Medicare prevalence of 494.5 per 100,000 among people aged 65 and over in 2011, which would give a higher count."
+   },
+   {
+    "name": "Fibrotic hypersensitivity pneumonitis",
+    "short": "Fibrotic HP",
+    "parent": "Interstitial lung disease",
+    "above10k": false,
+    "prevalence_low": 1373,
+    "prevalence_high": 2679,
+    "prevalence_region": "US",
+    "prevalence_basis": "US claims (MarketScan Commercial and Medicare Supplemental, 2004-2013): fibrotic HP 1-year prevalence 0.41-0.80 per 100,000, multiplied by US population 334.9 million. Likely an undercount: 74% of HP cases in that dataset were coded as unspecified.",
+    "mortality5_low": 32.7,
+    "mortality5_high": 47.8,
+    "mortality5_point": 32.7,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "No population-based fibrotic-HP cohort found. Point: hospital cohort of 101 biopsy-proven fibrotic HP, 5-year mortality 32.7%. High: hospital cohort of 47 fibrotic HP, all-cause 5-year mortality 47.8%. For all HP (fibrotic and not), a UK population-based matched cohort gives 5-year survival 66% vs 89% in controls.",
+    "median_age": 58.9,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Fernández Pérez ER, Kong AM, Raimundo K, et al. Epidemiology of hypersensitivity pneumonitis among an insured population in the United States: a claims-based cohort analysis. Ann Am Thorac Soc 2018;15(4):460-469. PMID 29236517",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29236517/",
+      "supports": "prevalence",
+      "quote": "Fewer had fibrotic hypersensitivity pneumonitis (prevalence, 0.41-0.80 per 100,000 persons; cumulative incidence: 0.29-0.43 per 100,000 persons).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Fibrosis score predicts mortality in patients with fibrotic hypersensitivity pneumonitis. Front Med (Lausanne) 2023. PMID 37025957",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37025957/",
+      "supports": "mortality",
+      "quote": "The mean age of the 101 patients was 58.9 years, and 60.4% were females. During the follow-up (median: 55.5 months; interquartile range: 37.7-89.0 months), the 1-, 3-and 5-year mortality rates were 3.9, 16.8, and 32.7%, respectively.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Antigen avoidance and outcome of nonfibrotic and fibrotic hypersensitivity pneumonitis. ERJ Open Res 2022. PMID 35141326",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35141326/",
+      "supports": "mortality",
+      "quote": "The all-cause 5-year mortality rate in the 47 patients with fibrotic HP was 47.8%.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Incidence and survival of interstitial lung diseases in the UK in 2010-2019. ERJ Open Res 2025, Table 3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+      "supports": "context",
+      "quote": "Hypersensitivity pneumonitis 103/554 66 205/1728 89",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Below 10,000 on the only US estimate, which is claims-based and probably low. Other hospital cohorts report median survival of 62 months (UK multicentre, 211 fHP) and 9.2 years (Belgian single centre, 109 fHP). median_age holds the mean age of the 101-patient cohort."
+   },
+   {
+    "name": "Pulmonary sarcoidosis with fibrosis (Scadding stage IV)",
+    "short": "Stage IV sarcoid",
+    "parent": "Interstitial lung disease",
+    "above10k": true,
+    "prevalence_low": 2359,
+    "prevalence_high": 40188,
+    "prevalence_region": "US",
+    "prevalence_basis": "Derived; no direct US count found. US sarcoidosis prevalence 35.22 per 100,000 (MarketScan 2012-2018) to 60 per 100,000 (estimate cited in the same letter), multiplied by the fibrotic share and by US population 334.9 million. Low uses 2% stage IV at diagnosis (Olmsted County); high uses 'up to 20%' developing fibrosis. A central 10% ('progresses to end stage fibrotic lung disease in 10% of patients') gives 11,795-20,094, the basis for above10k.",
+    "mortality5_low": 8.3,
+    "mortality5_high": 15.5,
+    "mortality5_point": 8.3,
+    "control_mortality5": null,
+    "mortality_measure": "derived",
+    "mortality_basis": "Point: French cohort of 142 stage IV patients, Kaplan-Meier survival 84.1% at 10 years; under constant hazard S(5) = 0.841^0.5 = 0.917, so 8.3%. High: US two-centre cohort of 240 stage IV patients, 22% death or transplant over mean 7.4 years follow-up; hazard -ln(0.78)/7.4 = 0.0336/yr, so 5-year about 15.5% (crude, includes transplant).",
+    "median_age": 48.1,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Nardi A, et al. Stage IV sarcoidosis: comparison of survival with the general population and causes of death. Eur Respir J 2011. PMID 22075486",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22075486/",
+      "supports": "mortality",
+      "quote": "This retrospective cohort included 142 sarcoid patients in radiographic stage IV (74 males; mean ± SD age 48.1 ± 12 yrs). ... Survival was 84.1% at 10 yrs, which was worse than for the general population (p = 0.013).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "High-resolution CT scan fibrotic patterns in stage IV pulmonary sarcoidosis: impact on pulmonary function and survival. Chest 2024. PMID 37879560",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37879560/",
+      "supports": "mortality",
+      "quote": "The mean age was 58.4 years. Seventy-four percent were Black, 63% were female, and mean follow-up was 7.4 years. Death or LT occurred in 53 patients (22%).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Nam HH, Washington A, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. PMID 36089937",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+      "supports": "prevalence",
+      "quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Nam HH, et al. JAAD Int 2022 (opening sentence)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+      "supports": "prevalence",
+      "quote": "Sarcoidosis is a systemic granulomatous disease with unknown etiology with an estimated prevalence of 60 per 100,000.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Outcome of pulmonary sarcoidosis: a population-based study 1976-2013 (Olmsted County). Sarcoidosis Vasc Diffuse Lung Dis 2018. PMID 32476891",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7170084/",
+      "supports": "prevalence",
+      "quote": "The majority of patients had stage I disease (54%) followed by stage II (29%), III (15%) and IV (2%).",
+      "how_read": "page"
+     },
+     {
+      "cite": "Pulmonary fibrosis in sarcoidosis. Clinical features and outcomes. Ann Am Thorac Soc 2013. PMID 23952859",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23952859/",
+      "supports": "prevalence",
+      "quote": "Although most patients enter remission and have good long-term outcomes, up to 20% develop fibrotic lung disease",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Mortality for sarcoidosis patients on the transplant wait list in the Lung Allocation Score era. Respir Med 2019. PMID 31522032",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31522032/",
+      "supports": "prevalence",
+      "quote": "Sarcoidosis progresses to end stage fibrotic lung disease in 10% of patients and may necessitate lung transplantation.",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Prevalence is highly uncertain (2,400 to 40,000) and above10k rests on the 10% figure. The French paper's full text (which may give 5-year survival directly) returned 403. median_age holds the French cohort's mean age at stage IV diagnosis; the US cohort's mean was 58.4."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Rheumatoid arthritis-associated interstitial lung disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+    "evidence_quote": "were highest for RA-ILD (22.8 [95% CI: 22.0, 23.5] in Optum® EHR, and 23.4 [95% CI: 22.5, 24.2] in MarketScan)",
+    "comment": "22.8 x 3349 = 76,357; 23.4 x 3349 = 78,367. Table 3 gives the rate per 100,000 persons. Cases are adults aged 18 or over; the paper does not say the denominator is adults only, so the overstatement caveat is reasonable but not something the paper states."
+   },
+   {
+    "name": "Rheumatoid arthritis-associated interstitial lung disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28611082/",
+    "evidence_quote": "One-year mortality was 13.9% (95% CI, 11.4% to 16.7%) in RA-ILD and 3.8% (95% CI, 3.5% to 4.2%) in non-ILD RA, 5-year mortality was 39.0% (34.4% to 43.5%) and 18.2% (17.3% to 19.1%)",
+    "comment": "Read from the abstract via Europe PMC (PubMed blocked the fetch). The abstract also states 679 RA-ILD patients matched to non-ILD RA."
+   },
+   {
+    "name": "Connective tissue disease-associated ILD (all subtypes)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+    "evidence_quote": "with adjusted prevalence rates 46.7 and 43.4 per 100,000 persons.",
+    "comment": "43.4 x 3349 = 145,347; 46.7 x 3349 = 156,398. All the Table 3 subtype values listed in the basis match the page."
+   },
+   {
+    "name": "Connective tissue disease-associated ILD (all subtypes)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+    "evidence_quote": "CTD-ILDs | 457/1411 | 54 | 841/4629 | 79",
+    "comment": "Table 3 gives 5-year survival of 54% in cases and 79% in controls, so mortality is 46% vs 21%. The paper uses Kaplan-Meier and matches up to four controls per case on age, sex and general practice."
+   },
+   {
+    "name": "Systemic sclerosis-associated interstitial lung disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32996805/",
+    "evidence_quote": "The adjusted incidence rate of SSc-ILD was 1.1 per 100,000 person-years and the adjusted prevalence was 7.3 per 100,000 people.",
+    "comment": "Fan 2020 abstract (via Europe PMC) gives 7.3, so 24,448. The Martins 2026 Table 3 Optum EHR SSc-ILD value of 9.8 (9.3, 10.3) gives 32,820 (also checked on PMC13755075)."
+   },
+   {
+    "name": "Systemic sclerosis-associated interstitial lung disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+    "evidence_quote": "73.3% (66.7–80.6) in SSc-ILD",
+    "comment": "Point 26.7% is age-adjusted and counted from ILD diagnosis (n=237). Low 22% is Knarborg 2023 ('in SSc-ILD, 78%, 61% and 50%'), counted from SSc diagnosis. High 55.6% is Pope 2021 ('77.1%, 44.4%, and 22.0% for the SSc-ILD group'). Both were checked against their sources."
+   },
+   {
+    "name": "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+    "evidence_quote": "Adjusted prevalence: IIM-ILD Optum EHR 4.6 (4.3, 5.0); MarketScan 4.1 (3.8, 4.5)",
+    "comment": "Quote is a reconstruction of the Table 3 row. 4.1 x 3349 = 13,731; 4.6 x 3349 = 15,405."
+   },
+   {
+    "name": "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+    "evidence_quote": "84.7% (77.3–92.9) in myositis-ILD",
+    "comment": "Age-adjusted 5-year survival from ILD diagnosis, n=87. 100 - 84.7 = 15.3, and the CI gives 7.1-22.7."
+   },
+   {
+    "name": "Sjögren's disease-associated ILD",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+    "evidence_quote": "Adjusted prevalence: SjD-ILD Optum EHR 9.2 (8.7, 9.7); MarketScan 8.7 (8.2, 9.3)",
+    "comment": "Quote is a reconstruction of the Table 3 row. 8.7 x 3349 = 29,136; 9.2 x 3349 = 30,811."
+   },
+   {
+    "name": "Sjögren's disease-associated ILD",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+    "evidence_quote": "84.7 (78.4–91.6) in Sjögren-associated ILD",
+    "comment": "Point 15.3%, n=142. High 18% from the meta-analysis (PMID 39432139, abstract via Europe PMC): 'Out of 188 articles, seven met the inclusion criteria. The meta-analysis estimated a 5-year survival rate of 82% (73%-91%).'"
+   },
+   {
+    "name": "Systemic lupus erythematosus-associated ILD",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13755075/",
+    "evidence_quote": "Adjusted prevalence: SLE-ILD Optum EHR 8.6 (8.1, 9.0); MarketScan 7.4 (6.9, 7.8)",
+    "comment": "Quote is a reconstruction of the Table 3 row. 7.4 x 3349 = 24,783; 8.6 x 3349 = 28,801."
+   },
+   {
+    "name": "Systemic lupus erythematosus-associated ILD",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8584507/",
+    "evidence_quote": "83.5% (76.2–91.5) in SLE-ILD",
+    "comment": "Age-adjusted 5-year survival from ILD diagnosis, n=118. 100 - 83.5 = 16.5, and the CI gives 8.5-23.8."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis in autoimmune (SARD) ILD",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42799753/",
+    "evidence_quote": "During a mean follow-up of 60.5 months, 147 patients (41.2%) met the PPF criteria, at a median of 30.6 months after CTD-ILD diagnosis.",
+    "comment": "The inputs check out (Rheumatol Int abstract via Europe PMC; Martins 43.4/46.7 confirmed). 43.4 x 0.412 x 3349 = 59,883; 46.7 x 0.412 x 3349 = 64,436. This is derived: a cumulative share over about 5 years applied to point prevalence, in a cohort that was 31% SSc. Labeling it rough is appropriate."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis in autoimmune (SARD) ILD",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13769436/",
+    "evidence_quote": "Overall survival at 1, 3, 5 and 7 years was 97%, 79%, 63% and 51%, respectively.",
+    "comment": "The baseline is the date PPF criteria were met. ILD-related 5-year survival of 69% (58–78%) is also confirmed. n=158."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis (non-IPF fibrotic ILD)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34030695/",
+    "evidence_quote": "the estimated incidence of PF-ILD ranged from 4.0 to 4.7/100,000 person-years and the estimated prevalence from 6.6 to 19.4/100,000 persons",
+    "comment": "6.6 x 3349 = 22,103; 19.4 x 3349 = 64,971. The cohort is French adults with PF-ILD other than IPF, 2010-2017."
+   },
+   {
+    "name": "Progressive pulmonary fibrosis (non-IPF fibrotic ILD)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42974034/",
+    "evidence_quote": "The 3-, 5- and 7-year survival rates were 73%, 58% and 48%, respectively, among those with PPF, and did not differ significantly between people with PPF and those with non-PPF.",
+    "comment": "Danish abstract (via Europe PMC) gives point 42%. High 60.8% is derived from PROGRESS ('Median overall survival using Kaplan-Meier estimation was 3.7 years from the start of progression'): 0.5^(5/3.7) = 0.392. Arithmetic checked."
+   },
+   {
+    "name": "Idiopathic pulmonary fibrosis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40775309/",
+    "evidence_quote": "Pooled prevalence (per 100,000) was 17.7 (14.0, 21.5; 20 studies) globally, 14.8 (7.1, 22.6; 6 studies) in Asia, 14.6 (9.4, 19.7; 9 studies) in Europe, and 27.2 (21.0, 33.4; 6 studies) in North America.",
+    "comment": "21.0 x 3349 = 70,329; 33.4 x 3349 = 111,857. The abstract notes the North American figure may reflect selective source populations."
+   },
+   {
+    "name": "Idiopathic pulmonary fibrosis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11874205/",
+    "evidence_quote": "IPF-CS overall | 760/2210 | 39 | 1982/9010 | 71",
+    "comment": "Point 61% vs 29% in controls. Low 55% from FinnishIPF (abstract via Europe PMC): 'The transplant-free survival at 1, 2, 3, 4 and 5 years was 95%, 83%, 70%, 58% and 45%'. Raghu 2014's median of 3.8 years is also confirmed."
+   },
+   {
+    "name": "Fibrotic hypersensitivity pneumonitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29236517/",
+    "evidence_quote": "Fewer had fibrotic hypersensitivity pneumonitis (prevalence, 0.41-0.80 per 100,000 persons; cumulative incidence: 0.29-0.43 per 100,000 persons).",
+    "comment": "0.41 x 3349 = 1,373; 0.80 x 3349 = 2,679. The abstract also says 'Most cases (74%) were classified as unspecified hypersensitivity pneumonitis', which supports the undercount caveat."
+   },
+   {
+    "name": "Fibrotic hypersensitivity pneumonitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37025957/",
+    "evidence_quote": "the 1-, 3-and 5-year mortality rates were 3.9, 16.8, and 32.7%, respectively.",
+    "comment": "Point 32.7% (n=101, biopsy-proven). High 47.8% from PMID 35141326: 'The all-cause 5-year mortality rate in the 47 patients with fibrotic HP was 47.8%.' Both are single-centre hospital cohorts, as the basis says. UK all-HP 66% vs 89% is confirmed in PMC11874205 Table 3."
+   },
+   {
+    "name": "Pulmonary sarcoidosis with fibrosis (Scadding stage IV)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9449733/",
+    "evidence_quote": "The estimated 7-year prevalence of sarcoidosis in the United States was 35.22 per 100,000.",
+    "comment": "All inputs confirmed: the opening '60 per 100,000' sentence; Olmsted 'stage I disease (54%) followed by stage II (29%), III (15%) and IV (2%)'; 'up to 20% develop fibrotic lung disease'; 'progresses to end stage fibrotic lung disease in 10% of patients'. 35.22 x 3349 x 0.02 = 2,359; 60 x 3349 x 0.20 = 40,188. This is a derived, wide range."
+   },
+   {
+    "name": "Pulmonary sarcoidosis with fibrosis (Scadding stage IV)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22075486/",
+    "evidence_quote": "Survival was 84.1% at 10 yrs, which was worse than for the general population (p = 0.013).",
+    "comment": "Derived: 0.841^0.5 = 0.917, so 8.3%. High from PMID 37879560: 'mean follow-up was 7.4 years. Death or LT occurred in 53 patients (22%).' -ln(0.78)/7.4 x 5 gives 15.5%. Arithmetic checked; crude, as stated."
+   }
+  ]
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "research": {
+  "diseases": [
+   {
+    "name": "Rheumatoid arthritis",
+    "short": "Rheumatoid arth.",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 1280000,
+    "prevalence_high": 1360000,
+    "prevalence_region": "US",
+    "prevalence_basis": "US adults with RA in 2014, projected from two commercial claims databases (MarketScan, PharMetrics Plus) using a validated algorithm (Hunter 2017). The National Arthritis Data Workgroup estimate (Helmick 2008) of 1.3 million falls inside the range.",
+    "mortality5_low": 7.6,
+    "mortality5_high": 9.3,
+    "mortality5_point": 7.7,
+    "control_mortality5": 6.7,
+    "mortality_measure": "allcause",
+    "mortality_basis": "5-year cumulative incidence proportion of all-cause death in Danish nationwide incident RA (no prior CVD), 1:5 age/sex-matched general population. Point = 2011-2017 cohort (7.70% vs 6.67%); range spans the diagnosis periods 1996-2017 (7.56% to 9.27%).",
+    "median_age": 60.2,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Hunter TM, Boytsov NN, Zhang X, Schroeder K, Michaud K, Araujo AB. Prevalence of rheumatoid arthritis in the United States adult population in healthcare claims databases, 2004-2014. Rheumatol Int 2017;37(9):1551-1557",
+      "url": "https://europepmc.org/article/MED/28455559",
+      "supports": "prevalence",
+      "quote": "The prevalence of RA in the US appeared to increase during the period from 2004 to 2014, affecting a conservative estimate of 1.28-1.36 million adults in 2014.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Helmick CG, Felson DT, Lawrence RC, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+      "url": "https://europepmc.org/article/MED/18163481",
+      "supports": "context",
+      "quote": "We estimated that rheumatoid arthritis affects 1.3 million adults (down from the estimate of 2.1 million for 1995)",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Løgstrup BB, Ellingsen T, Pedersen AB, et al. Risks of Myocardial Infarction and Mortality in Patients with Incident Rheumatoid Arthritis Compared with a Matched General Population: A Danish Nationwide Cohort Study. Clin Epidemiol 2026;18:568967",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005273/",
+      "supports": "mortality",
+      "quote": "2011-2017 7315 (417) 7.70 (6.98–8.46) −1.57 (−2.69 - −0.45) 0.83 (0.72–0.95) 36,575 (1853) 6.67 (6.37–6.98)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Løgstrup BB et al. Clin Epidemiol 2026;18:568967 (abstract)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005273/",
+      "supports": "mortality",
+      "quote": "Among patients with RA, the 5-year cumulative incidence proportions for MI declined from 2.6% in 1996-2000 to 1.5% in 2011-2017 (HR 0.59; 95% CI 0.45-0.78), whereas all-cause mortality decreased from 9.3% to 7.7% (HR 0.83; 95% CI 0.72-0.95).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "Mortality cohort excluded patients with prior cardiovascular disease, so it likely understates mortality in all incident RA. Median age is median age at diagnosis in the Danish cohort (60.2, IQR 49.8-70.1)."
+   },
+   {
+    "name": "Systemic lupus erythematosus",
+    "short": "Lupus (SLE)",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 160902,
+    "prevalence_high": 261725,
+    "prevalence_region": "US",
+    "prevalence_basis": "CDC National Lupus Registry meta-analysis: an estimated 204,295 people (95% CI 160,902-261,725) met ACR SLE criteria in 2018 (Izmirly 2021). Helmick 2008 gave 161,000-322,000 adults.",
+    "mortality5_low": 3.6,
+    "mortality5_high": 6.7,
+    "mortality5_point": 3.6,
+    "control_mortality5": 2,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: Norway population-based incident adult SLE (Nor-SLE 1999-2022), 5-year survival 96.4% vs 98.0% in matched controls, so mortality 3.6% vs 2.0%. High: UK THIN incident SLE 2007-14 cohort, 13.8 deaths/1000 PY, derived 1-exp(-0.0138*5)=6.7% (controls 7.0/1000 PY -> 3.4%), assuming constant hazard.",
+    "median_age": 39,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Izmirly PM, Parton H, Wang L, et al. Prevalence of Systemic Lupus Erythematosus in the United States: Estimates From a Meta-Analysis of the Centers for Disease Control and Prevention National Lupus Registries. Arthritis Rheumatol 2021;73:991-996",
+      "url": "https://europepmc.org/article/MED/33474834",
+      "supports": "prevalence",
+      "quote": "In 2018, an estimated 204,295 individuals (95% CI 160,902-261,725) in the US fulfilled the ACR classification criteria for SLE.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Helmick CG et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+      "url": "https://europepmc.org/article/MED/18163481",
+      "supports": "context",
+      "quote": "systemic lupus erythematosus affects from 161,000 to 322,000 adults",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Reppe Moe S, Haukeland H, Brunborg C, et al. Persisting mortality gap in systemic lupus erythematosus; a population-based study on juvenile- and adult-onset SLE in Norway 1999-2022. Rheumatology (Oxford) 2024;63(8):2109 (online 2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11292052/",
+      "supports": "mortality",
+      "quote": "The survival rate was lower than in matched controls after 5 years (96.4%% vs 98.0%, P -value = 0.002), 10 years (92.8% vs 95.5%, P -value <0.001)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Jorge AM, Lu N, Zhang Y, Rai SK, Choi HK. Unchanging premature mortality trends in systemic lupus erythematosus: a general population-based study (1999-2014). Rheumatology (Oxford) 2018;57(2):337",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5850281/",
+      "supports": "mortality",
+      "quote": "SLE patients had similar levels of excess mortality compared with their matched comparators [15.9 vs 7.9 deaths/1000 person-years (PY) in the early cohort and 13.8 vs 7.0 deaths/1000 PY in the late cohort]",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Age is mean age at diagnosis (39) in the Norwegian adult-onset EA-2019 cohort; the UK cohort mean age at entry was about 51. No median reported."
+   },
+   {
+    "name": "Sjögren's disease",
+    "short": "Sjögren's",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 43872,
+    "prevalence_high": 344947,
+    "prevalence_region": "US",
+    "prevalence_basis": "US rates applied to 334.9 million. Low: Manhattan registry, adult primary SS by physician diagnosis 13.1 per 100,000 (Izmirly 2019). High: Olmsted County 2015, physician-diagnosed primary SS 10.3 per 10,000 (Maciel 2017). Same Olmsted study by classification criteria: 2.2 per 10,000 (73,700). Adult rates applied to the total population overstate the count slightly.",
+    "mortality5_low": 2.4,
+    "mortality5_high": 10,
+    "mortality5_point": 6.3,
+    "control_mortality5": null,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Olmsted County incident primary SS 1976-2015 (n=172), Kaplan-Meier 5-year survival 93.7% (95% CI 90.0-97.6), so mortality 6.3% (2.4-10.0). The SMR vs Minnesota rates was 1.15. The paper reports no expected 5-year survival, so the control figure is null.",
+    "median_age": 58.3,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Izmirly PM, Buyon JP, Wan I, et al. The Incidence and Prevalence of Adult Primary Sjögren's Syndrome in New York County. Arthritis Care Res (Hoboken) 2019;71:949-960",
+      "url": "https://europepmc.org/article/MED/30044541",
+      "supports": "prevalence",
+      "quote": "By physician diagnosis, age-adjusted overall incidence and prevalence rates of primary SS among adult Manhattan residents were 3.5 and 13.1 per 100,000 person-years, respectively.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Prevalence of Primary Sjögren's Syndrome in a US Population-Based Cohort. Arthritis Care Res (Hoboken) 2017;69:1612-1616",
+      "url": "https://europepmc.org/article/MED/27998024",
+      "supports": "prevalence",
+      "quote": "According to the physician diagnosis, the age- and sex-adjusted prevalence of primary SS was 10.3 per 10,000 inhabitants, but according to classification criteria, this prevalence was only 2.2 per 10,000.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Helmick CG et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part I. Arthritis Rheum 2008;58:15-25",
+      "url": "https://europepmc.org/article/MED/18163481",
+      "supports": "context",
+      "quote": "primary Sjögren's syndrome affects from 0.4 million to 3.1 million adults",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Maciel G, Crowson CS, Matteson EL, Cornec D. Incidence and Mortality of Physician-Diagnosed Primary Sjögren Syndrome: Time Trends Over a 40-Year Period in a Population-Based US Cohort. Mayo Clin Proc 2017;92:734-743",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470777/",
+      "supports": "mortality",
+      "quote": "Overall, 5, 10, and 20 year survival rates were 56.7 (95% CI: 46.6–68.9%), 93.7% (95% CI: 90.0–97.6%), 81.8 (95% CI: 75.5–88.6%), and 71.8 (95% CI: 63.8–80.8%), respectively.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Pelkas C, Lester S, Vincent FB, Hill CL, Rischmueller M, Nossent J. Mortality and causes of death in patients with Sjögren disease in Western Australia: a population-based study. Rheumatology (Oxford) 2026;65:keag496",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13653333/",
+      "supports": "context",
+      "quote": "Deaths , n 1345 204 149 38 Follow-up (person-years) 46736.4 4527.5 2541.1 947.0",
+      "how_read": "page"
+     }
+    ],
+    "notes": "The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted)."
+   },
+   {
+    "name": "Systemic sclerosis",
+    "short": "Scleroderma",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 86739,
+    "prevalence_high": 146016,
+    "prevalence_region": "US",
+    "prevalence_basis": "US rates applied to 334.9 million. Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020). High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults.",
+    "mortality5_low": 20.2,
+    "mortality5_high": 20.2,
+    "mortality5_point": 20.2,
+    "control_mortality5": 7.1,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%.",
+    "median_age": 58.7,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10391172/",
+      "supports": "prevalence",
+      "quote": "SSc had an age- and sex-adjusted incidence rate of 15.1 per 100,000 person-years and an adjusted prevalence of 25.9 per 100,000 people.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Coffey CM, Radwan YA, Sandhu AS, et al. Epidemiology and Trends in Survival of Systemic Sclerosis in Olmsted County (1980-2018): A Population-based Study. J Scleroderma Relat Disord 2021;6:264-270",
+      "url": "https://europepmc.org/article/MED/35295789",
+      "supports": "prevalence",
+      "quote": "The age- and sex-adjusted prevalence was 436 (95% CI: 313-558) per 1,000,000 population.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Li Q, Wallace L, et al. Disease frequency, patient characteristics, comorbidity outcomes and immunosuppressive therapy in systemic sclerosis and systemic sclerosis-associated interstitial lung disease: a US cohort study. Rheumatology (Oxford) 2021;60:1915",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8023990/",
+      "supports": "context",
+      "quote": "Sensitivity analyses requiring two or more claims yielded much lower prevalence (SSc: 41.5; SSc-ILD: 13.3)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Bairkdar M, Chen EY, Dickman PW, Hesselstrand R, Westerlind H, Holmqvist M. Survival in Swedish patients with systemic sclerosis: a nationwide population-based matched cohort study. Rheumatology (Oxford) 2023;62:1170-1178",
+      "url": "https://europepmc.org/article/MED/35984290",
+      "supports": "mortality",
+      "quote": "The 5-year survival was 79.8% and the 10-year survival was 67.7% among patients with SSc vs 92.9% and 84.8%, respectively, for the comparators (P < 0.0001).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Bairkdar M et al. Rheumatology (Oxford) 2023;62:1170-1178 (full text)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9977125/",
+      "supports": "context",
+      "quote": "The mean age at the start of follow-up was 58.7 years ( s . d . 14.5) and 80% were women.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "Age is the mean age at the start of follow-up (58.7) in the Swedish cohort. Olmsted SMR was 2.48, with no 5-year figure in the abstract."
+   },
+   {
+    "name": "Idiopathic inflammatory myopathies (dermatomyositis, polymyositis)",
+    "short": "Myositis (DM/PM)",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 69056,
+    "prevalence_high": 84797,
+    "prevalence_region": "US",
+    "prevalence_basis": "MarketScan commercial/Medicare supplemental annual IIM prevalence 2004-2008 of 20.62-25.32 per 100,000 (ICD-9 DM, PM, interstitial myositis), applied to 334.9 million (Smoyer-Tomic 2012). Olmsted County dermatomyositis alone: 13 per 100,000.",
+    "mortality5_low": 25.9,
+    "mortality5_high": 26,
+    "mortality5_point": 26,
+    "control_mortality5": 5,
+    "mortality_measure": "allcause",
+    "mortality_basis": "Point: Olmsted County incident dermatomyositis 1995-2019, 5-year survival 74% vs expected 95% (Minnesota life tables), so 26% vs 5%. Low: Swedish nationwide IIM 2002-2011, 60 deaths/1000 PY, derived 1-exp(-0.060*5)=25.9% (general population 20/1000 PY -> 9.5%), assuming constant hazard.",
+    "median_age": 57,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Smoyer-Tomic KE, Amato AA, Fernandes AW. Incidence and prevalence of idiopathic inflammatory myopathies among commercially insured, Medicare supplemental insured, and Medicaid enrolled populations: an administrative claims analysis. BMC Musculoskelet Disord 2012;13:103",
+      "url": "https://europepmc.org/article/MED/22703603",
+      "supports": "prevalence",
+      "quote": "There were 7,155 prevalent patients, with annual prevalence ranging from 20.62 to 25.32 per 100,000 for commercial/Medicare (83% of prevalent cases) and from 15.35 to 32.74 for Medicaid.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Kronzer VL, et al. Incidence, prevalence, and mortality of dermatomyositis: a population-based cohort study. Arthritis Care Res (Hoboken) 2023;75(2):348-355",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934743/",
+      "supports": "mortality",
+      "quote": "Five-year survival was 74% (95% CI 59% to 93%) with expected survival of 95%, and 10-year survival was only 69% (95% CI 53% to 90%) with expected survival of 89%.",
+      "how_read": "page"
+     },
+     {
+      "cite": "Dobloug GC, Svensson J, Lundberg IE, Holmqvist M. Mortality in idiopathic inflammatory myopathy: results from a Swedish nationwide population-based cohort study. Ann Rheum Dis 2018;77:40-47",
+      "url": "https://europepmc.org/article/MED/28814428",
+      "supports": "mortality",
+      "quote": "This corresponded to a mortality rate of 60/1000 person-years in IIM and 20/1000 person-years in the general population. The cumulative mortality at 1 year after diagnosis was 9% in IIM and 1% in the general population",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases."
+   },
+   {
+    "name": "Psoriatic arthritis",
+    "short": "Psoriatic arth.",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 520000,
+    "prevalence_high": 608848,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). High: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021) applied to 334.9 million.",
+    "mortality5_low": 4.2,
+    "mortality5_high": 6,
+    "mortality5_point": 6,
+    "control_mortality5": 5.3,
+    "mortality_measure": "derived",
+    "mortality_basis": "Point: Clalit (Israel) newly diagnosed PsA 2003-2018 matched to controls, crude mortality 1238 vs 1096 per 100,000 PY; 1-exp(-0.01238*5)=6.0% vs 5.3%, assuming constant hazard. Low: Olmsted incident PsA, 40 deaths in 4607 PY (8.7/1000 PY) -> 4.2%.",
+    "median_age": 51.7,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Gelfand JM, Gladman DD, Mease PJ, et al. Epidemiology of psoriatic arthritis in the population of the United States. J Am Acad Dermatol 2005;53:573",
+      "url": "https://europepmc.org/article/MED/16198775",
+      "supports": "prevalence",
+      "quote": "Psoriatic arthritis affects an estimated 520,000 patients in the US population, and many rate it as a large problem in everyday life.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Karmacharya P, Crowson CS, Bekele D, et al. The Epidemiology of Psoriatic Arthritis Over Five Decades: A Population-Based Study. Arthritis Rheumatol 2021;73:1878-1885",
+      "url": "https://europepmc.org/article/MED/33779070",
+      "supports": "prevalence",
+      "quote": "Point prevalence was 181.8 per 100,000 population (95% CI 156.5-207.1) in 2015.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Karmacharya P et al. Arthritis Rheumatol 2021;73:1878-1885 (full text)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8476658/",
+      "supports": "mortality",
+      "quote": "During a median of 13 years of follow-up (4607 total person-years), 40 patients with incident PsA in 1970–2017 died. Overall survival in PsA patients did not differ from that of the general population, with a standardized mortality ratio of 0.85",
+      "how_read": "page"
+     },
+     {
+      "cite": "Haddad A, Saliba W, Lavi I, et al. The Association of Psoriatic Arthritis With All-cause Mortality and Leading Causes of Death in Psoriatic Arthritis. J Rheumatol 2022;49(2):165-170",
+      "url": "https://www.jrheum.org/content/49/2/165",
+      "supports": "mortality",
+      "quote": "The crude incidence mortality rate was higher in patients with PsA (1238 per 100,000 person-years [PY]) than in controls (1096 per 100,000 PY; P = 0.007)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Haddad A et al. J Rheumatol 2022;49(2):165-170",
+      "url": "https://www.jrheum.org/content/49/2/165",
+      "supports": "context",
+      "quote": "The mean age was 51.7 ± 15.4 years, and 53% were female.",
+      "how_read": "page"
+     }
+    ],
+    "notes": "No source with a directly reported 5-year mortality was found. Both derivations average the hazard over long follow-up (7.2 years and 13 years), which overstates early mortality somewhat. Age is the mean age at index in the Israeli cohort (Olmsted incident cases: 46.4)."
+   },
+   {
+    "name": "Axial spondyloarthritis / ankylosing spondylitis",
+    "short": "Axial SpA / AS",
+    "parent": "Rheumatic",
+    "above10k": true,
+    "prevalence_low": 301410,
+    "prevalence_high": 1700000,
+    "prevalence_region": "US",
+    "prevalence_basis": "Low: diagnosed AS in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to 334.9 million. High: NHANES 2009-2010 survey, SpA by Amor criteria 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million.",
+    "mortality5_low": 9.5,
+    "mortality5_high": 9.5,
+    "mortality5_point": 9.5,
+    "control_mortality5": 5.3,
+    "mortality_measure": "derived",
+    "mortality_basis": "Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard.",
+    "median_age": 48.5,
+    "stages": [],
+    "sources": [
+     {
+      "cite": "Walsh J, Hunter T, Schroeder K, Sandoval D, Bolce R. Trends in diagnostic prevalence and treatment patterns of male and female ankylosing spondylitis patients in the United States, 2006-2016. BMC Rheumatol 2019;3:39",
+      "url": "https://europepmc.org/article/MED/31559383",
+      "supports": "prevalence",
+      "quote": "The AS prevalence increased from 0.04 to 0.09% from 2006 to 2016.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Reveille JD, Witter JP, Weisman MH. Prevalence of axial spondylarthritis in the United States: estimates from a cross-sectional survey. Arthritis Care Res (Hoboken) 2012;64:905-910",
+      "url": "https://europepmc.org/article/MED/22275150",
+      "supports": "prevalence",
+      "quote": "The overall age-adjusted prevalence of definite and probable SpA by the Amor criteria was 0.9% (95% confidence interval [95% CI] 0.7-1.1%), corresponding to an estimated 1.7 million persons (95% CI 1.4-2.1 million persons).",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Curtis JR, Harrold LR, Asgari MM, et al. Diagnostic Prevalence of Ankylosing Spondylitis Using Computerized Health Care Data, 1996 to 2009: Underrecognition in a US Health Care Setting. Perm J 2016;20:15-151",
+      "url": "https://europepmc.org/article/MED/27479952",
+      "supports": "context",
+      "quote": "the point prevalence of these conditions, standardized to the 2000 US Census, was 2.26 per 1000 persons for axSpA and 1.07 per 1000 for ankylosing spondylitis.",
+      "how_read": "abstract"
+     },
+     {
+      "cite": "Kelty E, Ognjenovic M, Raymond WD, et al. Mortality Rates in Patients With Ankylosing Spondylitis With and Without Extraarticular Manifestations and Comorbidities: A Retrospective Cohort Study. J Rheumatol 2022;49(7):688",
+      "url": "https://www.jrheum.org/content/49/7/688.tab-figures-data",
+      "supports": "mortality",
+      "quote": "All-cause mortality 285 14,257 20.0 (17.8–22.5) 795 73,742 10.8 (10.1–11.6) 1.85 (1.62–2.12)",
+      "how_read": "page"
+     },
+     {
+      "cite": "Ben-Shabat N, Shabat A, Watad A, et al. Mortality in Ankylosing Spondylitis According to Treatment: A Nationwide Retrospective Cohort Study of 5,900 Patients From Israel. Arthritis Care Res (Hoboken) 2022;74:1614-1622",
+      "url": "https://europepmc.org/article/MED/33973404",
+      "supports": "context",
+      "quote": "Mortality rates were increased among AS patients compared to controls, with an age- and sex-adjusted hazard ratio (HR) of 1.19 (95% confidence interval [95% CI] 1.10-1.30).",
+      "how_read": "abstract"
+     }
+    ],
+    "notes": "The mortality cohort counts AS identified at hospitalization, which likely overstates mortality relative to all diagnosed AS; the Israeli HMO cohort found a smaller excess (HR 1.19) but reports no person-years in the abstract. Age is the mean age at baseline in the WA cohort. The prevalence range spans diagnosed AS up to survey-defined SpA."
+   }
+  ]
+ },
+ "verify": {
+  "checks": [
+   {
+    "name": "Rheumatoid arthritis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/28455559",
+    "evidence_quote": "The prevalence of RA in the US appeared to increase during the period from 2004 to 2014, affecting a conservative estimate of 1.28-1.36 million adults in 2014.",
+    "comment": "Abstract read from Europe PMC (Rheumatol Int 2017). Helmick 2008 abstract also checked: 'rheumatoid arthritis affects 1.3 million adults', which falls inside the range."
+   },
+   {
+    "name": "Rheumatoid arthritis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13005273/",
+    "evidence_quote": "Among patients with RA, the 5-year cumulative incidence proportions for MI declined from 2.6% in 1996–2000 to 1.5% in 2011–2017 (HR 0.59; 95% CI 0.45–0.78), whereas all-cause mortality decreased from 9.3% to 7.7% (HR 0.83; 95% CI 0.72–0.95).",
+    "comment": "Full text read. Table: all-cause death 5-year CIP 9.27 (1996-2000), 8.77 (2001-05), 7.56 (2006-10), 7.70 (2011-17) in RA. General population 6.67 in 2011-17. Range 7.56-9.27 and point 7.70 match. Clin Epidemiol 2026 Jan 24;18:568967."
+   },
+   {
+    "name": "Systemic lupus erythematosus",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/33474834",
+    "evidence_quote": "In 2018, an estimated 204,295 individuals (95% CI 160,902-261,725) in the US fulfilled the ACR classification criteria for SLE.",
+    "comment": "Abstract read. The range is the 95% CI around the 204,295 point estimate. Helmick 2008 abstract confirms '161,000 to 322,000 adults' as context."
+   },
+   {
+    "name": "Systemic lupus erythematosus",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11292052/",
+    "evidence_quote": "The survival rate was lower than in matched controls after 5 years (96.4%% vs 98.0%, P -value = 0.002), 10 years (92.8% vs 95.5%, P -value <0.001)",
+    "comment": "Point 3.6% confirmed (100-96.4). Cohort: incident adult-onset SLE diagnosed 1999-2017 in Southeast Norway (not nationwide), followed to Oct 2022. High 6.7% confirmed from Jorge 2018 (PMC5850281): late cohort (2007-14) 13.8 vs 7.0 deaths/1000 PY; 1-exp(-0.0138*5)=6.67%, controls 3.44%. Mean follow-up there was only 3.3 years, so the 5-year figure is an extrapolation."
+   },
+   {
+    "name": "Sjögren's disease",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/27998024",
+    "evidence_quote": "According to the physician diagnosis, the age- and sex-adjusted prevalence of primary SS was 10.3 per 10,000 inhabitants, but according to classification criteria, this prevalence was only 2.2 per 10,000.",
+    "comment": "High: 10.3/10,000 x 334.9M = 344,947. Low confirmed from Izmirly 2019 abstract (PMID 30044541): 'age-adjusted overall incidence and prevalence rates of primary SS among adult Manhattan residents were 3.5 and 13.1 per 100,000 person-years', so 13.1/100,000 x 334.9M = 43,872. 2.2/10,000 gives 73,678. Both are adult rates applied to the total population, as the basis says."
+   },
+   {
+    "name": "Sjögren's disease",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470777/",
+    "evidence_quote": "Overall, 5, 10, and 20 year survival rates were 56.7 (95% CI: 46.6–68.9%), 93.7% (95% CI: 90.0–97.6%), 81.8 (95% CI: 75.5–88.6%), and 71.8 (95% CI: 63.8–80.8%), respectively.",
+    "comment": "The source sentence (author manuscript) is garbled: four values for three time points. Reading 93.7 / 81.8 / 71.8 as the 5 / 10 / 20-year values is the only monotone reading, so the 5-year 93.7% (90.0-97.6) seems right, giving mortality 6.3% (2.4-10.0). The leading 56.7 is unexplained. The abstract (PMID 28389066) gives only SMR 1.15 (0.86-1.50): 52 deaths in 172 patients against about 45 expected. No expected 5-year survival is reported, so null for controls is right."
+   },
+   {
+    "name": "Systemic sclerosis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10391172/",
+    "evidence_quote": "SSc had an age- and sex-adjusted incidence rate of 15.1 per 100,000 person-years and an adjusted prevalence of 25.9 per 100,000 people.",
+    "comment": "Low: 25.9/100,000 x 334.9M = 86,739 (Optum Clinformatics, insured adults). High confirmed from Coffey 2021 abstract (PMID 35295789): 'The age- and sex-adjusted prevalence was 436 (95% CI: 313-558) per 1,000,000 population', so 146,016. Li 2021 (PMC8023990, IBM MarketScan 2008-2017) confirms ≥2 claims 41.5 and ≥1 claim 72.1 per 100,000."
+   },
+   {
+    "name": "Systemic sclerosis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/35984290",
+    "evidence_quote": "The 5-year survival was 79.8% and the 10-year survival was 67.7% among patients with SSc vs 92.9% and 84.8%, respectively, for the comparators (P < 0.0001).",
+    "comment": "Abstract read: incident SSc 2004-2015, 1:5 matched comparators, Kaplan-Meier. 100-79.8 = 20.2%, comparators 7.1%."
+   },
+   {
+    "name": "Idiopathic inflammatory myopathies (dermatomyositis, polymyositis)",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/22703603",
+    "evidence_quote": "There were 7,155 prevalent patients, with annual prevalence ranging from 20.62 to 25.32 per 100,000 for commercial/Medicare (83% of prevalent cases) and from 15.35 to 32.74 for Medicaid.",
+    "comment": "20.62 and 25.32 per 100,000 x 334.9M = 69,056 and 84,797. Kronzer (PMC8934743) confirms Olmsted DM prevalence of '13 (95% CI 6 to 19) per 100,000'."
+   },
+   {
+    "name": "Idiopathic inflammatory myopathies (dermatomyositis, polymyositis)",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8934743/",
+    "evidence_quote": "Five-year survival was 74% (95% CI 59% to 93%) with expected survival of 95%, and 10-year survival was only 69% (95% CI 53% to 90%) with expected survival of 89%.",
+    "comment": "Point 26% vs expected 5% confirmed, but n=29 incident DM, so the CI is wide (mortality 7-41%). Low 25.9% confirmed from Dobloug 2018 abstract: '60/1000 person-years in IIM and 20/1000 person-years in the general population'. 1-exp(-0.3) = 25.9%. Dobloug also reports 9% cumulative mortality at 1 year, so the hazard is front-loaded and the constant-hazard figure is approximate. The ARD full text was not accessible (403)."
+   },
+   {
+    "name": "Psoriatic arthritis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/16198775",
+    "evidence_quote": "Psoriatic arthritis affects an estimated 520,000 patients in the US population, and many rate it as a large problem in everyday life.",
+    "comment": "Low confirmed: self-reported prevalence 0.25% (0.18-0.31%). High confirmed from Karmacharya 2021 abstract (PMID 33779070): 'Point prevalence was 181.8 per 100,000 population (95% CI 156.5-207.1) in 2015' in residents ≥18. x 334.9M = 608,848, an adult rate applied to the total population."
+   },
+   {
+    "name": "Psoriatic arthritis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.jrheum.org/content/49/2/165",
+    "evidence_quote": "The crude incidence mortality rate was higher in patients with PsA (1238 per 100,000 person-years [PY]) than in controls (1096 per 100,000 PY; P = 0.007)",
+    "comment": "Point: 1-exp(-0.01238*5) = 6.0%, controls 5.3%. Clalit patients identified 2003-2018. Mean follow-up was 7.2 years, and the paper reports no 5-year figure. Low confirmed from Karmacharya full text (PMC8476658): '4607 total person-years), 40 patients with incident PsA in 1970–2017 died'. 8.68/1000 PY gives 4.25%. SMR 0.85."
+   },
+   {
+    "name": "Axial spondyloarthritis / ankylosing spondylitis",
+    "figure": "prevalence",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://europepmc.org/article/MED/22275150",
+    "evidence_quote": "The overall age-adjusted prevalence of definite and probable SpA by the Amor criteria was 0.9% (95% confidence interval [95% CI] 0.7-1.1%), corresponding to an estimated 1.7 million persons (95% CI 1.4-2.1 million persons).",
+    "comment": "High confirmed. NHANES adults 20-69, and ESSG gives 2.7 million. Low confirmed from Walsh 2019 abstract (PMID 31559383): 'The AS prevalence increased from 0.04 to 0.09% from 2006 to 2016.' 0.09% x 334.9M = 301,410. That is an insured-adult rate (≥1 code) applied to the total population, so it slightly overstates."
+   },
+   {
+    "name": "Axial spondyloarthritis / ankylosing spondylitis",
+    "figure": "mortality",
+    "status": "confirmed",
+    "corrected_low": null,
+    "corrected_high": null,
+    "url": "https://www.jrheum.org/content/49/7/688.tab-figures-data",
+    "evidence_quote": "All-cause mortality | 285 | 14,257 | 20.0 (17.8–22.5) | 795 | 73,742 | 10.8 (10.1–11.6) | 1.85 (1.62–2.12)",
+    "comment": "Table 2 is 'Mortality rates (per 1000 PY) in patients hospitalized with AS compared to non-AS comparison group'. 1-exp(-0.020*5) = 9.5%, comparators 5.3%. The cohort is hospitalized AS, which likely overstates mortality for AS overall. Read via WebFetch because curl hit a 500 error."
+   }
+  ]
+ }
+}
