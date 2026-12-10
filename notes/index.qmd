@@ -160,6 +160,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [This 1994 Essay Foreshadowed the Math Conversation Today](podcasts/this-1994-essay-foreshadowed-the-math-conversation-today.qmd).
   Grant Sanderson with Toby Hendy on the 3b1b Podcast, reading Thurston's
   essay against mathematics now that AI can produce proofs.
+- [Steven Strogatz on the Humanity of Math](podcasts/steven-strogatz-on-the-humanity-of-math.qmd).
+  Strogatz with Grant Sanderson on the 3b1b Podcast: what AI means for
+  mathematics, and why it has always been about people.
 - [AI Is Smarter Than Ever. So Where's the Revolution?](podcasts/ai-is-smarter-than-ever-so-wheres-the-revolution.qmd).
   Ethan Mollick with Derek Thompson on Plain English: three kinds of gym, for
   the body, for social life and for learning.

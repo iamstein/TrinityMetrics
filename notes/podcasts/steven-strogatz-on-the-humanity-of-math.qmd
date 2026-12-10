@@ -1,0 +1,35 @@
+---
+title: "Steven Strogatz on the Humanity of Math"
+subtitle: "Grant Sanderson with Steven Strogatz on the 3b1b Podcast"
+description: >
+  Notes on Grant Sanderson's conversation with Steven Strogatz about what AI
+  means for mathematics, and why mathematics has always been about people.
+categories: [Podcast notes, mathematics, ai]
+date: last-modified
+toc: false
+---
+
+[Steven Strogatz on the Humanity of Math](https://pca.st/episode/f0f1d98b-5361-4480-bf08-314e2924cf3a),
+the 3b1b Podcast, 28 October 2026, 1 hour 43 minutes
+([Apple Podcasts](https://podcasts.apple.com/us/podcast/steven-strogatz-on-the-humanity-of-math/id1576951213?i=1000798541692)).
+
+Steven Strogatz, a mathematician at Cornell and the author of *The Joy of x*,
+*Infinite Powers* and *Big Math*, returns to the podcast to talk with Grant
+Sanderson about what AI means for mathematics. Strogatz argues that the field
+is far from dead and that this may be the best time to go into it. The
+chapters include:
+
+- whether understanding is overrated, once a machine can find the answer
+- whether mathematician stays a profession, and what is left for pioneers
+- why learn mathematics when AI can do it
+- a passage from Ecclesiastes
+- a one-cut paper-folding puzzle that brings students who hate mathematics
+  around
+- what a mathematics PhD should look like
+- why, for Strogatz, mathematics has always been about people
+
+Sanderson's video
+[There's Never Been a Better Time to Go into Math](never-been-a-better-time-to-go-into-math.qmd)
+makes a similar case on his own, and his conversation with Toby Hendy,
+[This 1994 Essay Foreshadowed the Math Conversation Today](this-1994-essay-foreshadowed-the-math-conversation-today.qmd),
+asks the same question about understanding through Thurston's essay.
