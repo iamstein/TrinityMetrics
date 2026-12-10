@@ -154,7 +154,8 @@
     return e;
   });
   // Words in the song with no shape to colour, such as Tibet, are shown in
-  // Learn it only; the other games ask the places on the map.
+  // their place in every game, with what they are, and are not scored; the
+  // four choices are drawn from the places on the map.
   var songMapped = songEntries.filter(function (e) { return e.ids.length; });
   var countryEntries = {};
   DATA.forEach(function (c) {
@@ -539,7 +540,7 @@
 
   // ---- the round ------------------------------------------------------
 
-  var queue = [], cur = null, total = 0, done = 0, firstTry = 0, missed = [], locked = false;
+  var queue = [], cur = null, total = 0, asked = 0, done = 0, firstTry = 0, missed = [], locked = false;
 
   function setState(id, state) {
     var g = groups[id];
@@ -558,7 +559,7 @@
       entries = keys.map(function (k) { return entryByKey[k]; }).filter(Boolean);
       if (!isSong()) { shuffle(entries); }
     } else if (isSong()) {
-      entries = (settings.mode === "learn" ? songEntries : songMapped).slice();
+      entries = songEntries.slice();
     } else {
       entries = shuffle(DATA.filter(function (c) { return inView(c, settings.view); })
         .map(function (c) { return countryEntries[c.id]; }));
@@ -566,6 +567,7 @@
     }
     queue = entries;
     total = entries.length;
+    asked = entries.filter(function (e) { return e.ids.length; }).length;
     done = 0; firstTry = 0; missed = [];
     doneEl.hidden = true;
     doneEl.innerHTML = "";
@@ -597,6 +599,20 @@
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
+    if (!e.ids.length && settings.mode !== "learn") {
+      // A word in the song with nothing on the map to find or name: shown
+      // with what it is, not scored, and Next moves on.
+      promptEl.innerHTML = "<strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
+      feedbackEl.textContent = e.word + " It is not on the map, so there is nothing to " +
+        (settings.mode === "find" ? "find" : "name") + ".";
+      locked = true;
+      done += 1;
+      nextBtn.hidden = false;
+      nextBtn.focus({ preventScroll: true });
+      say(sayOf(e));
+      showScore();
+      return;
+    }
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
@@ -890,7 +906,7 @@
       doneEl.hidden = false;
       return;
     }
-    var html = "<p><strong>" + firstTry + " of " + total + "</strong> right first time.</p>";
+    var html = "<p><strong>" + firstTry + " of " + asked + "</strong> right first time.</p>";
     if (missed.length) {
       html += "<p>To practise: " + missed.map(function (k) { return esc(entryByKey[k].name); }).join(", ") +
         '.</p><button type="button" class="geo-again">Practise these ' + missed.length + "</button>";

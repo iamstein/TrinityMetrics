@@ -12,7 +12,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css">
+<link rel="stylesheet" href="countries.css?v=202612101843">
 <div id="geo-app" class="geo-app">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -40,9 +40,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js"></script>
-<script src="yakko-order.js"></script>
-<script src="countries.js"></script>
+<script src="world-countries.js?v=202612101843"></script>
+<script src="yakko-order.js?v=202612101843"></script>
+<script src="countries.js?v=202612101843"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -68,9 +68,9 @@ resources:
   together, and Yugoslavia colours the seven countries it became. Either the
   song's name or today's names count as an answer. Twelve places in the song
   have no shape of their own on the map, such as Tibet, Borneo and the
-  Caribbean. *Learn it* shows each in its place in the song with a sentence
-  saying what it is, and colours nothing; *Find it* and *Name it* leave them
-  out.
+  Caribbean. Each comes in its place in the song with a sentence saying
+  what it is, and nothing on the map is coloured; press Next to go on. In
+  *Find it* and *Name it* they are not scored.
 - **Countries per round** sets the length of a round. It starts at every
   country on the chosen map. Song order always plays the whole song.
 
