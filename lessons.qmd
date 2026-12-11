@@ -7,6 +7,6 @@ toc: false
 [🔢 **Math** Games, worksheets and curriculum notes](math-with-kids/index.qmd)
 [📖 **Reading** Phonics games for early readers](reading-with-kids/index.qmd)
 [🎵 **Music** Ear training and note reading](https://belementaryschool.com)
-[🌍 **Geography** Map quizzes on the countries of the world, and on Massachusetts towns and roads](geography/index.qmd)
+[🌍 **Geography** Map quizzes on the countries of the world, Massachusetts towns and roads, and the villages of Newton](geography/index.qmd)
 [🪐 **Physics** Simulations to play with](physics/index.qmd)
 :::

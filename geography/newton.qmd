@@ -1,0 +1,89 @@
+---
+title: "Newton"
+description: >
+  A map quiz on the fourteen villages of Newton, Massachusetts, each shaded
+  with a dot at its village centre.
+toc: false
+resources:
+  - newton-data.js
+  - countries.js
+  - countries.css
+---
+
+```{=html}
+<link rel="stylesheet" href="countries.css?v=202612111100">
+<div id="geo-app" class="geo-app geo-game">
+  <div class="geo-top">
+    <div class="geo-prompt" aria-live="polite"></div>
+    <div class="geo-score"></div>
+  </div>
+  <div class="geo-mapwrap">
+    <svg class="geo-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of the villages of Newton"></svg>
+    <div class="geo-zoom">
+      <button type="button" class="geo-zin" aria-label="Zoom in">+</button>
+      <button type="button" class="geo-zout" aria-label="Zoom out">−</button>
+      <button type="button" class="geo-zreset" aria-label="Show the whole map">⟲</button>
+    </div>
+  </div>
+  <div class="geo-answer"></div>
+  <p class="geo-feedback" aria-live="polite"></p>
+  <div class="geo-done" hidden></div>
+  <div class="geo-actions">
+    <button type="button" class="geo-next" hidden>Next</button>
+    <button type="button" class="geo-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="geo-options" class="geo-app geo-settings"></div>
+<script src="newton-data.js?v=202612111100"></script>
+<script src="countries.js?v=202612111100"></script>
+```
+
+- **Game** picks the way to play. *Learn it* colours each village in turn,
+  names it and says it aloud. Next, the right arrow key or the space bar
+  moves on; Back or the left arrow key returns to the one before. Tap any
+  village to hear its name. *Find it* names a village and you tap it.
+  *Name it* colours one orange and you name it.
+- **Once done** says what happens to a village once it is done. *Stays
+  coloured* keeps it in green, yellow or red, as below. *Goes back to plain*
+  returns it to the map's plain colour when the next question comes up.
+- **Read aloud** says the names: the village in *Learn it*, the one to find
+  in *Find it*, and the answer in *Name it* once it is shown. The 🔊 button
+  says it again. It uses the browser's own voice, so the sound has to be on:
+  an iPhone or iPad on silent (the switch on the side) says nothing,
+  whatever the volume.
+- **Naming** applies to *Name it*. *Choose from four* offers the right name
+  and three nearby. *Type the name* forgives a typo of a letter or two.
+- **Villages per round** sets the length of a round. It starts at all
+  fourteen.
+
+## How a Game Goes
+
+Each village is shaded, with a dark dot at its village centre, the cluster
+of shops and the station or square the village grew up round. A village is
+coloured once it is done: green if it was right the first time, yellow if it
+took more than one try, and red if it was shown after three misses. A wrong
+tap says which village was tapped. The towns round Newton are grey, and the
+Mass Pike (I-90) and Route 128 (I-95) are drawn faintly to help find the
+way. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
+
+## Where the Villages Are
+
+Newton's villages have no official boundaries: they have no government of
+their own, and the city draws no lines between them. The city publishes
+only a point for each village centre. The shaded areas here are drawn from
+those points: each village is the part of Newton closer to its own centre
+than to any other village's. That is an approximation, and a street near
+the edge of one may belong to the next by local custom or by its post
+office.
+
+The fourteen centres, Newton's boundary, and the note that the villages
+have no boundaries all come from the
+[City of Newton's map server](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/0).
+The towns round Newton are from the US Census Bureau, and the highways from
+the MassDOT road inventory, published by
+[MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information).

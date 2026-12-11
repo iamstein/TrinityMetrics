@@ -334,6 +334,10 @@
     svg.style.aspectRatio = String(Math.min(2, Math.max(0.85, base.w / base.h)));
     var margin = 15;
     var dotLimit = base.w * (viewName() === "World" ? 0.007 : 0.012);
+    // Decimal places for path coordinates, in degrees: enough for a tenth
+    // of a thousandth of the view's width, so a city map is as smooth as
+    // the world's.
+    var DP = Math.max(2, Math.min(6, Math.ceil(-Math.log10(base.w / 10000))));
 
     while (svg.firstChild) { svg.removeChild(svg.firstChild); }
     if (SETS) { svg.setAttribute("data-set", settings.set); }
@@ -358,7 +362,7 @@
             var x = (p[0] + sh) * k, y = -p[1];
             a += px * y - x * py;
             px = x; py = y;
-            d += (i ? "L" : "M") + x.toFixed(2) + " " + y.toFixed(2);
+            d += (i ? "L" : "M") + x.toFixed(DP) + " " + y.toFixed(DP);
           });
           a += px * y0 - x0 * py;
           d += "Z";
@@ -422,13 +426,30 @@
       svg.appendChild(g);
       groups[c.id] = g;
     });
+    // A place with a centre of its own, such as a village of Newton, gets
+    // a dot there, on top of everything and not tappable.
+    centerEls = [];
+    centerLayer = null;
+    DATA.forEach(function (c) {
+      if (c.cx === undefined || !inGame(c)) { return; }
+      var circ = document.createElementNS(SVGNS, "circle");
+      circ.setAttribute("cx", (c.cx * k).toFixed(5));
+      circ.setAttribute("cy", (-c.cy).toFixed(5));
+      circ.setAttribute("class", "geo-center");
+      if (!centerLayer) {
+        centerLayer = document.createElementNS(SVGNS, "g");
+        svg.appendChild(centerLayer);
+      }
+      centerLayer.appendChild(circ);
+      centerEls.push(circ);
+    });
     applyViewBox();
   }
 
   // Tap circles keep the same size on screen, DOT_PX in radius, so they
   // shrink against the map as it zooms in; once the land itself is
   // DOT_HIDE_PX across, it can be tapped on its own and the circle goes.
-  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [];
+  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [], CENTER_PX = 4, centerEls = [], centerLayer = null;
   function applyViewBox() {
     svg.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].map(function (v) { return v.toFixed(5); }).join(" "));
     var r = svg.getBoundingClientRect();
@@ -438,6 +459,7 @@
       d.el.setAttribute("r", (DOT_PX / ppu).toFixed(5));
       d.el.style.display = d.size * ppu > DOT_HIDE_PX ? "none" : "";
     });
+    centerEls.forEach(function (el) { el.setAttribute("r", (CENTER_PX / ppu).toFixed(5)); });
   }
   window.addEventListener("resize", function () { if (vb) { applyViewBox(); } });
 
@@ -693,7 +715,7 @@
 
   function bringToFront(id) {
     var g = groups[id];
-    if (g) { svg.appendChild(g); }
+    if (g) { svg.insertBefore(g, centerLayer); }
   }
 
   function settle(result) {
@@ -1039,12 +1061,12 @@
     opts.innerHTML = "";
     // A map other than the world's means random order, since the song
     // plays on the world map.
-    if (SETS) {
+    if (SETS && SETS.length > 1) {
       opts.appendChild(radioRow("geo-set", "What to learn",
         SETS.map(function (x) { return [x.key, x.label]; }),
         settings.set, function (v) { settings.set = v; save(); buildSettings(); start(); }));
     }
-    opts.appendChild(radioRow("geo-view", "Map",
+    if (VIEW_NAMES.length > 1) opts.appendChild(radioRow("geo-view", "Map",
       VIEW_NAMES.map(function (v) { return [v, v + " (" + counted(v) + ")"]; }),
       settings.view, function (v) {
         settings.view = v;

@@ -13,3 +13,5 @@ Map quizzes, played in a browser on a phone, a tablet or a computer.
 - [Massachusetts](massachusetts.qmd). The 351 cities and towns and the major
   roads, for metro Boston or the whole state: learn them one at a time, find
   them on the map, or name them.
+- [Newton](newton.qmd). The fourteen villages of Newton, from Auburndale to
+  West Newton, each shaded with a dot at its village centre.

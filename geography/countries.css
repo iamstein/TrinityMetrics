@@ -219,3 +219,10 @@
 .geo-settings .geo-note { color: #555; margin: -0.4rem 0 0.9rem; }
 .geo-done .geo-level-next { margin-top: 0.4rem; }
 .geo-poptable td.num, .geo-poptable th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.geo-center {
+  fill: #1f4e79;
+  stroke: #fff;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
