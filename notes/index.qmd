@@ -66,6 +66,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Will and Attention](books/will-and-attention.qmd). Meghan O'Gieblyn on
   addiction as a desire to escape and a refusal to engage with life on its own
   terms.
+- [Discovering the Art of Mathematics](books/discovering-the-art-of-mathematics.qmd).
+  Fleron, Hotchkiss, Ecke and von Renesse: free inquiry-based mathematics
+  books, recommended by Steven Strogatz.
 
 ## Concepts
 

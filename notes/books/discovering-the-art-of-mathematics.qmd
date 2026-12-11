@@ -1,0 +1,22 @@
+---
+title: "Discovering the Art of Mathematics"
+subtitle: "Julian Fleron, Philip Hotchkiss, Volker Ecke and Christine von Renesse"
+description: >
+  A free library of inquiry-based mathematics books for students outside
+  mathematics, recommended by Steven Strogatz on the 3b1b Podcast.
+categories: [Book notes, teaching, mathematics]
+date: last-modified
+toc: false
+---
+
+[Discovering the Art of Mathematics](https://artofmathematics.org/books), a
+library of eleven inquiry-based books written for students who are not
+majoring in mathematics. Each book takes one subject, such as number theory,
+geometry, calculus or patterns, and holds a semester of material that students
+work through by asking and answering questions rather than reading
+explanations. The books are free for educational use as PDFs, and teachers
+can ask for a free account to get the teacher editions.
+
+Steven Strogatz recommends it in
+[Steven Strogatz on the Humanity of Math](../podcasts/steven-strogatz-on-the-humanity-of-math.qmd)
+on the 3b1b Podcast. Not yet read.

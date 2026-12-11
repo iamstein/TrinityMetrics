@@ -33,3 +33,7 @@ Sanderson's video
 makes a similar case on his own, and his conversation with Toby Hendy,
 [This 1994 Essay Foreshadowed the Math Conversation Today](this-1994-essay-foreshadowed-the-math-conversation-today.qmd),
 asks the same question about understanding through Thurston's essay.
+
+Strogatz recommends
+[Discovering the Art of Mathematics](../books/discovering-the-art-of-mathematics.qmd),
+a free library of inquiry-based mathematics books.
