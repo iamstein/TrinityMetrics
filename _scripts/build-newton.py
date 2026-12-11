@@ -339,8 +339,30 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, water_p
                 if len(near) > 1:
                     return True
         return False
-    for f in json.load(open(census_path))["features"]:
+    # The second ring: the towns that border the first ring, other than
+    # Newton. They are drawn and, once the map is zoomed out far enough to
+    # see them (the page's code decides when), named at their middles.
+    census = json.load(open(census_path))["features"]
+    tshape = {f["properties"]["BASENAME"]: shape(f["geometry"]).buffer(0) for f in census}
+    ring1 = unary_union([tshape[n] for n in NEIGHBOURS]).buffer(3e-4)
+    ring2 = sorted(n for n, g in tshape.items()
+                   if n not in NEIGHBOURS and n != "Newton" and g.intersection(ring1).area > 1e-6)
+    print("second ring:", ring2)
+    for f in census:
         b = f["properties"]["BASENAME"]
+        if b in ring2:
+            g = f["geometry"]
+            polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+            t = tshape[b]
+            # The Census writes "Winthrop Town" for a city with a town's name.
+            name = b[:-5] if b.endswith(" Town") else b
+            mid = (t if t.geom_type == "Polygon" else max(t.geoms, key=lambda q: q.area)).representative_point()
+            data.append({
+                "id": "N-" + b, "name": name, "quiz": False, "cont": [], "town": True, "ring": 2,
+                "shape": "|".join(";".join(enc(r) for r in rs) for rs in polys),
+                "lx": round(mid.x, 5), "ly": round(mid.y, 5), "label": name,
+            })
+            continue
         if b not in NEIGHBOURS:
             continue
         g = f["geometry"]
@@ -378,6 +400,11 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, water_p
                     break
         if lp is None and not band.is_empty and band.area > 1e-6:
             lp = max(getattr(band, "geoms", [band]), key=lambda q: q.area).representative_point()
+        if lp is None:
+            # Off the map at first (Dedham): named with the second ring.
+            mid = town_shape.representative_point() if town_shape.geom_type == "Polygon" else \
+                max(town_shape.geoms, key=lambda q: q.area).representative_point()
+            item.update({"lx": round(mid.x, 5), "ly": round(mid.y, 5), "label": b, "ring": 2})
         if lp is not None:
             # Zoomed out, the name slides to the middle of the town.
             mid = town_shape.representative_point() if town_shape.geom_type == "Polygon" else \

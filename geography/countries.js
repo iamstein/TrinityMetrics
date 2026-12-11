@@ -521,7 +521,7 @@ window.geoSortTable = function (table) {
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
       labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0,
         mx: c.mx !== undefined ? c.mx * k : null, my: c.my !== undefined ? -c.my : null,
-        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 : c.state ? 0.6 :
+        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 : c.state ? 0.6 : c.ring === 2 ? 0.55 :
           c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
@@ -559,20 +559,21 @@ window.geoSortTable = function (table) {
     // How far out the map is zoomed, as a multiple of its whole view. A
     // neighbouring town's name slides from beside Newton to the middle of
     // the town between 1 and 3 times out. Far out, the small labels go:
-    // streets, parks and water past 2.5 times, places past 5, towns past
-    // 10; the states' names show from 3 times out.
+    // streets, parks and water past 2.5 times, places past 5, towns past 12;
+    // the states' names show from 3 times out, and the second ring of
+    // towns round Newton between 1.8 and 12 times out.
     var out = vb.w / base.w, slide = Math.max(0, Math.min(1, (out - 1) / 2));
     function shownAt(l) {
-      return l.rank === 0.6 ? out >= 3 : l.rank === 0.5 ? out <= 10 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
+      return l.rank === 0.6 ? out >= 3 : l.rank === 0.55 ? out >= 1.8 && out <= 12 : l.rank === 0.5 ? out <= 12 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
     }
     labelEls.forEach(function (l) {
-      var px = l.below ? 13 : l.rank === 0.5 || l.rank === 0.6 ? 15 : 12;
+      var px = l.below ? 13 : l.rank === 0.5 || l.rank === 0.6 ? 15 : l.rank === 0.55 ? 13 : 12;
       var lx = l.mx === null ? l.x : l.x + (l.mx - l.x) * slide, ly = l.my === null ? l.y : l.y + (l.my - l.y) * slide;
       l.el.setAttribute("font-size", (px / ppu).toFixed(6));
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
       l.el.setAttribute("x", lx.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (ly + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 || l.rank === 0.6 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
+      l.el.setAttribute("y", (ly + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 || l.rank === 0.55 || l.rank === 0.6 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
