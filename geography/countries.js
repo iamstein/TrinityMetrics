@@ -415,9 +415,11 @@
   }
   window.addEventListener("resize", function () { if (vb) { applyViewBox(); } });
 
-  // Move the view, over a moment, so the given shapes are on screen. The
-  // zoom stays unless they do not fit, and then it widens just enough.
-  var glide = 0;
+  // Move the view, over a moment, so the given shapes are on screen at a
+  // size that is easy to see, with the land round them for context: about
+  // a fifth of the view across. The view stays put when they are on
+  // screen already at between a tenth and a half of it.
+  var glide = 0, MAX_ZOOM = 16;
   function bringIntoView(ids) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     ids.forEach(function (id) {
@@ -428,10 +430,12 @@
       x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
     });
     if (!(x1 > x0)) { return; }
-    var mx = vb.w * 0.05, my = vb.h * 0.05;
-    if (x0 >= vb.x + mx && x1 <= vb.x + vb.w - mx && y0 >= vb.y + my && y1 <= vb.y + vb.h - my) { return; }
     var aspect = vb.h / vb.w;
-    var w = Math.min(base.w * 1.2, Math.max(vb.w, (x1 - x0) * 1.3, (y1 - y0) * 1.3 / aspect));
+    var fit = Math.max(x1 - x0, (y1 - y0) / aspect);
+    var mx = vb.w * 0.05, my = vb.h * 0.05;
+    var inView = x0 >= vb.x + mx && x1 <= vb.x + vb.w - mx && y0 >= vb.y + my && y1 <= vb.y + vb.h - my;
+    if (inView && fit >= vb.w / 10 && fit <= vb.w / 2) { return; }
+    var w = Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, fit * 5));
     var to = { w: w, h: w * aspect };
     to.x = (x0 + x1) / 2 - to.w / 2;
     to.y = (y0 + y1) / 2 - to.h / 2;
@@ -449,7 +453,7 @@
   }
 
   function zoomAt(factor, cx, cy) {
-    var w = Math.min(base.w * 1.2, Math.max(base.w / 12, vb.w / factor));
+    var w = Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, vb.w / factor));
     var f = vb.w / w;
     var h = vb.h / f;
     vb.x = cx - (cx - vb.x) / f;

@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612102200">
+<link rel="stylesheet" href="countries.css?v=202612102230">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612102200"></script>
-<script src="countries.js?v=202612102200"></script>
+<script src="massachusetts-data.js?v=202612102230"></script>
+<script src="countries.js?v=202612102230"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -54,7 +54,8 @@ resources:
   turn, names it and says it aloud, and gives a town's county and
   population. Next, the right arrow key or the space bar moves on; Back or
   the left arrow key returns to the one before. Tap anything to hear its
-  name. *Find it* names one and you tap it.
+  name. The map moves and zooms so each one is on screen at a size that is
+  easy to see. *Find it* names one and you tap it.
   *Name it* colours one orange and you name it.
 - **Once done** says what happens to a town or road once it is done. *Stays
   coloured* keeps it in green, yellow or red, as below. *Goes back to plain*
