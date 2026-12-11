@@ -74,7 +74,8 @@ shown in *Learn it*, or asked in *Name it*, turns a darker shade of its own
 colour. A village is coloured once it is done: green if it was right the
 first time, yellow if it took more than one try, and red if it was shown
 after three misses. A wrong tap says which village was tapped. The towns
-round Newton are grey.
+round Newton are grey, and named: Boston, Brookline, Needham, Wellesley,
+Weston, Waltham and Watertown.
 
 Fifteen roads are drawn and named in every game, to help find the way:
 
