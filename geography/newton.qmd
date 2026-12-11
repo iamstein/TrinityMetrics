@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111100">
+<link rel="stylesheet" href="countries.css?v=202612111200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,12 +39,13 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612111100"></script>
-<script src="countries.js?v=202612111100"></script>
+<script src="newton-data.js?v=202612111200"></script>
+<script src="countries.js?v=202612111200"></script>
 ```
 
 - **Game** picks the way to play. *Learn it* colours each village in turn,
-  names it and says it aloud. Next, the right arrow key or the space bar
+  names it and says it aloud, and writes every village's name on the map
+  under its dot. Next, the right arrow key or the space bar
   moves on; Back or the left arrow key returns to the one before. Tap any
   village to hear its name. *Find it* names a village and you tap it.
   *Name it* colours one orange and you name it.
@@ -67,9 +68,13 @@ Each village is shaded, with a dark dot at its village centre, the cluster
 of shops and the station or square the village grew up round. A village is
 coloured once it is done: green if it was right the first time, yellow if it
 took more than one try, and red if it was shown after three misses. A wrong
-tap says which village was tapped. The towns round Newton are grey, and the
-Mass Pike (I-90) and Route 128 (I-95) are drawn faintly to help find the
-way. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
+tap says which village was tapped. The towns round Newton are grey.
+
+Twelve roads are drawn and named in every game, to help find the way: the
+Mass Pike (I-90), I-95 / Route 128 and Route 9 in orange; Commonwealth Ave,
+Beacon St and Washington St across the city; and Walnut St, Centre St,
+Chestnut St, Parker St, Hammond St and Hammond Pond Pkwy, which take you
+north and south across Route 9. They are drawn as far as the city line. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
 
 ## Where the Villages Are
 
@@ -84,6 +89,6 @@ office.
 The fourteen centres, Newton's boundary, and the note that the villages
 have no boundaries all come from the
 [City of Newton's map server](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/0).
-The towns round Newton are from the US Census Bureau, and the highways from
-the MassDOT road inventory, published by
-[MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information).
+The streets are from the city's
+[street centre lines](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/15),
+and the towns round Newton from the US Census Bureau.

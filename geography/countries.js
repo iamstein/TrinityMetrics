@@ -349,6 +349,7 @@
     svg.appendChild(sea);
 
     var dots = [], lines = [];
+    overlay = null;
     DATA.forEach(function (c) {
       if (c.line) { lines.push(c); return; }
       var d = "", area = 0;
@@ -401,7 +402,7 @@
     // reference, and only the major ones (interstates), so the map stays clear.
     lines.forEach(function (c) {
       var set = inGame(c);
-      if (!set && !c.major) { return; }
+      if (!set && !c.major && !c.ref) { return; }
       var d = "";
       c.polys.forEach(function (rings) {
         rings.forEach(function (ring) {
@@ -412,7 +413,7 @@
       });
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      g.setAttribute("class", "geo-c geo-road" + (c.major ? " is-major" : "") + (set ? " is-set" : ""));
+      g.setAttribute("class", "geo-c geo-road" + (c.major ? " is-major" : "") + (c.ref ? " is-ref" : "") + (set ? " is-set" : ""));
       var path = document.createElementNS(SVGNS, "path");
       path.setAttribute("d", d);
       path.setAttribute("class", "geo-line");
@@ -425,6 +426,7 @@
       }
       svg.appendChild(g);
       groups[c.id] = g;
+      if (c.ref && !overlay) { overlay = g; }
     });
     // A place with a centre of its own, such as a village of Newton, gets
     // a dot there, on top of everything and not tappable.
@@ -443,13 +445,29 @@
       centerLayer.appendChild(circ);
       centerEls.push(circ);
     });
+    // Labels, on top: a reference street's name always, and in Learn it
+    // the name of each place with a centre, under its dot.
+    labelEls = [];
+    DATA.forEach(function (c) {
+      var text = c.ref && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
+      if (!text) { return; }
+      var t = document.createElementNS(SVGNS, "text");
+      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : " is-place"));
+      t.textContent = text;
+      if (!centerLayer) {
+        centerLayer = document.createElementNS(SVGNS, "g");
+        svg.appendChild(centerLayer);
+      }
+      centerLayer.appendChild(t);
+      labelEls.push({ el: t, x: (c.ref ? c.lx : c.cx) * k, y: -(c.ref ? c.ly : c.cy), below: !c.ref, rot: c.rot || 0 });
+    });
     applyViewBox();
   }
 
   // Tap circles keep the same size on screen, DOT_PX in radius, so they
   // shrink against the map as it zooms in; once the land itself is
   // DOT_HIDE_PX across, it can be tapped on its own and the circle goes.
-  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [], CENTER_PX = 4, centerEls = [], centerLayer = null;
+  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [], CENTER_PX = 4, centerEls = [], centerLayer = null, labelEls = [], overlay = null;
   function applyViewBox() {
     svg.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].map(function (v) { return v.toFixed(5); }).join(" "));
     var r = svg.getBoundingClientRect();
@@ -460,6 +478,17 @@
       d.el.style.display = d.size * ppu > DOT_HIDE_PX ? "none" : "";
     });
     centerEls.forEach(function (el) { el.setAttribute("r", (CENTER_PX / ppu).toFixed(5)); });
+    // Labels keep their size on screen: 12px for a street, 13px for a place
+    // set 15px under its dot.
+    labelEls.forEach(function (l) {
+      var px = l.below ? 13 : 12;
+      l.el.setAttribute("font-size", (px / ppu).toFixed(6));
+      l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
+      l.el.setAttribute("x", l.x.toFixed(6));
+      // A street's name sits just above the line, turned to follow it.
+      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : -4 / ppu)).toFixed(6));
+      if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
+    });
   }
   window.addEventListener("resize", function () { if (vb) { applyViewBox(); } });
 
@@ -715,7 +744,8 @@
 
   function bringToFront(id) {
     var g = groups[id];
-    if (g) { svg.insertBefore(g, centerLayer); }
+    // Below the reference streets, the dots and the labels, if there are any.
+    if (g) { svg.insertBefore(g, g.classList.contains("geo-road") ? centerLayer : overlay || centerLayer); }
   }
 
   function settle(result) {

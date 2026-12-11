@@ -226,3 +226,18 @@
   vector-effect: non-scaling-stroke;
   pointer-events: none;
 }
+.geo-c.geo-road.is-ref path.geo-line { stroke: #8f8577; stroke-width: 1.5px; }
+.geo-c.geo-road.is-ref.is-major path.geo-line { stroke: #c08a2c; stroke-width: 3px; }
+.geo-label {
+  text-anchor: middle;
+  fill: #333;
+  stroke: rgba(255, 255, 255, 0.9);
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: inherit;
+}
+.geo-label.is-street { fill: #5a5040; font-style: italic; }
+.geo-label.is-place { fill: #1f4e79; font-weight: 600; }
