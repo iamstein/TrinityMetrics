@@ -351,9 +351,10 @@
     if (SETS) { svg.setAttribute("data-set", settings.set); }
     groups = {};
     var sea = document.createElementNS(SVGNS, "rect");
-    sea.setAttribute("class", "geo-sea");
-    sea.setAttribute("x", base.x - base.w); sea.setAttribute("y", base.y - base.h);
-    sea.setAttribute("width", base.w * 3); sea.setAttribute("height", base.h * 3);
+    // An inland map (Newton) has land, not sea, past the towns drawn.
+    sea.setAttribute("class", "geo-sea" + (CFG && CFG.inland ? " is-land" : ""));
+    sea.setAttribute("x", base.x - base.w * 4); sea.setAttribute("y", base.y - base.h * 4);
+    sea.setAttribute("width", base.w * 9); sea.setAttribute("height", base.h * 9);
     svg.appendChild(sea);
 
     var dots = [], lines = [];
@@ -536,7 +537,7 @@
   // size that is easy to see, with the land round them for context: about
   // a fifth of the view across. The view stays put when they are on
   // screen already at between a tenth and a half of it.
-  var glide = 0, MAX_ZOOM = 16;
+  var glide = 0, MAX_ZOOM = 16, MAX_OUT = 3;
   function bringIntoView(ids) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     ids.forEach(function (id) {
@@ -571,7 +572,8 @@
   }
 
   function zoomAt(factor, cx, cy) {
-    var w = Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, vb.w / factor));
+    // Zooming out goes as far as MAX_OUT times the whole map.
+    var w = Math.min(base.w * MAX_OUT, Math.max(base.w / MAX_ZOOM, vb.w / factor));
     var f = vb.w / w;
     var h = vb.h / f;
     vb.x = cx - (cx - vb.x) / f;

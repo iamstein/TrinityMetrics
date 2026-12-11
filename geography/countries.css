@@ -54,6 +54,7 @@
   -webkit-user-select: none;
 }
 .geo-sea { fill: #cfe6f5; }
+.geo-sea.is-land { fill: #e8e8e8; }
 .geo-c path, .geo-c circle {
   fill: #d9d9d9;
   stroke: #fff;
