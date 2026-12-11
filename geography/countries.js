@@ -457,7 +457,13 @@
     // the name of each place with a centre, under its dot.
     labelEls = [];
     DATA.forEach(function (c) {
-      var text = (c.ref || c.deco || c.town) && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
+      // A map that asks for it (Massachusetts) names every town in the
+      // view in Learn it, at its label point, the round's own first and
+      // then the biggest.
+      var named = CFG && CFG.learnNames && settings.mode === "learn" && !c.line &&
+        c.set === settings.set && inView(c, viewName());
+      var text = (c.ref || c.deco || c.town) && c.label ? c.label :
+        (c.cx !== undefined && settings.mode === "learn" && inGame(c)) || named ? c.name : "";
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
       t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town ? " is-town" : " is-place"));
@@ -468,8 +474,9 @@
       }
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
-      labelEls.push({ el: t, x: at[0] * k, y: -at[1], below: c.cx !== undefined, rot: c.rot || 0,
-        rank: c.cx !== undefined ? 0 : c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
+      labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0,
+        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 :
+          c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
     // main streets, parks and water, then the streets along village lines.
@@ -499,15 +506,20 @@
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
       l.el.setAttribute("x", l.x.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.rank === 3 || l.rank === 0.5 ? 5 / ppu : -4 / ppu)).toFixed(6));
+      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
     // the data's, places first, so a village name wins over a street's.
+    // The place being shown goes first, so its own name is never the one
+    // left off. All the boxes are read in one pass, then the clashes hidden.
+    var order = labelEls.filter(function (l) { return l.id && groups[l.id] && groups[l.id].classList.contains("is-target"); })
+      .concat(labelEls.filter(function (l) { return !(l.id && groups[l.id] && groups[l.id].classList.contains("is-target")); }));
+    order.forEach(function (l) { l.el.style.display = ""; });
+    var rects = order.map(function (l) { return l.el.getBoundingClientRect(); });
     var kept = [];
-    labelEls.forEach(function (l) {
-      l.el.style.display = "";
-      var r = l.el.getBoundingClientRect();
+    order.forEach(function (l, i) {
+      var r = rects[i];
       var clash = kept.some(function (q) {
         return r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1;
       });
@@ -742,14 +754,16 @@
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
-    // On a map in tints (Newton), the name at the top takes the dark shade
+    // On a map in tints (Newton, Massachusetts), the name at the top takes the dark shade
     // of its place's tint, the colour the place turns on the map.
     var first = e.ids.length ? byId[e.ids[0]] : null;
-    promptEl.className = "geo-prompt" + (first && first.tint !== undefined ? " tint-" + first.tint : "");
+    // Not in Find it, where the colour would say which tint to look for.
+    promptEl.className = "geo-prompt" + (first && first.tint !== undefined && settings.mode !== "find" ? " tint-" + first.tint : "");
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
       bringIntoView(e.ids);
+      if (labelEls.length) { applyViewBox(); }
       // Where the page has a note on this place (Newton's village names),
       // the name links down to it.
       var note = document.getElementById("v-" + e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
