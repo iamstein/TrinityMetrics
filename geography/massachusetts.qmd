@@ -15,7 +15,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120200">
+<link rel="stylesheet" href="countries.css?v=202612120300">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -47,8 +47,8 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120200"></script>
-<script src="countries.js?v=202612120200"></script>
+<script src="massachusetts-data.js?v=202612120300"></script>
+<script src="countries.js?v=202612120300"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -123,7 +123,8 @@ from the MassDOT road inventory, published by MassGIS. All three are public.
 
 The 351 cities and towns by their population in the 2020 Census, as
 published by MassGIS. Metro Boston is the 101 towns of the Metropolitan Area
-Planning Council.
+Planning Council. Press a column's heading to sort by it, and press it
+again to sort the other way.
 
 ```{=html}
 <div id="geo-poptable"></div>
@@ -142,6 +143,7 @@ Planning Council.
     '<table class="table table-sm geo-poptable"><thead><tr><th class="num">Rank</th><th>Name</th>' +
     '<th>City or town</th><th>County</th><th class="num">Population</th><th>Metro Boston</th></tr></thead><tbody>' +
     rows.join("") + "</tbody></table>";
+  window.geoSortTable(document.querySelector("#geo-poptable table"));
 })();
 </script>
 ```

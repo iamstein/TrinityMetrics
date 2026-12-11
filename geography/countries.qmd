@@ -7,6 +7,7 @@ toc: false
 resources:
   - world-countries.js
   - yakko-order.js
+  - world-population.js
   - countries.js
   - countries.css
 ---
@@ -16,7 +17,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120200">
+<link rel="stylesheet" href="countries.css?v=202612120300">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -44,9 +45,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612120200"></script>
-<script src="yakko-order.js?v=202612120200"></script>
-<script src="countries.js?v=202612120200"></script>
+<script src="world-countries.js?v=202612120300"></script>
+<script src="yakko-order.js?v=202612120300"></script>
+<script src="countries.js?v=202612120300"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -110,3 +111,39 @@ such as Greenland and Western Sahara, is not in the quiz, and tapping it says
 what it is. The map comes from [Natural Earth](https://www.naturalearthdata.com/),
 whose maps are in the public domain, and shows borders as Natural Earth draws
 them.
+
+## Population and Median Age
+
+The population and median age of each of the 197 countries in 2023, from
+the United Nations' World Population Prospects 2024, as published by
+[Our World in Data](https://ourworldindata.org/grapher/median-age). The
+median age is the age that splits a country's people in half: half are
+younger and half are older. 2023 is the latest year the UN gives as an
+estimate rather than a projection. Kosovo has figures of its own here,
+from Our World in Data. Press a column's heading to sort by it, and press
+it again to sort the other way.
+
+```{=html}
+<div id="geo-worldtable"></div>
+<script src="world-population.js?v=202612120300"></script>
+<script>
+(function () {
+  var figs = window.WORLD_POPULATION || {};
+  var data = (window.WORLD_COUNTRIES || []).filter(function (c) { return c.quiz; })
+    .sort(function (a, b) { return ((figs[b.id] || [0])[0]) - ((figs[a.id] || [0])[0]); });
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var rows = data.map(function (c, i) {
+    var f = figs[c.id] || [];
+    return "<tr><td class=\"num\">" + (i + 1) + "</td><td>" + esc(c.name) + "</td><td>" +
+      esc((c.cont || []).join(", ")) + "</td><td class=\"num\">" +
+      (f[0] ? f[0].toLocaleString("en-US") : "") + "</td><td class=\"num\">" +
+      (f[1] !== undefined && f[1] !== null ? f[1].toFixed(1) : "") + "</td></tr>";
+  });
+  document.getElementById("geo-worldtable").innerHTML =
+    '<table class="table table-sm geo-poptable"><thead><tr><th class="num">Rank</th><th>Country</th>' +
+    '<th>Continent</th><th class="num">Population</th><th class="num">Median age</th></tr></thead><tbody>' +
+    rows.join("") + "</tbody></table>";
+  window.geoSortTable(document.querySelector("#geo-worldtable table"));
+})();
+</script>
+```

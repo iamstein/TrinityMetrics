@@ -25,6 +25,45 @@
    settings key, and "sets" (towns, roads), each with its own words for one
    and many. An item with "line" in place of "shape" is drawn as a line,
    such as a road, with a wide invisible edge so it can be tapped. */
+
+/* A table whose column headings sort it: a first press sorts a number
+   column biggest first and a text column A to Z, a second press reverses.
+   Blank cells go last either way. Used by the population tables below the
+   maps. */
+window.geoSortTable = function (table) {
+  var ths = table.tHead.rows[0].cells, body = table.tBodies[0];
+  function val(td, num) {
+    var t = td.textContent.trim();
+    if (!num) { return t.toLowerCase(); }
+    return t === "" ? null : parseFloat(t.replace(/,/g, ""));
+  }
+  Array.prototype.forEach.call(ths, function (th, col) {
+    var num = th.classList.contains("num");
+    th.classList.add("geo-sortable");
+    th.tabIndex = 0;
+    th.setAttribute("aria-sort", "none");
+    th.title = "Sort by " + th.textContent;
+    function go() {
+      var was = th.getAttribute("aria-sort");
+      var first = num ? "descending" : "ascending";
+      var now = was === first ? (first === "ascending" ? "descending" : "ascending") : first;
+      var dir = now === "ascending" ? 1 : -1;
+      var rows = Array.prototype.slice.call(body.rows);
+      rows.sort(function (a, b) {
+        var x = val(a.cells[col], num), y = val(b.cells[col], num);
+        if (x === null || y === null) { return x === y ? 0 : x === null ? 1 : -1; }
+        return x < y ? -dir : x > y ? dir : 0;
+      });
+      rows.forEach(function (r) { body.appendChild(r); });
+      Array.prototype.forEach.call(ths, function (h) { h.setAttribute("aria-sort", "none"); });
+      th.setAttribute("aria-sort", now);
+    }
+    th.addEventListener("click", go);
+    th.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+};
 (function () {
   "use strict";
 

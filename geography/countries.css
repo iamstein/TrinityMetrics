@@ -295,3 +295,8 @@ span[id^="v-"]:target { background: #fff1b8; border-radius: 0.2rem; }
 .geo-pin { pointer-events: none; }
 .geo-pin path { fill: #d93025; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .geo-pin circle { fill: #fff; }
+/* Sortable table headings, with an arrow for the column it is sorted by. */
+th.geo-sortable { cursor: pointer; white-space: nowrap; user-select: none; }
+th.geo-sortable::after { content: " \2195"; color: #9aa7b3; font-weight: normal; }
+th.geo-sortable[aria-sort="ascending"]::after { content: " \25B2"; color: #1f4e79; }
+th.geo-sortable[aria-sort="descending"]::after { content: " \25BC"; color: #1f4e79; }
