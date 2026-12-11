@@ -74,6 +74,7 @@
       if (i > 0) { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); }
     });
     ["mode", "order", "view", "set", "answer"].forEach(function (k) { if (q[k]) { settings[k] = q[k]; } });
+    if (q.level) { settings.level = Number(q.level) - 1; }
   })();
   if (!VIEWS[settings.view]) { settings.view = CFG ? VIEW_NAMES[0] : "Europe"; }
   if (SETS && !SETS.some(function (x) { return x.key === settings.set; })) { settings.set = SETS[0].key; }
@@ -83,13 +84,20 @@
   if (typeof settings.keep !== "boolean") { settings.keep = true; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
   if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
-  if (["random", "song"].indexOf(settings.order) < 0 || !SONG.length) { settings.order = "random"; }
+  // Order "pop" goes through the places with a population, biggest first,
+  // ten at a time; settings.level counts the tens from 0.
+  var HAS_POP = DATA.some(function (c) { return c.pop > 0; });
+  if (["random", "song", "pop"].indexOf(settings.order) < 0 ||
+      (settings.order === "song" && !SONG.length) || (settings.order === "pop" && !HAS_POP)) { settings.order = "random"; }
+  if (!(settings.level >= 0)) { settings.level = 0; }
+  settings.level = Math.floor(settings.level);
   if (settings.order === "song") { settings.view = "World"; }
   function save() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* private mode */ }
   }
   save();
   function isSong() { return settings.order === "song"; }
+  var LEVEL = 10;
   // The song goes round the whole world, so it plays on the world map.
   function viewName() { return isSong() ? "World" : settings.view; }
   // Words for what is asked: "country", or the current set's own.
@@ -170,7 +178,25 @@
 
   // A shape is part of the game: a quiz country in the view, or, in song
   // order, anything the song names.
-  function inGame(c) { return inView(c, viewName()) || (isSong() && !!inSong[c.id]); }
+  function inGame(c) {
+    if (isPop()) { return !!levelIds[c.id]; }
+    return inView(c, viewName()) || (isSong() && !!inSong[c.id]); }
+
+  // By population: the current set's places in the view, biggest first,
+  // when the set has populations (towns do, roads do not).
+  function isPop() { return settings.order === "pop" && byPop().length > 0; }
+  function byPop() {
+    return DATA.filter(function (c) { return inView(c, settings.view) && c.pop > 0; })
+      .sort(function (a, b) { return b.pop - a.pop; });
+  }
+  function levelCount() { return Math.ceil(byPop().length / LEVEL); }
+  function levelPlaces(n) { return byPop().slice(n * LEVEL, n * LEVEL + LEVEL); }
+  var levelIds = {};
+  function setLevelIds() {
+    levelIds = {};
+    if (settings.level >= levelCount()) { settings.level = 0; }
+    if (isPop()) { levelPlaces(settings.level).forEach(function (c) { levelIds[c.id] = true; }); }
+  }
 
   // ---- helpers --------------------------------------------------------
 
@@ -583,6 +609,7 @@
   // keys: entry keys to practise again, or nothing for a new round. The
   // song keeps its order and its full length; a random round is shuffled.
   function start(keys) {
+    setLevelIds();
     drawMap();
     learned = [];
     var entries;
@@ -591,6 +618,10 @@
       if (!isSong()) { shuffle(entries); }
     } else if (isSong()) {
       entries = (settings.mode === "learn" ? songEntries : songMapped).slice();
+    } else if (isPop()) {
+      // Learn it goes biggest first; the games ask the ten in any order.
+      entries = levelPlaces(settings.level).map(function (c) { return countryEntries[c.id]; });
+      if (settings.mode !== "learn") { shuffle(entries); }
     } else {
       entries = shuffle(DATA.filter(function (c) { return inView(c, settings.view); })
         .map(function (c) { return countryEntries[c.id]; }));
@@ -916,23 +947,35 @@
     }
   });
 
+  function nextLevelButton() {
+    return isPop() && settings.level + 1 < levelCount()
+      ? '<button type="button" class="geo-level-next">Next ten: ' + esc(levelName(settings.level + 1)) + "</button>" : "";
+  }
+  function wireNextLevel() {
+    var b = doneEl.querySelector(".geo-level-next");
+    if (b) {
+      b.addEventListener("click", function () { settings.level += 1; save(); buildSettings(); start(); });
+    }
+  }
   function finish() {
     promptEl.textContent = "Round done";
     answerEl.innerHTML = "";
     showScore();
     if (settings.mode === "learn") {
       doneEl.innerHTML = "<p>That was all " + total + (isSong() ? " places in the song" : " " + noun().many) +
-        ". Try <em>Find it</em> next.</p>";
+        ". Try <em>Find it</em> next.</p>" + nextLevelButton();
       doneEl.hidden = false;
+      wireNextLevel();
       return;
     }
     var html = "<p><strong>" + firstTry + " of " + asked + "</strong> right first time.</p>";
     if (missed.length) {
       html += "<p>To practise: " + missed.map(function (k) { return esc(entryByKey[k].name); }).join(", ") +
-        '.</p><button type="button" class="geo-again">Practise these ' + missed.length + "</button>";
+        '.</p><button type="button" class="geo-again">Practise these ' + missed.length + "</button> ";
     }
-    doneEl.innerHTML = html;
+    doneEl.innerHTML = html + nextLevelButton();
     doneEl.hidden = false;
+    wireNextLevel();
     var again = doneEl.querySelector(".geo-again");
     if (again) {
       var redo = missed.slice();
@@ -961,6 +1004,32 @@
     return fs;
   }
 
+  // "1-10: Boston to Lynn" for level 0.
+  function levelName(n) {
+    var list = levelPlaces(n);
+    if (!list.length) { return ""; }
+    return (n * LEVEL + 1) + (list.length > 1 ? "–" + (n * LEVEL + list.length) : "") + ": " + list[0].name +
+      (list.length > 1 ? " to " + list[list.length - 1].name : "");
+  }
+  function levelRow() {
+    var fs = document.createElement("fieldset");
+    fs.className = "geo-row";
+    fs.innerHTML = "<legend>Which ten</legend>";
+    var sel = document.createElement("select");
+    sel.className = "geo-level";
+    sel.setAttribute("aria-label", "Which ten, by population");
+    for (var n = 0; n < levelCount(); n++) {
+      var o = document.createElement("option");
+      o.value = String(n);
+      o.textContent = levelName(n);
+      o.selected = n === settings.level;
+      sel.appendChild(o);
+    }
+    sel.addEventListener("change", function () { settings.level = Number(sel.value); save(); start(); });
+    fs.appendChild(sel);
+    return fs;
+  }
+
   function counted(v) {
     return DATA.filter(function (c) { return inView(c, v); }).length;
   }
@@ -980,8 +1049,22 @@
       settings.view, function (v) {
         settings.view = v;
         if (v !== "World" && isSong()) { settings.order = "random"; buildSettings(); }
+        if (settings.order === "pop") { settings.level = 0; buildSettings(); }
         save(); start();
       }));
+    if (HAS_POP && !SONG.length) {
+      opts.appendChild(radioRow("geo-order", "Order",
+        [["random", "Random"], ["pop", "By population, ten at a time, biggest first"]],
+        settings.order, function (v) { settings.order = v; settings.level = 0; save(); buildSettings(); start(); }));
+      if (settings.order === "pop") {
+        if (isPop()) { opts.appendChild(levelRow()); } else {
+          var p = document.createElement("p");
+          p.className = "geo-note";
+          p.textContent = "By population applies to " + (SETS ? SETS[0].many : "places") + "; these go in random order.";
+          opts.appendChild(p);
+        }
+      }
+    }
     if (SONG.length) {
       opts.appendChild(radioRow("geo-order", "Order",
         [["random", "Random"], ["song", "Song order (" + songEntries.length + " places, world map)"]],
@@ -1006,7 +1089,7 @@
         [[true, "On: say the " + noun().one + " names"], [false, "Off"]],
         settings.speak, function (v) { settings.speak = v; save(); }));
     }
-    opts.appendChild(radioRow("geo-size", cap(noun().many) + " per round",
+    if (!isPop()) opts.appendChild(radioRow("geo-size", cap(noun().many) + " per round",
       [[0, "All"], [10, "10"], [20, "20"]],
       settings.size, function (v) { settings.size = v; save(); start(); }));
   }

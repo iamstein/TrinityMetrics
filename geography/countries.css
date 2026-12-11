@@ -208,3 +208,14 @@
   .geo-game > .geo-sound-note { grid-row: 3; margin-top: 0.4rem; }
   .geo-game > .geo-done { grid-row: 4; }
 }
+
+.geo-settings select.geo-level {
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  border: 2px solid #b9d3e8;
+  border-radius: 0.5rem;
+  max-width: 100%;
+}
+.geo-settings .geo-note { color: #555; margin: -0.4rem 0 0.9rem; }
+.geo-done .geo-level-next { margin-top: 0.4rem; }
+.geo-poptable td.num, .geo-poptable th.num { text-align: right; font-variant-numeric: tabular-nums; }

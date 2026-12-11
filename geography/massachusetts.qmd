@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612102230">
+<link rel="stylesheet" href="countries.css?v=202612111000">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612102230"></script>
-<script src="countries.js?v=202612102230"></script>
+<script src="massachusetts-data.js?v=202612111000"></script>
+<script src="countries.js?v=202612111000"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -71,8 +71,14 @@ resources:
   and three near it. *Type the name* forgives a typo of a letter or two, and
   takes a road by its number alone (93), its full name (Interstate 93), or a
   nickname such as Mass Pike.
+- **Order** is *Random*, or *By population*, which takes the towns ten at
+  a time, biggest first: Boston to Fall River are the first ten in the state.
+  **Which ten** picks the group, and the end of a round offers the next ten.
+  *Learn it* goes through the ten biggest first; *Find it* and *Name it*
+  ask them in any order. Only the ten are coloured on the map. It applies
+  to the towns; roads go in random order.
 - **Towns per round** or **Roads per round** sets the length of a round. It
-  starts at all of them.
+  starts at all of them. By population always plays ten.
 
 ## How a Game Goes
 
@@ -95,3 +101,30 @@ Town boundaries, county and population come from
 the list of metro Boston towns from the
 [Metropolitan Area Planning Council](https://www.mapc.org/), and the roads
 from the MassDOT road inventory, published by MassGIS. All three are public.
+
+## Population, 2020 Census
+
+The 351 cities and towns by their population in the 2020 Census, as
+published by MassGIS. Metro Boston is the 101 towns of the Metropolitan Area
+Planning Council.
+
+```{=html}
+<div id="geo-poptable"></div>
+<script>
+(function () {
+  var data = window.GEO_QUIZ.data.filter(function (c) { return c.pop > 0; })
+    .sort(function (a, b) { return b.pop - a.pop; });
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var rows = data.map(function (c, i) {
+    var m = /^An? (city|town) in (.+) County/.exec(c.info || "") || [];
+    return "<tr><td class=\"num\">" + (i + 1) + "</td><td>" + esc(c.name) + "</td><td>" +
+      esc(m[1] || "") + "</td><td>" + esc(m[2] || "") + "</td><td class=\"num\">" +
+      c.pop.toLocaleString("en-US") + "</td><td>" + (c.cont.indexOf("Metro Boston") >= 0 ? "Yes" : "") + "</td></tr>";
+  });
+  document.getElementById("geo-poptable").innerHTML =
+    '<table class="table table-sm geo-poptable"><thead><tr><th class="num">Rank</th><th>Name</th>' +
+    '<th>City or town</th><th>County</th><th class="num">Population</th><th>Metro Boston</th></tr></thead><tbody>' +
+    rows.join("") + "</tbody></table>";
+})();
+</script>
+```
