@@ -249,3 +249,25 @@
 .geo-c.geo-deco.is-water path { fill: #a9d3ef; stroke: #7fb6dc; stroke-width: 0.5px; }
 .geo-label.is-park { fill: #3d6b2a; font-style: italic; }
 .geo-label.is-water { fill: #2a5f8a; font-style: italic; }
+/* Newton: each village in one of a few tints, neighbours never alike, and
+   a darker shade of its own tint when it is the one shown or asked. The
+   done colours (green, yellow, red) still win. */
+.geo-map[data-set="villages"] .geo-c.is-set.tint-0 path { fill: #f3e1ad; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-1 path { fill: #f6c9a8; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-2 path { fill: #d9cdee; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-3 path { fill: #f1c3d2; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-4 path { fill: #e3d5c3; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-0:hover path { fill: #ead08a; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-1:hover path { fill: #efb487; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-2:hover path { fill: #c7b6e6; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-3:hover path { fill: #e8a9be; }
+.geo-map[data-set="villages"] .geo-c.is-set.tint-4:hover path { fill: #d4c0a8; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-0 path { fill: #c9962a; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-1 path { fill: #d06a34; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-2 path { fill: #7b5cb8; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-3 path { fill: #bf4c72; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-4 path { fill: #94704a; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-good path { fill: #5cb87a; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-late path { fill: #f2c14e; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-shown path { fill: #e06666; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-wrong path { fill: #b23b3b; }

@@ -377,7 +377,8 @@
       if (!d) { return; }
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "");
+      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") +
+        (c.tint !== undefined ? " tint-" + c.tint : "");
       g.setAttribute("class", cls);
       // Parks and water lie over the places; a highlighted place goes under
       // them, not over.

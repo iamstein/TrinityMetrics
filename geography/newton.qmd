@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111700">
+<link rel="stylesheet" href="countries.css?v=202612111800">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612111700"></script>
-<script src="countries.js?v=202612111700"></script>
+<script src="newton-data.js?v=202612111800"></script>
+<script src="countries.js?v=202612111800"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -67,11 +67,14 @@ resources:
 
 ## How a Game Goes
 
-Each village is shaded, with a dark dot at its village centre, the cluster
-of shops and the station or square the village grew up round. A village is
-coloured once it is done: green if it was right the first time, yellow if it
-took more than one try, and red if it was shown after three misses. A wrong
-tap says which village was tapped. The towns round Newton are grey.
+Each village is shaded in one of four colours, chosen so that two villages
+side by side never match, with a dark dot at its village centre, the cluster
+of shops and the station or square the village grew up round. The village
+shown in *Learn it*, or asked in *Name it*, turns a darker shade of its own
+colour. A village is coloured once it is done: green if it was right the
+first time, yellow if it took more than one try, and red if it was shown
+after three misses. A wrong tap says which village was tapped. The towns
+round Newton are grey.
 
 Fifteen roads are drawn and named in every game, to help find the way:
 

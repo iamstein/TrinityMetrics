@@ -284,6 +284,21 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, water_p
             print("WARNING:", name, "in", len(u.geoms), "pieces; keeping the largest", [round(g.area * 111000 * 111000) for g in u.geoms])
             u = max(u.geoms, key=lambda g: g.area)
         villages[name] = from_plane(u)
+    # Colours, as in a school atlas: villages that share a border (more than
+    # a point) get different tints, from TINTS of them, chosen greedily with
+    # the villages with the most neighbours first.
+    TINTS = 5
+    nbrs = {n: set() for n in villages}
+    for a in villages:
+        for b in villages:
+            if a < b and villages[a].buffer(2e-6).intersection(villages[b].boundary).length > 1e-4:
+                nbrs[a].add(b)
+                nbrs[b].add(a)
+    tint = {}
+    for n in sorted(villages, key=lambda n: (-len(nbrs[n]), n)):
+        used = {tint[m] for m in nbrs[n] if m in tint}
+        tint[n] = min(t for t in range(TINTS) if t not in used)
+    print("tints:", tint)
     rings = {}
     data = []
     for i, (name, x, y) in enumerate(centres):
@@ -294,7 +309,7 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, water_p
         data.append({
             "id": "V%d" % (i + 1), "set": "villages", "name": name, "quiz": True, "cont": ["Newton"],
             "shape": ";".join(enc(r) for r in rs), "lx": round(x, 5), "ly": round(y, 5),
-            "cx": round(x, 5), "cy": round(y, 5),
+            "cx": round(x, 5), "cy": round(y, 5), "tint": tint[name],
         })
         print(name, "one piece,", len(rs) - 1, "holes")
 
