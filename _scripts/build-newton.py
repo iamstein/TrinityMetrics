@@ -1,14 +1,17 @@
 """Build geography/newton-data.js, the data for the Newton villages quiz.
 
-Usage:
-  python3 -I _scripts/build-newton.py villages.geojson city.geojson zips.geojson \
-      census-towns.geojson streets.geojson geography/newton-data.js
+Usage (needs shapely, for example in a virtual environment):
+  python -I _scripts/build-newton.py villages.geojson city.geojson zips.geojson \
+      census-towns.geojson streets.geojson water.geojson parks.geojson \
+      geography/newton-data.js
 
 villages.geojson  City of Newton GIS, Data/MapServer/0 (village centres, points)
 city.geojson      City of Newton GIS, TieCards/MapServer/4 (the city boundary)
 zips.geojson      City of Newton GIS, Data/MapServer/25 (ZIP code areas)
 census-towns      Census TIGERweb Generalized_ACS2025 layer 7, the neighbouring towns
 streets.geojson   City of Newton GIS, Data/MapServer/15 (all street centre lines)
+water.geojson     City of Newton GIS, Data/MapServer/30 (surface water)
+parks.geojson     City of Newton GIS, Data/MapServer/37 (open space)
 
 Newton's villages have no official boundaries; the city publishes only a
 point for each village centre. Its ZIP code areas are the nearest thing to
@@ -28,6 +31,10 @@ fewer than one might expect.
 import json
 import math
 import sys
+
+from shapely import affinity
+from shapely.geometry import Point, Polygon, shape
+from shapely.ops import unary_union
 
 SCALE = 10000
 TOL = 0.00006
@@ -54,6 +61,15 @@ STREETS = [
 BOUNDARY_M = 200
 RUN_M = 60
 NEAR_M = 30
+# Lakes and ponds of WATER_M2 or more, and the Charles River, in blue; parks
+# and conservation land of PARK_M2 or more in green, leaving out private
+# golf clubs, cemeteries, school grounds and the aqueduct strip. The
+# biggest are named: WATER_LABEL_M2 or PARK_LABEL_M2 or more in all.
+WATER_M2 = 30000
+PARK_M2 = 90000
+WATER_LABEL_M2 = 60000
+PARK_LABEL_M2 = 110000
+NOT_PARKS = ("Country Club", "Cemetery", "Golf", "School", "Aqueduct")
 NEIGHBOURS = ["Boston", "Brookline", "Needham", "Wellesley", "Weston", "Waltham", "Watertown", "Dedham"]
 
 
@@ -187,7 +203,7 @@ def seg_dist(px, py, a, b):
     return math.hypot(qx - ax - t * dx, py - ay - t * dy) * 111320
 
 
-def main(villages_path, city_path, zips_path, census_path, streets_path, dst):
+def main(villages_path, city_path, zips_path, census_path, streets_path, water_path, parks_path, dst):
     city = json.load(open(city_path))["features"][0]["geometry"]
     assert city["type"] == "Polygon"
     outer = dp_ring(city["coordinates"][0], TOL)
@@ -198,49 +214,89 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, dst):
         x, y = f["geometry"]["coordinates"]
         centres.append((name, x, y))
     centres.sort()
-    rings = {name: [] for name, _, _ in centres}
-    zips = json.load(open(zips_path))["features"]
-    # A piece of a ZIP code with no centre in it goes to the nearest centre
-    # in another piece of the same ZIP code, or failing that the nearest.
-    # Its one hole, a piece of Waban inside Newton Lower Falls, is left out:
-    # Waban's piece is drawn over it.
-    by_zip = {}
-    for f in zips:
-        assert f["geometry"]["type"] == "Polygon"
-        ring = f["geometry"]["coordinates"][0]
-        by_zip.setdefault(f["properties"]["ZIPCODE"], []).extend(c for c in centres if inside(c[1], c[2], ring))
-    for f in zips:
-        ring = f["geometry"]["coordinates"][0]
-        here = [c for c in centres if inside(c[1], c[2], ring)]
-        if not here:
-            pool = by_zip[f["properties"]["ZIPCODE"]] or centres
-            mx = sum(p[0] for p in ring) / len(ring)
-            my = sum(p[1] for p in ring) / len(ring)
-            here = [min(pool, key=lambda c: ((c[1] - mx) * K) ** 2 + (c[2] - my) ** 2)]
-        for name, x, y in here:
-            cell = [(px * K, py) for px, py in ring]
-            xi, yi = x * K, y
-            for name2, x2, y2 in here:
-                if name2 != name:
-                    xj, yj = x2 * K, y2
-                    cell = clip(cell, xj - xi, yj - yi, (xj * xj + yj * yj - xi * xi - yi * yi) / 2)
-            if len(cell) >= 3:
-                rings[name].append([(px / K, py) for px, py in cell])
-        print(f["properties"]["ZIPCODE"], [c[0] for c in here])
+    # Each ZIP area is cut between the village centres inside it, every point
+    # to the nearest (Voronoi cells, in a plane scaled by K). Then each
+    # village keeps only the connected piece holding its centre; every other
+    # piece (a ZIP area with no centre, a stray sliver from a cut, the
+    # detached part of 02467, the Waban enclave in Lower Falls) goes to the
+    # neighbour it shares the longest border with, so every village is one
+    # piece.
+    def to_plane(g):
+        return affinity.scale(g, xfact=K, yfact=1, origin=(0, 0))
+
+    def from_plane(g):
+        return affinity.scale(g, xfact=1 / K, yfact=1, origin=(0, 0))
+
+    pts = {name: Point(x * K, y) for name, x, y in centres}
+
+    def nearer(a, b):
+        """The half of the plane nearer point a than point b."""
+        dx, dy = b.x - a.x, b.y - a.y
+        mx, my = (a.x + b.x) / 2, (a.y + b.y) / 2
+        far = 10
+        return Polygon([(mx - dy * far, my + dx * far), (mx + dy * far, my - dx * far),
+                        (mx + dy * far - dx * far, my - dx * far - dy * far),
+                        (mx - dy * far - dx * far, my + dx * far - dy * far)])
+
+    pieces = []  # [polygon in the plane, village or None]
+    for f in json.load(open(zips_path))["features"]:
+        z = to_plane(shape(f["geometry"])).buffer(0)
+        here = [n for n in pts if z.contains(pts[n])]
+        if len(here) == 1:
+            parts = [(z, here[0])]
+        elif here:
+            parts = []
+            for n in here:
+                cut = z
+                for m in here:
+                    if m != n:
+                        cut = cut.intersection(nearer(pts[n], pts[m]))
+                parts.append((cut, n))
+        else:
+            parts = [(z, None)]
+        for g, n in parts:
+            for poly in getattr(g, "geoms", [g]):
+                if poly.geom_type == "Polygon" and poly.area > 0:
+                    pieces.append([poly, n])
+        print(f["properties"]["ZIPCODE"], here or "(no centre)")
+    for pc in pieces:
+        if pc[1] and not pc[0].buffer(1e-9).contains(pts[pc[1]]):
+            pc[1] = None
+    while any(pc[1] is None for pc in pieces):
+        for pc in pieces:
+            if pc[1] is not None:
+                continue
+            best, n = 0, None
+            edge = pc[0].buffer(2e-6)
+            for other in pieces:
+                if other[1] is not None:
+                    shared = edge.intersection(other[0].boundary).length
+                    if shared > best:
+                        best, n = shared, other[1]
+            pc[1] = n
+    villages = {}
+    for name in pts:
+        u = unary_union([pc[0].buffer(1e-9) for pc in pieces if pc[1] == name]).buffer(-1e-9)
+        if u.geom_type != "Polygon":
+            real = [g for g in u.geoms if g.area > 1e-10]
+            u = real[0] if len(real) == 1 else u
+        if u.geom_type != "Polygon":
+            print("WARNING:", name, "in", len(u.geoms), "pieces; keeping the largest", [round(g.area * 111000 * 111000) for g in u.geoms])
+            u = max(u.geoms, key=lambda g: g.area)
+        villages[name] = from_plane(u)
+    rings = {}
     data = []
     for i, (name, x, y) in enumerate(centres):
-        polys = []
-        for r in rings[name]:
-            r = r + [r[0]] if r[0] != r[-1] else r
-            r = dp_ring(r, TOL)
-            if len(r) >= 4:
-                polys.append(r)
+        g = villages[name].simplify(TOL, preserve_topology=True)
+        assert g.geom_type == "Polygon", name
+        rs = [list(g.exterior.coords)] + [list(r.coords) for r in g.interiors]
+        rings[name] = [list(villages[name].exterior.coords)]
         data.append({
             "id": "V%d" % (i + 1), "set": "villages", "name": name, "quiz": True, "cont": ["Newton"],
-            "shape": "|".join(enc(r) for r in polys), "lx": round(x, 5), "ly": round(y, 5),
+            "shape": ";".join(enc(r) for r in rs), "lx": round(x, 5), "ly": round(y, 5),
             "cx": round(x, 5), "cy": round(y, 5),
         })
-        print(name, len(polys), "pieces")
+        print(name, "one piece,", len(rs) - 1, "holes")
 
     # The lines between villages: every edge of every village, kept where
     # another village's edge runs within NEAR_M of it (so not the city line).
@@ -273,6 +329,49 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, dst):
             "shape": "|".join(";".join(enc(r) for r in rs) for rs in polys),
             "lx": polys[0][0][0][0], "ly": polys[0][0][0][1],
         })
+    # Parks and water, drawn over the villages and named when big. Areas in
+    # square metres; only what lies within 600 m of the city is kept.
+    near_city = shape(city).buffer(0.0075)
+    m2 = 111320 * 111320 * K
+    for kind, path in (("water", water_path), ("park", parks_path)):
+        groups = {}
+        for f in json.load(open(path))["features"]:
+            if not f["geometry"]:
+                continue
+            p = f["properties"]
+            nm = (p.get("NAME") or p.get("Name") or "").strip()
+            if kind == "park" and (not nm or any(w in nm for w in NOT_PARKS)):
+                continue
+            g = shape(f["geometry"]).buffer(0)
+            if not g.intersects(near_city):
+                continue
+            key = nm if kind == "park" or nm == "Charles River" else "%s#%d" % (nm, p["OBJECTID"])
+            groups.setdefault(key, []).append(g)
+        n = 0
+        for key, gs in sorted(groups.items()):
+            name = key.split("#")[0]
+            g = unary_union(gs).intersection(near_city)
+            area = g.area * m2
+            if area < (WATER_M2 if kind == "water" else PARK_M2) and name != "Charles River":
+                continue
+            g = g.simplify(TOL / 2, preserve_topology=True)
+            polys = [q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area * m2 > 2000]
+            if not polys:
+                continue
+            n += 1
+            biggest = max(polys, key=lambda q: q.area)
+            lp = biggest.representative_point()
+            item = {
+                "id": "%s%d" % ("W" if kind == "water" else "P", n), "name": name or "A pond",
+                "quiz": False, "cont": [], "deco": kind,
+                "shape": "|".join(";".join(enc(list(r.coords)) for r in [q.exterior] + list(q.interiors)) for q in polys),
+                "lx": round(lp.x, 5), "ly": round(lp.y, 5),
+            }
+            if name and area >= (WATER_LABEL_M2 if kind == "water" else PARK_LABEL_M2):
+                item["label"] = name
+            data.append(item)
+            print(kind, name, round(area), "m2", "(named)" if "label" in item else "")
+
     segs = {}
     majors = set()
     along = {}  # street name: [metres along a village line, best run, its length]
@@ -346,4 +445,4 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:7])
+    main(*sys.argv[1:9])

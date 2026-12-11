@@ -373,8 +373,11 @@
       if (!d) { return; }
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      var cls = "geo-c" + (inGame(c) ? " is-set" : "");
+      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "");
       g.setAttribute("class", cls);
+      // Parks and water lie over the places; a highlighted place goes under
+      // them, not over.
+      if (c.deco && !overlay) { overlay = g; }
       var path = document.createElementNS(SVGNS, "path");
       path.setAttribute("d", d);
       g.appendChild(path);
@@ -449,18 +452,23 @@
     // the name of each place with a centre, under its dot.
     labelEls = [];
     DATA.forEach(function (c) {
-      var text = c.ref && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
+      var text = (c.ref || c.deco) && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
-      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : " is-place"));
+      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : " is-place"));
       t.textContent = text;
       if (!centerLayer) {
         centerLayer = document.createElementNS(SVGNS, "g");
         svg.appendChild(centerLayer);
       }
       centerLayer.appendChild(t);
-      labelEls.push({ el: t, x: (c.ref ? c.lx : c.cx) * k, y: -(c.ref ? c.ly : c.cy), below: !c.ref, rot: c.rot || 0 });
+      var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
+      labelEls.push({ el: t, x: at[0] * k, y: -at[1], below: c.cx !== undefined, rot: c.rot || 0,
+        rank: c.cx !== undefined ? 0 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
     });
+    // When labels would overlap, the first kept wins: places, highways,
+    // main streets, parks and water, then the streets along village lines.
+    labelEls.sort(function (a, b) { return a.rank - b.rank; });
     applyViewBox();
   }
 
@@ -486,7 +494,7 @@
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
       l.el.setAttribute("x", l.x.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : -4 / ppu)).toFixed(6));
+      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.rank === 3 ? 4 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
@@ -523,7 +531,8 @@
     var mx = vb.w * 0.05, my = vb.h * 0.05;
     var inView = x0 >= vb.x + mx && x1 <= vb.x + vb.w - mx && y0 >= vb.y + my && y1 <= vb.y + vb.h - my;
     if (inView && fit >= vb.w / 10 && fit <= vb.w / 2) { return; }
-    var w = Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, fit * 5));
+    // Only off screen, at a size between a tenth and a half: move, no zoom.
+    var w = fit >= vb.w / 10 && fit <= vb.w / 2 ? vb.w : Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, fit * 5));
     var to = { w: w, h: w * aspect };
     to.x = (x0 + x1) / 2 - to.w / 2;
     to.y = (y0 + y1) / 2 - to.h / 2;

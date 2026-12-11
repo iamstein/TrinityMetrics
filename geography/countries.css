@@ -243,3 +243,9 @@
 .geo-label.is-place { fill: #1f4e79; font-weight: 600; }
 /* Newton: the lines between villages, darker so they can be followed. */
 .geo-map[data-set="villages"] .geo-c.is-set path { stroke: #6f5f3a; stroke-width: 1.6px; }
+/* Parks and water on the Newton map: shading only, not tappable. */
+.geo-c.geo-deco { pointer-events: none; }
+.geo-c.geo-deco.is-park path { fill: #b9dca0; stroke: #8fbf73; stroke-width: 0.5px; }
+.geo-c.geo-deco.is-water path { fill: #a9d3ef; stroke: #7fb6dc; stroke-width: 0.5px; }
+.geo-label.is-park { fill: #3d6b2a; font-style: italic; }
+.geo-label.is-water { fill: #2a5f8a; font-style: italic; }
