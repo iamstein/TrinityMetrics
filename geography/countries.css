@@ -159,3 +159,52 @@
 .geo-map[data-set="roads"] .geo-c:not(.geo-road) .geo-dot { display: none; }
 .geo-sound-note { margin: 0 0 0.4rem; color: #8a5a00; font-size: 0.95rem; }
 .geo-sound-note[hidden] { display: none; }
+
+/* The game itself spans the window, wider than the text column, and on a
+   wide screen the prompt, the feedback line and the buttons sit on the map
+   rather than above and below it. */
+@media (min-width: 800px) {
+  /* Title, map and buttons fit in the window together. */
+  .geo-app.geo-game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: calc(100vw - 3rem);
+    max-width: none;
+    margin: 0.5rem 0 1rem calc(50% - 50vw + 1.5rem);
+  }
+  .geo-game .geo-map { max-height: calc(100vh - 12.5rem); }
+  .geo-game > * { grid-column: 1; }
+  .geo-game > .geo-mapwrap { grid-row: 1; }
+  .geo-game > .geo-top, .geo-game > .geo-feedback, .geo-game > .geo-actions {
+    grid-row: 1;
+    z-index: 2;
+    pointer-events: none;
+    margin: 0.5rem;
+  }
+  .geo-game > .geo-top > *, .geo-game > .geo-feedback, .geo-game > .geo-actions > * { pointer-events: auto; }
+  .geo-game > .geo-feedback { pointer-events: none; }
+  .geo-game > .geo-top {
+    align-self: start;
+    justify-self: start;
+    max-width: calc(100% - 4rem);
+    padding: 0.2rem 0.8rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .geo-game > .geo-actions { align-self: end; justify-self: center; margin-bottom: 0.7rem; }
+  .geo-game > .geo-actions button { background: rgba(255, 255, 255, 0.95); }
+  .geo-game > .geo-feedback {
+    align-self: end;
+    justify-self: start;
+    max-width: 40%;
+    min-height: 0;
+    margin-bottom: 0.7rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .geo-game > .geo-feedback:empty { visibility: hidden; }
+  .geo-game > .geo-answer { grid-row: 2; }
+  .geo-game > .geo-sound-note { grid-row: 3; margin-top: 0.4rem; }
+  .geo-game > .geo-done { grid-row: 4; }
+}
