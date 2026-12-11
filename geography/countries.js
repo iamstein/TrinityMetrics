@@ -64,6 +64,9 @@
   // it, 10 was the default and was saved with every other change, so a
   // stored 10 says nothing about a choice; reset it once.
   if (!(settings.v >= 2)) { settings.size = 0; settings.v = 2; }
+  // Version 3 made Learn it with sound off the default. Mode and sound were
+  // saved with every other change too, so they are reset once.
+  if (!(settings.v >= 3)) { settings.mode = "learn"; settings.speak = false; settings.v = 3; }
   // A link can start a particular game, such as
   // countries.html?mode=learn&order=song; what it names is saved like a
   // choice made in Settings, and checked below like one.
@@ -75,11 +78,12 @@
     });
     ["mode", "order", "view", "set", "answer"].forEach(function (k) { if (q[k]) { settings[k] = q[k]; } });
     if (q.level) { settings.level = Number(q.level) - 1; }
+    if (q.speak) { settings.speak = q.speak === "on"; }
   })();
   if (!VIEWS[settings.view]) { settings.view = CFG ? VIEW_NAMES[0] : "Europe"; }
   if (SETS && !SETS.some(function (x) { return x.key === settings.set; })) { settings.set = SETS[0].key; }
-  if (["learn", "find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
-  if (typeof settings.speak !== "boolean") { settings.speak = true; }
+  if (["learn", "find", "name"].indexOf(settings.mode) < 0) { settings.mode = "learn"; }
+  if (typeof settings.speak !== "boolean") { settings.speak = false; }
   // keep: a place stays coloured once it is done; false is the harder game.
   if (typeof settings.keep !== "boolean") { settings.keep = true; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }

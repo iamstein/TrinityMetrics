@@ -12,7 +12,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111600">
+<link rel="stylesheet" href="countries.css?v=202612111700">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -40,32 +40,33 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612111600"></script>
-<script src="yakko-order.js?v=202612111600"></script>
-<script src="countries.js?v=202612111600"></script>
+<script src="world-countries.js?v=202612111700"></script>
+<script src="yakko-order.js?v=202612111700"></script>
+<script src="countries.js?v=202612111700"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
   are asked in both Europe and Asia.
-- **Game** picks the way to play. *Learn it* colours each country in turn,
-  shows its name and says it aloud. Next, the right arrow key or the space
-  bar moves on; Back or the left arrow key returns to the one before. Tap a
-  country in the round to show it instead, coloured and named, and Next
-  carries on from there; tap any other to hear its name. The map moves and zooms so the country
-  is on screen at a size that is easy to see, with its neighbours round it.
-  *Find it*
-  names a country and you tap it. *Name it* colours a country orange and you
-  name it.
+- **Game** picks the way to play, and starts on *Learn it*. *Learn it*
+  colours each country in turn, shows its name and, with Read aloud on, says
+  it. Next, the right arrow key or the space bar moves on; Back or the left
+  arrow key returns to the one before. Tap a country in the round to show it
+  instead, coloured and named, and Next carries on from there; tap any other
+  to have it named. The map moves and zooms so the country is on screen at a
+  size that is easy to see, with its neighbours round it. *Find it* names a
+  country and you tap it. *Name it* colours a country orange and you name
+  it.
 - **Once done** says what happens to a country once it is done. *Stays
   coloured* keeps it in green, yellow or red, as below. *Goes back to plain*
   returns it to the map's plain colour when the next question comes up, so
   the map gives no clue which are left.
-- **Read aloud** says the country names: the country in *Learn it*, the
-  country to find in *Find it*, once (a right tap moves on without saying it
-  again), and the answer in *Name it* once it is shown. The 🔊
-  button says it again. It uses the browser's own voice, so the sound has to
-  be on: an iPhone or iPad on silent (the switch on the side) says nothing,
-  whatever the volume. If a press of 🔊 gives no sound, the page says so.
+- **Read aloud** starts off. Turned on, it says the country names: the
+  country in *Learn it*, the country to find in *Find it*, once (a right tap
+  moves on without saying it again), and the answer in *Name it* once it is
+  shown. The 🔊 button says it again. It uses the browser's own voice, so the
+  sound has to be on: an iPhone or iPad on silent (the switch on the side)
+  says nothing, whatever the volume. If a press of 🔊 gives no sound, the
+  page says so.
 - **Naming** applies to *Name it*. *Choose from four* offers the right name
   and three countries near it. *Type the name* takes a typed answer and
   forgives a typo of a letter or two.
