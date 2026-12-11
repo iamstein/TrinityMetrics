@@ -15,7 +15,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120000">
+<link rel="stylesheet" href="countries.css?v=202612120100">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -43,8 +43,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612120000"></script>
-<script src="countries.js?v=202612120000"></script>
+<script src="newton-data.js?v=202612120100"></script>
+<script src="countries.js?v=202612120100"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -103,7 +103,9 @@ as Crystal Lake, Hammond Pond, Cold Spring Park and Webster Conservation
 Area. Private golf clubs and cemeteries are left out. A park or lake named after a village,
 such as Chestnut Hill Reservoir, is drawn but not named, since the name
 would give the village away. Where two names
-would overlap, one is left off until the map is zoomed in. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
+would overlap, one is left off until the map is zoomed in. Drag the map to move it, and pinch, scroll or use the buttons to zoom. Zoom right out and the map shows
+Massachusetts, the states round it and the ocean; the names of the towns
+round Newton move to the middle of each town as it shrinks.
 
 ## Where the Villages Are
 

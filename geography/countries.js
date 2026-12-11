@@ -353,8 +353,9 @@
     var sea = document.createElementNS(SVGNS, "rect");
     // An inland map (Newton) has land, not sea, past the towns drawn.
     sea.setAttribute("class", "geo-sea" + (CFG && CFG.inland ? " is-land" : ""));
-    sea.setAttribute("x", base.x - base.w * 4); sea.setAttribute("y", base.y - base.h * 4);
-    sea.setAttribute("width", base.w * 9); sea.setAttribute("height", base.h * 9);
+    // The sea reaches past the furthest the map can be zoomed out.
+    sea.setAttribute("x", base.x - base.w * (MAX_OUT + 1)); sea.setAttribute("y", base.y - base.h * (MAX_OUT + 1));
+    sea.setAttribute("width", base.w * (2 * MAX_OUT + 3)); sea.setAttribute("height", base.h * (2 * MAX_OUT + 3));
     svg.appendChild(sea);
 
     var dots = [], lines = [];
@@ -382,7 +383,7 @@
       if (!d) { return; }
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") +
+      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") + (c.state ? " geo-state" : "") +
         (c.tint !== undefined ? " tint-" + c.tint : "");
       g.setAttribute("class", cls);
       // Parks and water lie over the places; a highlighted place goes under
@@ -467,11 +468,11 @@
       // then the biggest.
       var named = CFG && CFG.learnNames && settings.mode === "learn" && !c.line &&
         c.set === settings.set && inView(c, viewName());
-      var text = (c.ref || c.deco || c.town) && c.label ? c.label :
+      var text = (c.ref || c.deco || c.town || c.state) && c.label ? c.label :
         (c.cx !== undefined && settings.mode === "learn" && inGame(c)) || named ? c.name : "";
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
-      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town ? " is-town" : " is-place"));
+      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town || c.state ? " is-town" : " is-place"));
       t.textContent = text;
       if (!centerLayer) {
         centerLayer = document.createElementNS(SVGNS, "g");
@@ -480,7 +481,8 @@
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
       labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0,
-        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 :
+        mx: c.mx !== undefined ? c.mx * k : null, my: c.my !== undefined ? -c.my : null,
+        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 : c.state ? 0.6 :
           c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
@@ -502,16 +504,31 @@
       d.el.setAttribute("r", (DOT_PX / ppu).toFixed(5));
       d.el.style.display = d.size * ppu > DOT_HIDE_PX ? "none" : "";
     });
-    centerEls.forEach(function (el) { el.setAttribute("r", (CENTER_PX / ppu).toFixed(5)); });
+    // Far out (past 5 times the whole map) the village dots would pile up.
+    var farOut = vb.w / base.w > 5;
+    centerEls.forEach(function (el) {
+      el.setAttribute("r", (CENTER_PX / ppu).toFixed(5));
+      el.style.display = farOut ? "none" : "";
+    });
     // Labels keep their size on screen: 12px for a street, 13px for a place
     // set 15px under its dot.
+    // How far out the map is zoomed, as a multiple of its whole view. A
+    // neighbouring town's name slides from beside Newton to the middle of
+    // the town between 1 and 3 times out. Far out, the small labels go:
+    // streets, parks and water past 2.5 times, places past 5, towns past
+    // 10; the states' names show from 3 times out.
+    var out = vb.w / base.w, slide = Math.max(0, Math.min(1, (out - 1) / 2));
+    function shownAt(l) {
+      return l.rank === 0.6 ? out >= 3 : l.rank === 0.5 ? out <= 10 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
+    }
     labelEls.forEach(function (l) {
-      var px = l.below ? 13 : l.rank === 0.5 ? 15 : 12;
+      var px = l.below ? 13 : l.rank === 0.5 || l.rank === 0.6 ? 15 : 12;
+      var lx = l.mx === null ? l.x : l.x + (l.mx - l.x) * slide, ly = l.my === null ? l.y : l.y + (l.my - l.y) * slide;
       l.el.setAttribute("font-size", (px / ppu).toFixed(6));
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
-      l.el.setAttribute("x", l.x.toFixed(6));
+      l.el.setAttribute("x", lx.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
+      l.el.setAttribute("y", (ly + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 || l.rank === 0.6 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
@@ -520,7 +537,11 @@
     // left off. All the boxes are read in one pass, then the clashes hidden.
     var order = labelEls.filter(function (l) { return l.id && groups[l.id] && groups[l.id].classList.contains("is-target"); })
       .concat(labelEls.filter(function (l) { return !(l.id && groups[l.id] && groups[l.id].classList.contains("is-target")); }));
-    order.forEach(function (l) { l.el.style.display = ""; });
+    order = order.filter(function (l) {
+      var on = shownAt(l);
+      l.el.style.display = on ? "" : "none";
+      return on;
+    });
     var rects = order.map(function (l) { return l.el.getBoundingClientRect(); });
     var kept = [];
     order.forEach(function (l, i) {
@@ -537,7 +558,7 @@
   // size that is easy to see, with the land round them for context: about
   // a fifth of the view across. The view stays put when they are on
   // screen already at between a tenth and a half of it.
-  var glide = 0, MAX_ZOOM = 16, MAX_OUT = 3;
+  var glide = 0, MAX_ZOOM = 16, MAX_OUT = CFG && CFG.maxOut || 3;
   function bringIntoView(ids) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     ids.forEach(function (id) {

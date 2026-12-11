@@ -282,3 +282,7 @@
 .geo-prompt a.geo-note-link { text-decoration: underline dotted; text-underline-offset: 0.2em; color: inherit; }
 span[id^="v-"]:target { background: #fff1b8; border-radius: 0.2rem; }
 .geo-label.is-town { fill: #6b6b6b; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+/* States round Newton's map, seen zoomed right out: land, with white lines
+   between them, and not tappable. */
+.geo-c.geo-state path { stroke: #fff; stroke-width: 1.4px; }
+.geo-c.geo-state { pointer-events: none; }
