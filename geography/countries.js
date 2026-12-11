@@ -79,6 +79,8 @@
   if (SETS && !SETS.some(function (x) { return x.key === settings.set; })) { settings.set = SETS[0].key; }
   if (["learn", "find", "name"].indexOf(settings.mode) < 0) { settings.mode = "find"; }
   if (typeof settings.speak !== "boolean") { settings.speak = true; }
+  // keep: a place stays coloured once it is done; false is the harder game.
+  if (typeof settings.keep !== "boolean") { settings.keep = true; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
   if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
   if (["random", "song"].indexOf(settings.order) < 0 || !SONG.length) { settings.order = "random"; }
@@ -611,10 +613,12 @@
   // Learn it keeps the places already shown, so Back can return to them.
   var learned = [];
   function nextQuestion() {
-    if (cur && settings.mode === "learn") {
+    if (cur && !settings.keep) {
+      cur.e.ids.forEach(function (id) { setState(id, null); });
+    } else if (cur && settings.mode === "learn") {
       cur.e.ids.forEach(function (id) { setState(id, "is-good"); });
-      learned.push(cur.e);
     }
+    if (cur && settings.mode === "learn") { learned.push(cur.e); }
     nextBtn.hidden = true;
     backBtn.hidden = !(settings.mode === "learn" && learned.length);
     feedbackEl.textContent = "";
@@ -990,6 +994,9 @@
     opts.appendChild(radioRow("geo-answer", "Naming",
       [["choose", "Choose from four"], ["type", "Type the name"]],
       settings.answer, function (v) { settings.answer = v; save(); start(); }));
+    opts.appendChild(radioRow("geo-keep", "Once done",
+      [[true, "Stays coloured"], [false, "Goes back to plain (harder)"]],
+      settings.keep, function (v) { settings.keep = v; save(); start(); }));
     if (synth) {
       opts.appendChild(radioRow("geo-speak", "Read aloud",
         [[true, "On: say the " + noun().one + " names"], [false, "Off"]],
