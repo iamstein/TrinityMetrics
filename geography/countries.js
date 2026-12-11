@@ -488,6 +488,10 @@
     // When labels would overlap, the first kept wins: places, highways,
     // main streets, parks and water, then the streets along village lines.
     labelEls.sort(function (a, b) { return a.rank - b.rank; });
+    pin = null;
+    if (pinId && !groups[pinId]) { pinId = null; searchStatus(""); }
+    if (pinId) { drawPin(); }
+    fillSearchList();
     applyViewBox();
   }
 
@@ -504,6 +508,7 @@
       d.el.setAttribute("r", (DOT_PX / ppu).toFixed(5));
       d.el.style.display = d.size * ppu > DOT_HIDE_PX ? "none" : "";
     });
+    if (pin) { pin.setAttribute("transform", "translate(" + pinAt[0].toFixed(6) + " " + pinAt[1].toFixed(6) + ") scale(" + (1 / ppu).toFixed(8) + ")"); }
     // Far out (past 5 times the whole map) the village dots would pile up.
     var farOut = vb.w / base.w > 5;
     centerEls.forEach(function (el) {
@@ -559,7 +564,7 @@
   // a fifth of the view across. The view stays put when they are on
   // screen already at between a tenth and a half of it.
   var glide = 0, MAX_ZOOM = 16, MAX_OUT = CFG && CFG.maxOut || 3;
-  function bringIntoView(ids) {
+  function bringIntoView(ids, far) {
     var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     ids.forEach(function (id) {
       var g = groups[id];
@@ -575,7 +580,7 @@
     var inView = x0 >= vb.x + mx && x1 <= vb.x + vb.w - mx && y0 >= vb.y + my && y1 <= vb.y + vb.h - my;
     if (inView && fit >= vb.w / 10 && fit <= vb.w / 2) { return; }
     // Only off screen, at a size between a tenth and a half: move, no zoom.
-    var w = fit >= vb.w / 10 && fit <= vb.w / 2 ? vb.w : Math.min(base.w * 1.2, Math.max(base.w / MAX_ZOOM, fit * 5));
+    var w = fit >= vb.w / 10 && fit <= vb.w / 2 ? vb.w : Math.min(base.w * (far ? MAX_OUT : 1.2), Math.max(base.w / MAX_ZOOM, fit * (far ? 12 : 5)));
     var to = { w: w, h: w * aspect };
     to.x = (x0 + x1) / 2 - to.w / 2;
     to.y = (y0 + y1) / 2 - to.h / 2;
@@ -1241,6 +1246,77 @@
       [[0, "All"], [10, "10"], [20, "20"]],
       settings.size, function (v) { settings.size = v; save(); start(); }));
   }
+
+  // Search: type a place, a road or another named feature on the map, and
+  // the map moves to it and puts a pin on it. Only what this map draws is
+  // offered, so a search never names something off the map.
+  var pin = null, pinAt = null, pinId = null;
+  var searchBox = document.createElement("form");
+  searchBox.className = "geo-search";
+  searchBox.setAttribute("role", "search");
+  searchBox.innerHTML = '<label for="geo-search-in">Search the map</label>' +
+    '<input id="geo-search-in" type="search" list="geo-search-list" autocomplete="off" placeholder="A place or road">' +
+    '<datalist id="geo-search-list"></datalist><button type="submit">Show</button>' +
+    '<button type="button" class="geo-search-clear" hidden>Clear pin</button><span class="geo-search-status" aria-live="polite"></span>';
+  app.parentNode.insertBefore(searchBox, app);
+  var searchIn = searchBox.querySelector("input"), clearBtn = searchBox.querySelector(".geo-search-clear");
+  function searchName(c) { return c.label || (c.deco ? "" : c.name); }
+  function searchable() {
+    return DATA.filter(function (c) { return groups[c.id] && searchName(c); });
+  }
+  function fillSearchList() {
+    var seen = {}, html = [];
+    searchable().forEach(function (c) {
+      var n = searchName(c);
+      if (!seen[n]) { seen[n] = 1; html.push('<option value="' + esc(n).replace(/"/g, "&quot;") + '">'); }
+    });
+    html.sort();
+    searchBox.querySelector("datalist").innerHTML = html.join("");
+  }
+  function searchStatus(t) { searchBox.querySelector(".geo-search-status").textContent = t; clearBtn.hidden = !pinId; }
+  function pinPoint(c) {
+    var k = Math.cos(VIEWS[viewName()].lat0 * Math.PI / 180), g = groups[c.id];
+    if (c.cx !== undefined) { return [c.cx * k, -c.cy]; }
+    if (c.line || c.ref) {
+      var p = g.querySelector("path");
+      if (p && p.getTotalLength) { var q = p.getPointAtLength(p.getTotalLength() / 2); return [q.x, q.y]; }
+    }
+    if (c.lx !== undefined && !c.state) { return [c.lx * k, -c.ly]; }
+    var b = g.getBBox();
+    return [b.x + b.width / 2, b.y + b.height / 2];
+  }
+  function drawPin() {
+    var c = byId[pinId];
+    pinAt = pinPoint(c);
+    pin = document.createElementNS(SVGNS, "g");
+    pin.setAttribute("class", "geo-pin");
+    pin.innerHTML = '<path d="M0,0 C-2,-8 -10,-13 -10,-21 A10,10 0 1 1 10,-21 C10,-13 2,-8 0,0Z"/><circle cx="0" cy="-21" r="4"/>';
+    svg.appendChild(pin);
+  }
+  searchBox.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var want = searchIn.value.trim().toLowerCase();
+    if (!want) { return; }
+    var all = searchable(), hit = null;
+    [function (n) { return n === want; }, function (n) { return n.indexOf(want) === 0; },
+     function (n) { return n.indexOf(want) >= 0; }].some(function (test) {
+      hit = all.filter(function (c) { return test(searchName(c).toLowerCase()); })[0] || null;
+      return hit;
+    });
+    if (pin) { pin.remove(); pin = null; }
+    if (!hit) { pinId = null; searchStatus("Nothing called \u201c" + searchIn.value.trim() + "\u201d on this map."); return; }
+    pinId = hit.id;
+    drawPin();
+    searchIn.value = searchName(hit);
+    searchStatus("");
+    // A search may go further out than Learn it does, to show a state.
+    bringIntoView([hit.id], true);
+    applyViewBox();
+  });
+  clearBtn.addEventListener("click", function () {
+    if (pin) { pin.remove(); pin = null; }
+    pinId = null; searchIn.value = ""; searchStatus("");
+  });
 
   buildSettings();
   // Start once the whole page is there, so a note further down (Newton's

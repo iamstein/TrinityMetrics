@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120100">
+<link rel="stylesheet" href="countries.css?v=202612120200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -44,9 +44,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612120100"></script>
-<script src="yakko-order.js?v=202612120100"></script>
-<script src="countries.js?v=202612120100"></script>
+<script src="world-countries.js?v=202612120200"></script>
+<script src="yakko-order.js?v=202612120200"></script>
+<script src="countries.js?v=202612120200"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -97,7 +97,7 @@ three misses. A wrong tap says which country was tapped. Small countries,
 such as Malta and the Caribbean islands, carry a circle that can be tapped.
 The circles stay the same size on screen as the map zooms, and each one goes
 once its country is big enough to tap.
-Drag the map to move it, and pinch, scroll or use the buttons to zoom. On a
+**Search the map**, above it, takes the name of any country drawn on the map, offers names as you type, and moves the map to it with a red pin on it; *Clear pin* takes the pin away. Drag the map to move it, and pinch, scroll or use the buttons to zoom. On a
 phone, the smallest countries on the world map need a zoom before they can
 be tapped; each continent's map works without one.
 

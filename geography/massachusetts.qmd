@@ -15,7 +15,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120100">
+<link rel="stylesheet" href="countries.css?v=202612120200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -47,8 +47,8 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120100"></script>
-<script src="countries.js?v=202612120100"></script>
+<script src="massachusetts-data.js?v=202612120200"></script>
+<script src="countries.js?v=202612120200"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -103,7 +103,7 @@ by side never match. Each town or road is coloured once it is done: green
 if it was right the first time, yellow if it took more than one try, and red if it was shown
 after three misses. A wrong tap says what was tapped. Small towns, such as
 Nahant, carry a circle that can be tapped. When the towns are asked, the
-interstates are drawn faintly to help find the way. Drag the map to move it,
+interstates are drawn faintly to help find the way. **Search the map**, above it, takes the name of any town or road drawn on the map, offers names as you type, and moves the map to it with a red pin on it; *Clear pin* takes the pin away. Drag the map to move it,
 and pinch, scroll or use the buttons to zoom. On a phone, the whole state
 needs a zoom before its smallest towns can be tapped.
 

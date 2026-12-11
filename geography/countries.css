@@ -286,3 +286,12 @@ span[id^="v-"]:target { background: #fff1b8; border-radius: 0.2rem; }
    between them, and not tappable. */
 .geo-c.geo-state path { stroke: #fff; stroke-width: 1.4px; }
 .geo-c.geo-state { pointer-events: none; }
+/* Search the map, above it, and the pin it puts on what it finds. */
+.geo-search { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; }
+.geo-search label { font-weight: 600; }
+.geo-search input { width: 16rem; max-width: 60vw; padding: 0.25rem 0.5rem; border: 1px solid #9bb3c9; border-radius: 0.4rem; }
+.geo-search button { padding: 0.25rem 0.8rem; border: 1px solid #2c6fbb; border-radius: 0.4rem; background: #fff; color: #1f4e79; }
+.geo-search-status { color: #8a3b12; }
+.geo-pin { pointer-events: none; }
+.geo-pin path { fill: #d93025; stroke: #fff; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.geo-pin circle { fill: #fff; }
