@@ -339,11 +339,23 @@ def main(villages_path, city_path, zips_path, census_path, streets_path, water_p
             continue
         g = f["geometry"]
         polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
-        data.append({
-            "id": "N-" + b, "name": b, "quiz": False, "cont": [],
+        # Its name goes in the part of the town on the map, a little way out
+        # from Newton's edge; a town not on the map is not named.
+        xs, ys = [p[0] for p in outer], [p[1] for p in outer]
+        on_map = Polygon([(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)), (min(xs), max(ys))])
+        city_shape = shape(city)
+        band = shape(g).buffer(0).intersection(on_map).difference(city_shape.buffer(0.004))
+        item = {
+            "id": "N-" + b, "name": b, "quiz": False, "cont": [], "town": True,
             "shape": "|".join(";".join(enc(r) for r in rs) for rs in polys),
             "lx": polys[0][0][0][0], "ly": polys[0][0][0][1],
-        })
+        }
+        if not band.is_empty and band.area > 1e-6:
+            big = max(getattr(band, "geoms", [band]), key=lambda q: q.area)
+            lp = big.representative_point()
+            item.update({"lx": round(lp.x, 5), "ly": round(lp.y, 5), "label": b})
+        data.append(item)
+        print("town", b, "named" if "label" in item else "off the map")
     # Parks and water, drawn over the villages and named when big. Areas in
     # square metres; only what lies within 600 m of the city is kept.
     near_city = shape(city).buffer(0.0075)

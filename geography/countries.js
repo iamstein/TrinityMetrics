@@ -457,10 +457,10 @@
     // the name of each place with a centre, under its dot.
     labelEls = [];
     DATA.forEach(function (c) {
-      var text = (c.ref || c.deco) && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
+      var text = (c.ref || c.deco || c.town) && c.label ? c.label : (c.cx !== undefined && settings.mode === "learn" && inGame(c) ? c.name : "");
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
-      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : " is-place"));
+      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town ? " is-town" : " is-place"));
       t.textContent = text;
       if (!centerLayer) {
         centerLayer = document.createElementNS(SVGNS, "g");
@@ -469,7 +469,7 @@
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
       labelEls.push({ el: t, x: at[0] * k, y: -at[1], below: c.cx !== undefined, rot: c.rot || 0,
-        rank: c.cx !== undefined ? 0 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
+        rank: c.cx !== undefined ? 0 : c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
     // main streets, parks and water, then the streets along village lines.
@@ -494,12 +494,12 @@
     // Labels keep their size on screen: 12px for a street, 13px for a place
     // set 15px under its dot.
     labelEls.forEach(function (l) {
-      var px = l.below ? 13 : 12;
+      var px = l.below ? 13 : l.rank === 0.5 ? 15 : 12;
       l.el.setAttribute("font-size", (px / ppu).toFixed(6));
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
       l.el.setAttribute("x", l.x.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.rank === 3 ? 4 / ppu : -4 / ppu)).toFixed(6));
+      l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : l.rank === 3 || l.rank === 0.5 ? 5 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
