@@ -10,6 +10,10 @@ resources:
   - countries.css
 ---
 
+::: {.game-switcher}
+[Geography](index.qmd): [Countries of the World](countries.qmd) · **Massachusetts** · [Newton](newton.qmd)
+:::
+
 ```{=html}
 <link rel="stylesheet" href="countries.css?v=202612120000">
 <div id="geo-app" class="geo-app geo-game">
