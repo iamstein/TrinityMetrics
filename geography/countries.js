@@ -86,6 +86,10 @@
   if (typeof settings.speak !== "boolean") { settings.speak = false; }
   // keep: a place stays coloured once it is done; false is the harder game.
   if (typeof settings.keep !== "boolean") { settings.keep = true; }
+  // follow: in Learn it the map moves and zooms to each place. It starts
+  // off on the Massachusetts and Newton maps, which fit on one screen, and
+  // on for the world, whose small countries are lost without it.
+  if (typeof settings.follow !== "boolean") { settings.follow = !CFG; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
   if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
   // Order "pop" goes through the places with a population, biggest first,
@@ -762,7 +766,7 @@
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
-      bringIntoView(e.ids);
+      if (settings.follow) { bringIntoView(e.ids); }
       if (labelEls.length) { applyViewBox(); }
       // Where the page has a note on this place (Newton's village names),
       // the name links down to it.
@@ -1202,6 +1206,9 @@
     opts.appendChild(radioRow("geo-keep", "Once done",
       [[true, "Stays coloured"], [false, "Goes back to plain (harder)"]],
       settings.keep, function (v) { settings.keep = v; save(); start(); }));
+    opts.appendChild(radioRow("geo-follow", "Map in Learn it",
+      [[false, "Stays put"], [true, "Moves to each " + noun().one]],
+      settings.follow, function (v) { settings.follow = v; save(); }));
     if (synth) {
       opts.appendChild(radioRow("geo-speak", "Read aloud",
         [[true, "On: say the " + noun().one + " names"], [false, "Off"]],
