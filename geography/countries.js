@@ -750,7 +750,12 @@
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
       bringIntoView(e.ids);
-      promptEl.innerHTML = (e.ids.length ? "This is " : "") + "<strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
+      // Where the page has a note on this place (Newton's village names),
+      // the name links down to it.
+      var note = document.getElementById("v-" + e.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"));
+      var nameHtml = "<strong>" + esc(e.name) + "</strong>";
+      if (note) { nameHtml = '<a class="geo-note-link" href="#' + note.id + '" title="Where the name comes from">' + nameHtml + "</a>"; }
+      promptEl.innerHTML = (e.ids.length ? "This is " : "") + nameHtml + speakerButton(sayOf(e));
       if (e.word) {
         feedbackEl.textContent = e.word;
       } else if (e.info) {
@@ -1194,5 +1199,11 @@
   }
 
   buildSettings();
-  start();
+  // Start once the whole page is there, so a note further down (Newton's
+  // village names) can be linked from the first question.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { start(); });
+  } else {
+    start();
+  }
 })();

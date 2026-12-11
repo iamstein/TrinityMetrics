@@ -277,3 +277,6 @@
 .geo-prompt.tint-2 strong { color: #7b5cb8; }
 .geo-prompt.tint-3 strong { color: #bf4c72; }
 .geo-prompt.tint-4 strong { color: #94704a; }
+/* A name at the top that links to its note further down the page. */
+.geo-prompt a.geo-note-link { text-decoration: underline dotted; text-underline-offset: 0.2em; color: inherit; }
+span[id^="v-"]:target { background: #fff1b8; border-radius: 0.2rem; }

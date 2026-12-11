@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111900">
+<link rel="stylesheet" href="countries.css?v=202612112000">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612111900"></script>
-<script src="countries.js?v=202612111900"></script>
+<script src="newton-data.js?v=202612112000"></script>
+<script src="countries.js?v=202612112000"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -130,59 +130,62 @@ Census Bureau
 
 ## Where the Names Come From
 
+In *Learn it*, the village's name at the top of the map links to its entry
+here. [Back to the map](#geo-app).
+
 Newton itself began as Cambridge Village, part of Cambridge. It was
 ordered to be called "New Town" in 1691, and the town clerk wrote it as
 Newton in 1766 ([Wikipedia, Newton](https://en.wikipedia.org/wiki/Newton,_Massachusetts);
 [John Fuller of Newton, history of the name](https://johnfullerofnewton.com/newton/)).
 
-- **Newton Corner** grew up in the late 1600s where Washington Street met
+- [**Newton Corner**]{#v-newton-corner} grew up in the late 1600s where Washington Street met
   Centre Street ([Wikipedia, Newton Corner](https://en.wikipedia.org/wiki/Newton_Corner,_Massachusetts)).
   It was once called Angier's Corner, after Oakes Angier, who kept the
   tavern there, and the railway brought the name Newton Corner in 1834
   ([City of Newton, Newton Corner](https://newtonma.gov/government/historic-newton/research/newton-history/villages/newton-corner)). So the corner is
   almost certainly that crossroads, not the corner of the city, though
   none of the sources says so in so many words.
-- **Newton Centre** is called "The Centre" in the city's history
+- [**Newton Centre**]{#v-newton-centre} is called "The Centre" in the city's history
   ([City of Newton, Thompsonville](https://newtonma.gov/government/historic-newton/research/newton-history/villages/thompsonville)). No source here
-  explains the names Newton Centre or **West Newton** further.
-- **Nonantum** is a word of the Massachusett language that means "I bless
+  explains the names Newton Centre or [**West Newton**]{#v-west-newton} further.
+- [**Nonantum**]{#v-nonantum} is a word of the Massachusett language that means "I bless
   it". The colony's government gave the name in 1637 to a village set aside
   for Native Americans who had become Christians. The neighbourhood that
   carries it today took the name in the 1880s from the Nonantum Worsted
   Company, which bought the mills there. People also call it "the Lake",
   after a lake that was filled in from the 1930s
   ([Wikipedia, Nonantum](https://en.wikipedia.org/wiki/Nonantum,_Massachusetts)).
-- **Newtonville** grew up round a railway crossing called Hull's Crossing,
+- [**Newtonville**]{#v-newtonville} grew up round a railway crossing called Hull's Crossing,
   whose station is now Newtonville station
   ([Wikipedia, Newtonville](https://en.wikipedia.org/wiki/Newtonville,_Massachusetts)).
-- **Auburndale** was first called Pigeonville, after a minister, the
+- [**Auburndale**]{#v-auburndale} was first called Pigeonville, after a minister, the
   Reverend C. D. Pigeon, and not after the bird
   ([Patch, the villages of Newton](https://patch.com/massachusetts/newton/bp--the-thirteen-villages-of-newton)).
   No source here says where the name Auburndale came from.
-- **Waban** is named for Waban, a Native American leader
+- [**Waban**]{#v-waban} is named for Waban, a Native American leader
   ([Wikipedia, Waban](https://en.wikipedia.org/wiki/Waban,_Massachusetts)). It was part of Auburndale
   until 1886, when a railway station was built there and the stop needed a
   name ([Waban Improvement Society](https://wabanimprovement.org/history/the-early-days/)).
-- **Newton Highlands** grew up at the Oak Hill crossing
+- [**Newton Highlands**]{#v-newton-highlands} grew up at the Oak Hill crossing
   ([Waban Improvement Society](https://wabanimprovement.org/history/the-early-days/))
   on the railway line called the Highlands Branch
   ([Wikipedia, Newton Highlands](https://en.wikipedia.org/wiki/Newton_Highlands,_Massachusetts)).
-- **Newton Upper Falls** and **Newton Lower Falls** grew up round
+- [**Newton Upper Falls**]{#v-newton-upper-falls} and [**Newton Lower Falls**]{#v-newton-lower-falls} grew up round
   waterfalls on the Charles River, whose water power ran their mills
   ([Wikipedia, Newton](https://en.wikipedia.org/wiki/Newton,_Massachusetts)). The river drops 18 feet
   in under a quarter of a mile at Lower Falls
   ([Wikipedia, Newton Lower Falls](https://en.wikipedia.org/wiki/Newton_Lower_Falls,_Massachusetts)).
   See below for why Lower Falls is north of Upper Falls.
-- **Chestnut Hill** is named for several small hills by the Chestnut Hill
+- [**Chestnut Hill**]{#v-chestnut-hill} is named for several small hills by the Chestnut Hill
   Reservoir, not one hill in particular
   ([Wikipedia, Chestnut Hill](https://en.wikipedia.org/wiki/Chestnut_Hill,_Massachusetts)).
-- **Thompsonville** is said to be named for a hermit called Thompson, who
+- [**Thompsonville**]{#v-thompsonville} is said to be named for a hermit called Thompson, who
   lived in the woods south of Newton Centre towards the Worcester Turnpike,
   which opened in 1810 ([City of Newton, Thompsonville](https://newtonma.gov/government/historic-newton/research/newton-history/villages/thompsonville)).
-- **Oak Hill** sits on a hill that has been called Oak Hill since the
+- [**Oak Hill**]{#v-oak-hill} sits on a hill that has been called Oak Hill since the
   middle of the 1600s ([Wikipedia, Oak Hill](https://en.wikipedia.org/wiki/Oak_Hill,_Massachusetts);
   [Patch, the villages of Newton](https://patch.com/massachusetts/newton/bp--the-thirteen-villages-of-newton)).
-- **Oak Hill Park** is newer: the city built it from 1946 to 1948 for
+- [**Oak Hill Park**]{#v-oak-hill-park} is newer: the city built it from 1946 to 1948 for
   soldiers home from the Second World War, 412 houses on land in the
   village of Oak Hill, and named it Oak Hill Park
   ([Wikipedia, Oak Hill Park](https://en.wikipedia.org/wiki/Oak_Hill_Park)).
