@@ -489,6 +489,17 @@
       l.el.setAttribute("y", (l.y + (l.below ? 16 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
+    // A label that would sit on one drawn before it is hidden; the order is
+    // the data's, places first, so a village name wins over a street's.
+    var kept = [];
+    labelEls.forEach(function (l) {
+      l.el.style.display = "";
+      var r = l.el.getBoundingClientRect();
+      var clash = kept.some(function (q) {
+        return r.left < q.right - 1 && r.right > q.left + 1 && r.top < q.bottom - 1 && r.bottom > q.top + 1;
+      });
+      if (clash) { l.el.style.display = "none"; } else { kept.push(r); }
+    });
   }
   window.addEventListener("resize", function () { if (vb) { applyViewBox(); } });
 

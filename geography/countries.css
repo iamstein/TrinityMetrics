@@ -241,3 +241,5 @@
 }
 .geo-label.is-street { fill: #5a5040; font-style: italic; }
 .geo-label.is-place { fill: #1f4e79; font-weight: 600; }
+/* Newton: the lines between villages, darker so they can be followed. */
+.geo-map[data-set="villages"] .geo-c.is-set path { stroke: #6f5f3a; stroke-width: 1.6px; }

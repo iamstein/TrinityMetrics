@@ -1,19 +1,29 @@
 """Build geography/newton-data.js, the data for the Newton villages quiz.
 
 Usage:
-  python3 -I _scripts/build-newton.py villages.geojson city.geojson \
+  python3 -I _scripts/build-newton.py villages.geojson city.geojson zips.geojson \
       census-towns.geojson streets.geojson geography/newton-data.js
 
 villages.geojson  City of Newton GIS, Data/MapServer/0 (village centres, points)
 city.geojson      City of Newton GIS, TieCards/MapServer/4 (the city boundary)
+zips.geojson      City of Newton GIS, Data/MapServer/25 (ZIP code areas)
 census-towns      Census TIGERweb Generalized_ACS2025 layer 7, the neighbouring towns
-streets.geojson   City of Newton GIS, Data/MapServer/15 (street centre lines),
-                  queried for the streets in STREETS below
+streets.geojson   City of Newton GIS, Data/MapServer/15 (all street centre lines)
 
 Newton's villages have no official boundaries; the city publishes only a
-point for each village centre. Each village's area here is the part of the
-city closer to its centre than to any other centre (a Voronoi cell clipped
-to the city boundary), which the page says is an approximation.
+point for each village centre. Its ZIP code areas are the nearest thing to
+lines, and most follow streets: eight villages have a ZIP code of their own
+and take its area. Two ZIP codes hold more than one village centre (02458,
+Newton Corner and Nonantum; 02459, Newton Centre, Thompsonville, Oak Hill
+and Oak Hill Park), and each is split between its centres, every point
+going to the nearest. A ZIP area with no centre in it goes to the nearest
+centre. The page says the result is an approximation.
+
+Besides the streets in STREETS, the through streets (the city's class
+"Major") that run within NEAR_M of a line between two villages for
+BOUNDARY_M metres in all, RUN_M of them in one stretch, are drawn and named.
+Many of the lines follow back gardens rather than streets, so this finds
+fewer than one might expect.
 """
 import json
 import math
@@ -41,6 +51,9 @@ STREETS = [
     ("HAMMOND POND PKWY", "Hammond Pond Pkwy", False, (-71.1745, 42.3238)),
     ("PARKER ST", "Parker St", False, (-71.196, 42.315)),
 ]
+BOUNDARY_M = 200
+RUN_M = 60
+NEAR_M = 30
 NEIGHBOURS = ["Boston", "Brookline", "Needham", "Wellesley", "Weston", "Waltham", "Watertown", "Dedham"]
 
 
@@ -156,11 +169,28 @@ def title(s):
     return " ".join(w.capitalize() for w in s.lower().split())
 
 
-def main(villages_path, city_path, census_path, streets_path, dst):
+def inside(x, y, r):
+    n = 0
+    for i in range(len(r)):
+        x1, y1 = r[i - 1]
+        x2, y2 = r[i]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            n += 1
+    return n % 2 == 1
+
+
+def seg_dist(px, py, a, b):
+    """Distance in metres from a point to a segment, all in lon/lat."""
+    ax, ay, bx, by, qx = a[0] * K, a[1], b[0] * K, b[1], px * K
+    dx, dy = bx - ax, by - ay
+    t = max(0, min(1, ((qx - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy or 1e-18)))
+    return math.hypot(qx - ax - t * dx, py - ay - t * dy) * 111320
+
+
+def main(villages_path, city_path, zips_path, census_path, streets_path, dst):
     city = json.load(open(city_path))["features"][0]["geometry"]
     assert city["type"] == "Polygon"
     outer = dp_ring(city["coordinates"][0], TOL)
-    proj = [(x * K, y) for x, y in outer]
     centres = []
     for f in json.load(open(villages_path))["features"]:
         p = f["properties"]
@@ -168,22 +198,70 @@ def main(villages_path, city_path, census_path, streets_path, dst):
         x, y = f["geometry"]["coordinates"]
         centres.append((name, x, y))
     centres.sort()
+    rings = {name: [] for name, _, _ in centres}
+    zips = json.load(open(zips_path))["features"]
+    # A piece of a ZIP code with no centre in it goes to the nearest centre
+    # in another piece of the same ZIP code, or failing that the nearest.
+    # Its one hole, a piece of Waban inside Newton Lower Falls, is left out:
+    # Waban's piece is drawn over it.
+    by_zip = {}
+    for f in zips:
+        assert f["geometry"]["type"] == "Polygon"
+        ring = f["geometry"]["coordinates"][0]
+        by_zip.setdefault(f["properties"]["ZIPCODE"], []).extend(c for c in centres if inside(c[1], c[2], ring))
+    for f in zips:
+        ring = f["geometry"]["coordinates"][0]
+        here = [c for c in centres if inside(c[1], c[2], ring)]
+        if not here:
+            pool = by_zip[f["properties"]["ZIPCODE"]] or centres
+            mx = sum(p[0] for p in ring) / len(ring)
+            my = sum(p[1] for p in ring) / len(ring)
+            here = [min(pool, key=lambda c: ((c[1] - mx) * K) ** 2 + (c[2] - my) ** 2)]
+        for name, x, y in here:
+            cell = [(px * K, py) for px, py in ring]
+            xi, yi = x * K, y
+            for name2, x2, y2 in here:
+                if name2 != name:
+                    xj, yj = x2 * K, y2
+                    cell = clip(cell, xj - xi, yj - yi, (xj * xj + yj * yj - xi * xi - yi * yi) / 2)
+            if len(cell) >= 3:
+                rings[name].append([(px / K, py) for px, py in cell])
+        print(f["properties"]["ZIPCODE"], [c[0] for c in here])
     data = []
     for i, (name, x, y) in enumerate(centres):
-        cell = proj
-        xi, yi = x * K, y
-        for name2, x2, y2 in centres:
-            if name2 == name:
-                continue
-            xj, yj = x2 * K, y2
-            cell = clip(cell, xj - xi, yj - yi, (xj * xj + yj * yj - xi * xi - yi * yi) / 2)
-        ring = [(px / K, py) for px, py in cell]
-        ring.append(ring[0])
+        polys = []
+        for r in rings[name]:
+            r = r + [r[0]] if r[0] != r[-1] else r
+            r = dp_ring(r, TOL)
+            if len(r) >= 4:
+                polys.append(r)
         data.append({
             "id": "V%d" % (i + 1), "set": "villages", "name": name, "quiz": True, "cont": ["Newton"],
-            "shape": enc(ring), "lx": round(x, 5), "ly": round(y, 5), "cx": round(x, 5), "cy": round(y, 5),
+            "shape": "|".join(enc(r) for r in polys), "lx": round(x, 5), "ly": round(y, 5),
+            "cx": round(x, 5), "cy": round(y, 5),
         })
-        print(name, len(ring), "points")
+        print(name, len(polys), "pieces")
+
+    # The lines between villages: every edge of every village, kept where
+    # another village's edge runs within NEAR_M of it (so not the city line).
+    cell_deg = 0.002
+    grid = {}
+    for name in rings:
+        for r in rings[name]:
+            for i in range(len(r)):
+                a, b = r[i - 1], r[i]
+                for gx in range(int(min(a[0], b[0]) // cell_deg) - 1, int(max(a[0], b[0]) // cell_deg) + 2):
+                    for gy in range(int(min(a[1], b[1]) // cell_deg) - 1, int(max(a[1], b[1]) // cell_deg) + 2):
+                        grid.setdefault((gx, gy), []).append((name, a, b))
+
+    def on_line(px, py):
+        near = set()
+        for name, a, b in grid.get((int(px // cell_deg), int(py // cell_deg)), []):
+            if name not in near and seg_dist(px, py, a, b) < NEAR_M:
+                near.add(name)
+                if len(near) > 1:
+                    return True
+        return False
     for f in json.load(open(census_path))["features"]:
         b = f["properties"]["BASENAME"]
         if b not in NEIGHBOURS:
@@ -196,10 +274,33 @@ def main(villages_path, city_path, census_path, streets_path, dst):
             "lx": polys[0][0][0][0], "ly": polys[0][0][0][1],
         })
     segs = {}
+    majors = set()
+    along = {}  # street name: [metres along a village line, best run, its length]
     for f in json.load(open(streets_path))["features"]:
         g = f["geometry"]
         parts = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
-        segs.setdefault(f["properties"]["NAME"], []).extend(parts)
+        nm = f["properties"]["NAME"]
+        segs.setdefault(nm, []).extend(parts)
+        if f["properties"]["TYPE"] == "Major":
+            majors.add(nm)
+        if f["properties"]["TYPE"] not in ("Major", "Minor"):
+            continue
+        for line in parts:
+            run = []
+            for i in range(1, len(line)):
+                a, b = line[i - 1], line[i]
+                m = math.hypot((b[0] - a[0]) * K, b[1] - a[1]) * 111320
+                n = max(1, int(m // 10))
+                ok = sum(on_line(a[0] + (b[0] - a[0]) * (j + 0.5) / n, a[1] + (b[1] - a[1]) * (j + 0.5) / n) for j in range(n))
+                rec = along.setdefault(nm, [0, None, 0])
+                rec[0] += m * ok / n
+                if ok * 2 > n:
+                    run.append((a, b, m))
+                if run and (ok * 2 <= n or i == len(line) - 1):
+                    total = sum(r[2] for r in run)
+                    if total > rec[2]:
+                        rec[1], rec[2] = [r[0] for r in run] + [run[-1][1]], total
+                    run = []
     for i, (key, label, highway, at) in enumerate(STREETS):
         parts = chains(segs[key])
         parts = [dp(c, TOL / 2) for c in parts if length(c) > 0.001]
@@ -210,6 +311,22 @@ def main(villages_path, city_path, census_path, streets_path, dst):
             "lx": round(lx, 5), "ly": round(ly, 5), "label": label, "rot": round(rot, 1),
         })
         print(label, len(parts), "pieces")
+    drawn = {k for k, _, _, _ in STREETS}
+    edges = sorted((v[0], k) for k, v in along.items()
+                   if v[0] >= BOUNDARY_M and v[2] >= RUN_M and k in majors and k not in drawn and "CARRIAGE" not in k)
+    for i, (m, key) in enumerate(reversed(edges)):
+        parts = chains(segs[key])
+        parts = [dp(c, TOL / 2) for c in parts if length(c) > 0.0005]
+        run = along[key][1]
+        mid = run[len(run) // 2] if len(run) > 2 else ((run[0][0] + run[-1][0]) / 2, (run[0][1] + run[-1][1]) / 2)
+        lx, ly, rot = anchor(parts, mid)
+        label = title(key)
+        data.append({
+            "id": "E%d" % (i + 1), "set": "streets", "name": label, "quiz": False, "cont": [],
+            "ref": True, "edge": True, "line": "|".join(enc(c) for c in parts),
+            "lx": round(lx, 5), "ly": round(ly, 5), "label": label, "rot": round(rot, 1),
+        })
+        print("boundary:", label, round(m), "m")
     xs = [p[0] for p in outer]
     ys = [p[1] for p in outer]
     pad = 0.006
@@ -229,4 +346,4 @@ def main(villages_path, city_path, census_path, streets_path, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])

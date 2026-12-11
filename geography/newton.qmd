@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111200">
+<link rel="stylesheet" href="countries.css?v=202612111310">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,8 +39,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612111200"></script>
-<script src="countries.js?v=202612111200"></script>
+<script src="newton-data.js?v=202612111310"></script>
+<script src="countries.js?v=202612111310"></script>
 ```
 
 - **Game** picks the way to play. *Learn it* colours each village in turn,
@@ -70,25 +70,49 @@ coloured once it is done: green if it was right the first time, yellow if it
 took more than one try, and red if it was shown after three misses. A wrong
 tap says which village was tapped. The towns round Newton are grey.
 
-Twelve roads are drawn and named in every game, to help find the way: the
-Mass Pike (I-90), I-95 / Route 128 and Route 9 in orange; Commonwealth Ave,
-Beacon St and Washington St across the city; and Walnut St, Centre St,
-Chestnut St, Parker St, Hammond St and Hammond Pond Pkwy, which take you
-north and south across Route 9. They are drawn as far as the city line. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
+Seventeen roads are drawn and named in every game, to help find the way:
+
+- the Mass Pike (I-90), I-95 / Route 128 and Route 9, in orange;
+- Commonwealth Ave, Beacon St and Washington St, across the city;
+- Walnut St, Centre St, Chestnut St, Parker St, Hammond St and Hammond Pond
+  Pkwy, which take you north and south across Route 9;
+- Winchester St, Albemarle Rd, Brookline St, Crafts St and Vine St, through
+  streets that run along a line between two villages for a stretch.
+
+Route 9, Commonwealth Ave, Beacon St, Washington St, Centre St, Walnut St
+and Hammond Pond Pkwy each mark part of a line between villages too. They
+are drawn as far as the city line. Where two names would overlap, one is
+left off until the map is zoomed in. Drag the map to move it, and pinch, scroll or use the buttons to zoom.
 
 ## Where the Villages Are
 
 Newton's villages have no official boundaries: they have no government of
-their own, and the city draws no lines between them. The city publishes
-only a point for each village centre. The shaded areas here are drawn from
-those points: each village is the part of Newton closer to its own centre
-than to any other village's. That is an approximation, and a street near
-the edge of one may belong to the next by local custom or by its post
-office.
+their own, and the city draws no lines between them. It publishes only a
+point for each village centre. The nearest thing to lines is the ZIP codes,
+since most villages have a post office of their own, and the shaded areas
+here follow them. Eight villages have a ZIP code to themselves and take its
+area: Auburndale, Chestnut Hill, Newton Highlands, Newton Lower Falls,
+Newton Upper Falls, Newtonville, Waban and West Newton. Two ZIP codes hold
+more than one village: 02458 holds Newton Corner and Nonantum, and 02459
+holds Newton Centre, Thompsonville, Oak Hill and Oak Hill Park. Each of
+those is split between its villages, every point going to the nearest
+village centre, so those lines are drawn by rule rather than by any street.
+The result is an approximation: a street near the edge of one village may
+count as the next by local custom.
 
-The fourteen centres, Newton's boundary, and the note that the villages
-have no boundaries all come from the
+The fourteen centres, the ZIP code areas, Newton's boundary, and the note
+that the villages have no boundaries all come from the
 [City of Newton's map server](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/0).
 The streets are from the city's
 [street centre lines](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/15),
 and the towns round Newton from the US Census Bureau.
+
+## Why Lower Falls Is North of Upper Falls
+
+Newton Lower Falls is north of Newton Upper Falls, which looks backwards on
+a map. The names come from the Charles River, not from the compass. Both
+villages grew up round waterfalls on the river, which powered their mills.
+Along the edge of Newton the Charles flows north: past Upper Falls first,
+then down to Lower Falls, then on round the city towards Boston. Upper
+Falls is upstream, where the river is higher, and Lower Falls is
+downstream, where it is lower.
