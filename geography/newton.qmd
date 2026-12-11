@@ -11,7 +11,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111310">
+<link rel="stylesheet" href="countries.css?v=202612111400">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -39,15 +39,16 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612111310"></script>
-<script src="countries.js?v=202612111310"></script>
+<script src="newton-data.js?v=202612111400"></script>
+<script src="countries.js?v=202612111400"></script>
 ```
 
 - **Game** picks the way to play. *Learn it* colours each village in turn,
   names it and says it aloud, and writes every village's name on the map
   under its dot. Next, the right arrow key or the space bar
-  moves on; Back or the left arrow key returns to the one before. Tap any
-  village to hear its name. *Find it* names a village and you tap it.
+  moves on; Back or the left arrow key returns to the one before. Tap a
+  village to show it instead, coloured and named; Next carries on from
+  there. *Find it* names a village and you tap it.
   *Name it* colours one orange and you name it.
 - **Once done** says what happens to a village once it is done. *Stays
   coloured* keeps it in green, yellow or red, as below. *Goes back to plain*

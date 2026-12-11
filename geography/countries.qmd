@@ -12,7 +12,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612111310">
+<link rel="stylesheet" href="countries.css?v=202612111400">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -40,17 +40,18 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612111310"></script>
-<script src="yakko-order.js?v=202612111310"></script>
-<script src="countries.js?v=202612111310"></script>
+<script src="world-countries.js?v=202612111400"></script>
+<script src="yakko-order.js?v=202612111400"></script>
+<script src="countries.js?v=202612111400"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
   are asked in both Europe and Asia.
 - **Game** picks the way to play. *Learn it* colours each country in turn,
   shows its name and says it aloud. Next, the right arrow key or the space
-  bar moves on; Back or the left arrow key returns to the one before. Tap any
-  country to hear its name. The map moves and zooms so the country
+  bar moves on; Back or the left arrow key returns to the one before. Tap a
+  country in the round to show it instead, coloured and named, and Next
+  carries on from there; tap any other to hear its name. The map moves and zooms so the country
   is on screen at a size that is easy to see, with its neighbours round it.
   *Find it*
   names a country and you tap it. *Name it* colours a country orange and you

@@ -783,7 +783,11 @@
 
   function tapCountry(id) {
     if (settings.mode === "learn") {
-      // In Learn it, a tap on any place names it.
+      // In Learn it, a tap on a place in the round makes it the one shown,
+      // as Next would; Next then carries on from the rest of the round.
+      var te = isSong() ? songOf[id] : (inGame(byId[id]) ? countryEntries[id] : null);
+      if (te && (!cur || cur.e !== te)) { jumpTo(te); return; }
+      // Any other place is named.
       var t = byId[id], se = isSong() ? songOf[id] : null;
       var label = se ? se.name : t.name;
       feedbackEl.className = "geo-feedback";
@@ -992,6 +996,16 @@
     nextQuestion();
   }
   backBtn.addEventListener("click", back);
+  function jumpTo(e) {
+    var qi = queue.indexOf(e);
+    if (qi >= 0) { queue.splice(qi, 1); }
+    var li = learned.indexOf(e);
+    if (li >= 0) { learned.splice(li, 1); done -= 1; }
+    if (qi < 0 && li < 0) { return; }
+    queue.unshift(e);
+    doneEl.hidden = true;
+    nextQuestion();
+  }
   newBtn.addEventListener("click", function () { start(); });
 
   document.addEventListener("keydown", function (e) {
