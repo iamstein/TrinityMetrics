@@ -721,6 +721,9 @@
   function nextQuestion() {
     if (cur && !settings.keep) {
       cur.e.ids.forEach(function (id) { setState(id, null); });
+    } else if (cur && settings.mode === "learn" && CFG && CFG.learnPlain) {
+      // A map that asks for it (Newton) leaves a learned place plain.
+      cur.e.ids.forEach(function (id) { setState(id, null); });
     } else if (cur && settings.mode === "learn") {
       cur.e.ids.forEach(function (id) { setState(id, "is-good"); });
     }
