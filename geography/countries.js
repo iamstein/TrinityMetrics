@@ -217,9 +217,23 @@
   ["pointerdown", "touchstart", "keydown"].forEach(function (t) {
     document.addEventListener(t, function () { userActed = true; }, true);
   });
+  // A line under the map for when the speaker button gives no sound. It is
+  // shown only after a press of the button, never for speech the game
+  // starts on its own.
+  var SOUND_HELP = "No sound came out. On an iPhone or iPad, check that the phone is not on silent " +
+    "(the switch on the side) and that the volume is up, then press 🔊 again.";
+  var soundNote = document.createElement("p");
+  soundNote.className = "geo-sound-note";
+  soundNote.setAttribute("role", "status");
+  soundNote.hidden = true;
+  app.querySelector(".geo-feedback").insertAdjacentElement("afterend", soundNote);
   // force: spoken because the player pressed the speaker button.
   function say(text, force) {
-    if (!synth || typeof window.SpeechSynthesisUtterance === "undefined") { return; }
+    if (!synth || typeof window.SpeechSynthesisUtterance === "undefined") {
+      if (force) { soundNote.textContent = "This browser cannot read words aloud. Try Safari or Chrome."; soundNote.hidden = false; }
+      return;
+    }
+    if (force) { soundNote.hidden = true; }
     if (!force && (!settings.speak || !userActed)) { return; }
     var token = ++sayToken, started = false, tries = 0;
     function once() {
@@ -229,7 +243,13 @@
       u.rate = 0.85;
       u.lang = "en-US";
       if (voice) { u.voice = voice; }
-      u.onstart = function () { started = true; };
+      u.onstart = function () { started = true; soundNote.hidden = true; };
+      u.onerror = function (ev) {
+        var why = ev && ev.error;
+        if (force && token === sayToken && why !== "interrupted" && why !== "canceled") {
+          soundNote.textContent = SOUND_HELP; soundNote.hidden = false;
+        }
+      };
       try { synth.resume(); } catch (e) { /* not paused */ }
       synth.speak(u);
     }
@@ -238,6 +258,11 @@
     setTimeout(function () {
       if (token === sayToken && !started && !synth.speaking && tries < 2) { synth.cancel(); once(); }
     }, 600);
+    if (force) {
+      setTimeout(function () {
+        if (token === sayToken && !started && !synth.speaking) { soundNote.textContent = SOUND_HELP; soundNote.hidden = false; }
+      }, 3000);
+    }
   }
   var spoken = "";
   function speakerButton(text) {

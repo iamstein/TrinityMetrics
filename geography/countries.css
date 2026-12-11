@@ -157,3 +157,5 @@
 .geo-c.geo-road.is-set.is-wrong path.geo-line { stroke: #b23b3b; stroke-width: 5px; }
 .geo-map[data-set="roads"] .geo-c:not(.geo-road) path { fill: #f1e6c8; stroke: #d6c9a6; }
 .geo-map[data-set="roads"] .geo-c:not(.geo-road) .geo-dot { display: none; }
+.geo-sound-note { margin: 0 0 0.4rem; color: #8a5a00; font-size: 0.95rem; }
+.geo-sound-note[hidden] { display: none; }
