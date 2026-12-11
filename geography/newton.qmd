@@ -95,106 +95,102 @@ would overlap, one is left off until the map is zoomed in. Drag the map to move 
 ## Where the Villages Are
 
 Newton's villages have no official boundaries: they have no government of
-their own, and the city draws no lines between them. It publishes only a
-point for each village centre. The nearest thing to lines is the ZIP codes,
-since most villages have a post office of their own, and the shaded areas
-here follow them. Eight villages have a ZIP code to themselves and take its
-area: Auburndale, Chestnut Hill, Newton Highlands, Newton Lower Falls,
-Newton Upper Falls, Newtonville, Waban and West Newton. Two ZIP codes hold
-more than one village: 02458 holds Newton Corner and Nonantum, and 02459
-holds Newton Centre, Thompsonville, Oak Hill and Oak Hill Park. Each of
-those is split between its villages, every point going to the nearest
-village centre, so those lines are drawn by rule rather than by any street.
+their own, and the city draws no lines between them. The city publishes
+only a point for each village centre
+([City of Newton, village centres](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/0)). The nearest thing to lines is
+the ZIP codes, most of which carry a village's post office name
+([City of Newton, ZIP codes](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/25)), and the shaded areas here follow
+them. Eight villages have a ZIP code to themselves and take its area:
+Auburndale, Chestnut Hill, Newton Highlands, Newton Lower Falls, Newton
+Upper Falls, Newtonville, Waban and West Newton. Two ZIP codes hold more
+than one village: 02458 holds Newton Corner and Nonantum, and 02459 holds
+Newton Centre, Thompsonville, Oak Hill and Oak Hill Park. Each of those is
+split between its villages, every point going to the nearest village
+centre, so those lines are drawn by rule rather than by any street.
 
 Each village is kept in one piece. The ZIP codes are not: part of 02467,
 the Chestnut Hill ZIP code, lies on its own south of Route 9, surrounded by
 02459 Newton land rather than cut off by Brookline, and a corner of 02468,
-Waban's, sits inside Newton Lower Falls. A piece cut off like that goes to
+Waban's, sits inside Newton Lower Falls
+([City of Newton, ZIP codes](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/25)). A piece cut off like that goes to
 the village it shares the longest border with. The result is an
 approximation: a street near the edge of one village may count as the next
 by local custom.
 
-The fourteen centres, the ZIP code areas, Newton's boundary, and the note
-that the villages have no boundaries all come from the
-[City of Newton's map server](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/0).
-The parks are from the city's
-[open space](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/37)
-and the water from its
-[surface water](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/30)
-maps. The streets are from the city's
-[street centre lines](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/15),
-and the towns round Newton from the US Census Bureau.
+The map's other layers are from the City of Newton too: the city boundary
+([city boundary](https://gisweb.newtonma.gov/server/rest/services/TieCards/MapServer/4)),
+the parks ([open space](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/37)), the water
+([surface water](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/30)) and the streets
+([street centre lines](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/15)). The towns round Newton are from the US
+Census Bureau
+([TIGERweb](https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2025/Places_CouSub_ConCity_SubMCD/MapServer/7)).
 
 ## Where the Names Come From
 
-Newton itself began as Cambridge Village, part of Cambridge. It became
-"New Town" in 1691, and the spelling settled into Newton by 1766. The
-villages grew up later, most of them round a crossroads, a mill on the
-river, or a railway station, and took their names from those.
+Newton itself began as Cambridge Village, part of Cambridge. It was
+ordered to be called "New Town" in 1691, and the town clerk wrote it as
+Newton in 1766 ([Wikipedia, Newton](https://en.wikipedia.org/wiki/Newton,_Massachusetts);
+[John Fuller of Newton, history of the name](https://johnfullerofnewton.com/newton/)).
 
-- **Newton Corner** is almost certainly named for a crossroads, not for
-  the corner of the city. The village grew up in the late 1600s where
-  Washington Street met Centre Street, and it was once called Angier's
-  Corner, after Oakes Angier, who kept the tavern there; the railway
-  brought the name Newton Corner in 1834. None of the sources says in so
-  many words that the corner is the crossroads.
-- **Newton Corner**, **Newton Centre** and **West Newton** are Newton's
-  three oldest villages, and all three grew up on through roads. The city's
-  history calls Newton Centre "The Centre". The sources below say no more
-  about where those two names came from.
+- **Newton Corner** grew up in the late 1600s where Washington Street met
+  Centre Street ([Wikipedia, Newton Corner](https://en.wikipedia.org/wiki/Newton_Corner,_Massachusetts)).
+  It was once called Angier's Corner, after Oakes Angier, who kept the
+  tavern there, and the railway brought the name Newton Corner in 1834
+  ([City of Newton, Newton Corner](https://newtonma.gov/government/historic-newton/research/newton-history/villages/newton-corner)). So the corner is
+  almost certainly that crossroads, not the corner of the city, though
+  none of the sources says so in so many words.
+- **Newton Centre** is called "The Centre" in the city's history
+  ([City of Newton, Thompsonville](https://newtonma.gov/government/historic-newton/research/newton-history/villages/thompsonville)). No source here
+  explains the names Newton Centre or **West Newton** further.
 - **Nonantum** is a word of the Massachusett language that means "I bless
   it". The colony's government gave the name in 1637 to a village set aside
   for Native Americans who had become Christians. The neighbourhood that
-  carries the name today took it in the 1880s from the Nonantum Worsted
-  Company, which ran the mills there. People there also call it "the Lake",
-  after a mill pond that was filled in from the 1930s.
-- **Newtonville** grew up round a railway crossing called Hull's Crossing.
-  Its station was later renamed Newtonville, "ville" meaning a town.
+  carries it today took the name in the 1880s from the Nonantum Worsted
+  Company, which bought the mills there. People also call it "the Lake",
+  after a lake that was filled in from the 1930s
+  ([Wikipedia, Nonantum](https://en.wikipedia.org/wiki/Nonantum,_Massachusetts)).
+- **Newtonville** grew up round a railway crossing called Hull's Crossing,
+  whose station is now Newtonville station
+  ([Wikipedia, Newtonville](https://en.wikipedia.org/wiki/Newtonville,_Massachusetts)).
 - **Auburndale** was first called Pigeonville, after a minister, the
-  Reverend C. D. Pigeon, and not after the bird. The sources below do not
-  say where the name Auburndale came from.
-- **Waban** is named for Waban, a Native American leader of the 1600s. The
-  village was part of Auburndale and mostly farms until 1886, when a
-  railway station was built there and the stop needed a name.
-- **Newton Highlands** grew up at a railway crossing on the line called the
-  Highlands Branch.
-- **Newton Upper Falls** and **Newton Lower Falls** are named for waterfalls
-  on the Charles River that powered their mills. See below for why Lower
-  Falls is north of Upper Falls.
+  Reverend C. D. Pigeon, and not after the bird
+  ([Patch, the villages of Newton](https://patch.com/massachusetts/newton/bp--the-thirteen-villages-of-newton)).
+  No source here says where the name Auburndale came from.
+- **Waban** is named for Waban, a Native American leader
+  ([Wikipedia, Waban](https://en.wikipedia.org/wiki/Waban,_Massachusetts)). It was part of Auburndale
+  until 1886, when a railway station was built there and the stop needed a
+  name ([Waban Improvement Society](https://wabanimprovement.org/history/the-early-days/)).
+- **Newton Highlands** grew up at the Oak Hill crossing
+  ([Waban Improvement Society](https://wabanimprovement.org/history/the-early-days/))
+  on the railway line called the Highlands Branch
+  ([Wikipedia, Newton Highlands](https://en.wikipedia.org/wiki/Newton_Highlands,_Massachusetts)).
+- **Newton Upper Falls** and **Newton Lower Falls** grew up round
+  waterfalls on the Charles River, whose water power ran their mills
+  ([Wikipedia, Newton](https://en.wikipedia.org/wiki/Newton,_Massachusetts)). The river drops 18 feet
+  in under a quarter of a mile at Lower Falls
+  ([Wikipedia, Newton Lower Falls](https://en.wikipedia.org/wiki/Newton_Lower_Falls,_Massachusetts)).
+  See below for why Lower Falls is north of Upper Falls.
 - **Chestnut Hill** is named for several small hills by the Chestnut Hill
-  Reservoir, not one hill in particular. The village spreads into Brookline
-  and Boston.
+  Reservoir, not one hill in particular
+  ([Wikipedia, Chestnut Hill](https://en.wikipedia.org/wiki/Chestnut_Hill,_Massachusetts)).
 - **Thompsonville** is said to be named for a hermit called Thompson, who
-  lived in the woods there, south of Newton Centre towards the Worcester
-  Turnpike, the road that is now Route 9.
-- **Oak Hill** is named for the hill it sits on, which has been called Oak
-  Hill since the 1600s.
+  lived in the woods south of Newton Centre towards the Worcester Turnpike,
+  which opened in 1810 ([City of Newton, Thompsonville](https://newtonma.gov/government/historic-newton/research/newton-history/villages/thompsonville)).
+- **Oak Hill** sits on a hill that has been called Oak Hill since the
+  middle of the 1600s ([Wikipedia, Oak Hill](https://en.wikipedia.org/wiki/Oak_Hill,_Massachusetts);
+  [Patch, the villages of Newton](https://patch.com/massachusetts/newton/bp--the-thirteen-villages-of-newton)).
 - **Oak Hill Park** is newer: the city built it from 1946 to 1948 for
-  soldiers home from the Second World War, 412 houses on land in Oak Hill,
-  and named it after the village round it.
-
-The facts here come from Wikipedia's articles on
-[Newton](https://en.wikipedia.org/wiki/Newton,_Massachusetts),
-[Newton Corner](https://en.wikipedia.org/wiki/Newton_Corner,_Massachusetts),
-[Nonantum](https://en.wikipedia.org/wiki/Nonantum,_Massachusetts),
-[Newtonville](https://en.wikipedia.org/wiki/Newtonville,_Massachusetts),
-[Waban](https://en.wikipedia.org/wiki/Waban,_Massachusetts),
-[Newton Highlands](https://en.wikipedia.org/wiki/Newton_Highlands,_Massachusetts),
-[Chestnut Hill](https://en.wikipedia.org/wiki/Chestnut_Hill,_Massachusetts),
-[Oak Hill](https://en.wikipedia.org/wiki/Oak_Hill,_Massachusetts) and
-[Oak Hill Park](https://en.wikipedia.org/wiki/Oak_Hill_Park); the city's
-history pages on [Newton Corner](https://newtonma.gov/government/historic-newton/research/newton-history/villages/newton-corner)
-and [Thompsonville](https://newtonma.gov/government/historic-newton/research/newton-history/villages/thompsonville);
-[a Patch piece on the villages](https://patch.com/massachusetts/newton/bp--the-thirteen-villages-of-newton);
-the [Waban Improvement Society](https://wabanimprovement.org/history/the-early-days/);
-and [a history of Newton's name](https://johnfullerofnewton.com/newton/).
+  soldiers home from the Second World War, 412 houses on land in the
+  village of Oak Hill, and named it Oak Hill Park
+  ([Wikipedia, Oak Hill Park](https://en.wikipedia.org/wiki/Oak_Hill_Park)).
 
 ## Why Lower Falls Is North of Upper Falls
 
 Newton Lower Falls is north of Newton Upper Falls, which looks backwards on
-a map. The names come from the Charles River, not from the compass. Both
-villages grew up round waterfalls on the river, which powered their mills.
-Along the edge of Newton the Charles flows north: past Upper Falls first,
-then down to Lower Falls, then on round the city towards Boston. Upper
-Falls is upstream, where the river is higher, and Lower Falls is
-downstream, where it is lower.
+a map. The names come from the Charles River, not from the compass. Along
+the edge of Newton the Charles flows north, as the blue on this map shows
+([City of Newton, surface water](https://gisweb.newtonma.gov/server/rest/services/Data/MapServer/30)): past Upper Falls first, then
+down to Lower Falls, then on round the city towards Boston. Upper Falls is
+upstream, where the river is higher, and Lower Falls is downstream, where
+it is lower. That reading of the names is ours: none of the sources above
+states it.
