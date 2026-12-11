@@ -262,7 +262,7 @@
 .geo-map[data-set="villages"] .geo-c.is-set.tint-2:hover path { fill: #c7b6e6; }
 .geo-map[data-set="villages"] .geo-c.is-set.tint-3:hover path { fill: #e8a9be; }
 .geo-map[data-set="villages"] .geo-c.is-set.tint-4:hover path { fill: #d4c0a8; }
-.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-0 path { fill: #c9962a; }
+.geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-0 path { fill: #b8841c; }
 .geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-1 path { fill: #d06a34; }
 .geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-2 path { fill: #7b5cb8; }
 .geo-map[data-set="villages"] .geo-c.is-set.is-target.tint-3 path { fill: #bf4c72; }
@@ -271,3 +271,9 @@
 .geo-map[data-set="villages"] .geo-c.is-set.is-late path { fill: #f2c14e; }
 .geo-map[data-set="villages"] .geo-c.is-set.is-shown path { fill: #e06666; }
 .geo-map[data-set="villages"] .geo-c.is-set.is-wrong path { fill: #b23b3b; }
+/* The name at the top in the same dark shade as its village on the map. */
+.geo-prompt.tint-0 strong { color: #b8841c; }
+.geo-prompt.tint-1 strong { color: #d06a34; }
+.geo-prompt.tint-2 strong { color: #7b5cb8; }
+.geo-prompt.tint-3 strong { color: #bf4c72; }
+.geo-prompt.tint-4 strong { color: #94704a; }

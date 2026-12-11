@@ -742,6 +742,10 @@
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
+    // On a map in tints (Newton), the name at the top takes the dark shade
+    // of its place's tint, the colour the place turns on the map.
+    var first = e.ids.length ? byId[e.ids[0]] : null;
+    promptEl.className = "geo-prompt" + (first && first.tint !== undefined ? " tint-" + first.tint : "");
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
@@ -763,7 +767,8 @@
       promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
       say(sayOf(e));
     } else {
-      promptEl.textContent = isSong() ? "Which place from the song is in orange?" : "Which " + noun().one + " is in orange?";
+      promptEl.textContent = isSong() ? "Which place from the song is in orange?" :
+        "Which " + noun().one + (first && first.tint !== undefined ? " is the dark one?" : " is in orange?");
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
       buildAnswer(e);
     }
