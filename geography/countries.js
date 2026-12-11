@@ -642,8 +642,8 @@
       nextBtn.focus({ preventScroll: true });
       say(sayOf(e));
     } else if (settings.mode === "find") {
-      promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>" + speakerButton("Find " + sayOf(e));
-      say("Find " + sayOf(e));
+      promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
+      say(sayOf(e));
     } else {
       promptEl.textContent = isSong() ? "Which place from the song is in orange?" : "Which " + noun().one + " is in orange?";
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
@@ -664,7 +664,8 @@
     done += 1;
     if (result === "good") { firstTry += 1; } else { missed.push(e.key); }
     e.ids.forEach(function (id) { setState(id, "is-" + result); bringToFront(id); });
-    say(sayOf(e));
+    // Find it said the name when it asked, so it is not said again.
+    if (settings.mode !== "find") { say(sayOf(e)); }
     if (result === "shown") {
       feedbackEl.className = "geo-feedback is-bad";
       feedbackEl.textContent = (settings.mode === "find" ? "Here is " : "It is ") + e.reveal + ".";

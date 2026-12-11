@@ -12,7 +12,7 @@ resources:
 ---
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612101934">
+<link rel="stylesheet" href="countries.css?v=202612102100">
 <div id="geo-app" class="geo-app">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -40,9 +40,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612101934"></script>
-<script src="yakko-order.js?v=202612101934"></script>
-<script src="countries.js?v=202612101934"></script>
+<script src="world-countries.js?v=202612102100"></script>
+<script src="yakko-order.js?v=202612102100"></script>
+<script src="countries.js?v=202612102100"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -55,7 +55,8 @@ resources:
   names a country and you tap it. *Name it* colours a country orange and you
   name it.
 - **Read aloud** says the country names: the country in *Learn it*, the
-  country to find in *Find it*, and the answer once it is shown. The 🔊
+  country to find in *Find it*, once (a right tap moves on without saying it
+  again), and the answer in *Name it* once it is shown. The 🔊
   button says it again. It uses the browser's own voice, so the sound has to
   be on: an iPhone or iPad on silent (the switch on the side) says nothing,
   whatever the volume. If a press of 🔊 gives no sound, the page says so.
