@@ -483,7 +483,7 @@ window.geoSortTable = function (table) {
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
       var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") + (c.state ? " geo-state" : "") +
-        (c.tint !== undefined ? " tint-" + c.tint : "");
+        (c.town && CFG && CFG.faintTowns ? " is-faint" : "") + (c.tint !== undefined ? " tint-" + c.tint : "");
       g.setAttribute("class", cls);
       // Parks and water lie over the places; a highlighted place goes under
       // them, not over.
@@ -578,7 +578,8 @@ window.geoSortTable = function (table) {
         (c.cx !== undefined && settings.mode === "learn" && inGame(c)) || named ? c.name : "";
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
-      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town || c.state ? " is-town" : " is-place"));
+      t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town || c.state ? " is-town" : " is-place") +
+        (c.town && CFG && CFG.faintTowns ? " is-faint" : ""));
       t.textContent = text;
       if (!centerLayer) {
         centerLayer = document.createElementNS(SVGNS, "g");
@@ -642,7 +643,7 @@ window.geoSortTable = function (table) {
       return l.rank === 0.6 ? out >= 3 : l.rank === 0.55 ? out >= 1.8 && out <= 12 : l.rank === 0.5 ? out <= 12 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
     }
     labelEls.forEach(function (l) {
-      var px = l.below ? 13 : l.rank === 0.5 || l.rank === 0.6 ? 15 : l.rank === 0.55 ? 13 : 12;
+      var px = l.below ? 13 : l.rank === 0.5 && CFG && CFG.townPx ? CFG.townPx : l.rank === 0.5 || l.rank === 0.6 ? 15 : l.rank === 0.55 ? 13 : 12;
       var lx = l.mx === null ? l.x : l.x + (l.mx - l.x) * slide, ly = l.my === null ? l.y : l.y + (l.my - l.y) * slide;
       l.el.setAttribute("font-size", (px / ppu).toFixed(6));
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));

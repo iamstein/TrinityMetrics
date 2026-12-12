@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612121600">
+<link rel="stylesheet" href="countries.css?v=202612121800">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -44,9 +44,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="boston-data.js?v=202612121600"></script>
-<script src="boston-notes.js?v=202612121600"></script>
-<script src="countries.js?v=202612121600"></script>
+<script src="boston-data.js?v=202612121800"></script>
+<script src="boston-notes.js?v=202612121800"></script>
+<script src="countries.js?v=202612121800"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -86,11 +86,12 @@ is coloured once it is done: green if it was right the first time, yellow if
 it took more than one try, and red if it was shown after three misses. A
 wrong tap says which neighbourhood was tapped. The smallest, such as the
 Leather District and Bay Village, carry a circle that can be tapped; zoom
-in and they can be tapped on their own. The towns round Boston are grey,
-and the ones next to it are named: Cambridge, Somerville, Brookline, Newton,
-Quincy, Milton and the rest.
+in and they can be tapped on their own. The towns round Boston are pale
+grey, and the ones next to it are named in small grey letters: Cambridge,
+Somerville, Brookline, Newton, Quincy, Milton and the rest.
 
-Seventeen roads are drawn and named in every game, to help find the way:
+Seventeen roads are drawn and named inside Boston, stopping at the city
+line, to help find the way:
 the Mass Pike (I-90), I-93, US 1 and Route 1A in orange, and thirteen main
 streets, such as Commonwealth Ave, Washington St, Blue Hill Ave, Centre St
 and Mass Ave. The bigger parks are shaded green, such as Franklin Park, the
