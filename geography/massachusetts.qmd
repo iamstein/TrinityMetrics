@@ -6,6 +6,7 @@ description: >
 toc: false
 resources:
   - massachusetts-data.js
+  - massachusetts-notes.js
   - countries.js
   - countries.css
 ---
@@ -15,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120500">
+<link rel="stylesheet" href="countries.css?v=202612120600">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -47,8 +48,9 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120500"></script>
-<script src="countries.js?v=202612120500"></script>
+<script src="massachusetts-data.js?v=202612120600"></script>
+<script src="massachusetts-notes.js?v=202612120600"></script>
+<script src="countries.js?v=202612120600"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -90,7 +92,11 @@ starts that map, as the Map setting below does.
   overlapping, the biggest first; zoom in to see more. Next, the right arrow
   key or the space bar moves on; Back or the left arrow key returns to the
   one before. Tap one in the round to show it instead, and Next carries on
-  from there; tap anything else to have it named. *Find it* names one
+  from there; tap anything else to have it named. Under the map, a few
+  sentences say what the town is known for and what there is to do there,
+  with a link to its Wikipedia article for more. Every Metro Boston town
+  has these, and so do about fifty of the best-known towns in the rest of
+  the state. *Find it* names one
   and you tap it. *Name it* shows one the same way and you name it.
 - **Once done** says what happens to a town or road once it is done in
   *Find it* and *Name it*; in *Learn it* a town always goes back to its

@@ -329,6 +329,20 @@ window.geoSortTable = function (table) {
   soundNote.setAttribute("role", "status");
   soundNote.hidden = true;
   app.querySelector(".geo-feedback").insertAdjacentElement("afterend", soundNote);
+  // Notes on a place (what a Massachusetts town is known for), from a
+  // page's GEO_NOTES, shown under the map in Learn it with a link to the
+  // place's Wikipedia article.
+  var NOTES = window.GEO_NOTES || null;
+  var moreEl = document.createElement("div");
+  moreEl.className = "geo-more";
+  moreEl.setAttribute("aria-live", "polite");
+  app.querySelector(".geo-mapwrap").insertAdjacentElement("afterend", moreEl);
+  function showMore(c) {
+    var t = NOTES && c && NOTES.text[c.name];
+    moreEl.innerHTML = t ? "<strong>" + esc(c.name) + ".</strong> " + esc(t) +
+      ' <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent((c.name + (NOTES.wiki || "")).replace(/ /g, "_")) +
+      '" target="_blank" rel="noopener">More on Wikipedia</a>' : "";
+  }
   // force: spoken because the player pressed the speaker button.
   function say(text, force) {
     if (!synth || typeof window.SpeechSynthesisUtterance === "undefined") {
@@ -861,6 +875,7 @@ window.geoSortTable = function (table) {
     cur = { e: queue.shift(), tries: 0 };
     locked = false;
     var e = cur.e;
+    showMore(null);
     // On a map in tints (Newton, Massachusetts), the name at the top takes the dark shade
     // of its place's tint, the colour the place turns on the map.
     var first = e.ids.length ? byId[e.ids[0]] : null;
@@ -877,6 +892,7 @@ window.geoSortTable = function (table) {
       var nameHtml = "<strong>" + esc(e.name) + "</strong>";
       if (note) { nameHtml = '<a class="geo-note-link" href="#' + note.id + '" title="Where the name comes from">' + nameHtml + "</a>"; }
       promptEl.innerHTML = (e.ids.length ? "This is " : "") + nameHtml + speakerButton(sayOf(e));
+      if (e.ids.length === 1) { showMore(first); }
       if (e.word) {
         feedbackEl.textContent = e.word;
       } else if (e.info) {
@@ -943,6 +959,7 @@ window.geoSortTable = function (table) {
       feedbackEl.textContent = "You tapped " + (se && se.name !== t.name ? t.name + ", part of " + se.name + " in the song" : label) +
         (off ? ", in " + off.label.split(":")[0] + ", a part not chosen" : "") + ".";
       say(se && se.name !== t.name ? t.name : sayOf(t));
+      if (!se) { showMore(t); }
       return;
     }
     if (!cur || locked || settings.mode !== "find") { return; }

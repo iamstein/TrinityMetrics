@@ -206,8 +206,9 @@
   }
   .geo-game > .geo-feedback:empty { visibility: hidden; }
   .geo-game > .geo-answer { grid-row: 2; }
-  .geo-game > .geo-sound-note { grid-row: 3; margin-top: 0.4rem; }
-  .geo-game > .geo-done { grid-row: 4; }
+  .geo-game > .geo-more { grid-row: 3; }
+  .geo-game > .geo-sound-note { grid-row: 4; margin-top: 0.4rem; }
+  .geo-game > .geo-done { grid-row: 5; }
 }
 
 .geo-settings select.geo-level {
@@ -304,3 +305,16 @@ th.geo-sortable[aria-sort="descending"]::after { content: " \25BC"; color: #1f4e
 /* Parts of a map (Metro Boston's subregions), ticked in any mix. */
 .geo-settings .geo-groups .geo-choice { min-width: 17rem; }
 .geo-settings .geo-groups-all { display: block; margin-top: 0.3rem; }
+
+/* A note on the place shown in Learn it, under the map. */
+.geo-more {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid #b9d3e8;
+  border-radius: 0.3rem;
+  background: #f5f9fc;
+  max-width: 48rem;
+  line-height: 1.45;
+}
+.geo-more:empty { display: none; }
+.geo-more a { white-space: nowrap; }
