@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120600">
+<link rel="stylesheet" href="countries.css?v=202612120700">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -48,9 +48,9 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120600"></script>
-<script src="massachusetts-notes.js?v=202612120600"></script>
-<script src="countries.js?v=202612120600"></script>
+<script src="massachusetts-data.js?v=202612120700"></script>
+<script src="massachusetts-notes.js?v=202612120700"></script>
+<script src="countries.js?v=202612120700"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -87,7 +87,8 @@ starts that map, as the Map setting below does.
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
   shows each town or road in turn, a town in a darker shade of its colour
   and a road in orange, names it and, with
-  Read aloud on, says it, and gives a town's county and population. It also
+  Read aloud on, says it. A town with no note gets its county and
+  population instead. It also
   writes the name of every town on the map, as many as fit without
   overlapping, the biggest first; zoom in to see more. Next, the right arrow
   key or the space bar moves on; Back or the left arrow key returns to the

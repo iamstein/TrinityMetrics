@@ -892,9 +892,14 @@ window.geoSortTable = function (table) {
       var nameHtml = "<strong>" + esc(e.name) + "</strong>";
       if (note) { nameHtml = '<a class="geo-note-link" href="#' + note.id + '" title="Where the name comes from">' + nameHtml + "</a>"; }
       promptEl.innerHTML = (e.ids.length ? "This is " : "") + nameHtml + speakerButton(sayOf(e));
+      // A place with a note shows the note instead of its info line
+      // (county and population); the rest keep the line.
+      var noted = e.ids.length === 1 && NOTES && NOTES.text[first.name];
       if (e.ids.length === 1) { showMore(first); }
       if (e.word) {
         feedbackEl.textContent = e.word;
+      } else if (noted) {
+        feedbackEl.textContent = "";
       } else if (e.info) {
         feedbackEl.textContent = e.info;
       } else if (e.reveal !== e.name) {
