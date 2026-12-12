@@ -1,0 +1,146 @@
+---
+title: "Boston"
+description: >
+  A map quiz on the 26 neighbourhoods of Boston, from Allston to West
+  Roxbury, with what each is known for and where its name comes from.
+toc: false
+resources:
+  - boston-data.js
+  - boston-notes.js
+  - countries.js
+  - countries.css
+---
+
+::: {.game-switcher}
+[Geography](index.qmd): [Countries of the World](countries.qmd) · [Massachusetts](massachusetts.qmd) · **Boston** · [Newton](newton.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="countries.css?v=202612121600">
+<div id="geo-app" class="geo-app geo-game">
+  <div class="geo-top">
+    <div class="geo-prompt" aria-live="polite"></div>
+    <div class="geo-score"></div>
+  </div>
+  <div class="geo-mapwrap">
+    <svg class="geo-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of the neighbourhoods of Boston"></svg>
+    <div class="geo-zoom">
+      <button type="button" class="geo-zin" aria-label="Zoom in">+</button>
+      <button type="button" class="geo-zout" aria-label="Zoom out">−</button>
+      <button type="button" class="geo-zreset" aria-label="Show the whole map">⟲</button>
+    </div>
+  </div>
+  <div class="geo-answer"></div>
+  <p class="geo-feedback" aria-live="polite"></p>
+  <div class="geo-done" hidden></div>
+  <div class="geo-actions">
+    <button type="button" class="geo-next" hidden>Next</button>
+    <button type="button" class="geo-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="geo-options" class="geo-app geo-settings"></div>
+<script src="boston-data.js?v=202612121600"></script>
+<script src="boston-notes.js?v=202612121600"></script>
+<script src="countries.js?v=202612121600"></script>
+```
+
+- **Game** picks the way to play, and starts on *Learn it*. *Learn it*
+  colours each neighbourhood in turn, names it and, with Read aloud on, says
+  it, and writes every neighbourhood's name on the map, as many as fit
+  without overlapping; zoom in to see more. Under the map, a few sentences
+  say what the neighbourhood is known for and what there is to do there,
+  and where its name comes from, with a link to its Wikipedia article. Next,
+  the right arrow key or the space bar moves on; Back or the left arrow key
+  returns to the one before. Tap a neighbourhood to show it instead; Next
+  carries on from there. *Find it* names a neighbourhood and you tap it.
+  *Name it* shows one in a darker colour and you name it.
+- **Once done** says what happens to a neighbourhood once it is done in
+  *Find it* and *Name it*; in *Learn it* a neighbourhood always goes back to
+  plain when you move on. *Stays coloured* keeps it in green, yellow or red,
+  as below. *Goes back to plain* returns it to the map's plain colour when
+  the next question comes up.
+- **Map in Learn it** starts on *Stays put*: the map stays where you put
+  it, and you drag and zoom it yourself. *Moves to each neighbourhood* moves
+  and zooms it to each one in turn.
+- **Read aloud** starts off. Turned on, it says the names: the
+  neighbourhood in *Learn it*, the one to find in *Find it*, and the answer
+  in *Name it* once it is shown. The 🔊 button says it again. It uses the
+  browser's own voice, so the sound has to be on: an iPhone or iPad on
+  silent (the switch on the side) says nothing, whatever the volume.
+- **Naming** applies to *Name it*. *Choose from four* offers the right name
+  and three nearby. *Type the name* forgives a typo of a letter or two.
+- **Neighbourhoods per round** sets the length of a round. It starts at all
+  26.
+
+## How a Game Goes
+
+Each neighbourhood is shaded in one of five colours, chosen so that two
+neighbourhoods side by side never match. The one shown in *Learn it*, or
+asked in *Name it*, turns a darker shade of its own colour. A neighbourhood
+is coloured once it is done: green if it was right the first time, yellow if
+it took more than one try, and red if it was shown after three misses. A
+wrong tap says which neighbourhood was tapped. The smallest, such as the
+Leather District and Bay Village, carry a circle that can be tapped; zoom
+in and they can be tapped on their own. The towns round Boston are grey,
+and the ones next to it are named: Cambridge, Somerville, Brookline, Newton,
+Quincy, Milton and the rest.
+
+Seventeen roads are drawn and named in every game, to help find the way:
+the Mass Pike (I-90), I-93, US 1 and Route 1A in orange, and thirteen main
+streets, such as Commonwealth Ave, Washington St, Blue Hill Ave, Centre St
+and Mass Ave. The bigger parks are shaded green, such as Franklin Park, the
+Arnold Arboretum and Boston Common, and the Charles River and the bigger
+ponds blue. A park or pond whose name holds a neighbourhood's, such as
+Jamaica Pond, is named only in *Learn it*, since the name would give the
+neighbourhood away. Where two names would overlap, one is left off until
+the map is zoomed in. **Search the map**, above it, takes the name of any
+neighbourhood, street, park or pond drawn on the map, offers names as you
+type, and moves the map to it with a red pin on it; *Clear pin* takes the
+pin away. Drag the map to move it, and pinch, scroll or use the buttons to
+zoom.
+
+## Where the Neighbourhoods Are
+
+Boston's neighbourhoods are drawn more than one way; the city also
+publishes a map of 23. This map uses the 26 that the city's planning agency,
+the Boston Planning and Development Agency (BPDA), draws
+([City of Boston, open data](https://data.boston.gov/)). The BPDA's lines run out into the
+harbour, so each neighbourhood here is cut to Boston's shoreline as the US
+Census Bureau draws it, the same shapes as the
+[Massachusetts](massachusetts.qmd) map, and the few scraps of shore no
+neighbourhood covers go to the nearest one.
+
+The roads come from the MassDOT road inventory and the parks from MassGIS's
+map of protected and recreational open space, both published by
+[MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information);
+the ponds from the US Geological Survey's
+[National Hydrography Dataset](https://www.usgs.gov/national-hydrography).
+What each neighbourhood is known for and where its name comes from are
+taken from its Wikipedia article. Where the article gives more than one
+explanation of a name, as for Jamaica Plain, both are given.
+
+## The Neighbourhoods
+
+What each neighbourhood is known for, and where its name comes from.
+[Back to the map](#geo-app).
+
+```{=html}
+<div id="geo-hoods"></div>
+<script>
+(function () {
+  var N = window.GEO_NOTES;
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var names = Object.keys(N.text).sort();
+  document.getElementById("geo-hoods").innerHTML = names.map(function (n) {
+    var url = "https://en.wikipedia.org/wiki/" + encodeURIComponent(N.pages[n].replace(/ /g, "_"));
+    return "<h3>" + esc(n) + "</h3><p>" + esc(N.text[n]) + "</p><p><strong>The name.</strong> " +
+      esc(N.names[n]) + ' <a href="' + url + '" target="_blank" rel="noopener">Wikipedia</a></p>';
+  }).join("");
+})();
+</script>
+```

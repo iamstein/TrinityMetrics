@@ -13,11 +13,11 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Geography](index.qmd): **Countries of the World** · [Massachusetts](massachusetts.qmd) · [Newton](newton.qmd)
+[Geography](index.qmd): **Countries of the World** · [Massachusetts](massachusetts.qmd) · [Boston](boston.qmd) · [Newton](newton.qmd)
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612121530">
+<link rel="stylesheet" href="countries.css?v=202612121600">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -45,9 +45,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612121530"></script>
-<script src="yakko-order.js?v=202612121530"></script>
-<script src="countries.js?v=202612121530"></script>
+<script src="world-countries.js?v=202612121600"></script>
+<script src="yakko-order.js?v=202612121600"></script>
+<script src="countries.js?v=202612121600"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -125,7 +125,7 @@ it again to sort the other way.
 
 ```{=html}
 <div id="geo-worldtable"></div>
-<script src="world-population.js?v=202612121530"></script>
+<script src="world-population.js?v=202612121600"></script>
 <script>
 (function () {
   var figs = window.WORLD_POPULATION || {};

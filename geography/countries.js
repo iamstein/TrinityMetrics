@@ -350,7 +350,7 @@ window.geoSortTable = function (table) {
     if (!t && !nm) { moreEl.innerHTML = ""; return; }
     moreEl.innerHTML = (t ? "<p><strong>" + esc(c.name) + ".</strong> " + esc(t) + "</p>" : "") +
       (nm ? '<p class="geo-name-origin"><strong>' + (t ? "The name." : "The name " + esc(c.name) + ".") + "</strong> " + esc(nm) + "</p>" : "") +
-      '<p><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent((c.name + (NOTES.wiki || "")).replace(/ /g, "_")) +
+      '<p><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(((NOTES.pages && NOTES.pages[c.name]) || c.name + (NOTES.wiki || "")).replace(/ /g, "_")) +
       '" target="_blank" rel="noopener">More on Wikipedia</a></p>';
   }
   // force: spoken because the player pressed the speaker button.

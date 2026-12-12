@@ -12,11 +12,11 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Geography](index.qmd): [Countries of the World](countries.qmd) · **Massachusetts** · [Newton](newton.qmd)
+[Geography](index.qmd): [Countries of the World](countries.qmd) · **Massachusetts** · [Boston](boston.qmd) · [Newton](newton.qmd)
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612121530">
+<link rel="stylesheet" href="countries.css?v=202612121600">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -48,9 +48,9 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612121530"></script>
-<script src="massachusetts-notes.js?v=202612121530"></script>
-<script src="countries.js?v=202612121530"></script>
+<script src="massachusetts-data.js?v=202612121600"></script>
+<script src="massachusetts-notes.js?v=202612121600"></script>
+<script src="countries.js?v=202612121600"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -151,7 +151,7 @@ Zoom in on Boston and its neighbourhoods appear, as dashed lines with their
 names, such as Roxbury, Dorchester, Back Bay and the North End. They are
 the 25 the city's planning agency draws on the mainland, leaving out the
 Harbor Islands. They can be found with **Search the map**, but are not
-asked.
+asked here; the [Boston](boston.qmd) quiz asks them.
 
 The round ends with a list of what was missed, and a button to practise just
 those.
