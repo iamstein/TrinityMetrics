@@ -1429,7 +1429,7 @@ window.geoSortTable = function (table) {
   searchBox.className = "geo-search";
   searchBox.setAttribute("role", "search");
   searchBox.innerHTML = '<label for="geo-search-in">Search the map</label>' +
-    '<input id="geo-search-in" type="search" list="geo-search-list" autocomplete="off" placeholder="A place or road">' +
+    '<input id="geo-search-in" type="search" list="geo-search-list" autocomplete="off" placeholder="' + (DATA.some(function (c) { return c.line; }) ? "A place or road" : "A place") + '">' +
     '<datalist id="geo-search-list"></datalist><button type="submit">Show</button>' +
     '<button type="button" class="geo-search-clear" hidden>Clear pin</button><span class="geo-search-status" aria-live="polite"></span>';
   app.parentNode.insertBefore(searchBox, app);

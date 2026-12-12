@@ -90,17 +90,13 @@ in and they can be tapped on their own. The towns round Boston are pale
 grey, and the ones next to it are named in small grey letters: Cambridge,
 Somerville, Brookline, Newton, Quincy, Milton and the rest.
 
-Seventeen roads are drawn and named inside Boston, stopping at the city
-line, to help find the way:
-the Mass Pike (I-90), I-93, US 1 and Route 1A in orange, and thirteen main
-streets, such as Commonwealth Ave, Washington St, Blue Hill Ave, Centre St
-and Mass Ave. The bigger parks are shaded green, such as Franklin Park, the
+No roads are drawn. The bigger parks are shaded green, such as Franklin Park, the
 Arnold Arboretum and Boston Common, and the Charles River and the bigger
 ponds blue. A park or pond whose name holds a neighbourhood's, such as
 Jamaica Pond, is named only in *Learn it*, since the name would give the
 neighbourhood away. Where two names would overlap, one is left off until
 the map is zoomed in. **Search the map**, above it, takes the name of any
-neighbourhood, street, park or pond drawn on the map, offers names as you
+neighbourhood, park or pond drawn on the map, offers names as you
 type, and moves the map to it with a red pin on it; *Clear pin* takes the
 pin away. Drag the map to move it, and pinch, scroll or use the buttons to
 zoom.
@@ -157,8 +153,8 @@ Census Bureau draws it, the same shapes as the
 [Massachusetts](massachusetts.qmd) map, and the few scraps of shore no
 neighbourhood covers go to the nearest one.
 
-The roads come from the MassDOT road inventory and the parks from MassGIS's
-map of protected and recreational open space, both published by
+The parks come from MassGIS's map of protected and recreational open space,
+published by
 [MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information);
 the ponds from the US Geological Survey's
 [National Hydrography Dataset](https://www.usgs.gov/national-hydrography).
