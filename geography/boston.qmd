@@ -104,6 +104,37 @@ type, and moves the map to it with a red pin on it; *Clear pin* takes the
 pin away. Drag the map to move it, and pinch, scroll or use the buttons to
 zoom.
 
+## How Boston Got Its Shape
+
+Boston began on the Shawmut Peninsula, a small hilly piece of land under
+today's North End, West End, Beacon Hill and Downtown, joined to the
+mainland at Roxbury by a narrow neck. The rest of the city was added in two
+ways: by filling in the water round the peninsula, and by taking in the
+towns next to it.
+
+The filling went on through the 1800s and into the 1900s. The Back Bay, the
+South End, much of the Fenway and the South Boston Waterfront stand on what
+were tidal flats and marsh, and East Boston's islands were joined into one,
+with Logan Airport built out into the harbour beyond them.
+
+The towns came one at a time, each by its own vote. Noddle's Island, now
+East Boston, was part of Boston from 1637. Boston took in Dorchester Neck,
+now South Boston, in 1804, the town of Roxbury in 1868 and Dorchester in
+1870. Charlestown, Brighton and West Roxbury, which then included Jamaica
+Plain and Roslindale, joined in 1874, and Hyde Park last, in 1912. That is
+why the city reaches a long way south to the Neponset River, and why
+Charlestown and East Boston sit across the water from the rest, joined by
+bridges and tunnels.
+
+Allston and Brighton are the oddest piece. Brighton was part of Cambridge,
+called Little Cambridge, until it became a town of its own in 1807, so it
+lay south of the Charles River but apart from Boston. When Brighton voted
+to join Boston, Brookline, which lies between them, voted in 1873 not to.
+Brookline was left almost surrounded by Boston, and Allston and Brighton
+reach the rest of the city only along a strip beside the Charles, past
+Boston University and Kenmore Square. Brookline had itself been part of
+Boston, as the farming village of Muddy River, until 1705.
+
 ## Where the Neighbourhoods Are
 
 Boston's neighbourhoods are drawn more than one way; the city also
