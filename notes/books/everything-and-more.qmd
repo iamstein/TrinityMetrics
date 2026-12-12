@@ -1,0 +1,18 @@
+---
+title: "Everything and More"
+subtitle: "David Foster Wallace"
+description: >
+  David Foster Wallace's history of infinity, from the Greeks to Georg
+  Cantor's set theory. Read and loved.
+categories: [Book notes, mathematics]
+date: last-modified
+toc: false
+---
+
+*Everything and More: A Compact History of Infinity* (2003), by David Foster
+Wallace. The book follows the idea of infinity from Zeno's paradoxes and the
+Greeks' refusal to deal with it, through calculus, to Georg Cantor, who showed
+that some infinite sets are bigger than others and built set theory to handle
+them.
+
+Read and loved.

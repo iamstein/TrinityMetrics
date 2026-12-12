@@ -69,6 +69,8 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Discovering the Art of Mathematics](books/discovering-the-art-of-mathematics.qmd).
   Fleron, Hotchkiss, Ecke and von Renesse: free inquiry-based mathematics
   books, recommended by Steven Strogatz.
+- [Everything and More](books/everything-and-more.qmd). David Foster
+  Wallace on infinity, from Zeno to Cantor.
 
 ## Concepts
 
@@ -131,7 +133,7 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 ## Reading Lists
 
 - [Books to Read](books-to-read.qmd). Books to read, starting with Iris
-  Murdoch and Meghan O'Gieblyn.
+  Murdoch, Meghan O'Gieblyn and Steven Strogatz.
 - [Articles to Read](articles-to-read.qmd). Articles and blog posts to read,
   starting with Yudkowsky's Amputation of Destiny.
 - [Pharmacometrics Reading List](pmx-reading-list.qmd). Papers to read,

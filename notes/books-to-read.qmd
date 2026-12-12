@@ -17,3 +17,15 @@ Books to read, each with a line on where it came from.
   leaving an evangelical upbringing.
 - Meghan O'Gieblyn, *God, Human, Animal, Machine* (2021). Technology, the
   mind and meaning, read through the theology she grew up with.
+- Steven Strogatz and Alex Townsend, *Big Math: The Hidden Codes That Run
+  Our World* (2026). The mathematics behind recommendation systems, medical
+  imaging and AI, such as matrices, networks and optimization, and what
+  happens as it grows past what its users understand.
+- Steven Strogatz, *The Joy of x* (2012). A tour of mathematics from
+  counting to infinity, written for readers who left it behind after school.
+- Steven Strogatz, *Infinite Powers* (2019). The history of calculus and
+  what it made possible, told through the idea of infinity.
+- Steven Strogatz, *Sync* (2003). How fireflies, heart cells and electrical
+  grids fall into step without anyone directing them.
+- Steven Strogatz, *The Calculus of Friendship* (2009). Thirty years of
+  letters about calculus between Strogatz and his high-school teacher.
