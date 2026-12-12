@@ -130,6 +130,8 @@ window.geoSortTable = function (table) {
   // off on the Massachusetts and Newton maps, which fit on one screen, and
   // on for the world, whose small countries are lost without it.
   if (typeof settings.follow !== "boolean") { settings.follow = !CFG; }
+  // nature: rivers, lakes and parks drawn for reference (Massachusetts).
+  if (typeof settings.nature !== "boolean") { settings.nature = true; }
   if (["choose", "type"].indexOf(settings.answer) < 0) { settings.answer = "choose"; }
   if ([10, 20, 0].indexOf(settings.size) < 0) { settings.size = 0; }
   // Order "pop" goes through the places with a population, biggest first,
@@ -177,6 +179,9 @@ window.geoSortTable = function (table) {
   // ---- data -----------------------------------------------------------
 
   var byId = {};
+  // Rivers and parks, on a map that has them, can be turned off.
+  var HAS_NATURE = DATA.some(function (c) { return c.deco === "river"; });
+  function natureOff(c) { return HAS_NATURE && !settings.nature && (c.deco === "river" || c.deco === "park" || c.deco === "water"); }
   DATA.forEach(function (c) {
     byId[c.id] = c;
     c.polys = (c.shape || c.line).split("|").map(function (poly) {
@@ -455,6 +460,7 @@ window.geoSortTable = function (table) {
     overlay = null;
     DATA.forEach(function (c) {
       if (c.line) { lines.push(c); return; }
+      if (natureOff(c)) { return; }
       var d = "", area = 0;
       c.polys.forEach(function (rings, pi) {
         var sh = shiftFor(c.polyLon[pi], view.lon0);
@@ -509,7 +515,8 @@ window.geoSortTable = function (table) {
     // reference, and only the major ones (interstates), so the map stays clear.
     lines.forEach(function (c) {
       var set = inGame(c);
-      if (!set && !c.major && !c.ref) { return; }
+      if (!set && !c.major && !c.ref && !c.deco) { return; }
+      if (natureOff(c)) { return; }
       var d = "";
       c.polys.forEach(function (rings) {
         rings.forEach(function (ring) {
@@ -520,12 +527,15 @@ window.geoSortTable = function (table) {
       });
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      g.setAttribute("class", "geo-c geo-road" + (c.major ? " is-major" : "") + (c.ref ? " is-ref" : "") + (set ? " is-set" : ""));
+      // A river, or the lines between Boston's neighbourhoods, is
+      // drawn for reference only.
+      g.setAttribute("class", c.deco ? "geo-c geo-deco geo-dline is-" + c.deco :
+        "geo-c geo-road" + (c.major ? " is-major" : "") + (c.ref ? " is-ref" : "") + (set ? " is-set" : ""));
       var path = document.createElementNS(SVGNS, "path");
       path.setAttribute("d", d);
       path.setAttribute("class", "geo-line");
       g.appendChild(path);
-      if (set) {
+      if (set && !c.deco) {
         var hit = document.createElementNS(SVGNS, "path");
         hit.setAttribute("d", d);
         hit.setAttribute("class", "geo-hit");
@@ -561,6 +571,9 @@ window.geoSortTable = function (table) {
       // then the biggest.
       var named = CFG && CFG.learnNames && settings.mode === "learn" && !c.line &&
         c.set === settings.set && inView(c, viewName());
+      // A river's or park's name that holds a town's (Westfield River) is
+      // shown in Learn it only, where it gives nothing away.
+      if (natureOff(c) || (c.hint && settings.mode !== "learn")) { return; }
       var text = (c.ref || c.deco || c.town || c.state) && c.label ? c.label :
         (c.cx !== undefined && settings.mode === "learn" && inGame(c)) || named ? c.name : "";
       if (!text) { return; }
@@ -573,10 +586,10 @@ window.geoSortTable = function (table) {
       }
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
-      labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0,
+      labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0, nb: c.deco === "nbhd",
         mx: c.mx !== undefined ? c.mx * k : null, my: c.my !== undefined ? -c.my : null,
         rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 : c.state ? 0.6 : c.ring === 2 ? 0.55 :
-          c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco ? 3 : 4 });
+          c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco === "nbhd" ? 2.5 : c.deco === "river" ? 3.2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
     // main streets, parks and water, then the streets along village lines.
@@ -591,7 +604,7 @@ window.geoSortTable = function (table) {
   // Tap circles keep the same size on screen, DOT_PX in radius, so they
   // shrink against the map as it zooms in; once the land itself is
   // DOT_HIDE_PX across, it can be tapped on its own and the circle goes.
-  var DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [], CENTER_PX = 4, centerEls = [], centerLayer = null, labelEls = [], overlay = null;
+  var NB_PX = 45, DOT_PX = 5, DOT_HIDE_PX = 22, dotEls = [], CENTER_PX = 4, centerEls = [], centerLayer = null, labelEls = [], overlay = null;
   function applyViewBox() {
     svg.setAttribute("viewBox", [vb.x, vb.y, vb.w, vb.h].map(function (v) { return v.toFixed(5); }).join(" "));
     var r = svg.getBoundingClientRect();
@@ -617,7 +630,15 @@ window.geoSortTable = function (table) {
     // the states' names show from 3 times out, and the second ring of
     // towns round Newton between 1.8 and 12 times out.
     var out = vb.w / base.w, slide = Math.max(0, Math.min(1, (out - 1) / 2));
+    // Boston's neighbourhoods show once a kilometre or so (a hundredth of a
+    // unit) is NB_PX across on screen, so Boston itself is big enough to
+    // hold their names.
+    var nbOn = ppu * 0.01 >= NB_PX;
+    Object.keys(groups).forEach(function (id) {
+      if (byId[id].deco === "nbhdline") { groups[id].style.display = nbOn ? "" : "none"; }
+    });
     function shownAt(l) {
+      if (l.nb) { return nbOn; }
       return l.rank === 0.6 ? out >= 3 : l.rank === 0.55 ? out >= 1.8 && out <= 12 : l.rank === 0.5 ? out <= 12 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
     }
     labelEls.forEach(function (l) {
@@ -1384,6 +1405,11 @@ window.geoSortTable = function (table) {
     opts.appendChild(radioRow("geo-follow", "Map in Learn it",
       [[false, "Stays put"], [true, "Moves to each " + noun().one]],
       settings.follow, function (v) { settings.follow = v; save(); }));
+    if (HAS_NATURE) {
+      opts.appendChild(radioRow("geo-nature", "Rivers and parks",
+        [[true, "Shown"], [false, "Hidden"]],
+        settings.nature, function (v) { settings.nature = v; save(); start(); }));
+    }
     if (synth) {
       opts.appendChild(radioRow("geo-speak", "Read aloud",
         [[true, "On: say the " + noun().one + " names"], [false, "Off"]],

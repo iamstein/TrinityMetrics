@@ -18,7 +18,17 @@ a Python that has shapely, for colouring neighbours apart):
     # segment whose RT_NUMBER or ALTRTNUM1-3 is one of ROUTES below, fields
     # RT_NUMBER, ROUTE_SYSTEM, ALTRTNUM1-3, ALTRT1TYPE, ROUTE_DIRECTION, as GeoJSON
     # in EPSG:4326 with maxAllowableOffset=0.0004, paged 2000 at a time.
-    python3 -I _scripts/build-massachusetts.py towns.geojson shapes.geojson mapc.json roads.geojson geography/massachusetts-data.js
+    # rivers: USGS National Hydrography, hydro.nationalmap.gov nhd/MapServer/4
+    # (Flowline - Small Scale), GNIS_NAME in RIVERS below, in the box
+    # -73.6,41.2,-69.8,42.95, outSR=4326, maxAllowableOffset=0.0003.
+    # lakes: the same service, layer 10 (Waterbody - Small Scale), AREASQKM
+    # of 2.5 or more, same box. parks: MassGIS Protected and Recreational
+    # OpenSpace, arcgisserver.digital.mass.gov AGOL/openspace/FeatureServer/0,
+    # SITE_NAME in PARKS below, outSR=4326, maxAllowableOffset=0.0002, pages
+    # of 2000 joined. neighbourhoods: City of Boston, Boston_Neighborhoods_BPDA
+    # (services.arcgis.com/sFnw0xNflSi8J0uh), field Name, outSR=4326.
+    python3 -I _scripts/build-massachusetts.py towns.geojson shapes.geojson mapc.json roads.geojson \
+        rivers.geojson lakes.geojson parks.geojson boston-neighborhoods.geojson geography/massachusetts-data.js
 
 Sources, all public:
 - Towns: shapes from the US Census Bureau's 1:500,000 cartographic county
@@ -31,6 +41,14 @@ Sources, all public:
 - Roads: MassDOT Roads via MassGIS. A road piece that carries two routes
   (I-95 and Route 128, say) counts for both. Divided highways are drawn from
   one carriageway (northbound or eastbound) only.
+
+- Rivers, lakes and parks: drawn for reference, not asked. Rivers and the
+  bigger lakes from the USGS National Hydrography Dataset; a short list of
+  large or well-known parks, state forests and reservations from MassGIS
+  open space. A name holding a town's name (Westfield River, Savoy Mountain
+  State Forest) is shown in Learn it only, since it would give the town away.
+- Boston's neighbourhoods: the Boston Planning and Development Agency's 26,
+  drawn as dashed lines and names that show once the map is zoomed in.
 
 Coordinates are stored in ten-thousandths of a degree, delta-encoded, in the
 format the quiz code reads: polygons or lines split by "|", rings by ";",
@@ -80,6 +98,35 @@ ROUTES = [  # (system, number, name, other names, spoken)
     ("SR", "140", "Route 140", ["140"], None),
     ("SR", "146", "Route 146", ["146"], None),
 ]
+RIVERS = ["Connecticut River", "Merrimack River", "Charles River", "Mystic River", "Neponset River",
+          "Concord River", "Sudbury River", "Assabet River", "Nashua River", "Blackstone River",
+          "Taunton River", "Housatonic River", "Deerfield River", "Westfield River", "Chicopee River",
+          "Millers River", "Ware River", "Ipswich River", "Shawsheen River", "Hoosic River"]
+# Parks: MassGIS site name, and the name shown, where shorter.
+PARKS = {
+    "Cape Cod National Seashore": None, "October Mountain State Forest": None,
+    "Savoy Mountain State Forest": None, "Mount Greylock State Reservation": "Mount Greylock",
+    "Myles Standish State Forest": None, "Beartown State Forest": None, "Pittsfield State Forest": None,
+    "Mohawk Trail State Forest": None, "Douglas State Forest": None, "Blue Hills Reservation": "Blue Hills",
+    "Freetown-Fall River State Forest": None, "Manuel F. Correllus State Forest": "Correllus State Forest",
+    "Mount Holyoke Range State Park": "Mount Holyoke Range", "Leominster State Forest": None,
+    "Parker River National Wildlife Refuge": "Parker River Wildlife Refuge", "Wompatuck State Park": None,
+    "Great Meadows National Wildlife Refuge": "Great Meadows", "Harold Parker State Forest": None,
+    "Middlesex Fells Reservation": "Middlesex Fells", "City and LWSC - Lynn Woods CR": "Lynn Woods",
+    "Nickerson State Park": None, "Mount Tom State Reservation": "Mount Tom",
+    "Wachusett Mountain State Reservation": "Wachusett Mountain", "Borderland State Park": None,
+    "Walden Pond State Reservation": "Walden Pond", "Minute Man National Historical Park": "Minute Man Park",
+    "Franklin Park": None, "Arnold Arboretum I": "Arnold Arboretum", "Arnold Arboretum II": "Arnold Arboretum",
+    "Breakheart Reservation": None, "Boston Common": None, "Boston Public Garden": "Public Garden",
+    "Mount Washington State Forest": None, "Erving State Forest": None, "Wendell State Forest": None,
+    "Warwick State Forest": None,
+}
+# Lakes of LAKE_KM2 or more inside the state are drawn; these are named.
+# The USGS layer leaves the two biggest unnamed, so they are found by a
+# point inside each.
+LAKE_KM2 = 2.5
+LAKE_NAMES = [("Quabbin Reservoir", (-72.30, 42.40)), ("Wachusett Reservoir", (-71.74, 42.37)),
+              ("Assawompset Pond", (-70.916, 41.834))]
 ALT_TYPE = {1: "I", 2: "US", 3: "SR"}
 I_NUMS = {r[1] for r in ROUTES if r[0] == "I"}
 US_NUMS = {r[1] for r in ROUTES if r[0] == "US"}
@@ -229,7 +276,126 @@ def chains(segs):
     return out
 
 
-def main(towns_path, shapes_path, mapc_path, roads_path, dst):
+def nature(shapes, town_names, rivers_path, lakes_path, parks_path, nbhd_path):
+    """Rivers, lakes, parks and Boston's neighbourhoods, for reference."""
+    from shapely.geometry import LineString, Point, shape as to_shape
+    from shapely.ops import linemerge, unary_union
+    import re
+    k = math.cos(math.radians(42.1))
+    state = unary_union([to_shape(g).buffer(0) for g in shapes.values()])
+    within = state.buffer(0.002)
+    town_re = re.compile(r"\b(%s)\b" % "|".join(re.escape(n) for n in sorted(town_names, key=len, reverse=True)))
+
+    def hint(name):
+        return bool(town_re.search(name))
+
+    def polys_enc(g, tol, min_area):
+        g = g.simplify(tol, preserve_topology=True)
+        ps = [q for q in getattr(g, "geoms", [g]) if q.geom_type == "Polygon" and q.area >= min_area]
+        return ps, "|".join(";".join(enc(list(r.coords)) for r in [q.exterior] + [i for i in q.interiors if Polygon_area(i) >= min_area]) for q in ps)
+
+    def Polygon_area(ring):
+        return abs(ring_area(list(ring.coords)))
+
+    out = []
+    # Lakes
+    n = 0
+    for f in json.load(open(lakes_path))["features"]:
+        p = f["properties"]
+        if p["FTYPE"] != "LakePond" or not f["geometry"]:
+            continue
+        g = to_shape(f["geometry"]).buffer(0).intersection(state)
+        if g.area * 111.32 ** 2 * k < LAKE_KM2:
+            continue
+        ps, enc_ = polys_enc(g, 0.0004, 2e-6)
+        if not ps:
+            continue
+        n += 1
+        big = max(ps, key=lambda q: q.area)
+        lp = big.representative_point()
+        item = {"id": "W%d" % n, "name": "Lake", "quiz": False, "cont": [], "deco": "water", "shape": enc_,
+                "lx": round(lp.x, 4), "ly": round(lp.y, 4)}
+        for nm, pt in LAKE_NAMES:
+            if g.contains(Point(pt)):
+                item["label"] = nm
+        out.append(item)
+        print("lake", item.get("label", (p["GNIS_NAME"] or "").strip()), round(g.area * 111.32 ** 2 * k, 1), "km2")
+    # Parks, each site's pieces joined
+    sites = {}
+    for f in json.load(open(parks_path))["features"]:
+        if not f["geometry"]:
+            continue
+        nm = f["properties"]["SITE_NAME"]
+        label = PARKS[nm] or nm
+        sites.setdefault(label, []).append(to_shape(f["geometry"]).buffer(0))
+    assert len(sites) == len(set(v or k_ for k_, v in PARKS.items())), set(v or k_ for k_, v in PARKS.items()) - set(sites)
+    for i, (label, gs) in enumerate(sorted(sites.items())):
+        g = unary_union(gs).buffer(0.0003).buffer(-0.0003).intersection(within)
+        ps, enc_ = polys_enc(g, 0.0002, 4e-7)
+        big = max(ps, key=lambda q: q.area)
+        lp = big.representative_point()
+        item = {"id": "P%d" % (i + 1), "name": label, "quiz": False, "cont": [], "deco": "park", "shape": enc_,
+                "lx": round(lp.x, 4), "ly": round(lp.y, 4), "label": label}
+        if hint(label):
+            item["hint"] = True
+        out.append(item)
+        print("park", label, len(ps), "pieces", "(Learn it only)" if hint(label) else "")
+    # Boston's neighbourhoods: a name for each, and the lines between them:
+    # only where two meet, so not along the shore and piers, and not along
+    # the town's own edge.
+    boston = to_shape(shapes["BOSTON"]).buffer(0)
+    nb = [(f["properties"]["Name"], to_shape(f["geometry"]).buffer(0)) for f in json.load(open(nbhd_path))["features"]]
+    edge = boston.boundary.buffer(0.0012)
+    shared = []
+    for i, (_, g) in enumerate(nb):
+        others = unary_union([h for j, (_, h) in enumerate(nb) if j != i]).buffer(0.0003)
+        shared.append(g.boundary.intersection(others))
+    inner = unary_union(shared).difference(edge).intersection(boston.buffer(0.001))
+    inner = linemerge(inner) if inner.geom_type == "MultiLineString" else inner
+    parts = [list(l.simplify(0.00008).coords) for l in getattr(inner, "geoms", [inner]) if l.length > 0.0004]
+    for i, (name, g) in enumerate(sorted(nb)):
+        if name == "Harbor Islands":
+            continue
+        land = g.intersection(boston)
+        land = land if not land.is_empty else g
+        big = max(getattr(land, "geoms", [land]), key=lambda q: q.area)
+        lp = big.representative_point() if big.geom_type == "Polygon" else land.representative_point()
+        ps, enc_ = polys_enc(land, 0.0002, 2e-7)
+        out.append({"id": "N%d" % (i + 1), "name": name, "quiz": False, "cont": [], "deco": "nbhd", "shape": enc_,
+                    "lx": round(lp.x, 4), "ly": round(lp.y, 4), "label": name})
+    out.append({"id": "N-lines", "name": "Boston neighbourhood lines", "quiz": False, "cont": [], "deco": "nbhdline",
+                "line": "|".join(enc(c) for c in parts), "lx": -71.06, "ly": 42.33})
+    # Rivers, joined end to end, clipped to the state
+    segs = {}
+    for f in json.load(open(rivers_path))["features"]:
+        g = f["geometry"]
+        if not g:
+            continue
+        lines = [g["coordinates"]] if g["type"] == "LineString" else g["coordinates"]
+        segs.setdefault(f["properties"]["GNIS_NAME"], []).extend([[tuple(pt[:2]) for pt in l] for l in lines])
+    assert sorted(segs) == sorted(RIVERS), set(RIVERS) ^ set(segs)
+    for i, name in enumerate(RIVERS):
+        merged = linemerge([LineString(c) for c in chains(segs[name]) if len(c) > 1])
+        clipped = merged.intersection(within)
+        pieces = [l for l in getattr(clipped, "geoms", [clipped]) if l.geom_type == "LineString" and l.length > 0.01]
+        pieces = [dp(list(l.coords), 0.0003) for l in pieces]
+        longest = max(pieces, key=lambda c: sum(math.hypot((c[j][0] - c[j - 1][0]) * k, c[j][1] - c[j - 1][1]) for j in range(1, len(c))))
+        # The label at the middle of the longest piece, along it.
+        j = len(longest) // 2
+        a, b = longest[max(0, j - 2)], longest[min(len(longest) - 1, j + 2)]
+        ang = math.degrees(math.atan2(-(b[1] - a[1]), (b[0] - a[0]) * k))
+        ang = ang - 180 if ang > 90 else ang + 180 if ang <= -90 else ang
+        item = {"id": "V%d" % (i + 1), "name": name, "quiz": False, "cont": [], "deco": "river",
+                "line": "|".join(enc(c) for c in pieces), "lx": round(longest[j][0], 4), "ly": round(longest[j][1], 4),
+                "label": name, "rot": round(ang, 1)}
+        if hint(name):
+            item["hint"] = True
+        out.append(item)
+        print("river", name, len(pieces), "pieces", sum(len(c) for c in pieces), "points", "(Learn it only)" if hint(name) else "")
+    return out
+
+
+def main(towns_path, shapes_path, mapc_path, roads_path, rivers_path, lakes_path, parks_path, nbhd_path, dst):
     k = math.cos(math.radians(42.1))
     mapc = {MAPC_NAMES.get(f["attributes"]["municipal"], f["attributes"]["municipal"]).upper()
             for f in json.load(open(mapc_path))["features"]}
@@ -379,10 +545,11 @@ def main(towns_path, shapes_path, mapc_path, roads_path, dst):
                     {"key": "roads", "label": "Major roads", "one": "road", "many": "roads"}],
            "key": "geo-massachusetts-settings", "learnPlain": True, "learnNames": True,
            "groups": groups, "groupView": "Metro Boston",
-           "data": towns + roads}
+           "data": towns + nature(shapes, [t["name"] for t in towns], rivers_path, lakes_path, parks_path, nbhd_path) + roads}
     with open(dst, "w", encoding="utf-8") as fh:
         fh.write("/* Generated by _scripts/build-massachusetts.py from MassGIS towns, the MAPC\n"
-                 "   member list and MassDOT Roads. Do not edit by hand. */\n")
+                 "   member list, MassDOT Roads, USGS hydrography, MassGIS open space and\n"
+                 "   Boston's neighbourhoods. Do not edit by hand. */\n")
         fh.write("window.GEO_QUIZ = ")
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
         fh.write(";\n")
@@ -390,4 +557,4 @@ def main(towns_path, shapes_path, mapc_path, roads_path, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:10])

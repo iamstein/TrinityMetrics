@@ -320,3 +320,13 @@ th.geo-sortable[aria-sort="descending"]::after { content: " \25BC"; color: #1f4e
 .geo-more a { white-space: nowrap; }
 .geo-more p { margin: 0 0 0.35rem; }
 .geo-more p:last-child { margin-bottom: 0; }
+/* Massachusetts: rivers, lakes and parks for reference, not tappable.
+   Parks are see-through, so a town's colour shows under them. */
+.geo-c.geo-dline path { fill: none !important; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.geo-c.geo-deco.is-river path { stroke: #5b9bd5; stroke-width: 1.6px; }
+.geo-map[data-set="towns"] .geo-c.geo-deco.is-park path, .geo-map[data-set="roads"] .geo-c.geo-deco.is-park path { fill: #7fbf5f; fill-opacity: 0.4; stroke: #5f9f45; stroke-opacity: 0.6; }
+.geo-label.is-river { fill: #2a5f8a; font-style: italic; }
+/* Boston's neighbourhoods: dashed lines and grey names once zoomed in. */
+.geo-c.geo-deco.is-nbhd path { fill: none; stroke: none; }
+.geo-c.geo-deco.is-nbhdline path { stroke: #5a5a5a; stroke-width: 1px; stroke-dasharray: 4 3; }
+.geo-label.is-nbhd { fill: #4a4a4a; font-style: italic; }
