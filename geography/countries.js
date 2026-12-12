@@ -117,6 +117,7 @@ window.geoSortTable = function (table) {
     });
     ["mode", "order", "view", "set", "answer"].forEach(function (k) { if (q[k]) { settings[k] = q[k]; } });
     if (q.level) { settings.level = Number(q.level) - 1; }
+    if (q.groups) { settings.groups = q.groups.split(","); }
     if (q.speak) { settings.speak = q.speak === "on"; }
   })();
   if (!VIEWS[settings.view]) { settings.view = CFG ? VIEW_NAMES[0] : "Europe"; }
@@ -139,6 +140,23 @@ window.geoSortTable = function (table) {
   if (!(settings.level >= 0)) { settings.level = 0; }
   settings.level = Math.floor(settings.level);
   if (settings.order === "song") { settings.view = "World"; }
+  // Parts of a map (Metro Boston's subregions): a round takes the towns of
+  // the parts chosen, any mix of them. The first part, the centre, is the
+  // start.
+  var GROUPS = CFG && CFG.groups || null;
+  if (GROUPS) {
+    var groupKeys = GROUPS.map(function (g) { return g.key; });
+    settings.groups = (Array.isArray(settings.groups) ? settings.groups : [])
+      .filter(function (k, i, a) { return groupKeys.indexOf(k) >= 0 && a.indexOf(k) === i; });
+    if (!settings.groups.length) { settings.groups = [groupKeys[0]]; }
+  }
+  function groupsOn(view) {
+    return !!GROUPS && view === CFG.groupView && (!SETS || settings.set === SETS[0].key);
+  }
+  function groupOf(c) {
+    for (var i = 0; GROUPS && i < GROUPS.length; i++) { if (GROUPS[i].key === c.grp) { return GROUPS[i]; } }
+    return null;
+  }
   function save() {
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) { /* private mode */ }
   }
@@ -186,7 +204,16 @@ window.geoSortTable = function (table) {
       .replace(/\s+/g, " ").trim();
   }
 
-  function inView(c, view) { return c.quiz && inSet(c) && (view === "World" || c.cont.indexOf(view) >= 0); }
+  // whole: the full map, whatever parts are chosen.
+  function inView(c, view, whole) {
+    return c.quiz && inSet(c) && (view === "World" || c.cont.indexOf(view) >= 0) &&
+      (whole || !c.grp || !groupsOn(view) || settings.groups.indexOf(c.grp) >= 0);
+  }
+  // A place on the map but in a part not chosen: "in the North Shore".
+  function offPart(c) {
+    var g = groupOf(c);
+    return g && groupsOn(viewName()) && inView(c, viewName(), true) && !inView(c, viewName()) ? g : null;
+  }
 
   // The song's entries. Each typed-answer key list holds the song's name,
   // any other names given, and the names of a single map shape.
@@ -376,6 +403,14 @@ window.geoSortTable = function (table) {
     view = VIEWS[viewName()];
     var k = Math.cos(view.lat0 * Math.PI / 180);
     var b = view.box;
+    // With only some parts chosen, the map opens on those parts.
+    if (groupsOn(viewName()) && settings.groups.length < GROUPS.length) {
+      b = null;
+      GROUPS.forEach(function (g) {
+        if (settings.groups.indexOf(g.key) < 0) { return; }
+        b = b ? [Math.min(b[0], g.box[0]), Math.max(b[1], g.box[1]), Math.min(b[2], g.box[2]), Math.max(b[3], g.box[3])] : g.box.slice();
+      });
+    }
     base = { x: b[0] * k, y: -b[3], w: (b[1] - b[0]) * k, h: b[3] - b[2] };
     vb = { x: base.x, y: base.y, w: base.w, h: base.h };
     svg.style.aspectRatio = String(Math.min(2, Math.max(0.85, base.w / base.h)));
@@ -904,7 +939,9 @@ window.geoSortTable = function (table) {
       var t = byId[id], se = isSong() ? songOf[id] : null;
       var label = se ? se.name : t.name;
       feedbackEl.className = "geo-feedback";
-      feedbackEl.textContent = "You tapped " + (se && se.name !== t.name ? t.name + ", part of " + se.name + " in the song" : label) + ".";
+      var off = offPart(t);
+      feedbackEl.textContent = "You tapped " + (se && se.name !== t.name ? t.name + ", part of " + se.name + " in the song" : label) +
+        (off ? ", in " + off.label.split(":")[0] + ", a part not chosen" : "") + ".";
       say(se && se.name !== t.name ? t.name : sayOf(t));
       return;
     }
@@ -924,7 +961,9 @@ window.geoSortTable = function (table) {
     }
     if (!isSong() && !inView(c, settings.view)) {
       feedbackEl.className = "geo-feedback";
-      feedbackEl.textContent = "That is " + c.name + (CFG ? ", outside " + settings.view : ", in " + c.cont[0]) + ".";
+      var off = offPart(c);
+      feedbackEl.textContent = "That is " + c.name + (off ? ", in " + off.label.split(":")[0] + ", a part not chosen" :
+        CFG ? ", outside " + settings.view : ", in " + c.cont[0]) + ".";
       return;
     }
     cur.tries += 1;
@@ -1220,8 +1259,48 @@ window.geoSortTable = function (table) {
     return fs;
   }
 
+  // Tick boxes for the parts of the map, any mix of them; at least one
+  // stays ticked.
+  function groupRow() {
+    var fs = document.createElement("fieldset");
+    fs.className = "geo-row geo-groups";
+    fs.innerHTML = "<legend>Parts of " + esc(CFG.groupView) + "</legend>";
+    function changed() {
+      if (settings.order === "pop") { settings.level = 0; }
+      save(); buildSettings(); start();
+    }
+    GROUPS.forEach(function (g) {
+      var lab = document.createElement("label");
+      lab.className = "geo-choice";
+      var inp = document.createElement("input");
+      inp.type = "checkbox";
+      inp.checked = settings.groups.indexOf(g.key) >= 0;
+      inp.addEventListener("change", function () {
+        var on = GROUPS.filter(function (x) { return x === g ? inp.checked : settings.groups.indexOf(x.key) >= 0; })
+          .map(function (x) { return x.key; });
+        if (!on.length) { inp.checked = true; return; }
+        settings.groups = on;
+        changed();
+      });
+      var n = DATA.filter(function (c) { return c.grp === g.key; }).length;
+      lab.appendChild(inp);
+      lab.appendChild(document.createTextNode(" " + g.label + " (" + n + ")"));
+      fs.appendChild(lab);
+    });
+    var all = document.createElement("button");
+    all.type = "button";
+    all.className = "geo-groups-all";
+    all.textContent = settings.groups.length < GROUPS.length ? "Choose all" : "Just " + GROUPS[0].label.split(":")[0];
+    all.addEventListener("click", function () {
+      settings.groups = settings.groups.length < GROUPS.length ? GROUPS.map(function (x) { return x.key; }) : [GROUPS[0].key];
+      changed();
+    });
+    fs.appendChild(all);
+    return fs;
+  }
+
   function counted(v) {
-    return DATA.filter(function (c) { return inView(c, v); }).length;
+    return DATA.filter(function (c) { return inView(c, v, true); }).length;
   }
 
   function buildSettings() {
@@ -1239,9 +1318,10 @@ window.geoSortTable = function (table) {
       settings.view, function (v) {
         settings.view = v;
         if (v !== "World" && isSong()) { settings.order = "random"; buildSettings(); }
-        if (settings.order === "pop") { settings.level = 0; buildSettings(); }
-        save(); start();
+        if (settings.order === "pop") { settings.level = 0; }
+        buildSettings(); save(); start();
       }));
+    if (groupsOn(settings.view)) { opts.appendChild(groupRow()); }
     if (HAS_POP && !SONG.length) {
       opts.appendChild(radioRow("geo-order", "Order",
         [["random", "Random"], ["pop", "By population, ten at a time, biggest first"]],

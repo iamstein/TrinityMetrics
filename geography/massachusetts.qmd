@@ -15,7 +15,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120400">
+<link rel="stylesheet" href="countries.css?v=202612120500">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -47,8 +47,8 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120400"></script>
-<script src="countries.js?v=202612120400"></script>
+<script src="massachusetts-data.js?v=202612120500"></script>
+<script src="countries.js?v=202612120500"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -58,6 +58,30 @@ starts that map, as the Map setting below does.
   Area Planning Council, from Boston out to I-495, or all of *Massachusetts*,
   with its 351 cities and towns. A road counts as metro Boston if it runs
   through any of the 101.
+- **Parts of Metro Boston** splits the 101 towns into eight parts, so a
+  round need not take them all at once. It starts on the *Inner Core*, Boston
+  and the 20 towns round it; tick any others to add them, in any mix. The
+  map opens on the parts ticked, and the towns of the others stay on it,
+  plain and unnamed. *Choose all* ticks all eight. The parts are the
+  subregions the Metropolitan Area Planning Council (MAPC) groups its towns
+  into ([MAPC](https://2024.mapc.org/subregions)), named here with their
+  direction from Boston:
+
+  | Part | Towns | For example |
+  |---|---|---|
+  | Inner Core: Boston and round it | 21 | Cambridge, Quincy, Newton, Lynn |
+  | North Suburban: north | 9 | Woburn, Reading, Winchester |
+  | North Shore: northeast | 16 | Salem, Beverly, Gloucester |
+  | South Shore: southeast | 13 | Weymouth, Hingham, Marshfield |
+  | Three Rivers: south | 11 | Dedham, Norwood, Canton |
+  | Southwest | 9 | Franklin, Milford, Medway |
+  | MetroWest: west | 9 | Framingham, Natick, Wellesley |
+  | Minuteman: northwest | 13 | Lexington, Concord, Acton |
+
+  MAPC lists a few towns in two subregions; each is in one here. Medford,
+  Milton and Needham are in the Inner Core, Dover in Three Rivers, and
+  Sherborn in the Southwest. The parts apply to the towns; the roads are
+  asked across the whole of Metro Boston.
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
   shows each town or road in turn, a town in a darker shade of its colour
   and a road in orange, names it and, with
@@ -91,7 +115,8 @@ starts that map, as the Map setting below does.
   a time, biggest first: Boston to Fall River are the first ten in the state.
   **Which ten** picks the group, and the end of a round offers the next ten.
   *Learn it* goes through the ten biggest first; *Find it* and *Name it*
-  ask them in any order. Only the ten are coloured on the map. It applies
+  ask them in any order. Only the ten are coloured on the map. With some
+  parts of Metro Boston ticked, the tens come from those parts. It applies
   to the towns; roads go in random order.
 - **Towns per round** or **Roads per round** sets the length of a round. It
   starts at all of them. By population always plays ten.
@@ -123,7 +148,7 @@ from the MassDOT road inventory, published by MassGIS. All three are public.
 
 The 351 cities and towns by their population in the 2020 Census, as
 published by MassGIS. Metro Boston is the 101 towns of the Metropolitan Area
-Planning Council. Press a column's heading to sort by it, and press it
+Planning Council, and Part is the part of it the town is in. Press a column's heading to sort by it, and press it
 again to sort the other way.
 
 ```{=html}
@@ -135,13 +160,14 @@ again to sort the other way.
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   var rows = data.map(function (c, i) {
     var m = /^An? (city|town) in (.+) County/.exec(c.info || "") || [];
+    var part = (window.GEO_QUIZ.groups || []).filter(function (g) { return g.key === c.grp; })[0];
     return "<tr><td class=\"num\">" + (i + 1) + "</td><td>" + esc(c.name) + "</td><td>" +
       esc(m[1] || "") + "</td><td>" + esc(m[2] || "") + "</td><td class=\"num\">" +
-      c.pop.toLocaleString("en-US") + "</td><td>" + (c.cont.indexOf("Metro Boston") >= 0 ? "Yes" : "") + "</td></tr>";
+      c.pop.toLocaleString("en-US") + "</td><td>" + (part ? esc(part.label.split(":")[0]) : "") + "</td></tr>";
   });
   document.getElementById("geo-poptable").innerHTML =
     '<table class="table table-sm geo-poptable"><thead><tr><th class="num">Rank</th><th>Name</th>' +
-    '<th>City or town</th><th>County</th><th class="num">Population</th><th>Metro Boston</th></tr></thead><tbody>' +
+    '<th>City or town</th><th>County</th><th class="num">Population</th><th>Part of Metro Boston</th></tr></thead><tbody>' +
     rows.join("") + "</tbody></table>";
   window.geoSortTable(document.querySelector("#geo-poptable table"));
 })();

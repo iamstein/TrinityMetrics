@@ -15,7 +15,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120400">
+<link rel="stylesheet" href="countries.css?v=202612120500">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -43,8 +43,8 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="newton-data.js?v=202612120400"></script>
-<script src="countries.js?v=202612120400"></script>
+<script src="newton-data.js?v=202612120500"></script>
+<script src="countries.js?v=202612120500"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*

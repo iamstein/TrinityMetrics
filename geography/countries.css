@@ -300,3 +300,7 @@ th.geo-sortable { cursor: pointer; white-space: nowrap; user-select: none; }
 th.geo-sortable::after { content: " \2195"; color: #9aa7b3; font-weight: normal; }
 th.geo-sortable[aria-sort="ascending"]::after { content: " \25B2"; color: #1f4e79; }
 th.geo-sortable[aria-sort="descending"]::after { content: " \25BC"; color: #1f4e79; }
+
+/* Parts of a map (Metro Boston's subregions), ticked in any mix. */
+.geo-settings .geo-groups .geo-choice { min-width: 17rem; }
+.geo-settings .geo-groups-all { display: block; margin-top: 0.3rem; }
