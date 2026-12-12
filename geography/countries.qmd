@@ -17,7 +17,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120700">
+<link rel="stylesheet" href="countries.css?v=202612120800">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -45,9 +45,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612120700"></script>
-<script src="yakko-order.js?v=202612120700"></script>
-<script src="countries.js?v=202612120700"></script>
+<script src="world-countries.js?v=202612120800"></script>
+<script src="yakko-order.js?v=202612120800"></script>
+<script src="countries.js?v=202612120800"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -125,7 +125,7 @@ it again to sort the other way.
 
 ```{=html}
 <div id="geo-worldtable"></div>
-<script src="world-population.js?v=202612120700"></script>
+<script src="world-population.js?v=202612120800"></script>
 <script>
 (function () {
   var figs = window.WORLD_POPULATION || {};

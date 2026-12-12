@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612120700">
+<link rel="stylesheet" href="countries.css?v=202612120800">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -48,9 +48,9 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612120700"></script>
-<script src="massachusetts-notes.js?v=202612120700"></script>
-<script src="countries.js?v=202612120700"></script>
+<script src="massachusetts-data.js?v=202612120800"></script>
+<script src="massachusetts-notes.js?v=202612120800"></script>
+<script src="countries.js?v=202612120800"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -95,9 +95,10 @@ starts that map, as the Map setting below does.
   one before. Tap one in the round to show it instead, and Next carries on
   from there; tap anything else to have it named. Under the map, a few
   sentences say what the town is known for and what there is to do there,
-  with a link to its Wikipedia article for more. Every Metro Boston town
-  has these, and so do about fifty of the best-known towns in the rest of
-  the state. *Find it* names one
+  and where its name comes from, with a link to its Wikipedia article for
+  more. Every one of the 351 towns says where its name comes from; every
+  Metro Boston town, and about fifty of the best-known towns in the rest
+  of the state, also say what they are known for. *Find it* names one
   and you tap it. *Name it* shows one the same way and you name it.
 - **Once done** says what happens to a town or road once it is done in
   *Find it* and *Name it*; in *Learn it* a town always goes back to its
@@ -144,6 +145,10 @@ those.
 
 Where a road shares its pavement with another, such as I-95 and Route 128
 round Boston, both count there. A divided highway is drawn as one line.
+
+Where each town's name comes from is taken from its Wikipedia article.
+Where the article gives no reason, the note says the reason is not
+recorded or marks a likely answer as probable.
 
 Town boundaries, county and population come from
 [MassGIS](https://www.mass.gov/orgs/massgis-bureau-of-geographic-information),

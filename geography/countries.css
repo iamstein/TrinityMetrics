@@ -318,3 +318,5 @@ th.geo-sortable[aria-sort="descending"]::after { content: " \25BC"; color: #1f4e
 }
 .geo-more:empty { display: none; }
 .geo-more a { white-space: nowrap; }
+.geo-more p { margin: 0 0 0.35rem; }
+.geo-more p:last-child { margin-bottom: 0; }

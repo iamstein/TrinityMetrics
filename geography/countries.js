@@ -337,11 +337,16 @@ window.geoSortTable = function (table) {
   moreEl.className = "geo-more";
   moreEl.setAttribute("aria-live", "polite");
   app.querySelector(".geo-mapwrap").insertAdjacentElement("afterend", moreEl);
+  // A note has two parts, either of which may be missing: what the place is
+  // known for (text) and where its name comes from (names).
   function showMore(c) {
-    var t = NOTES && c && NOTES.text[c.name];
-    moreEl.innerHTML = t ? "<strong>" + esc(c.name) + ".</strong> " + esc(t) +
-      ' <a href="https://en.wikipedia.org/wiki/' + encodeURIComponent((c.name + (NOTES.wiki || "")).replace(/ /g, "_")) +
-      '" target="_blank" rel="noopener">More on Wikipedia</a>' : "";
+    var t = NOTES && c && NOTES.text && NOTES.text[c.name];
+    var nm = NOTES && c && NOTES.names && NOTES.names[c.name];
+    if (!t && !nm) { moreEl.innerHTML = ""; return; }
+    moreEl.innerHTML = (t ? "<p><strong>" + esc(c.name) + ".</strong> " + esc(t) + "</p>" : "") +
+      (nm ? '<p class="geo-name-origin"><strong>' + (t ? "The name." : "The name " + esc(c.name) + ".") + "</strong> " + esc(nm) + "</p>" : "") +
+      '<p><a href="https://en.wikipedia.org/wiki/' + encodeURIComponent((c.name + (NOTES.wiki || "")).replace(/ /g, "_")) +
+      '" target="_blank" rel="noopener">More on Wikipedia</a></p>';
   }
   // force: spoken because the player pressed the speaker button.
   function say(text, force) {
