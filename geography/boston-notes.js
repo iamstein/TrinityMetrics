@@ -75,7 +75,7 @@ window.GEO_NOTES = {
     "Hyde Park": "Named after Hyde Park in London, which opened to the public in 1637.",
     "Jamaica Plain": "No one knows for sure. The name Jamaica first appears on maps in the late 1650s. One idea is that it comes from Kuchamakin, a leader of the Massachusett people; another is that it honours England's capture of the island of Jamaica from Spain in 1655. The plain is the flat land round Jamaica Pond.",
     "Leather District": "Named after the leather trade, which filled its warehouses from after the Great Boston Fire of 1872 into the 1900s.",
-    "Longwood": "Named after Longwood Avenue, which runs through it.",
+    "Longwood": "Named after Longwood Avenue, which runs through it, and the avenue after Longwood, the estate of David Sears, a rich Boston merchant, next door in Brookline. Sears is said to have named it after Longwood House on the island of St Helena, where Napoleon lived his last years in exile.",
     "Mattapan": "Mattapan is a Massachusett word, probably meaning \"a place to sit down\". It was the Massachusett name for the land north of the Neponset River, where Dorchester was settled.",
     "Mission Hill": "Named after Mission Church, built on the hill by Redemptorist priests from 1870. The hill was earlier called Parker Hill.",
     "North End": "Named for being the northern end of the Shawmut Peninsula, the land old Boston was built on.",
