@@ -60,7 +60,7 @@ window.GEO_NOTES = {
     "West Roxbury": "Boston's most suburban neighbourhood, of houses with gardens. Millennium Park, built on top of an old rubbish dump, has fields, trails and views over the Charles River. In the 1840s Brook Farm was an experiment in living and working together; the writer Nathaniel Hawthorne lived there for a time."
   },
   names: {
-    "Allston": "Named after Washington Allston, a painter and poet. The railway station and post office in the eastern part of Brighton were given his name in 1868, and the area took it. It claims to be the only place in America named after an artist.",
+    "Allston": "Named after Washington Allston, a painter and poet. The railway station and post office in the eastern part of Brighton were given his name in 1868, and the area took it. It claims to be the only place in America named after an artist. Before 1807 the land was part of Cambridge, in the area called Little Cambridge, which then became the town of Brighton.",
     "Back Bay": "Named after the bay it was built on. Back Bay was a tidal bay of the Charles River behind the city, mud at low tide; it was filled in with gravel from 1857 to 1882 to make new land.",
     "Bay Village": "Probably named after the water it was built on: part of it was once the edge of the Back Bay, and the area was once known as South Bay. The record does not say who chose the name.",
     "Beacon Hill": "Named after a beacon, a pole with a fire basket, that stood on top of the highest hill in the old town to warn of danger. The hill was once one of three peaks called Trimountain, which gave Tremont Street its name.",
