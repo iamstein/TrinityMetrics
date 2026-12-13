@@ -36,6 +36,9 @@ K = math.cos(math.radians(42.32))
 # What the map shows at first, and the wider area drawn as land round it.
 BOX = (-71.20, 42.22, -70.88, 42.405)
 LAND_PAD = 0.25
+# Neighbourhoods known by another name: the BPDA's "South Boston Waterfront"
+# is what nearly everyone calls the Seaport.
+RENAME = {"South Boston Waterfront": "Seaport"}
 # Parks: MassGIS site name and the name shown. A name holding a
 # neighbourhood's is shown in Learn it only.
 PARKS = {
@@ -105,7 +108,7 @@ def main(nbhd_path, census_path, parks_path, lakes_path, river_path, dst):
     hoods = {}
     for f in json.load(open(nbhd_path))["features"]:
         g = shape(f["geometry"]).buffer(0).intersection(boston)
-        hoods[f["properties"]["Name"]] = g
+        hoods[RENAME.get(f["properties"]["Name"], f["properties"]["Name"])] = g
     assert len(hoods) == 26, sorted(hoods)
     # Boston's land that no neighbourhood covers goes to the nearest one.
     rest = boston.difference(unary_union(list(hoods.values())).buffer(1e-7))

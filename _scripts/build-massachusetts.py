@@ -125,6 +125,9 @@ PARKS = {
 # The USGS layer leaves the two biggest unnamed, so they are found by a
 # point inside each.
 LAKE_KM2 = 2.5
+# Boston neighbourhoods known by another name: the BPDA's "South Boston
+# Waterfront" is what nearly everyone calls the Seaport.
+NBHD_RENAME = {"South Boston Waterfront": "Seaport"}
 LAKE_NAMES = [("Quabbin Reservoir", (-72.30, 42.40)), ("Wachusett Reservoir", (-71.74, 42.37)),
               ("Assawompset Pond", (-70.916, 41.834))]
 ALT_TYPE = {1: "I", 2: "US", 3: "SR"}
@@ -344,7 +347,7 @@ def nature(shapes, town_names, rivers_path, lakes_path, parks_path, nbhd_path):
     # only where two meet, so not along the shore and piers, and not along
     # the town's own edge.
     boston = to_shape(shapes["BOSTON"]).buffer(0)
-    nb = [(f["properties"]["Name"], to_shape(f["geometry"]).buffer(0)) for f in json.load(open(nbhd_path))["features"]]
+    nb = [(NBHD_RENAME.get(f["properties"]["Name"], f["properties"]["Name"]), to_shape(f["geometry"]).buffer(0)) for f in json.load(open(nbhd_path))["features"]]
     edge = boston.boundary.buffer(0.0012)
     shared = []
     for i, (_, g) in enumerate(nb):

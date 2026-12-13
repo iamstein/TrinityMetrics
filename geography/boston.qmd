@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612121900">
+<link rel="stylesheet" href="countries.css?v=202612122000">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -44,9 +44,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="boston-data.js?v=202612121900"></script>
-<script src="boston-notes.js?v=202612121900"></script>
-<script src="countries.js?v=202612121900"></script>
+<script src="boston-data.js?v=202612122000"></script>
+<script src="boston-notes.js?v=202612122000"></script>
+<script src="countries.js?v=202612122000"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -110,7 +110,7 @@ ways: by filling in the water round the peninsula, and by taking in the
 towns next to it.
 
 The filling went on through the 1800s and into the 1900s. The Back Bay, the
-South End, much of the Fenway and the South Boston Waterfront stand on what
+South End, much of the Fenway and the Seaport stand on what
 were tidal flats and marsh, and East Boston's islands were joined into one,
 with Logan Airport built out into the harbour beyond them.
 

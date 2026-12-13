@@ -26,7 +26,7 @@ window.GEO_NOTES = {
     "Roslindale": "Roslindale",
     "Roxbury": "Roxbury, Boston",
     "South Boston": "South Boston",
-    "South Boston Waterfront": "Seaport District",
+    "Seaport": "Seaport District",
     "South End": "South End, Boston",
     "West End": "West End, Boston",
     "West Roxbury": "West Roxbury"
@@ -54,7 +54,7 @@ window.GEO_NOTES = {
     "Roslindale": "A neighbourhood of houses round a village square with shops and a farmers' market. Part of the Arnold Arboretum is here, including its highest hill, Peters Hill, which looks out over Boston.",
     "Roxbury": "One of the first towns of the colony, founded in 1630, and today a centre of Boston's Black community. Nubian Square is its main shopping area, and Franklin Park, Boston's biggest park, with the zoo, lies along its edge. Malcolm X lived here as a young man.",
     "South Boston": "Known as Southie. Walk round Pleasure Bay to Castle Island and Fort Independence, eat at Sullivan's, and swim from the beaches along Day Boulevard. The St. Patrick's Day parade goes through here each March.",
-    "South Boston Waterfront": "Usually called the Seaport: new towers on old docks. Visit the Boston Children's Museum, the Institute of Contemporary Art over the water, and the Boston Tea Party Ships and Museum, where you can throw tea into the harbour.",
+    "Seaport": "New towers on old docks. Visit the Boston Children's Museum, the Institute of Contemporary Art over the water, and the Boston Tea Party Ships and Museum, where you can throw tea into the harbour.",
     "South End": "The largest neighbourhood of Victorian row houses in the United States, with leafy squares, many restaurants and galleries. On summer Sundays the SoWa market sells food, art and crafts.",
     "West End": "Most of the old West End was knocked down in the late 1950s and rebuilt as apartment towers, and the West End Museum tells its story. Massachusetts General Hospital is here, where the Ether Dome marks the first public operation using anaesthesia in 1846. TD Garden, where the Celtics and the Bruins play, is at its edge.",
     "West Roxbury": "Boston's most suburban neighbourhood, of houses with gardens. Millennium Park, built on top of an old rubbish dump, has fields, trails and views over the Charles River. In the 1840s Brook Farm was an experiment in living and working together; the writer Nathaniel Hawthorne lived there for a time."
@@ -82,7 +82,7 @@ window.GEO_NOTES = {
     "Roslindale": "In the 1860s the area was called South Street Crossing, after a railway crossing. When it asked for a post office of its own, the government would not take that name. John Pierce, who lived there, said the hills reminded him of Roslin in Scotland, near Edinburgh, and Roslin and dale were put together.",
     "Roxbury": "First called Rocksberry, for the rocks in its soil that made farming hard. The local rock, a pebbly stone called Roxbury puddingstone, is the state rock of Massachusetts.",
     "South Boston": "It was called Dorchester Neck, a narrow strip of land belonging to the town of Dorchester, until Boston annexed it in 1804, and it became South Boston.",
-    "South Boston Waterfront": "The city's planners first called it the Seaport District. People in South Boston protested, and it was named the South Boston Waterfront instead, though most people still call it the Seaport.",
+    "Seaport": "Named for the port: its piers and warehouses were built on filled land in the harbour from the late 1800s to handle ships and freight. The city's planners called it the Seaport District in the 1990s. People in South Boston objected, and its official name became the South Boston Waterfront, but nearly everyone says the Seaport.",
     "South End": "Named for lying at the southern end of old Boston. It was built in the 1800s on land filled in along the narrow neck that joined Boston to the mainland.",
     "West End": "Named for being the western end of the Shawmut Peninsula, the land old Boston was built on.",
     "West Roxbury": "The western part of the old town of Roxbury. It broke away as a town of its own in 1851, taking in Jamaica Plain and Roslindale, and joined Boston in 1874."
