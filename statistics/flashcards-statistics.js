@@ -139,6 +139,15 @@
         formula: T`z_{0.975} = 1.96,\quad z_{0.95} = 1.645,\quad z_{0.90} = 1.28,\quad z_{0.80} = 0.84`
       },
       {
+        id: "delta",
+        term: "Effect size to detect, δ (delta)",
+        also: "Target difference; clinically relevant difference",
+        def: "The true difference between treatment and control that is assumed when computing power and sample size, usually the smallest difference that would matter to patients.",
+        lhs: T`\delta =`,
+        formula: T`\mu_T - \mu_C \ \text{ under } H_1`,
+        note: "It is fixed before the trial, from clinical judgement and earlier studies. Sample size depends on it through δ/σ, the standardized effect size: halving δ quadruples n."
+      },
+      {
         id: "n-means",
         term: "Sample size per arm for comparing two means",
         def: "The number of subjects per arm needed to detect a true difference δ in means, with standard deviation σ, at two-sided level α and power 1 − β.",
