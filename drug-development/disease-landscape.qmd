@@ -157,36 +157,46 @@ arise from differing case definitions or from two studies that disagree.
 
 On 16 December 2026 every entry was checked against three questions: does
 the group the source counted match the label, which measure of mortality is
-used, and does a second source roughly agree. The details panel for each
-entry gives its result, marked in one of four ways.
+used, and does a second source roughly agree. Entries with a single source
+were then given a second where one could be found. The details panel for
+each entry gives its result, marked in one of four ways; the counts below
+come from the same data.
 
-- **✎ Corrected** (20 entries). The figure or the label changed. Chronic
-  myeloid leukemia now uses confirmed Philadelphia-positive cases.
-  Hashimoto's thyroiditis became hypothyroidism, which is what both of its
-  figures count. Metastatic non-small cell lung cancer had a derived count
-  larger than the published count for all metastatic lung cancer, and was
-  capped at it. Three eye diseases were renamed for what GBD counts, vision
-  loss rather than the disease. For 14 GBD diseases a US source gave a
-  prevalence far from GBD's, and the dot now sits on a range from one to the
-  other: HIV, hepatitis C, fatty liver disease, sickle cell disease, Down
-  syndrome, asthma, dementia, COPD, coronary heart disease, atrial
-  fibrillation, opioid use disorder, congenital heart disease, major
-  depression and bipolar disorder.
-- **⚠ Passed with a caveat** (44). The figure stands, but the group or the
-  measure is not quite what the label suggests, and the note says how. Most
+- **✎ Corrected** ([]{.dl-audit-count data-status="changed"} entries). The
+  figure or the label changed. Chronic myeloid leukemia now uses confirmed
+  Philadelphia-positive cases. Hashimoto's thyroiditis became
+  hypothyroidism, which is what both of its figures count. Metastatic
+  non-small cell lung cancer had a derived count larger than the published
+  count for all metastatic lung cancer, and was capped at it. Three eye
+  diseases were renamed for what GBD counts, vision loss rather than the
+  disease. Systemic sclerosis and autoimmune ILD as a whole had a second
+  cohort with much lower mortality, and their mortality is now a range. For
+  17 GBD diseases a US source gave a prevalence far from GBD's, and the
+  figure is now a range from one to the other: HIV, hepatitis C, fatty liver
+  disease, sickle cell disease, Down syndrome, asthma, dementia, COPD,
+  coronary heart disease, atrial fibrillation, opioid use disorder,
+  congenital heart disease, major depression, bipolar disorder, ADHD, autism
+  and atopic dermatitis. GBD's figure was the lower one for 11 of them; for
+  the other six, such as COPD and coronary heart disease, the US source
+  counts only people diagnosed.
+- **⚠ Passed with a caveat** ([]{.dl-audit-count data-status="caveat"}).
+  The figure stands, but the group or the measure is not quite what the label
+  suggests, or a second source disagrees for a reason the note gives. Most
   are blood cancers, where SEER's group is wider or narrower than the name;
   bladder cancer, which includes in situ cases; metastatic entries, whose
   mortality is for people metastatic at diagnosis; and autoimmune diseases
   measured by all-cause mortality in elderly cohorts, such as polymyalgia
-  rheumatica, where most of the deaths would have happened anyway.
-- **✓ Passed** (63). The 24 main SEER sites agree within 2 points with the
-  American Cancer Society's *Cancer Facts & Figures 2026*, which uses the same
-  SEER groups, so that check catches copying errors and nothing else.
-  Literature entries pass when both figures rest on more than one source, and
-  GBD entries pass when a US source agrees.
-- **◐ Partly checked** (61). The note was read and the label matches, but
-  one of the figures rests on a single study, or, for GBD, no second source
-  was looked up.
+  rheumatica, where most of the deaths would have happened anyway. The
+  excess-mortality view above the chart corrects for the last.
+- **✓ Passed** ([]{.dl-audit-count data-status="passed"}). A second source
+  agrees. For the 24 main SEER sites and the SEER subtypes that second
+  source, the American Cancer Society or another SEER report, uses the same
+  SEER data, so it catches copying errors and nothing else.
+- **◐ Partly checked** ([]{.dl-audit-count data-status="partly"}). The note
+  was read and the label matches, but one of the figures rests on a single
+  study, or, for GBD, no US figure was found to compare with: mostly
+  cardiomyopathy, pancreatitis, peptic ulcer, pneumoconiosis and the other
+  diseases with no national US count.
 
 The check was done by Claude, an AI model, reading the sources; no person has
 repeated it.

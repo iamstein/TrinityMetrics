@@ -572,4 +572,13 @@
   }
   drawTree();
   drawDetail();
+  // The counts of each check result, in the page's text.
+  var counts = {};
+  nodes.forEach(function (n) { if (n.audit) { counts[n.audit.status] = (counts[n.audit.status] || 0) + 1; } });
+  function fillCounts() {
+    [].forEach.call(document.querySelectorAll(".dl-audit-count"), function (e) {
+      e.textContent = String(counts[e.getAttribute("data-status")] || 0);
+    });
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", fillCounts); } else { fillCounts(); }
 })();

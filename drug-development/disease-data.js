@@ -205,6 +205,8 @@
   // Checked on 16 December 2026 against a US source where GBD's prevalence
   // looked out of line. The range runs from one to the other; mortality stays
   // GBD's own ratio of deaths to prevalence.
+  var STROKE = { agree: "An American Heart Association report puts US adults living after a stroke at about 10 million in 2020; GBD's three stroke entries add up to 7.8 million. Roughly in line; the split between kinds of stroke is GBD's own.",
+      src: { cite: "American Heart Association. Projections of stroke prevalence in the US to 2050 (Stroke, 2026).", url: "https://www.eurekalert.org/news-releases/1152331" } };
   var GBD_CHECK = {
     "HIV/AIDS": { alt: 1238000, note: "CDC estimates 1.24 million people aged 13 and over living with HIV at the end of 2022, " +
         "diagnosed and undiagnosed; GBD's figure is 45% higher.",
@@ -315,6 +317,39 @@
     "Schizophrenia": { agree: "NAMI, citing NIMH, gives under 1% of US adults with schizophrenia; GBD's 1.6 million is about 0.5% " +
         "of the population, which fits.",
       src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
+    "Gout": { agree: "NHANES 2015-2016 found gout in 3.9% of US adults, about 9.2 million; GBD's 7.9 million is close.",
+      src: { cite: "Chen-Xu M, et al. Contemporary prevalence of gout and hyperuricemia in the United States and decadal trends: " +
+        "NHANES 2007-2016. Arthritis Rheumatol 2019.", url: "https://pubmed.ncbi.nlm.nih.gov/30618180/" } },
+    "Attention-deficit/hyperactivity disorder": { alt: 22500000, note: "The CDC counts about 7 million children aged 3 to 17 " +
+        "with a current ADHD diagnosis in 2022 and 15.5 million adults in 2023, about 22.5 million together; GBD's 4.3 million " +
+        "is a fifth of that. The CDC figures are diagnoses as parents and adults report them; GBD's is its model of people " +
+        "meeting the diagnostic criteria.",
+      src: { cite: "CDC. Data on ADHD in Children; and ADHD Diagnosis and Treatment Among Adults, MMWR 2024;73(40).",
+        url: "https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm" } },
+    "Autism spectrum disorders": { alt: 5440000, note: "The CDC estimated 5.4 million US adults with autism in 2017, before " +
+        "children are counted; GBD's figure for all ages is 3.3 million.",
+      src: { cite: "CDC. Estimated Number of Adults Living with Autism Spectrum Disorder in the United States, 2017.",
+        url: "https://archive.cdc.gov/www_cdc_gov/autism/publications/adults-living-with-autism-spectrum-disorder.html" } },
+    "Atopic dermatitis": { alt: 29000000, note: "A US survey study found atopic dermatitis in 7.6% of adults and 12.7% of " +
+        "children in 2024, about 19.8 million adults and 9.2 million children; GBD's 4.6 million is a sixth of that.",
+      src: { cite: "HealthDay report of a study of atopic dermatitis prevalence in the US, 2021 to 2024.",
+        url: "https://www.healthday.com/dermatology-special/2021-to-2024-saw-increase-in-prevalence-of-atopic-dermatitis" } },
+    "Migraine": { note: "The National Health Interview Survey found 15.3% of US adults with migraine or severe headache in " +
+        "three months of 2015, about 40 million; GBD's 56 million counts children too and a longer period. The two do not " +
+        "measure the same thing, so no range is drawn.",
+      src: { cite: "Burch R, et al. The prevalence and impact of migraine and severe headache in the United States. Headache 2018.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/29527677/" } },
+    "Intracerebral hemorrhage": STROKE,
+    "Subarachnoid hemorrhage": STROKE,
+    "Non-rheumatic calcific aortic valve disease": { agree: "The PREVUE-VALVE screening study found aortic stenosis in 3.1% of Americans 65 and " +
+        "over, about 1.8 million; GBD's 2.6 million for all ages is roughly in line.",
+      src: { cite: "PREVUE-VALVE, presented at TCT 2025 (American College of Cardiology report).",
+        url: "https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/mon-2pm-prevue-valve-tct-2025" } },
+    "Non-rheumatic degenerative mitral valve disease": { note: "The PREVUE-VALVE screening study found mitral regurgitation in 2% of Americans " +
+        "65 and over, about 1.2 million, and an older estimate gives 2 to 2.5 million; GBD's 3.5 million is higher. GBD may count " +
+        "milder disease.",
+      src: { cite: "PREVUE-VALVE, presented at TCT 2025 (American College of Cardiology report).",
+        url: "https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/mon-2pm-prevue-valve-tct-2025" } },
     "Age-related macular degeneration": { name: "Vision loss from macular degeneration", note: "GBD counts the people whose " +
         "eyesight is moderately or severely impaired, or who are blind, because of macular degeneration, not everyone who has it." },
     "Glaucoma": { name: "Vision loss from glaucoma", note: "GBD counts the people whose eyesight is moderately or severely " +
@@ -422,7 +457,81 @@
     "Hypothyroidism (mostly Hashimoto's)": null
   };
   function rangeOf(v) { return Array.isArray(v) && v[0] !== v[1]; }
+  // Second sources looked up for entries that had one, in the second round
+  // of the check. "status" replaces the entry's result; without it the text
+  // is added and the result stays. "mort" replaces the mortality.
+  var ACSURL = "https://www.cancer.org/cancer/types/";
+  function acs(t, path, pct, years) {
+    return { status: "passed", text: "The American Cancer Society, from SEER, gives " + pct + "% 5-year relative survival for " +
+      years + " diagnoses, all stages; the figure here agrees.", src: { cite: "American Cancer Society. Survival rates for " + t + ".",
+      url: ACSURL + path } };
+  }
+  var CSR = { cite: "SEER Cancer Statistics Review 1975-2016, 5-year relative survival by histology.", url: "https://seer.cancer.gov/archive/csr/1975_2016/" };
+  var SECOND = {
+    "Anus": acs("anal cancer", "anal-cancer/detection-diagnosis-staging/survival-rates.html", 71, "2015-2018"),
+    "Kaposi sarcoma": acs("Kaposi sarcoma", "kaposi-sarcoma/detection-diagnosis-staging/survival.html", 75, "2015-2021"),
+    "Vulva": acs("vulvar cancer", "vulvar-cancer/detection-diagnosis-staging/survival-rates.html", 71, "2008-2014"),
+    "Small intestine": { status: "passed", text: "The American Cancer Society gives 69% 5-year relative survival for small " +
+      "intestine adenocarcinoma, all stages, close to the figure here; SEER's group also counts carcinoid tumours, which do better.",
+      src: { cite: "American Cancer Society. Survival rates for small intestine cancer.", url: ACSURL + "small-intestine-cancer/detection-diagnosis-staging/survival-rates.html" } },
+    "Larynx": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 62% 5-year " +
+      "relative survival for 2015-2021, so 38% mortality; the figure here agrees." },
+    "Testis": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 95% 5-year " +
+      "relative survival for 2015-2021; the figure here agrees." },
+    "Soft tissue sarcoma": { status: "passed", text: "An older SEER figure, for 2000-2018, gives 65 to 68% 5-year survival " +
+      "across all stages, so 32 to 35% mortality; the figure here agrees." },
+    "Eye and orbit": { status: "caveat", text: "SEER studies of uveal melanoma, the commonest eye cancer in adults, give 76 to 81% " +
+      "5-year relative survival, so 19 to 24% mortality, a little worse than the figure here; SEER's eye and orbit group also " +
+      "counts retinoblastoma in children, which nearly always survive.", src: { cite: "Survival rates with uveal melanoma in the " +
+      "United States (SEER).", url: "https://pubmed.ncbi.nlm.nih.gov/12750098/" } },
+    "Glioblastoma": { status: "passed", text: "The cancer registries' association (NAACCR), from CBTRUS data for 2001-2017, gives " +
+      "6.8% of glioblastoma patients alive at five years; the figure here agrees.", src: { cite: "NAACCR. Glioblastoma brain tumors.",
+      url: "https://narrative.naaccr.org/glioblastoma-brain-tumors/page/9" } },
+    "Small cell lung cancer": { status: "passed", text: "SEER's Cancer Statistics Review gives 6.5% 5-year relative survival for " +
+      "small cell lung cancer diagnosed 2010-2016, so 93.5% mortality, close to the figure here.", src: CSR },
+    "Hairy cell leukemia": { status: "passed", text: "SEER's Cancer Statistics Review gives 93.5 to 94.7% 5-year relative " +
+      "survival in two editions; the figure here agrees.", src: CSR },
+    "Marginal zone lymphoma": { status: "passed", text: "SEER's Cancer Statistics Review gives 88.7 to 90.0% 5-year relative " +
+      "survival in two editions, so 10 to 11% mortality, close to the figure here.", src: CSR },
+    "Systemic sclerosis": { status: "changed", mort: [14.1, 20.2], text: "A French multicentre cohort found 85.9% alive at five " +
+      "years from diagnosis, so 14.1% mortality, lower than the Swedish 20.2%; mortality is now the range between them.",
+      src: { cite: "Survival and prognosis factors in systemic sclerosis: data of a French multicenter cohort, systematic review, " +
+        "and meta-analysis. Arthritis Res Ther 2019.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6446383/" } },
+    "SARD-ILD, all": { status: "changed", mort: [15.3, 46], text: "A Danish population-based cohort found 5-year survival of 73 to " +
+      "85% across the kinds of autoimmune ILD, so 15 to 27% mortality, much lower than the UK primary-care cohort's 46%. " +
+      "Mortality is now the range from the lowest to the highest; the matched controls' 21% belong to the UK figure.",
+      src: { cite: "Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. " +
+        "J Clin Med 2021.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8584507/" } },
+    "Progressive SARD-ILD": { status: "caveat", text: "A Shanghai cohort of progressive fibrosing ILD of mixed causes, 39% of it " +
+      "autoimmune, found 48% alive at five years, so 52% mortality, higher than the figure here; no second cohort of progressive " +
+      "autoimmune ILD alone was found.", src: { cite: "Predictors of mortality in progressive fibrosing interstitial lung diseases. " +
+        "Front Pharmacol 2021.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8546258/" } },
+    "Pemphigus vulgaris": { status: "caveat", text: "An Israeli cohort of 245 people with pemphigus found 93.4% alive at five " +
+      "years, so 6.6% mortality, far below the UK cohort's 37.7%. The UK patients were around 71, and their matched controls had " +
+      "15.2%; both studies find mortality two to three times that of people the same age.", src: { cite: "Kridin K, et al. " +
+      "Mortality and cause of death in patients with pemphigus. Acta Derm Venereol 2017.",
+      url: "https://www.medicaljournals.se/acta/content/html/10.2340/00015555-2611" } },
+    "Eosinophilic esophagitis": { text: "A second claims study, for 2020-2023, gives 147.4 per 100,000, about 490,000 people, " +
+      "agreeing with the prevalence here; the mortality has one source." },
+    "Immune thrombocytopenia": { text: "An Oklahoma study gives 11.2 per 100,000, about 37,500 people, inside the prevalence " +
+      "range here; the mortality has one source.", src: { cite: "Terrell DR, et al. Prevalence of primary immune thrombocytopenia " +
+      "in Oklahoma. Am J Hematol 2012.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3429719" } }
+  };
+  ["Breast, HR+/HER2−", "Breast, HR+/HER2+", "Breast, HR−/HER2+", "Breast, triple-negative"].forEach(function (k) {
+    SECOND[k] = { status: "passed", text: "SEER's breast subtype page gives 95.8, 92.2, 87.0 and 78.7% 5-year relative survival " +
+      "for HR+/HER2−, HR+/HER2+, HR−/HER2+ and triple-negative, 2016-2022; the figure here agrees. This is the source's own " +
+      "page, so it checks the copying.", src: { cite: "SEER Cancer Stat Facts: Female Breast Cancer Subtypes.",
+      url: "https://seer.cancer.gov/statfacts/html/breast-subtypes.html" } };
+  });
   function audit(n) {
+    var sec = SECOND[n.name];
+    if (sec) {
+      var base = auditFirst(n);
+      return sec.status ? { status: sec.status, text: CHECKED + sec.text } : { status: base.status, text: base.text + " " + sec.text };
+    }
+    return auditFirst(n);
+  }
+  function auditFirst(n) {
     if (n.name === "Chronic myeloid leukemia") {
       return { status: "changed", text: CHECKED + "Mortality replaced: SEER's group also counts CMML and other diseases. " +
         "The new figure is for confirmed Philadelphia-positive CML (Sasaki 2023, read in full)." };
@@ -486,7 +595,14 @@
   }
   (function walk(n) {
     (n.children || []).forEach(walk);
-    if (!n.children) { n.audit = audit(n); n.excess = excess(n); }
+    if (!n.children) {
+      var sec = SECOND[n.name];
+      if (sec && sec.mort) { n.mort = sec.mort; delete n.mortMid; }
+      if (sec && sec.src && n.sources) {
+        n.sources = n.sources.concat([{ cite: sec.src.cite, url: sec.src.url, supports: "mortality", checked: true, quote: "" }]);
+      }
+      n.audit = audit(n); n.excess = excess(n);
+    }
   })(tree);
 
   window.DISEASE_LANDSCAPE = { tree: tree, sources: SOURCES, population: POP };
