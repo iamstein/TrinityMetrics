@@ -24,6 +24,25 @@ each figure and a second agent checked it against its source, but no person
 has checked the numbers or the implementation for accuracy.
 :::
 
+::: {.callout-important}
+## What These Figures Are, and Are Not
+
+Each figure describes everyone in the US with the disease, of all ages, as a
+registry or a study counted them. None is a prognosis for a treated patient:
+younger patients, and patients treated in specialist centres, usually do
+better than the figure shown, sometimes much better. The 5-year mortality is
+measured in different ways for different kinds of disease (see What the
+Numbers Mean), so read each dot as a rough position, and do not compare two
+dots closely when they are measured differently.
+
+The group a source counts can be wider than its name. SEER's figure for
+chronic myeloid leukemia also counts chronic myelomonocytic leukemia and
+other diseases with worse survival, and gives 28.9% 5-year mortality against
+18.8% for confirmed Philadelphia-positive CML. The CML dot was changed to the
+second figure on 16 December 2026. The other figures
+are being checked for the same problem, starting with the blood cancers.
+:::
+
 The map covers 56 cancers and cancer subtypes, with 22 metastatic
 entries among them drawn as rings, 46 autoimmune diseases
 including autoimmune interstitial lung disease (SARD-ILD), and 64 other

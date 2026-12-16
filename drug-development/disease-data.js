@@ -28,6 +28,40 @@
       stages: (stages || []).map(function (s) { return [s[0], s[1], s[2]]; })
     };
   }
+  function withNote(n, note) { n.note = note; return n; }
+  function cmlFix(n) {
+    n.mort = round1(100 - 81.2);
+    n.src = ["seer"];
+    n.note = "Mortality is for confirmed Philadelphia chromosome-positive CML in SEER, diagnosed 2000 to 2019: 5-year relative " +
+      "survival 81.2% (Sasaki 2023). SEER's own Chronic myeloid leukemia figure, 71.1% relative survival (28.9% mortality), " +
+      "is for a category that also includes chronic myelomonocytic leukemia (CMML), atypical CML and CML not otherwise " +
+      "specified, which do much worse, so it is not used. Relative survival depends strongly on age: 90.4% under 60, 82.4% " +
+      "at 60 to 69 and 67% at 70 and over. Patients treated in specialist centres do better still: an Italian network " +
+      "cohort of 1,433 patients had 88% 5-year overall survival, and 22 of them (1.5%) died of CML itself (Giai 2025). Prevalence is SEER's count " +
+      "for its whole category, so it includes CMML and runs somewhat high.";
+    n.sources = [
+      { cite: "Sasaki K, Haddad FG, Short NJ, Jain N, Issa G, Jabbour E, Kantarjian H. Outcome of Philadelphia " +
+          "chromosome-positive chronic myeloid leukemia in the United States since the introduction of imatinib therapy: " +
+          "the Surveillance, Epidemiology, and End Results database, 2000-2019. Cancer 2023;129(23):3805-3814. " +
+          "doi:10.1002/cncr.35038.",
+        url: "https://doi.org/10.1002/cncr.35038", supports: "mortality", checked: true,
+        quote: "The 5-year relative OS rate was 81.2% (95% CI, 79.4–83.0) overall, 90.4% (95% CI, 88.6–92.2) for age< 60, " +
+          "82.4% (95% CI, 78.1–86.7) for age 60–69, and 67% (95% CI, 61.5–72.5) for age 70+years" },
+      { cite: "National Cancer Institute. SEER Cancer Stat Facts: Chronic Myeloid Leukemia. Surveillance, Epidemiology, and " +
+          "End Results Program, Bethesda, MD. Prevalence on 1 January 2023; 5-year relative survival for diagnoses in " +
+          "2016–2022 (71.1%, not used). " + "Accessed 10 December 2026.",
+        url: "https://seer.cancer.gov/statfacts/html/cmyl.html", supports: "prevalence", checked: true, quote: "" },
+      { cite: "SEER. Site Recode ICD-O-3/WHO 2008 Definition: Chronic Myeloid Leukemia covers ICD-O-3 histologies 9863, " +
+          "9875, 9876, 9945 and 9946.",
+        url: "https://seer.cancer.gov/siterecode_b/icdo3_who2008", supports: "context", checked: true, quote: "" },
+      { cite: "Giai V, Rosso T, Castagnetti F, et al. Chronic myeloid leukemia outcomes according to baseline risk and " +
+          "first-line treatment in real-world settings: data from the Italian Network/CML Campus. Cancer 2025;131(13):e35963. " +
+          "doi:10.1002/cncr.35963.",
+        url: "https://doi.org/10.1002/cncr.35963", supports: "context", checked: true,
+        quote: "At 5 years, 88% (95% CI, 86–90) of patients were alive." }
+    ];
+    return n;
+  }
   function round1(x) { return Math.round(x * 10) / 10; }
   var LRD = ["Localized", "Regional", "Distant"];
   function lrd(a, b, c) { return [[LRD[0]].concat(a), [LRD[1]].concat(b), [LRD[2]].concat(c)]; }
@@ -64,15 +98,32 @@
           {
             name: "Blood cancers",
             children: [
-              seer("Non-Hodgkin lymphoma", "nhl", 872940, 74.3,
+              withNote(seer("Non-Hodgkin lymphoma", "nhl", 872940, 74.3,
                 [["Stage I", 21, 87.6], ["Stage II", 15, 79.7], ["Stage III", 17, 74.0], ["Stage IV", 37, 63.6]], 68),
+                "SEER's Non-Hodgkin lymphoma category counts every lymphoma that is not Hodgkin, from slow ones such as follicular " +
+                "and marginal zone lymphoma to aggressive ones such as diffuse large B-cell lymphoma, plus CLL found in lymph " +
+                "nodes. Survival differs widely between them; the main subtypes are listed separately below."),
               seer("Hodgkin lymphoma", "hodg", 240775, 89.3,
                 [["Stage I", 13, 92.7], ["Stage II", 38, 95.4], ["Stage III", 19, 87.7], ["Stage IV", 25, 82.8]], 38),
-              seer("Multiple myeloma", "mulmy", 202793, 63.7, null, 69),
-              seer("Acute myeloid leukemia", "amyl", 83311, 33.4, null, 70),
-              seer("Chronic lymphocytic leukemia", "clyl", 235781, 90.2, null, 71),
-              seer("Chronic myeloid leukemia", "cmyl", 76692, 71.1, null, 67),
-              seer("Acute lymphocytic leukemia", "alyl", 126118, 73.2, null, 18)
+              withNote(seer("Multiple myeloma", "mulmy", 202793, 63.7, null, 69),
+                "SEER's Myeloma category (ICD-O-3 9731, 9732, 9734) also counts solitary plasmacytoma of bone and extramedullary " +
+                "plasmacytoma, single tumours that often do not progress to myeloma. They are a small share, and pull mortality " +
+                "slightly below that of myeloma alone."),
+              withNote(seer("Acute myeloid leukemia", "amyl", 83311, 33.4, null, 70),
+                "SEER's Acute Myeloid Leukemia category covers the AML codes, including acute promyelocytic leukemia (9866), which " +
+                "has much better survival, and therapy-related AML (9920). Acute monocytic leukemia (9891) is counted in a separate " +
+                "SEER category, so it is left out here."),
+              withNote(seer("Chronic lymphocytic leukemia", "clyl", 235781, 90.2, null, 71),
+                "SEER counts CLL (9823) here only when it is found in the blood, bone marrow or spleen. The same disease found in " +
+                "lymph nodes, small lymphocytic lymphoma, is counted under Non-Hodgkin lymphoma, so the prevalence here runs low."),
+              // SEER's "Chronic myeloid leukemia" category also holds CMML,
+              // atypical CML and CML not otherwise specified, so its survival
+              // is not that of CML. Mortality here is for confirmed
+              // Ph-positive CML (Sasaki 2023); prevalence stays SEER's.
+              cmlFix(seer("Chronic myeloid leukemia", "cmyl", 76692, 71.1, null, 67)),
+              withNote(seer("Acute lymphocytic leukemia", "alyl", 126118, 73.2, null, 18),
+                "SEER's category covers B- and T-lymphoblastic leukemia and Burkitt cell leukemia. The median age at diagnosis is " +
+                "18, and survival is far better in children than in adults, so the figure is an average of two very different groups.")
             ]
           }
         ]
