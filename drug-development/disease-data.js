@@ -37,8 +37,12 @@
       "is for a category that also includes chronic myelomonocytic leukemia (CMML), atypical CML and CML not otherwise " +
       "specified, which do much worse, so it is not used. Relative survival depends strongly on age: 90.4% under 60, 82.4% " +
       "at 60 to 69 and 67% at 70 and over. Patients treated in specialist centres do better still: an Italian network " +
-      "cohort of 1,433 patients had 88% 5-year overall survival, and 22 of them (1.5%) died of CML itself (Giai 2025). Prevalence is SEER's count " +
-      "for its whole category, so it includes CMML and runs somewhat high.";
+      "cohort of 1,433 patients had 88% 5-year overall survival, and 22 of them (1.5%) died of CML itself (Giai 2025). Prevalence " +
+      "runs from SEER's count for its whole category, 76,692, to about 150,000, a model estimate of people with Ph-positive CML " +
+      "in 2025 (Kantarjian 2025; an earlier model by the same group projected 112,000 for 2020). CMML adds little to SEER's " +
+      "count: about 635 people are diagnosed with it a year and the median survival is 1.3 years, so perhaps 2,000 of the " +
+      "76,692 (my estimate). The models assume a lower death rate than SEER finds, which is one reason they run higher.";
+    n.prev = [76692, 150000];
     n.sources = [
       { cite: "Sasaki K, Haddad FG, Short NJ, Jain N, Issa G, Jabbour E, Kantarjian H. Outcome of Philadelphia " +
           "chromosome-positive chronic myeloid leukemia in the United States since the introduction of imatinib therapy: " +
@@ -58,7 +62,15 @@
           "first-line treatment in real-world settings: data from the Italian Network/CML Campus. Cancer 2025;131(13):e35963. " +
           "doi:10.1002/cncr.35963.",
         url: "https://doi.org/10.1002/cncr.35963", supports: "context", checked: true,
-        quote: "At 5 years, 88% (95% CI, 86–90) of patients were alive." }
+        quote: "At 5 years, 88% (95% CI, 86–90) of patients were alive." },
+      { cite: "Huang X, Cortes J, Kantarjian H. Estimations of the increasing prevalence and plateau prevalence of chronic " +
+          "myeloid leukemia in the era of tyrosine kinase inhibitor therapy. Cancer 2012;118(12):3123-3127. The 2025 figure " +
+          "of about 150,000 is from Kantarjian and colleagues, Management of chronic myeloid leukemia in 2025, as reported " +
+          "in search results and not read in full.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3342429", supports: "prevalence", checked: false, quote: "" },
+      { cite: "SEER Cancer Statistics Review: CMML incidence 2013-2017, 3,174 cases; median overall survival 1.3 years in " +
+          "SEER 2004-2015 (ASH 2020 abstract).", url: "https://ash.confex.com/ash/2020/webprogram/Paper136350.html",
+        supports: "context", checked: false, quote: "" }
     ];
     return n;
   }
@@ -534,7 +546,8 @@
   function auditFirst(n) {
     if (n.name === "Chronic myeloid leukemia") {
       return { status: "changed", text: CHECKED + "Mortality replaced: SEER's group also counts CMML and other diseases. " +
-        "The new figure is for confirmed Philadelphia-positive CML (Sasaki 2023, read in full)." };
+        "The new figure is for confirmed Philadelphia-positive CML (Sasaki 2023, read in full). Prevalence is now a range up " +
+        "to a model estimate for Ph-positive CML; CMML makes up only about 2% of SEER's count." };
     }
     if (n.seer) {
       var acs = ACS[n.name];
