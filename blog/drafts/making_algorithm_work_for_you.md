@@ -1,0 +1,3 @@
+In so many ways, AI offers both tremendous promise and danger, and an area I've recently seen it is in the concept of cognitive surrender vs cognitive discovery?  (Should it be called discovery?)
+
+Like in creating belementary school I surrender so much.  So much codin gand all that.  But then, I discovered so much too.  Like I created the string and bell harmonic page and then I'm like what other cool harmonics and it did it.  Then I'm like oh yeah, there's a whole theory of how chords sound good together.  I can build this whole scaffold.  like an architect could learn how each brick is made.  How steel is made.  How copper is made.  How glass is made.  Or he could focus on the overall building.  At what point do you get lost.  Are we already lost?
