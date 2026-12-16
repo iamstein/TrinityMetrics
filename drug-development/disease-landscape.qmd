@@ -62,6 +62,13 @@ and have no dot.
       <span class="dl-count" aria-live="polite"></span>
     </div>
   </div>
+  <div class="dl-measure">
+    <label for="dl-measure">5-year mortality</label>
+    <select id="dl-measure" class="dl-sort">
+      <option value="measured">As measured</option>
+      <option value="excess">Excess over people the same age</option>
+    </select>
+  </div>
   <div class="dl-chart">
     <svg role="img" aria-label="Scatter plot of US prevalence against 5-year mortality. The list below holds the same figures."></svg>
     <div class="dl-tip" hidden></div>
@@ -108,6 +115,16 @@ diagnosis. It is measured two ways here, and the two are not the same.
   the part the disease adds. Where a study gave only a yearly death rate or a
   median survival, the 5-year figure is derived from it at a constant rate,
   and the details panel says so.
+- **Excess over people the same age**, chosen above the chart, takes the
+  deaths that would have happened anyway out of the all-cause figures, so
+  that they can be compared with the cancer and GBD figures, which count only
+  the disease's own deaths already. Where the study had matched people
+  without the disease, their 5-year mortality is subtracted; otherwise the
+  share of Americans of the cohort's typical age who die within five years,
+  from the [US life table for 2022](https://www.cdc.gov/nchs/products/life_tables.htm)
+  (13% at 72, 28% at 80). A single typical age understates the deaths of an
+  older cohort's oldest members, so this excess runs a little high. Five
+  entries give neither controls nor an age and have no dot in this view.
 - **Other chronic diseases** (grey) from GBD use its deaths a year attributed to the
   disease, divided by the number living with it, carried over five years at a
   constant rate. This counts only deaths from the disease, among everyone who

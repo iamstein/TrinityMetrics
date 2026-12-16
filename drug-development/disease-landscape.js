@@ -111,8 +111,30 @@
     hidden: {},
     sort: "grouped",
     query: "",
-    open: {}
+    open: {},
+    excess: false
   };
+  // The excess view swaps each entry's mortality for the part the disease
+  // adds (see disease-data.js); entries with no way to work it out lose
+  // their dot in that view.
+  nodes.forEach(function (n) { if (!n.children) { n.measured = { mort: n.mort, mid: n.mortMid }; } });
+  function applyMeasure() {
+    nodes.forEach(function (n) {
+      if (n.children) { return; }
+      var e = state.excess && n.excess ? n.excess : null;
+      n.mort = e ? e.mort : n.measured.mort;
+      n.mortMid = e ? e.mid : n.measured.mid;
+    });
+  }
+  function excessText(n) {
+    var e = n.excess;
+    if (!e || e.basis === "same") { return null; }
+    if (e.basis === "none") { return "Not worked out: the source gives no matched controls and no age."; }
+    return (Array.isArray(e.mort) ? e.mort[0] + "–" + e.mort[1] : e.mort) + "%: the figure above less " + e.minus + "%, " +
+      (e.basis === "control" ? "the 5-year mortality of matched people without it in the same study" :
+        "US deaths over five years from age " + e.age + " in the 2022 US life table, since the study had no matched controls") +
+      ". Below zero is shown as 0.";
+  }
   nodes.forEach(function (n) { if (n.children && n.depth <= 2) { state.open[n.id] = true; } });
 
   // ---- the scatter ----------------------------------------------------
@@ -159,7 +181,7 @@
     xl.textContent = "People living with the disease in the US (log scale)";
     var yl = el("text", { x: 14, y: (M.t + H - M.b) / 2, "text-anchor": "middle", "class": "dl-axis-label",
       transform: "rotate(-90 14 " + (M.t + H - M.b) / 2 + ")" }, svg);
-    yl.textContent = "5-year mortality";
+    yl.textContent = state.excess ? "5-year excess mortality" : "5-year mortality";
 
     var shown = nodes.filter(function (n) { return plotted(n) && !state.hidden[n.cat] && !(n.met && state.hidden.met); });
     var marks = el("g", {}, svg);
@@ -251,7 +273,9 @@
     tip.innerHTML = "<strong>" + esc(n.name) + "</strong><br>" +
       esc(fmtPrev(n)) + " people (" + esc(fmtPct(n)) + " of the US)<br>" +
       "5-year mortality " + esc(fmtMort(n)) +
-      '<br><span class="dl-tip-note">' + (n.measure === "relative" ? "SEER relative survival" : "All-cause, patient cohort") + "</span>";
+      '<br><span class="dl-tip-note">' + (state.excess ? "Excess over people the same age" : n.measure === "relative" ? "Relative survival" :
+        n.measure === "gbd" ? "GBD, deaths from the disease" : n.measure === "derived" ? "Derived from a death rate, all causes" :
+        "All-cause, patient cohort") + "</span>";
     tip.hidden = false;
     var box = root.querySelector(".dl-chart").getBoundingClientRect();
     var x = evt.clientX - box.left, y = evt.clientY - box.top;
@@ -417,6 +441,13 @@
     }
   });
   sortEl.addEventListener("change", function () { state.sort = sortEl.value; drawTree(); });
+  var measureEl = root.querySelector("#dl-measure");
+  if (measureEl) {
+    measureEl.addEventListener("change", function () {
+      state.excess = measureEl.value === "excess";
+      applyMeasure(); drawChart(); drawTree(); drawDetail();
+    });
+  }
 
   var searchEl = root.querySelector(".dl-search");
   var countEl = root.querySelector(".dl-count");
@@ -481,11 +512,15 @@
     var html = '<p class="dl-path">' + esc(path.join(" › ")) + "</p><h3>" + esc(n.name) + "</h3><dl>";
     html += "<dt>People living with it in the US</dt><dd>" + esc(fmtPrev(n)) +
       (n.prev != null ? " (" + esc(fmtPct(n)) + " of the population)" : "") + "</dd>";
+    var shownMort = n.mort, shownMid = n.mortMid;
+    n.mort = n.measured.mort; n.mortMid = n.measured.mid;
     html += "<dt>5-year mortality</dt><dd>" + esc(fmtMort(n)) +
       (n.mort != null ? '<br><span class="dl-sub">' + esc(measureText(n.measure)) + "</span>" : "") + "</dd>";
     if (n.control != null && n.mort != null) {
       html += "<dt>5-year mortality in matched people without it</dt><dd>" + n.control + "%</dd>";
     }
+    if (excessText(n)) { html += "<dt>Excess over people the same age</dt><dd>" + esc(excessText(n)) + "</dd>"; }
+    n.mort = shownMort; n.mortMid = shownMid;
     if (n.deaths) { html += "<dt>Deaths a year from it in the US</dt><dd>" + Math.round(n.deaths).toLocaleString("en-US") + "</dd>"; }
     if (n.age) { html += "<dt>Typical age at diagnosis</dt><dd>" + n.age + "</dd>"; }
     html += "</dl>";

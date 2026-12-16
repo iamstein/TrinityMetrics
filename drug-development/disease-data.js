@@ -455,9 +455,38 @@
       "with metastatic disease had a recurrence, and may do differently." }; }
     return { status: rangeOf(n.prev) && rangeOf(n.mort) ? "passed" : "partly", text: txt };
   }
+  // Excess mortality: the part of the 5-year mortality the disease adds.
+  // Relative survival and GBD's figures count only the disease's deaths
+  // already. An all-cause figure has the deaths of people the same age
+  // without the disease taken off: the study's matched controls where it
+  // had them, otherwise US deaths over five years from the cohort's typical
+  // age, from the number surviving to each age in the US life table for
+  // 2022 (NCHS, NVSR 74(2), Table 1), below.
+  var LX = [100000, 99440, 99395, 99367, 99345, 99328, 99313, 99299, 99287, 99275, 99265, 99255, 99244, 99229, 99208, 99178, 99138, 99088, 99029, 98962, 98887, 98805, 98715, 98617, 98512, 98399, 98277, 98148, 98010, 97863, 97708, 97543, 97371, 97190, 97003, 96809, 96608, 96399, 96181, 95954, 95717, 95469, 95209, 94937, 94654, 94360, 94051, 93725, 93379, 93010, 92617, 92199, 91753, 91276, 90760, 90201, 89596, 88943, 88238, 87475, 86653, 85772, 84832, 83836, 82786, 81682, 80520, 79290, 77995, 76628, 75186, 73669, 72069, 70374, 68571, 66643, 64613, 62394, 60062, 57569, 54964, 52170, 49235, 46160, 42950, 39649, 36237, 32811, 29327, 25837, 22402, 19084, 15946, 13044, 10427, 8130, 6171, 4552, 3257, 2258, 1513];
+  function background(age) {
+    function l(a) { var i = Math.min(99, Math.floor(a)), f = a - i; return LX[i] * (1 - f) + LX[i + 1] * f; }
+    return Math.round(1000 * (1 - l(Math.min(age + 5, 100)) / l(age))) / 10;
+  }
+  function less(v, b) {
+    function one(x) { return Math.max(0, Math.round(10 * (x - b)) / 10); }
+    return Array.isArray(v) ? [one(v[0]), one(v[1])] : one(v);
+  }
+  var AGE_FROM_NOTE = { "Lupus nephritis": 38 };
+  function excess(n) {
+    if (n.mort == null) { return null; }
+    if (n.measure === "relative" || n.measure === "gbd" || n.met) {
+      return { mort: n.mort, mid: n.mortMid, basis: "same" };
+    }
+    var b, basis;
+    if (n.control != null) { b = n.control; basis = "control"; }
+    else if (n.age || AGE_FROM_NOTE[n.name]) { b = background(n.age || AGE_FROM_NOTE[n.name]); basis = "lifetable"; }
+    else { return { mort: null, basis: "none" }; }
+    return { mort: less(n.mort, b), mid: n.mortMid != null ? less(n.mortMid, b) : null, basis: basis, minus: b,
+      age: n.age || AGE_FROM_NOTE[n.name] };
+  }
   (function walk(n) {
     (n.children || []).forEach(walk);
-    if (!n.children) { n.audit = audit(n); }
+    if (!n.children) { n.audit = audit(n); n.excess = excess(n); }
   })(tree);
 
   window.DISEASE_LANDSCAPE = { tree: tree, sources: SOURCES, population: POP };

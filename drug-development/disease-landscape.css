@@ -171,3 +171,6 @@
 .dl-audit.is-caveat { border-color: #d9a514; }
 .dl-audit.is-changed { border-color: #1f6fb2; }
 .dl-audit.is-partly { border-color: #999; }
+
+/* The choice between mortality as measured and excess mortality. */
+.dl-measure { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; font-size: 0.92rem; }
