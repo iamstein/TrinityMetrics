@@ -151,9 +151,12 @@ the share diagnosed at the distant stage, times the mean years lived, taken
 from the 5-year survival at a constant rate. That leaves out people whose
 cancer spread after diagnosis, who for most cancers outnumber those
 metastatic from the start, which makes a derived count too low. The constant
-rate pulls the other way: when most deaths come in the first year, it
-overstates the years lived, which makes the count too high. For lung cancer
-the derivation gives about 260,000 against a published 161,000 to 174,000.
+rate can pull either way. Where most people die within a few years, as in
+lung cancer, it overstates the years lived and makes the count too high: for
+lung cancer the derivation gives about 260,000 against a published 161,000
+to 174,000. Where most survive and are cured, as in testicular cancer, it
+understates them, and the count is mostly of survivors, not of people with
+active disease.
 Read a derived count as a rough size. Metastatic entries under 10,000 people
 are left out, and the details panel says which kind each figure is.
 
@@ -178,13 +181,15 @@ come from the same data.
   count for all metastatic lung cancer, and was capped at it. Three eye
   diseases were renamed for what GBD counts, vision loss rather than the
   disease. Systemic sclerosis and autoimmune ILD as a whole had a second
-  cohort with much lower mortality, and their mortality is now a range. For
-  17 GBD diseases a US source gave a prevalence far from GBD's, and the
+  cohort with much lower mortality, and their mortality is now a range.
+  Stage IV sarcoidosis, metastatic testicular cancer and ANCA vasculitis
+  were corrected after the independent check below. For 18 GBD diseases a US source gave a prevalence far from GBD's, and the
   figure is now a range from one to the other: HIV, hepatitis C, fatty liver
   disease, sickle cell disease, Down syndrome, asthma, dementia, COPD,
   coronary heart disease, atrial fibrillation, opioid use disorder,
-  congenital heart disease, major depression, bipolar disorder, ADHD, autism
-  and atopic dermatitis. GBD's figure was the lower one for 11 of them; for
+  congenital heart disease, major depression, bipolar disorder, ADHD, autism,
+  atopic dermatitis and amphetamine use disorder. GBD's figure was the lower
+  one for 12 of them; for
   the other six, such as COPD and coronary heart disease, the US source
   counts only people diagnosed.
 - **⚠ Passed with a caveat** ([]{.dl-audit-count data-status="caveat"}).
@@ -210,8 +215,17 @@ The figures for the 24 main SEER sites are compared with SEER's own pages by
 a script, `_scripts/check-disease-seer.py`, to be run when SEER publishes a
 new year of data, usually in April. On 16 December 2026 all 24 matched.
 
-The check was done by Claude, an AI model, reading the sources; no person has
-repeated it.
+The check was done by Claude, an AI model, reading the sources. Twenty
+entries chosen at random were then checked again by two separate Claude
+agents that had not seen this work and were told to look for errors. Ten
+passed, three of them needing only a wording fix. Of the other ten, four
+needed a figure changed (stage IV sarcoidosis, metastatic testicular
+cancer, ANCA vasculitis and amphetamine use disorder), three had a wrong
+claim in the note (chronic myeloid leukemia, metastatic prostate cancer and
+non-small cell lung cancer), and three needed a caveat added. All are now
+made. Expect about the same in the entries that were not checked twice: one
+in five with a figure that is off, and half with something in the note to
+correct. No person has repeated the check.
 
 ## Sources
 

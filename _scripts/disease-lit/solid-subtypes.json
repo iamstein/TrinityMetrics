@@ -219,7 +219,7 @@
     "prevalence_low": 530000,
     "prevalence_high": 630000,
     "prevalence_region": "US",
-    "prevalence_basis": "Derived from SEER's count of 661,853 people living with lung and bronchus cancer in 2023. The low figure is 80% of that count (NSCLC is 77-85% of new cases, per ACS). The high figure subtracts about 30,000 small cell survivors, because NSCLC survivors dominate long-term prevalence. No published NSCLC-specific US prevalence was found.",
+    "prevalence_basis": "Derived from SEER's count of 661,853 people living with lung and bronchus cancer in 2023. The low figure is 80% of that count (NSCLC is 77-85% of new cases, per ACS). The high figure subtracts about 30,000 small cell survivors, the low end of this page's own small cell lung cancer entry (28,000-54,000), because NSCLC survivors dominate long-term prevalence. One published NSCLC prevalence exists, 198.3 per 100,000 in 2016 from SEER-18 (Ganti et al., JAMA Oncol 2021), which would be about 640,000; its definition is unclear, since it is close to the count for all lung cancer.",
     "mortality5_low": 68,
     "mortality5_high": 70.5,
     "mortality5_point": 68,

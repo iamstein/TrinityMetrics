@@ -133,9 +133,9 @@
     "parent": "Vasculitis",
     "above10k": true,
     "prevalence_low": 43100,
-    "prevalence_high": 141000,
+    "prevalence_high": 110000,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: IQVIA claims, 2021-2023 mean projected GPA/MPA prevalence of 12.88 per 100,000 persons (excludes EGPA) x 334.9 million = 43,100. High: Olmsted County 2015, 42.1 per 100,000 adults (all AAV) x 334.9 million = 141,000. This overstates, because the rate is per adult and was applied to the whole population.",
+    "prevalence_basis": "Low: IQVIA claims, 2021-2023 mean projected GPA/MPA prevalence of 12.88 per 100,000 persons (excludes EGPA) x 334.9 million = 43,100. High: Olmsted County 2015, 42.1 per 100,000 adults (all AAV) x about 262 million US adults = 110,000. The two sources differ about threefold.",
     "mortality5_low": 10,
     "mortality5_high": 27,
     "mortality5_point": 19,
@@ -174,7 +174,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "The Olmsted cohort is small (58 cases, 20 deaths) and 98% white. Its 5-yr survival is observed survival, and expected survival from Minnesota life tables is reported only as expected deaths. The IQVIA figure is an industry conference poster, not peer reviewed. No separate subtype entries were added, because no subtype has its own clearly sourced US count above 10,000. median_age is the mean age at diagnosis."
+    "notes": "The Olmsted cohort is small (58 cases, 20 deaths) and 98% white. Its 5-yr survival is observed survival; against Minnesota life tables the standardized mortality ratio was 2.04 for all AAV, 0.93 for GPA and 2.04 for MPA. The IQVIA figure is an industry conference poster, not peer reviewed. No separate subtype entries were added, because no subtype has its own clearly sourced US count above 10,000. median_age is the mean age at diagnosis."
    },
    {
     "name": "Behçet's disease",

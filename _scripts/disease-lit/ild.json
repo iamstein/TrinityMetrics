@@ -475,13 +475,13 @@
     "short": "Stage IV sarcoid",
     "parent": "Interstitial lung disease",
     "above10k": true,
-    "prevalence_low": 2359,
+    "prevalence_low": 11795,
     "prevalence_high": 40188,
     "prevalence_region": "US",
-    "prevalence_basis": "Derived; no direct US count found. US sarcoidosis prevalence 35.22 per 100,000 (MarketScan 2012-2018) to 60 per 100,000 (estimate cited in the same letter), multiplied by the fibrotic share and by US population 334.9 million. Low uses 2% stage IV at diagnosis (Olmsted County); high uses 'up to 20%' developing fibrosis. A central 10% ('progresses to end stage fibrotic lung disease in 10% of patients') gives 11,795-20,094, the basis for above10k.",
+    "prevalence_basis": "Derived; no direct US count found. US sarcoidosis prevalence 35.22 per 100,000 (MarketScan 2012-2018) to 60 per 100,000 (estimate cited in the same letter), multiplied by the fibrotic share and by US population 334.9 million. Low uses the central 10% with the lower rate; 2% stage IV at diagnosis (Olmsted County) was used before the check of 16 December 2026, but it leaves out the many who develop fibrosis later. High uses 'up to 20%' developing fibrosis. A central 10% ('progresses to end stage fibrotic lung disease in 10% of patients') gives 11,795-20,094, the basis for above10k.",
     "mortality5_low": 8.3,
-    "mortality5_high": 15.5,
-    "mortality5_point": 8.3,
+    "mortality5_high": 18,
+    "mortality5_point": 12,
     "control_mortality5": null,
     "mortality_measure": "derived",
     "mortality_basis": "Point: French cohort of 142 stage IV patients, Kaplan-Meier survival 84.1% at 10 years; under constant hazard S(5) = 0.841^0.5 = 0.917, so 8.3%. High: US two-centre cohort of 240 stage IV patients, 22% death or transplant over mean 7.4 years follow-up; hazard -ln(0.78)/7.4 = 0.0336/yr, so 5-year about 15.5% (crude, includes transplant).",
@@ -538,7 +538,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Prevalence is highly uncertain (2,400 to 40,000) and above10k rests on the 10% figure. The French paper's full text (which may give 5-year survival directly) returned 403. median_age holds the French cohort's mean age at stage IV diagnosis; the US cohort's mean was 58.4."
+    "notes": "Prevalence is highly uncertain (12,000 to 40,000). A JAMA review (Belperio 2022) gives 12% to 18% mortality within 5 years for fibrocystic sarcoidosis; the high end and the point use it. The French paper's full text (which may give 5-year survival directly) returned 403. median_age holds the French cohort's mean age at stage IV diagnosis; the US cohort's mean was 58.4."
    }
   ]
  },

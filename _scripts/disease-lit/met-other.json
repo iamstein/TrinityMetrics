@@ -8,7 +8,7 @@
     "above10k": true,
     "prevalence_method": "derived",
     "prevalence_low": 17918,
-    "prevalence_high": 17918,
+    "prevalence_high": 34000,
     "prevalence_basis": "9,810 new cases (2026) x 12% distant x 15.22 mean years [-5/ln(0.72)] = 17,918. Counts only people metastatic at diagnosis, so it is a lower bound on that count. But most men with metastatic germ-cell tumours are cured, so a constant hazard is a poor fit here, and this figure mostly counts survivors of a metastatic diagnosis rather than people living with active metastatic disease.",
     "new_cases_per_year": 9810,
     "distant_share_pct": 12,
@@ -38,7 +38,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted."
+    "notes": "The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted. For them a constant rate understates the years lived: most are cured at a median age of 33 and live for decades, so the high end, about 34,000, takes 1,177 men a year diagnosed metastatic x 72% surviving x about 40 years (a rough estimate made in the check of 16 December 2026). Men living with active metastatic disease number a few thousand, below this page's 10,000 threshold."
    },
    {
     "parent": "Anus",

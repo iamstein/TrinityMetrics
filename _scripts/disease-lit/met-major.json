@@ -87,7 +87,7 @@
     "prevalence_method": "published",
     "prevalence_low": 120368,
     "prevalence_high": 156812,
-    "prevalence_basis": "Published back-calculation, de novo plus recurrent: 120,368 on 1 Jan 2018 and 156,812 projected for 1 Jan 2025 (Gallicchio et al., JNCI 2022; 2025 is the latest year, preferred). Devasia et al. 2023 independently gave 120,400 in 2018 (45% de novo, 55% recurrent) and 192,500 by 2030. Derived check (de novo only): 333,830 x 0.09 = 30,045/yr; mean years = -5/ln(0.401) = 5.47; 30,045 x 5.47 = 164,395.",
+    "prevalence_basis": "Published back-calculation, de novo plus recurrent: 120,368 on 1 Jan 2018 and 156,812 projected for 1 Jan 2025 (Gallicchio et al., JNCI 2022; 2025 is the latest year, preferred). Devasia et al. 2023, with authors in common, gave 120,400 in 2018 (45% de novo, 55% recurrent) and 192,500 by 2030. Gallicchio's count of men metastatic at diagnosis alone was 54,207 in 2018. The derivation used for cancers with no published count (333,830 x 0.09 = 30,045 a year, x 5.47 mean years = 164,395) is three times that, so for prostate it overstates; it is not used.",
     "new_cases_per_year": 333830,
     "distant_share_pct": 9,
     "distant_rel_survival5": 40.1,

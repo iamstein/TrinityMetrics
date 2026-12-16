@@ -20,7 +20,7 @@
 
   // SEER Cancer Stat Facts, read 2026-12-10. Prevalence is for 2023 and
   // survival for diagnoses in 2016-2022 (SEER 21 excluding Illinois).
-  var SHORT = { "Lung and bronchus": "Lung", "Breast (female)": "Breast", "Liver and bile duct": "Liver", "Kidney and renal pelvis": "Kidney", "Melanoma of the skin": "Melanoma", "Oral cavity and pharynx": "Oral cavity", "Brain and nervous system": "Brain", "Non-Hodgkin lymphoma": "NHL", "Hodgkin lymphoma": "Hodgkin", "Multiple myeloma": "Myeloma", "Acute myeloid leukemia": "AML", "Chronic lymphocytic leukemia": "CLL", "Chronic myeloid leukemia": "CML", "Acute lymphocytic leukemia": "ALL" };
+  var SHORT = { "Lung and bronchus": "Lung", "Breast (female)": "Breast", "Liver and intrahepatic bile duct": "Liver", "Kidney and renal pelvis": "Kidney", "Melanoma of the skin": "Melanoma", "Oral cavity and pharynx": "Oral cavity", "Brain and nervous system": "Brain", "Non-Hodgkin lymphoma": "NHL", "Hodgkin lymphoma": "Hodgkin", "Multiple myeloma": "Myeloma", "Acute myeloid leukemia": "AML", "Chronic lymphocytic leukemia": "CLL", "Chronic myeloid leukemia": "CML", "Acute lymphocytic leukemia": "ALL" };
   function seer(name, slug, prev, rs, stages, age) {
     return {
       name: name, short: SHORT[name], prev: prev, mort: round1(100 - rs), measure: "relative",
@@ -34,14 +34,17 @@
     n.src = ["seer"];
     n.note = "Mortality is for confirmed Philadelphia chromosome-positive CML in SEER, diagnosed 2000 to 2019: 5-year relative " +
       "survival 81.2% (Sasaki 2023). SEER's own Chronic myeloid leukemia figure, 71.1% relative survival (28.9% mortality), " +
-      "is for a category that also includes chronic myelomonocytic leukemia (CMML), atypical CML and CML not otherwise " +
-      "specified, which do much worse, so it is not used. Relative survival depends strongly on age: 90.4% under 60, 82.4% " +
+      "is for a category that also includes chronic myelomonocytic leukemia (CMML) and atypical CML, which do much " +
+      "worse, so it is not used. Relative survival depends strongly on age: 90.4% under 60, 82.4% " +
       "at 60 to 69 and 67% at 70 and over. Patients treated in specialist centres do better still: an Italian network " +
       "cohort of 1,433 patients had 88% 5-year overall survival, and 22 of them (1.5%) died of CML itself (Giai 2025). Prevalence " +
       "runs from SEER's count for its whole category, 76,692, to about 150,000, a model estimate of people with Ph-positive CML " +
-      "in 2025 (Kantarjian 2025; an earlier model by the same group projected 112,000 for 2020). CMML adds little to SEER's " +
-      "count: about 635 people are diagnosed with it a year and the median survival is 1.3 years, so perhaps 2,000 of the " +
-      "76,692 (my estimate). The models assume a lower death rate than SEER finds, which is one reason they run higher.";
+      "in 2025 (Kantarjian 2025; an earlier model by the same group projected 112,000 for 2020). CMML adds a little to SEER's " +
+      "count: about 4.4 per million people are diagnosed with it a year, about 1,500 in the US, and the median survival is " +
+      "1.3 years, so perhaps 3,000 to 4,000 of the 76,692 (an estimate made in the check of 16 December 2026). The models " +
+      "assume a lower death rate than SEER finds, which is one reason they run higher. Sasaki's cohort is the 25% of SEER's " +
+      "CML cases coded BCR::ABL1-positive (2,866 of 11,324); most of the rest are coded CML not otherwise specified, probably " +
+      "mostly ordinary Ph-positive CML whose test result the registry did not record, so the coded quarter may not be typical.";
     n.prev = [76692, 150000];
     n.sources = [
       { cite: "Sasaki K, Haddad FG, Short NJ, Jain N, Issa G, Jabbour E, Kantarjian H. Outcome of Philadelphia " +
@@ -68,8 +71,8 @@
           "of about 150,000 is from Kantarjian and colleagues, Management of chronic myeloid leukemia in 2025, as reported " +
           "in search results and not read in full.",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3342429", supports: "prevalence", checked: false, quote: "" },
-      { cite: "SEER Cancer Statistics Review: CMML incidence 2013-2017, 3,174 cases; median overall survival 1.3 years in " +
-          "SEER 2004-2015 (ASH 2020 abstract).", url: "https://ash.confex.com/ash/2020/webprogram/Paper136350.html",
+      { cite: "SEER 18, 2004-2015 (ASH 2020 abstract): CMML incidence 4.4 per million a year and median overall survival 1.3 " +
+          "years, among 4,437 patients.", url: "https://ash.confex.com/ash/2020/webprogram/Paper136350.html",
         supports: "context", checked: false, quote: "" }
     ];
     return n;
@@ -92,7 +95,7 @@
               seer("Prostate", "prost", 3700086, 98.2, lrd([69, 100.0], [14, 100.0], [9, 40.1]), 68),
               seer("Colorectal", "colorect", 1478528, 65.4, lrd([34, 91.3], [37, 75.2], [23, 16.9]), 66),
               seer("Pancreas", "pancreas", 113931, 13.7, lrd([15, 43.6], [28, 17.0], [51, 3.4]), 71),
-              seer("Liver and bile duct", "livibd", 116514, 21.9, lrd([45, 37.4], [23, 13.4], [21, 3.6]), 68),
+              seer("Liver and intrahepatic bile duct", "livibd", 116514, 21.9, lrd([45, 37.4], [23, 13.4], [21, 3.6]), 68),
               seer("Stomach", "stomach", 150727, 39.8, lrd([32, 78.1], [23, 39.0], [35, 8.1]), 68),
               seer("Esophagus", "esoph", 55281, 22.2, lrd([19, 48.6], [32, 29.1], [39, 5.3]), 69),
               seer("Ovary", "ovary", 254621, 52.0, lrd([22, 91.9], [18, 70.1], [54, 31.5]), 63),
@@ -164,6 +167,8 @@
   // is not autoimmune (IPF, progressive fibrosis of other causes, fibrotic
   // sarcoidosis) joins the lung diseases under Other chronic diseases.
   var L = window.DISEASE_LIT || [];
+  // SEER sites renamed on the page after the literature was gathered.
+  var SITE_RENAMED = { "Liver and bile duct": "Liver and intrahepatic bile duct" };
   var CANCER_BATCHES = ["cancer-sites", "blood-subtypes", "solid-subtypes"];
   function isCancer(d) { return CANCER_BATCHES.indexOf(d.batch) >= 0; }
   function isMet(d) { return !!d.met; }
@@ -182,7 +187,7 @@
       home.children.push(n);
       return;
     }
-    var gname = d.group.replace(/ \(female\)$/, "") + " subtypes";
+    var gname = (SITE_RENAMED[d.group] || d.group).replace(/ \(female\)$/, "") + " subtypes";
     if (!subGroups[gname]) { subGroups[gname] = { name: gname, children: [] }; home.children.push(subGroups[gname]); }
     subGroups[gname].children.push(n);
   });
@@ -201,7 +206,7 @@
     (function find(g) {
       if (placed || !g.children) { return; }
       for (var i = 0; i < g.children.length; i++) {
-        if (g.children[i].name === d.parentName && !g.children[i].children) {
+        if (g.children[i].name === (SITE_RENAMED[d.parentName] || d.parentName) && !g.children[i].children) {
           g.children.splice(i + 1, 0, n); placed = true; return;
         }
         find(g.children[i]);
@@ -258,8 +263,8 @@
         "in 2021 that a doctor had diagnosed COPD, which misses undiagnosed disease; GBD's figure is 40% higher.",
       src: { cite: "Trends in the Prevalence of Chronic Obstructive Pulmonary Disease Among Adults Aged ≥18 Years — United " +
           "States, 2011–2021. MMWR 2023;72(46).", url: "https://www.cdc.gov/mmwr/volumes/72/wr/mm7246a1.htm" } },
-    "Idiopathic epilepsy": { note: "GBD counts idiopathic epilepsy only. The CDC counts about 2.9 million US adults with active " +
-        "epilepsy of any cause in 2021 and 2022, about twice GBD's figure.",
+    "Idiopathic epilepsy": { note: "GBD counts idiopathic epilepsy only. The CDC counts about 2.9 million US adults and 456,000 " +
+        "children with active epilepsy of any cause in 2021 and 2022, about 2.4 times GBD's figure.",
       src: { cite: "CDC. Epilepsy Facts and Stats.", url: "https://www.cdc.gov/epilepsy/data-research/facts-stats/index.html" } },
     "Lower extremity peripheral arterial disease": { agree: "The American Heart Association puts US peripheral artery disease " +
         "at 7 to 12 million or more; GBD's 11.5 million is in that range.",
@@ -275,9 +280,10 @@
     "Diabetes mellitus type 2": { agree: "CDC counts 38.4 million people with diabetes of any type in 2021, diagnosed or not; " +
         "GBD's 39.0 million for type 2 is close, if a little high since about 2 million have type 1.",
       src: { cite: "CDC. National Diabetes Statistics Report.", url: "https://www.cdc.gov/diabetes/php/data-research/index.html" } },
-    "Ischemic heart disease": { alt: 13100000, note: "In the National Health Interview Survey, 5.0% of US adults said in 2024 " +
-        "that they had been diagnosed with coronary heart disease, about 13 million people (5.0% of about 262 million adults, my " +
-        "multiplication); GBD's figure is 35% higher, and self-report misses some.",
+    "Ischemic heart disease": { alt: 12800000, note: "In the National Health Interview Survey, 4.9% of US adults said in 2025 " +
+        "that they had been diagnosed with coronary heart disease, about 12.8 million people (4.9% of about 262 million adults); " +
+        "GBD's figure is 38% higher, and self-report misses some. GBD also attributes about 27% more deaths to it than the CDC " +
+        "counts (371,506 in 2022).",
       src: { cite: "CDC/NCHS. FastStats: Heart Disease.", url: "https://www.cdc.gov/nchs/fastats/heart-disease.htm" } },
     "Atrial fibrillation and flutter": { alt: 10550000, note: "A 2024 study of hospital records put diagnosed atrial " +
         "fibrillation at 10.55 million US adults at least; GBD's figure is 30% lower.",
@@ -362,6 +368,21 @@
         "milder disease.",
       src: { cite: "PREVUE-VALVE, presented at TCT 2025 (American College of Cardiology report).",
         url: "https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/mon-2pm-prevue-valve-tct-2025" } },
+    "Pneumoconiosis": { note: "GBD's 22,000 may be far too low. A study of Medicare claims found 345,000 to 677,000 " +
+        "beneficiaries with a pneumoconiosis claim over 1999-2019, about 70% of them asbestosis; that counts everyone over 21 " +
+        "years with loose case definitions, so it is not a count at one time, but it is 15 to 30 times GBD's figure. If GBD's " +
+        "prevalence is low, the mortality shown is too high.",
+      src: { cite: "Pneumoconiosis in Medicare fee-for-service beneficiaries, 1999-2019. Am J Ind Med (CDC/NIOSH).",
+        url: "https://stacks.cdc.gov/view/cdc/230306" } },
+    "Amphetamine use disorders": { alt: 1600000, note: "The National Survey on Drug Use and Health counted 1.6 million people " +
+        "aged 12 and over with methamphetamine use disorder in 2024; GBD's figure, which includes methamphetamine, is a third " +
+        "lower. GBD attributes about 6,600 deaths a year to amphetamine use disorders, far fewer than the CDC's count of " +
+        "overdose deaths involving psychostimulants, about 16,000 in 2019 and more since, so the mortality shown is low.",
+      src: { cite: "US Sentencing Commission hearing statement, August 2025, citing the 2024 NSDUH.",
+        url: "https://www.ussc.gov/sites/default/files/pdf/amendment-process/public-hearings-and-meetings/20250805/Jones.pdf" } },
+    "Hypertensive heart disease": { note: "GBD counts as hypertensive heart disease only people with heart failure caused by " +
+        "high blood pressure, not the roughly 120 million US adults with high blood pressure; its high mortality is that of " +
+        "heart failure. No US count to compare with was found." },
     "Age-related macular degeneration": { name: "Vision loss from macular degeneration", note: "GBD counts the people whose " +
         "eyesight is moderately or severely impaired, or who are blind, because of macular degeneration, not everyone who has it." },
     "Glaucoma": { name: "Vision loss from glaucoma", note: "GBD counts the people whose eyesight is moderately or severely " +
@@ -437,7 +458,7 @@
   // relative survival, all stages, diagnoses 2015-2021, from SEER. Leukemia
   // types are for adults (20 and over), from the leukemia section.
   var ACS = { "Lung and bronchus": 28, "Breast (female)": 92, "Prostate": 98, "Colorectal": 65, "Pancreas": 13,
-    "Liver and bile duct": 22, "Stomach": 38, "Esophagus": 22, "Ovary": 52, "Uterus": 81, "Cervix": 68,
+    "Liver and intrahepatic bile duct": 22, "Stomach": 38, "Esophagus": 22, "Ovary": 52, "Uterus": 81, "Cervix": 68,
     "Kidney and renal pelvis": 79, "Bladder": 79, "Melanoma of the skin": 95, "Thyroid": 98, "Oral cavity and pharynx": 69,
     "Brain and nervous system": 33, "Non-Hodgkin lymphoma": 74, "Hodgkin lymphoma": 89, "Multiple myeloma": 62,
     "Acute myeloid leukemia": "30 in adults", "Chronic lymphocytic leukemia": "89 in adults", "Chronic myeloid leukemia": "70 in adults",
@@ -487,7 +508,8 @@
       "intestine adenocarcinoma, all stages, close to the figure here; SEER's group also counts carcinoid tumours, which do better.",
       src: { cite: "American Cancer Society. Survival rates for small intestine cancer.", url: ACSURL + "small-intestine-cancer/detection-diagnosis-staging/survival-rates.html" } },
     "Larynx": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 62% 5-year " +
-      "relative survival for 2015-2021, so 38% mortality; the figure here agrees." },
+      "relative survival for 2015-2021, so 38% mortality; the figure here agrees. Its website gives 57% for all stages " +
+      "combined over the same years, so 43%." },
     "Testis": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 95% 5-year " +
       "relative survival for 2015-2021; the figure here agrees." },
     "Soft tissue sarcoma": { status: "passed", text: "An older SEER figure, for 2000-2018, gives 65 to 68% 5-year survival " +
@@ -529,6 +551,22 @@
       "range here; the mortality has one source.", src: { cite: "Terrell DR, et al. Prevalence of primary immune thrombocytopenia " +
       "in Oklahoma. Am J Hematol 2012.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3429719" } }
   };
+  SECOND["Pulmonary sarcoidosis with fibrosis (Scadding stage IV)"] = { status: "changed", text: "An independent check found " +
+    "the low prevalence used only the 2% with fibrosis at diagnosis, leaving out those who develop it later; it now starts at " +
+    "the central 10%. A JAMA review gives 12% to 18% mortality within 5 years, now the point and high end.",
+    src: { cite: "Belperio JA, et al. Diagnosis and treatment of pulmonary sarcoidosis: a review. JAMA 2022.",
+      url: "https://jamanetwork.com/journals/jama/fullarticle/2789537" } };
+  SECOND["Testicular cancer, metastatic (distant)"] = { status: "changed", text: "An independent check found the constant " +
+    "rate understates the years lived by men cured of metastatic disease, so the prevalence is now a range up to about 34,000. " +
+    "It counts survivors of a metastatic diagnosis; men with active metastatic disease number a few thousand." };
+  SECOND["ANCA-associated vasculitis"] = { status: "changed", text: "An independent check found the high prevalence applied " +
+    "a rate per adult to the whole population; it is now 110,000, from US adults. The two prevalence sources differ threefold." };
+  SECOND["Prostate, metastatic"] = { status: "caveat", text: "An independent check found the note compared a count of men " +
+    "metastatic at diagnosis with a published total that also counts recurrences, and called a second study independent when " +
+    "it shares authors; both are corrected. The prevalence, from the published count, stands." };
+  SECOND["Non-small cell lung cancer"] = { status: "caveat", text: "An independent check found one published NSCLC " +
+    "prevalence, from SEER-18 in 2016 (Ganti 2021), which the note now gives; its definition is unclear. Both ends of the " +
+    "range are derived from SEER's count for all lung cancer." };
   ["Breast, HR+/HER2−", "Breast, HR+/HER2+", "Breast, HR−/HER2+", "Breast, triple-negative"].forEach(function (k) {
     SECOND[k] = { status: "passed", text: "SEER's breast subtype page gives 95.8, 92.2, 87.0 and 78.7% 5-year relative survival " +
       "for HR+/HER2−, HR+/HER2+, HR−/HER2+ and triple-negative, 2016-2022; the figure here agrees. This is the source's own " +
@@ -547,7 +585,7 @@
     if (n.name === "Chronic myeloid leukemia") {
       return { status: "changed", text: CHECKED + "Mortality replaced: SEER's group also counts CMML and other diseases. " +
         "The new figure is for confirmed Philadelphia-positive CML (Sasaki 2023, read in full). Prevalence is now a range up " +
-        "to a model estimate for Ph-positive CML; CMML makes up only about 2% of SEER's count." };
+        "to a model estimate for Ph-positive CML; CMML makes up about 5% of SEER's count." };
     }
     if (n.seer) {
       var acs = ACS[n.name];

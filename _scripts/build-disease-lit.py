@@ -228,8 +228,9 @@ def build_met(batch_key, data, cites):
         how = ("Prevalence is a published estimate of people living with it. " if d["prevalence_method"] == "published" else
                "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, "
                "from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, "
-               "not those whose cancer spread later, which makes it too low; a constant rate overstates "
-               "years lived when most deaths come early, which makes it too high. Read it as a rough size. ")
+               "not those whose cancer spread later, which makes it too low. A constant rate overstates "
+               "years lived where most die within a few years, which makes it too high, and understates them "
+               "where most survive and are cured, which makes it too low. Read it as a rough size. ")
         notes = [how, "Prevalence: " + d["prevalence_basis"], "Mortality: " + d["mortality_basis"]]
         if d["notes"]:
             notes.append(d["notes"])
