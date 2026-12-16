@@ -100,14 +100,21 @@ diagnosed, which includes people cured years ago, so it runs high for
 cancers that are usually cured, such as breast, prostate and thyroid.
 
 **5-year mortality** is the share of people who die within five years of
-diagnosis. It is measured two ways here, and the two are not the same.
+diagnosis. Some figures count deaths from every cause, and some count only
+the deaths the disease adds; which one depends on the source, as below, and
+the details panel for each entry says which it is. Chosen above the chart,
+*Excess over people the same age* puts every figure on the second footing.
 
-- **Cancer** uses 100 minus 5-year *relative* survival, from SEER for the
+- **Cancer: deaths the cancer adds, not all-cause.** 100 minus 5-year *relative* survival, from SEER for the
   main sites and from SEER or a cancer registry study for the subtypes. Relative
   survival divides observed survival by the survival expected in people of
-  the same age and sex, so it counts only the deaths the cancer adds.
-- **Lung and autoimmune disease** use *all-cause* mortality in a patient
-  cohort, which also counts deaths from other causes. In people around 70,
+  the same age and sex, so it counts only the deaths the cancer adds. Four
+  entries from published studies are the exception and are all-cause:
+  neuroendocrine tumours, polycythemia vera, essential thrombocythemia and
+  primary myelofibrosis.
+- **Lung and autoimmune disease: all-cause.** *All-cause* mortality in a
+  patient cohort, which counts deaths from every cause, the disease's and
+  any other. In people around 70,
   background mortality over five years is on the order of 10 to 15%, so an
   all-cause figure reads higher than a relative one would for the same
   disease. Where the cohort had matched people without the disease, the
@@ -115,6 +122,15 @@ diagnosis. It is measured two ways here, and the two are not the same.
   the part the disease adds. Where a study gave only a yearly death rate or a
   median survival, the 5-year figure is derived from it at a constant rate,
   and the details panel says so.
+- **Other chronic diseases (grey) from GBD: deaths from the disease only,
+  not all-cause.** GBD's deaths a year attributed to the
+  disease, divided by the number living with it, carried over five years at a
+  constant rate. This counts only deaths from the disease, among everyone who
+  has it, including people who have had it for decades, so it reads lower than
+  mortality from diagnosis would. Read the grey dots as a rough position, and
+  compare them with each other more than with the coloured ones. GBD
+  attributes no deaths to some chronic diseases, such as depression and
+  osteoarthritis; they are in the list with no dot.
 - **Excess over people the same age**, chosen above the chart, takes the
   deaths that would have happened anyway out of the all-cause figures, so
   that they can be compared with the cancer and GBD figures, which count only
@@ -125,14 +141,6 @@ diagnosis. It is measured two ways here, and the two are not the same.
   (13% at 72, 28% at 80). A single typical age understates the deaths of an
   older cohort's oldest members, so this excess runs a little high. Five
   entries give neither controls nor an age and have no dot in this view.
-- **Other chronic diseases** (grey) from GBD use its deaths a year attributed to the
-  disease, divided by the number living with it, carried over five years at a
-  constant rate. This counts only deaths from the disease, among everyone who
-  has it, including people who have had it for decades, so it reads lower than
-  mortality from diagnosis would. Read the grey dots as a rough position, and
-  compare them with each other more than with the coloured ones. GBD
-  attributes no deaths to some chronic diseases, such as depression and
-  osteoarthritis; they are in the list with no dot.
 
 **Metastatic and stage IV** entries are rings in their cancer's colour, one
 per cancer, listed under it. Their mortality is 100 minus the 5-year relative

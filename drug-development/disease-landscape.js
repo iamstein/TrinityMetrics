@@ -95,13 +95,15 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function measureText(m) {
-    if (m === "relative") { return "100 minus 5-year relative survival, which leaves out deaths from other causes"; }
+    if (m === "relative") { return "Not all-cause: 100 minus 5-year relative survival, which counts only the deaths the cancer adds"; }
     if (m === "gbd") {
-      return "Derived from GBD: deaths a year attributed to the disease, divided by the people living with it, " +
+      return "Not all-cause: derived from GBD's deaths a year attributed to the disease, divided by the people living with it, " +
         "over 5 years at a constant rate. Counts deaths from the disease only, among everyone who has it, long-term survivors included";
     }
-    if (m === "derived") { return "Derived from a published death rate or median survival, assuming a constant rate"; }
-    return "5-year all-cause mortality in a patient cohort, which includes deaths from other causes";
+    if (m === "derived") {
+      return "All-cause: derived from a published death rate or median survival from any cause, assuming a constant rate";
+    }
+    return "All-cause: 5-year mortality in a patient cohort, counting deaths from every cause, not only the disease";
   }
 
   // ---- state ----------------------------------------------------------
