@@ -153,6 +153,15 @@
         def: "The number of subjects per arm needed to detect a true difference δ in means, with standard deviation σ, at two-sided level α and power 1 − β.",
         formula: T`n = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\,\sigma^2}{\delta^2}`,
         note: "With α = 0.05 and 80% power, (1.96 + 0.84)² ≈ 7.8, so n ≈ 16σ²/δ² (Lehr's rule). Halving δ quadruples n."
+      },
+      {
+        id: "expected-n",
+        term: "Expected sample size, E(N)",
+        also: "Average sample number, ASN",
+        def: "In a design that can stop early, such as a group sequential trial, the average number of subjects the trial enrols, computed under an assumed true effect.",
+        lhs: T`E(N) =`,
+        formula: T`\sum_k P(\text{stop at analysis } k)\; n_k`,
+        note: "Here n_k is the cumulative sample size at analysis k. It is reported under H₀ and under H₁, beside the maximum sample size. Simon's optimal two-stage phase II design is the one with the smallest E(N) under H₀."
       }
     ]
   });
