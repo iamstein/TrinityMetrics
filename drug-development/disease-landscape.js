@@ -491,6 +491,10 @@
     html += "</dl>";
     if (n.nonUS) { html += '<p class="dl-warn">Prevalence is a rate from ' + esc(n.nonUS) + ", applied to the US population.</p>"; }
     if (n.note) { html += '<p class="dl-note">' + esc(n.note) + "</p>"; }
+    if (n.audit) {
+      var lab = { passed: "✓ Passed", caveat: "⚠ Passed with a caveat", changed: "✎ Corrected", partly: "◐ Partly checked" }[n.audit.status];
+      html += '<p class="dl-audit is-' + n.audit.status + '"><strong>' + esc(lab) + ".</strong> " + esc(n.audit.text) + "</p>";
+    }
     if (n.stages && n.stages.length) {
       html += '<table class="dl-stages"><thead><tr><th>Stage at diagnosis</th><th>Share of new cases</th><th>5-year mortality</th></tr></thead><tbody>' +
         n.stages.map(function (s) {

@@ -24,6 +24,9 @@ POP = 334.9e6
 
 # Names and labels tidied for the page, by the name the research agent used.
 RENAME = {
+    # Both of its figures are for hypothyroidism of any cause, so it is named
+    # for that (checked 2026-12-16).
+    "Hashimoto's thyroiditis": ("Hypothyroidism (mostly Hashimoto's)", "Hypothyroidism"),
     "Connective tissue disease-associated ILD (all subtypes)": ("SARD-ILD, all", "SARD-ILD"),
     "Progressive pulmonary fibrosis in autoimmune (SARD) ILD": ("Progressive SARD-ILD", "Progressive SARD-ILD"),
     "Rheumatoid arthritis-associated interstitial lung disease": ("Rheumatoid arthritis ILD", "RA-ILD"),

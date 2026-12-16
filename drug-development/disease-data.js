@@ -87,8 +87,10 @@
               seer("Uterus", "corp", 890295, 80.9, lrd([67, 94.9], [18, 70.1], [11, 19.9]), 64),
               seer("Cervix", "cervix", 305284, 68.8, lrd([41, 91.8], [37, 64.0], [16, 20.5]), 50),
               seer("Kidney and renal pelvis", "kidrp", 687999, 79.2, lrd([66, 93.6], [17, 77.6], [15, 20.3]), 65),
-              seer("Bladder", "urinb", 763031, 79.1,
+              withNote(seer("Bladder", "urinb", 763031, 79.1,
                 [["In situ", 50, 98.0]].concat(lrd([34, 73.0], [7, 41.8], [6, 9.6])), 73),
+                "SEER counts in situ bladder cancer, which stays in the bladder lining and has 98% 5-year relative survival, " +
+                "in both the prevalence and the survival here; it is half of all new cases. Invasive bladder cancer alone does worse."),
               seer("Melanoma of the skin", "melan", 1573288, 94.7, lrd([77, 100.0], [10, 76.0], [5, 34.0]), 67),
               seer("Thyroid", "thyro", 1035274, 98.3, lrd([63, 99.9], [31, 98.1], [3, 48.3]), 51),
               seer("Oral cavity and pharynx", "oralcav", 461008, 69.9, lrd([26, 88.7], [55, 69.7], [12, 36.0]), 65),
@@ -200,6 +202,126 @@
   // Other chronic diseases from the Global Burden of Disease, built by
   // _scripts/build-gbd-diseases.py into disease-gbd.js.
   var G = window.DISEASE_GBD;
+  // Checked on 16 December 2026 against a US source where GBD's prevalence
+  // looked out of line. The range runs from one to the other; mortality stays
+  // GBD's own ratio of deaths to prevalence.
+  var GBD_CHECK = {
+    "HIV/AIDS": { alt: 1238000, note: "CDC estimates 1.24 million people aged 13 and over living with HIV at the end of 2022, " +
+        "diagnosed and undiagnosed; GBD's figure is 45% higher.",
+      src: { cite: "CDC. Estimated HIV Incidence and Prevalence in the United States, 2018–2022. HIV Surveillance Supplemental Report 2024;29(1).",
+        url: "https://www.cdc.gov/hiv-data/nhss/estimated-hiv-incidence-and-prevalence.html" } },
+    "Chronic hepatitis C including cirrhosis": { alt: 2200000, note: "NHANES estimates 2.2 million US adults with current " +
+        "hepatitis C infection in 2017 to March 2020; models that add people NHANES misses, such as people who inject drugs, give " +
+        "2.5 to 4 million. GBD's 4.6 million is above all of them.",
+      src: { cite: "Hall EW, et al. Estimating hepatitis C prevalence in the United States, 2017–2020. Hepatology 2025.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/38739849/" } },
+    "Sickle cell disorders": { alt: 100000, note: "CDC puts the number with sickle cell disease at about 100,000, from two 2010 " +
+        "studies, and says the exact number is unknown; GBD's figure is about 40% lower.",
+      src: { cite: "CDC. Data and Statistics on Sickle Cell Disease.", url: "https://www.cdc.gov/sickle-cell/data/index.html" } },
+    "Down syndrome": { alt: 206366, note: "A US model estimated 206,000 people with Down syndrome in 2010 (de Graaf 2017); " +
+        "GBD's figure is about half that.",
+      src: { cite: "de Graaf G, Buckley F, Skotko BG. Estimation of the number of people with Down syndrome in the United States. " +
+          "Genet Med 2017;19(4):439–447.", url: "https://www.nature.com/articles/gim2016127" } },
+    "Asthma": { alt: 26799588, note: "The National Health Interview Survey counts 26.8 million people with current asthma in " +
+        "2022 (8.2%); GBD's figure is 35% higher.",
+      src: { cite: "CDC. Most Recent National Asthma Data (NHIS 2022).", url: "https://www.cdc.gov/asthma-data/about/most-recent-asthma-data.html" } },
+    "Alzheimer's disease and other dementias": { alt: 7400000, note: "The Alzheimer's Association estimates 7.4 million " +
+        "Americans aged 65 and over with Alzheimer's dementia alone in 2026, more than GBD's figure for all dementias.",
+      src: { cite: "Alzheimer's Association. Alzheimer's Disease Facts and Figures.", url: "https://www.alz.org/alzheimers-dementia/facts-figures" } },
+    "Alcohol use disorders": { note: "GBD counts alcohol dependence. The National Survey on Drug Use and Health counts 28.9 " +
+        "million people aged 12 and over with an alcohol use disorder in 2023, by the broader DSM-5 definition, which includes " +
+        "mild disorder, so the two are not the same group.",
+      src: { cite: "NIAAA. Alcohol Use Disorder (AUD) in the United States (NSDUH 2023).",
+        url: "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics/alcohol-facts-and-statistics/alcohol-use-disorder-aud-united-states" } },
+    "Nonalcoholic fatty liver disease including cirrhosis": { alt: 61900000, note: "NHANES liver scans in 2017 to March " +
+        "2020 found MASLD in about 31% of US adults, about 62 million people; GBD's figure is 30% lower.",
+      src: { cite: "Prevalence of steatotic liver disease (MASLD, MetALD, and ALD) in the United States: NHANES 2017-2020. " +
+          "PubMed 37949334. MASLD 31.3% of adults; a second NHANES study puts this at 61.9 million adults.", url: "https://pubmed.ncbi.nlm.nih.gov/37949334/" } },
+    "Rheumatic heart disease": { note: "No US count of people with rheumatic heart disease was found to compare with. The " +
+        "disease is rare in the US outside some groups, and GBD's 660,000 is a model estimate that may count heart damage " +
+        "found only on a scan. Treat it with caution." },
+    "Chronic obstructive pulmonary disease": { alt: 14200000, note: "In the CDC's survey (BRFSS) 14.2 million US adults said " +
+        "in 2021 that a doctor had diagnosed COPD, which misses undiagnosed disease; GBD's figure is 40% higher.",
+      src: { cite: "Trends in the Prevalence of Chronic Obstructive Pulmonary Disease Among Adults Aged ≥18 Years — United " +
+          "States, 2011–2021. MMWR 2023;72(46).", url: "https://www.cdc.gov/mmwr/volumes/72/wr/mm7246a1.htm" } },
+    "Idiopathic epilepsy": { note: "GBD counts idiopathic epilepsy only. The CDC counts about 2.9 million US adults with active " +
+        "epilepsy of any cause in 2021 and 2022, about twice GBD's figure.",
+      src: { cite: "CDC. Epilepsy Facts and Stats.", url: "https://www.cdc.gov/epilepsy/data-research/facts-stats/index.html" } },
+    "Lower extremity peripheral arterial disease": { agree: "The American Heart Association puts US peripheral artery disease " +
+        "at 7 to 12 million or more; GBD's 11.5 million is in that range.",
+      src: { cite: "American Heart Association. Health Disparities in Peripheral Artery Disease (scientific statement).",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11520198" } },
+    "Parkinson's disease": { agree: "The Parkinson's Foundation estimates 1.11 million people in the US with Parkinson's; " +
+        "GBD's 1.0 million is close.",
+      src: { cite: "Parkinson's Foundation. Statistics.", url: "https://www.parkinson.org/understanding-parkinsons/statistics" } },
+    "Chronic hepatitis B including cirrhosis": { agree: "CDC estimates 580,000 to 2.4 million people with chronic hepatitis B; " +
+        "GBD's 1.1 million is in that range.",
+      src: { cite: "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations — United States, 2023. MMWR Recomm Rep 2023;72(1).",
+        url: "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm" } },
+    "Diabetes mellitus type 2": { agree: "CDC counts 38.4 million people with diabetes of any type in 2021, diagnosed or not; " +
+        "GBD's 39.0 million for type 2 is close, if a little high since about 2 million have type 1.",
+      src: { cite: "CDC. National Diabetes Statistics Report.", url: "https://www.cdc.gov/diabetes/php/data-research/index.html" } },
+    "Ischemic heart disease": { alt: 13100000, note: "In the National Health Interview Survey, 5.0% of US adults said in 2024 " +
+        "that they had been diagnosed with coronary heart disease, about 13 million people (5.0% of about 262 million adults, my " +
+        "multiplication); GBD's figure is 35% higher, and self-report misses some.",
+      src: { cite: "CDC/NCHS. FastStats: Heart Disease.", url: "https://www.cdc.gov/nchs/fastats/heart-disease.htm" } },
+    "Atrial fibrillation and flutter": { alt: 10550000, note: "A 2024 study of hospital records put diagnosed atrial " +
+        "fibrillation at 10.55 million US adults at least; GBD's figure is 30% lower.",
+      src: { cite: "Noubiap JJ, et al. Current national prevalence of diagnosed atrial fibrillation in the United States. JACC 2024 " +
+          "(UCSF; reported by NHLBI).", url: "https://www.nhlbi.nih.gov/news/2024/atrial-fibrillation-estimated-affect-about-1-22-americans" } },
+    "Ischemic stroke": { agree: "An American Heart Association report puts US adults living after a stroke at about 10 million " +
+        "in 2020; GBD's three stroke entries add up to 7.8 million, of which ischemic stroke is 6.7 million. Roughly in line.",
+      src: { cite: "American Heart Association. Projections of stroke prevalence in the US to 2050 (Stroke, 2026).",
+        url: "https://www.eurekalert.org/news-releases/1152331" } },
+    "Motor neuron disease": { note: "The CDC's National ALS Registry estimates about 30,000 people living with ALS; GBD's " +
+        "figure is 40% higher, partly because motor neuron disease includes rarer conditions besides ALS.",
+      src: { cite: "CDC National ALS Registry. Incidence and Prevalence Fact Sheet, 2024.",
+        url: "https://www.cdc.gov/mmwr/volumes/67/wr/mm6707a3.htm" } },
+    "Opioid use disorders": { alt: 5000000, note: "The National Survey on Drug Use and Health found about 5 million adults with " +
+        "an opioid use disorder in the past year in 2023 (NCHS Data Brief 544); GBD's figure is 40% higher.",
+      src: { cite: "NCHS Data Brief No. 544 (2025), from the 2023 NSDUH.", url: "https://www.cdc.gov/nchs/data/databriefs/db544.pdf" } },
+    "Chronic kidney disease due to diabetes mellitus type 2": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
+        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to hypertension": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
+        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to glomerulonephritis": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
+        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to other and unspecified causes": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
+        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Congenital heart anomalies": { alt: 2400000, note: "A CDC study estimated 2.4 million people living with a congenital " +
+        "heart defect in the US in 2010, 1.4 million of them adults; GBD's figure is under a quarter of that.",
+      src: { cite: "CDC. Estimating the Number of People with Congenital Heart Defects Living in the United States.",
+        url: "https://www.cdc.gov/ncbddd/heartdefects/features/kf-chd-estimates-us.html" } },
+    "Cirrhosis due to alcohol": { agree: "NHANES 1999-2010 put US adults with cirrhosis of any cause at about 633,000 " +
+        "(Scaglione 2015); GBD's two cirrhosis entries add up to 555,000, before cirrhosis from hepatitis and fatty liver, which " +
+        "GBD counts under those diseases. Roughly in line.",
+      src: { cite: "Scaglione S, et al. The epidemiology of cirrhosis in the United States: a population-based study. J Clin " +
+          "Gastroenterol 2015.", url: "https://pubmed.ncbi.nlm.nih.gov/25291348/" } },
+    "Cirrhosis due to other causes": { agree: "NHANES 1999-2010 put US adults with cirrhosis of any cause at about 633,000 " +
+        "(Scaglione 2015); GBD's two cirrhosis entries add up to 555,000. Roughly in line.",
+      src: { cite: "Scaglione S, et al. The epidemiology of cirrhosis in the United States: a population-based study. J Clin " +
+          "Gastroenterol 2015.", url: "https://pubmed.ncbi.nlm.nih.gov/25291348/" } },
+    "Major depressive disorder": { alt: 21700000, note: "NAMI, citing NIMH's survey figures, gives 8.3% of US adults with a " +
+        "major depressive episode in a year, about 21.7 million (my multiplication by about 262 million adults); GBD's figure is " +
+        "under two thirds of that. The two definitions differ.",
+      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
+    "Bipolar disorder": { alt: 7300000, note: "NAMI, citing NIMH, gives 2.8% of US adults with bipolar disorder in a year, " +
+        "about 7.3 million (my multiplication); GBD's figure is under a third of that.",
+      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
+    "Schizophrenia": { agree: "NAMI, citing NIMH, gives under 1% of US adults with schizophrenia; GBD's 1.6 million is about 0.5% " +
+        "of the population, which fits.",
+      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
+    "Age-related macular degeneration": { name: "Vision loss from macular degeneration", note: "GBD counts the people whose " +
+        "eyesight is moderately or severely impaired, or who are blind, because of macular degeneration, not everyone who has it." },
+    "Glaucoma": { name: "Vision loss from glaucoma", note: "GBD counts the people whose eyesight is moderately or severely " +
+        "impaired, or who are blind, because of glaucoma, not everyone who has it." },
+    "Cataract": { name: "Vision loss from cataract", note: "GBD counts the people whose eyesight is moderately or severely " +
+        "impaired, or who are blind, because of cataract, not everyone who has it." }
+  };
   if (G) {
     var groups = [], byGroup = {};
     G.causes.forEach(function (c) {
@@ -207,6 +329,13 @@
       var n = { name: c.name, short: c.short, prev: c.prev, deaths: c.deaths, src: ["gbd"] };
       if (c.mort != null) { n.mort = c.mort; n.measure = "gbd"; }
       else { n.noDeaths = true; n.note = "GBD attributes no deaths to this cause, so it has no dot on the chart."; }
+      var chk = GBD_CHECK[c.gbd];
+      if (chk) {
+        if (chk.name) { n.name = chk.name; }
+        if (chk.alt) { n.prev = [Math.min(c.prev, chk.alt), Math.max(c.prev, chk.alt)]; }
+        if (chk.note) { n.note = chk.note + (n.note ? " " + n.note : ""); }
+        n.gbdCheck = chk;
+      }
       byGroup[c.group].children.push(n);
     });
     if (byGroup.Lung) { byGroup.Lung.children = lungILD.concat(byGroup.Lung.children); }
@@ -247,7 +376,88 @@
       }];
     } else if ((n.src || []).indexOf("gbd") >= 0) {
       n.sources = [{ cite: GBD_CITE, url: "https://vizhub.healthdata.org/gbd-results/", supports: "both", checked: true, quote: "" }];
+      if (n.gbdCheck && n.gbdCheck.src) {
+        n.sources.push({ cite: n.gbdCheck.src.cite, url: n.gbdCheck.src.url, supports: "prevalence", checked: true, quote: "" });
+      }
     }
+  })(tree);
+
+  // The check of 16 December 2026: does the label match what the source
+  // counted, which measure is it, and does a second source agree? Each entry
+  // gets a status and a sentence, shown in its details panel.
+  var CHECKED = "Checked 16 December 2026. ";
+  // American Cancer Society, Cancer Facts & Figures 2026, Table 7: 5-year
+  // relative survival, all stages, diagnoses 2015-2021, from SEER. Leukemia
+  // types are for adults (20 and over), from the leukemia section.
+  var ACS = { "Lung and bronchus": 28, "Breast (female)": 92, "Prostate": 98, "Colorectal": 65, "Pancreas": 13,
+    "Liver and bile duct": 22, "Stomach": 38, "Esophagus": 22, "Ovary": 52, "Uterus": 81, "Cervix": 68,
+    "Kidney and renal pelvis": 79, "Bladder": 79, "Melanoma of the skin": 95, "Thyroid": 98, "Oral cavity and pharynx": 69,
+    "Brain and nervous system": 33, "Non-Hodgkin lymphoma": 74, "Hodgkin lymphoma": 89, "Multiple myeloma": 62,
+    "Acute myeloid leukemia": "30 in adults", "Chronic lymphocytic leukemia": "89 in adults", "Chronic myeloid leukemia": "70 in adults",
+    "Acute lymphocytic leukemia": "49 in adults and 90 in under-20s" };
+  var SEER_CAVEAT = ["Non-Hodgkin lymphoma", "Multiple myeloma", "Acute myeloid leukemia", "Chronic lymphocytic leukemia",
+    "Acute lymphocytic leukemia", "Bladder"];
+  // Literature entries read against their notes: a label that did not match
+  // was changed; these pass with a caveat the note states.
+  var LIT_CHANGED = {
+    "Hypothyroidism (mostly Hashimoto's)": "Renamed from Hashimoto's thyroiditis: both figures are for hypothyroidism of any cause.",
+    "Non-small cell lung cancer, metastatic (stage IV)": "Prevalence lowered: the derived 199,625 was larger than the published " +
+      "count for all metastatic lung cancer, 160,743, which it is part of."
+  };
+  var LIT_CAVEAT = {
+    "Primary myelofibrosis": "Prevalence counts all myelofibrosis; mortality is for primary myelofibrosis only.",
+    "Testicular cancer, metastatic (distant)": "Prevalence counts men cured of metastatic disease, not only those living with it.",
+    "Celiac disease": "Prevalence includes people never diagnosed, most of them; mortality is for biopsy-diagnosed patients.",
+    "Polymyalgia rheumatica": "All-cause mortality in people around 72, about the same as people of that age without it.",
+    "Giant cell arteritis": "All-cause mortality in people around 75; most of it is the mortality of that age.",
+    "Bullous pemphigoid": "All-cause mortality in people around 80; matched people without it had 27 to 41%.",
+    "Myasthenia gravis": "All-cause mortality in a cohort with median age 69, with no matched comparison.",
+    "Polycythemia vera": "All-cause mortality in an older registry population, not excess mortality.",
+    "Essential thrombocythemia": "All-cause mortality in an older registry population, not excess mortality.",
+    "Neuroendocrine tumours": "Mortality is from overall survival, not relative survival, so it counts deaths from other causes.",
+    "Juvenile idiopathic arthritis": "Prevalence counts children only, and mortality rests on 4 deaths.",
+    "Behçet's disease": "The only US prevalence rests on 13 cases; the true count may be under 10,000.",
+    "Pulmonary sarcoidosis with fibrosis (Scadding stage IV)": "Prevalence ranges from 2,400 to 40,000; the dot sits at a guess.",
+    "Mantle cell lymphoma": "Survival is for 2010-2016; more recent SEER data suggest mortality is now lower.",
+    "Hypothyroidism (mostly Hashimoto's)": null
+  };
+  function rangeOf(v) { return Array.isArray(v) && v[0] !== v[1]; }
+  function audit(n) {
+    if (n.name === "Chronic myeloid leukemia") {
+      return { status: "changed", text: CHECKED + "Mortality replaced: SEER's group also counts CMML and other diseases. " +
+        "The new figure is for confirmed Philadelphia-positive CML (Sasaki 2023, read in full)." };
+    }
+    if (n.seer) {
+      var acs = ACS[n.name];
+      var t = CHECKED + "Survival agrees with the American Cancer Society's figure from SEER, " + acs +
+        "% for diagnoses in 2015-2021 (Cancer Facts & Figures 2026). The ACS uses SEER's own groups, so this checks the copying, " +
+        "not what the group contains" + (SEER_CAVEAT.indexOf(n.name) >= 0 ? "; SEER's definition was read for that, and the note says what it includes." :
+          "; for a solid tumour the group is the organ named.");
+      return { status: SEER_CAVEAT.indexOf(n.name) >= 0 ? "caveat" : "passed", text: t };
+    }
+    if ((n.src || []).indexOf("gbd") >= 0) {
+      var chk = n.gbdCheck;
+      if (chk && chk.agree) { return { status: "passed", text: CHECKED + chk.agree }; }
+      if (chk && (chk.alt || chk.name)) {
+        return { status: "changed", text: CHECKED + (chk.name ? "Renamed for what GBD counts." :
+          "GBD's prevalence differs from a US source, so the figure is now a range from one to the other (see the note).") };
+      }
+      if (chk) { return { status: "caveat", text: CHECKED + "See the note." }; }
+      return { status: "partly", text: CHECKED + "GBD's figures are model estimates. This one was compared only with figures " +
+        "remembered, not looked up, and did not look far out of line; it has not been checked against a second source." };
+    }
+    var nm = n.name, txt = CHECKED + "The note was read for whether the label matches what the sources counted, and which " +
+      "measure is used. Prevalence: " + (rangeOf(n.prev) ? "a range across sources or definitions" : "one figure") +
+      ". Mortality: " + (n.mort == null ? "none" : rangeOf(n.mort) ? "a range across sources" : "one source") + ".";
+    if (LIT_CHANGED[nm]) { return { status: "changed", text: CHECKED + LIT_CHANGED[nm] }; }
+    if (LIT_CAVEAT[nm]) { return { status: "caveat", text: txt + " " + LIT_CAVEAT[nm] }; }
+    if (n.met) { return { status: "caveat", text: txt + " Mortality is for people metastatic at diagnosis; most people living " +
+      "with metastatic disease had a recurrence, and may do differently." }; }
+    return { status: rangeOf(n.prev) && rangeOf(n.mort) ? "passed" : "partly", text: txt };
+  }
+  (function walk(n) {
+    (n.children || []).forEach(walk);
+    if (!n.children) { n.audit = audit(n); }
   })(tree);
 
   window.DISEASE_LANDSCAPE = { tree: tree, sources: SOURCES, population: POP };

@@ -164,3 +164,10 @@
 .dl-dot.is-met { fill: var(--dl-surface); stroke: var(--c); stroke-width: 2.5; }
 .dl-pt.is-selected .dl-dot.is-met, .dl-pt.is-match .dl-dot.is-met { fill: var(--c); fill-opacity: 0.25; stroke: var(--c); stroke-width: 3; }
 .dl-swatch.is-met { background: #fff; border: 2px solid var(--dl-series-1); box-sizing: border-box; }
+
+/* The result of the check of each entry, in its details panel. */
+.dl-audit { font-size: 0.9rem; border-left: 3px solid #999; padding-left: 0.6rem; }
+.dl-audit.is-passed { border-color: #2e9e5b; }
+.dl-audit.is-caveat { border-color: #d9a514; }
+.dl-audit.is-changed { border-color: #1f6fb2; }
+.dl-audit.is-partly { border-color: #999; }

@@ -1459,8 +1459,8 @@ window.DISEASE_LIT = [
 ]
 },
 {
-"name": "Hashimoto's thyroiditis",
-"short": "Hashimoto's",
+"name": "Hypothyroidism (mostly Hashimoto's)",
+"short": "Hypothyroidism",
 "group": "Endocrine",
 "batch": "neuro-endocrine",
 "prev": [
@@ -4516,10 +4516,13 @@ window.DISEASE_LIT = [
 "batch": "met-other",
 "met": true,
 "prevMethod": "derived",
-"prev": 199625,
+"prev": [
+123772,
+160743
+],
 "mort": 88,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high. Mortality: 100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017).",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low; a constant rate overstates years lived when most deaths come early, which makes it too high. Read it as a rough size.  Prevalence: Capped at the published count for all metastatic lung cancer, 160,743 (Gallicchio et al., JNCI 2022, projected to 1 January 2025), since NSCLC is part of it; the low figure is 77% of that count, the NSCLC share of new lung cancers, which is not itself a published number. The derived figure was too high: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high. Mortality: 100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017).",
 "sources": [
 {
 "cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
