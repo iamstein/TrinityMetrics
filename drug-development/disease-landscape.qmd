@@ -183,15 +183,17 @@ come from the same data.
   disease. Systemic sclerosis and autoimmune ILD as a whole had a second
   cohort with much lower mortality, and their mortality is now a range.
   Stage IV sarcoidosis, metastatic testicular cancer and ANCA vasculitis
-  were corrected after the independent check below. For 18 GBD diseases a US source gave a prevalence far from GBD's, and the
+  were corrected after the independent check below. For 20 GBD diseases a US source gave a prevalence far from GBD's, and the
   figure is now a range from one to the other: HIV, hepatitis C, fatty liver
   disease, sickle cell disease, Down syndrome, asthma, dementia, COPD,
   coronary heart disease, atrial fibrillation, opioid use disorder,
-  congenital heart disease, major depression, bipolar disorder, ADHD, autism,
-  atopic dermatitis and amphetamine use disorder. GBD's figure was the lower
-  one for 12 of them; for
-  the other six, such as COPD and coronary heart disease, the US source
-  counts only people diagnosed.
+  congenital heart disease, major depression, bipolar disorder, anxiety,
+  ADHD, autism, atopic dermatitis, amphetamine use disorder and
+  osteoarthritis. GBD's figure was the lower one for 13 of them; for most of
+  the other seven, such as COPD and coronary heart disease, the US source
+  counts only people diagnosed. Where GBD gives deaths, the mortality is then
+  a range too: GBD's deaths over each prevalence, with the point at GBD's
+  own.
 - **⚠ Passed with a caveat** ([]{.dl-audit-count data-status="caveat"}).
   The figure stands, but the group or the measure is not quite what the label
   suggests, or a second source disagrees for a reason the note gives. Most
@@ -200,16 +202,18 @@ come from the same data.
   mortality is for people metastatic at diagnosis; and autoimmune diseases
   measured by all-cause mortality in elderly cohorts, such as polymyalgia
   rheumatica, where most of the deaths would have happened anyway. The
-  excess-mortality view above the chart corrects for the last.
+  excess-mortality view above the chart corrects for the last. Among the GBD
+  diseases, a caveat marks a death count far from what death certificates
+  record, as for alcoholic cardiomyopathy and subarachnoid hemorrhage, or a
+  definition narrower than the name suggests, as for anorexia, where GBD
+  counts only deaths coded to it.
 - **✓ Passed** ([]{.dl-audit-count data-status="passed"}). A second source
   agrees. For the 24 main SEER sites and the SEER subtypes that second
   source, the American Cancer Society or another SEER report, uses the same
   SEER data, so it catches copying errors and nothing else.
 - **◐ Partly checked** ([]{.dl-audit-count data-status="partly"}). The note
   was read and the label matches, but one of the figures rests on a single
-  study, or, for GBD, no US figure was found to compare with: mostly
-  cardiomyopathy, pancreatitis, peptic ulcer, pneumoconiosis and the other
-  diseases with no national US count.
+  study.
 
 The figures for the 24 main SEER sites are compared with SEER's own pages by
 a script, `_scripts/check-disease-seer.py`, to be run when SEER publishes a

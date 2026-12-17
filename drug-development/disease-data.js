@@ -220,19 +220,20 @@
   // _scripts/build-gbd-diseases.py into disease-gbd.js.
   var G = window.DISEASE_GBD;
   // Checked on 16 December 2026 against a US source where GBD's prevalence
-  // looked out of line. The range runs from one to the other; mortality stays
-  // GBD's own ratio of deaths to prevalence.
-  var STROKE = { agree: "An American Heart Association report puts US adults living after a stroke at about 10 million in 2020; GBD's three stroke entries add up to 7.8 million. Roughly in line; the split between kinds of stroke is GBD's own.",
+  // looked out of line. The range runs from one to the other; mortality is
+  // GBD's deaths over each, with the point at GBD's own prevalence.
+  var STROKE = { agree: "An American Heart Association report projects nearly 20 million US adults living after a stroke by 2050, about twice the current number; the AHA's 2025 statistics give 9.4 million adults aged 20 and over who report a stroke (NHANES 2017-2020); GBD's three stroke entries add up to 7.8 million. Roughly in line; the split between kinds of stroke is GBD's own.",
       src: { cite: "American Heart Association. Projections of stroke prevalence in the US to 2050 (Stroke, 2026).", url: "https://www.eurekalert.org/news-releases/1152331" } };
   var GBD_CHECK = {
     "HIV/AIDS": { alt: 1238000, note: "CDC estimates 1.24 million people aged 13 and over living with HIV at the end of 2022, " +
         "diagnosed and undiagnosed; GBD's figure is 45% higher.",
       src: { cite: "CDC. Estimated HIV Incidence and Prevalence in the United States, 2018–2022. HIV Surveillance Supplemental Report 2024;29(1).",
-        url: "https://www.cdc.gov/hiv-data/nhss/estimated-hiv-incidence-and-prevalence.html" } },
+        url: "https://stacks.cdc.gov/view/cdc/156513" } },
     "Chronic hepatitis C including cirrhosis": { alt: 2200000, note: "NHANES estimates 2.2 million US adults with current " +
         "hepatitis C infection in 2017 to March 2020; models that add people NHANES misses, such as people who inject drugs, give " +
-        "2.5 to 4 million. GBD's 4.6 million is above all of them.",
-      src: { cite: "Hall EW, et al. Estimating hepatitis C prevalence in the United States, 2017–2020. Hepatology 2025.",
+        "2.5 to 4 million. GBD's 4.6 million is above all of these point estimates, though within the uncertainty of the highest " +
+        "(2.4 to 5.6 million).",
+      src: { cite: "Lewis KC, et al. Clin Infect Dis 2023 (PMID 37417196); Hall EW, et al. Estimating hepatitis C prevalence in the United States, 2017–2020. Hepatology 2025.",
         url: "https://pubmed.ncbi.nlm.nih.gov/38739849/" } },
     "Sickle cell disorders": { alt: 100000, note: "CDC puts the number with sickle cell disease at about 100,000, from two 2010 " +
         "studies, and says the exact number is unknown; GBD's figure is about 40% lower.",
@@ -241,26 +242,31 @@
         "GBD's figure is about half that.",
       src: { cite: "de Graaf G, Buckley F, Skotko BG. Estimation of the number of people with Down syndrome in the United States. " +
           "Genet Med 2017;19(4):439–447.", url: "https://www.nature.com/articles/gim2016127" } },
-    "Asthma": { alt: 26799588, note: "The National Health Interview Survey counts 26.8 million people with current asthma in " +
-        "2022 (8.2%); GBD's figure is 35% higher.",
-      src: { cite: "CDC. Most Recent National Asthma Data (NHIS 2022).", url: "https://www.cdc.gov/asthma-data/about/most-recent-asthma-data.html" } },
-    "Alzheimer's disease and other dementias": { alt: 7400000, note: "The Alzheimer's Association estimates 7.4 million " +
-        "Americans aged 65 and over with Alzheimer's dementia alone in 2026, more than GBD's figure for all dementias.",
-      src: { cite: "Alzheimer's Association. Alzheimer's Disease Facts and Figures.", url: "https://www.alz.org/alzheimers-dementia/facts-figures" } },
-    "Alcohol use disorders": { note: "GBD counts alcohol dependence. The National Survey on Drug Use and Health counts 28.9 " +
-        "million people aged 12 and over with an alcohol use disorder in 2023, by the broader DSM-5 definition, which includes " +
+    "Asthma": { alt: 27061749, note: "The National Health Interview Survey counts 27.1 million people with current asthma in " +
+        "2024 (8.2%); GBD's figure is 34% higher.",
+      src: { cite: "CDC. Most Recent National Asthma Data (NHIS 2024).", url: "https://www.cdc.gov/asthma-data/about/most-recent-asthma-data.html" } },
+    "Alzheimer's disease and other dementias": { alt: 6700000, note: "The Alzheimer's Association estimated 6.7 million " +
+        "Americans aged 65 and over with Alzheimer's dementia alone in 2023, more than GBD's figure for all dementias. Its " +
+        "estimates come from one community study (CHAP), and run higher than others.",
+      src: { cite: "Alzheimer's Association. 2023 Alzheimer's Disease Facts and Figures.", url: "https://www.alz.org/alzheimers-dementia/facts-figures" } },
+    "Alcohol use disorders": { note: "GBD counts alcohol dependence. The National Survey on Drug Use and Health counts 27.9 " +
+        "million people aged 12 and over with an alcohol use disorder in 2024, by the broader DSM-5 definition, which includes " +
         "mild disorder, so the two are not the same group.",
-      src: { cite: "NIAAA. Alcohol Use Disorder (AUD) in the United States (NSDUH 2023).",
+      src: { cite: "NIAAA. Alcohol Use Disorder (AUD) in the United States (NSDUH 2024).",
         url: "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-topics/alcohol-facts-and-statistics/alcohol-use-disorder-aud-united-states" } },
     "Nonalcoholic fatty liver disease including cirrhosis": { alt: 61900000, note: "NHANES liver scans in 2017 to March " +
-        "2020 found MASLD in about 31% of US adults, about 62 million people; GBD's figure is 30% lower.",
-      src: { cite: "Prevalence of steatotic liver disease (MASLD, MetALD, and ALD) in the United States: NHANES 2017-2020. " +
-          "PubMed 37949334. MASLD 31.3% of adults; a second NHANES study puts this at 61.9 million adults.", url: "https://pubmed.ncbi.nlm.nih.gov/37949334/" } },
-    "Rheumatic heart disease": { note: "No US count of people with rheumatic heart disease was found to compare with. The " +
+        "2020 found MASLD in 31.2% of the adults studied, 61.9 million of the 198.5 million adults the sample stood for after " +
+        "exclusions; across all US adults it would be nearer 79 million. GBD's figure is 30% lower than the smaller number.",
+      src: { cite: "Biomedicines 2025;13(4):956. Prevalence of MASLD in US adults, NHANES 2017-March 2020.",
+        url: "https://www.mdpi.com/2227-9059/13/4/956" } },
+    "Rheumatic heart disease": { note: "No US count of people with rheumatic heart disease was found to compare with. US death " +
+        "certificates name it as the underlying cause in roughly 3,000 to 4,000 deaths a year, below GBD's 5,600. The " +
         "disease is rare in the US outside some groups, and GBD's 660,000 is a model estimate that may count heart damage " +
         "found only on a scan. Treat it with caution." },
-    "Chronic obstructive pulmonary disease": { alt: 14200000, note: "In the CDC's survey (BRFSS) 14.2 million US adults said " +
-        "in 2021 that a doctor had diagnosed COPD, which misses undiagnosed disease; GBD's figure is 40% higher.",
+    "Chronic obstructive pulmonary disease": { alt: 14200000, note: "In the CDC's survey (BRFSS) 14.2 million US adults (18 and " +
+        "over) said in 2021 that a doctor had diagnosed COPD, which misses undiagnosed disease; GBD's figure, for all ages, is 40% " +
+        "higher. GBD's 186,785 deaths are more than the death certificates name, about 145,000 for all chronic lower respiratory " +
+        "disease, asthma included, because GBD reassigns ill-defined deaths to COPD.",
       src: { cite: "Trends in the Prevalence of Chronic Obstructive Pulmonary Disease Among Adults Aged ≥18 Years — United " +
           "States, 2011–2021. MMWR 2023;72(46).", url: "https://www.cdc.gov/mmwr/volumes/72/wr/mm7246a1.htm" } },
     "Idiopathic epilepsy": { note: "GBD counts idiopathic epilepsy only. The CDC counts about 2.9 million US adults and 456,000 " +
@@ -270,104 +276,164 @@
         "at 7 to 12 million or more; GBD's 11.5 million is in that range.",
       src: { cite: "American Heart Association. Health Disparities in Peripheral Artery Disease (scientific statement).",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11520198" } },
-    "Parkinson's disease": { agree: "The Parkinson's Foundation estimates 1.11 million people in the US with Parkinson's; " +
+    "Parkinson's disease": { agree: "The Parkinson's Foundation estimates 1.1 million people in the US with Parkinson's; " +
         "GBD's 1.0 million is close.",
       src: { cite: "Parkinson's Foundation. Statistics.", url: "https://www.parkinson.org/understanding-parkinsons/statistics" } },
     "Chronic hepatitis B including cirrhosis": { agree: "CDC estimates 580,000 to 2.4 million people with chronic hepatitis B; " +
         "GBD's 1.1 million is in that range.",
       src: { cite: "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations — United States, 2023. MMWR Recomm Rep 2023;72(1).",
         url: "https://www.cdc.gov/mmwr/volumes/72/rr/rr7201a1.htm" } },
-    "Diabetes mellitus type 2": { agree: "CDC counts 38.4 million people with diabetes of any type in 2021, diagnosed or not; " +
-        "GBD's 39.0 million for type 2 is close, if a little high since about 2 million have type 1.",
+    "Diabetes mellitus type 2": { agree: "CDC estimates 40.1 million people with diabetes of any type in 2023, diagnosed or " +
+        "not, 2.1 million of them with diagnosed type 1; GBD's 39.0 million for type 2 agrees with the roughly 38 million that leaves.",
       src: { cite: "CDC. National Diabetes Statistics Report.", url: "https://www.cdc.gov/diabetes/php/data-research/index.html" } },
     "Ischemic heart disease": { alt: 12800000, note: "In the National Health Interview Survey, 4.9% of US adults said in 2025 " +
         "that they had been diagnosed with coronary heart disease, about 12.8 million people (4.9% of about 262 million adults); " +
         "GBD's figure is 38% higher, and self-report misses some. GBD also attributes about 27% more deaths to it than the CDC " +
         "counts (371,506 in 2022).",
       src: { cite: "CDC/NCHS. FastStats: Heart Disease.", url: "https://www.cdc.gov/nchs/fastats/heart-disease.htm" } },
-    "Atrial fibrillation and flutter": { alt: 10550000, note: "A 2024 study of hospital records put diagnosed atrial " +
-        "fibrillation at 10.55 million US adults at least; GBD's figure is 30% lower.",
+    "Atrial fibrillation and flutter": { alt: 10550000, note: "A 2024 study extrapolating from California hospital " +
+        "records (2005-2019) put diagnosed atrial fibrillation at 10.55 million US adults at least; GBD's 7.5 million, for all " +
+        "ages and including flutter, is 30% lower.",
       src: { cite: "Noubiap JJ, et al. Current national prevalence of diagnosed atrial fibrillation in the United States. JACC 2024 " +
           "(UCSF; reported by NHLBI).", url: "https://www.nhlbi.nih.gov/news/2024/atrial-fibrillation-estimated-affect-about-1-22-americans" } },
-    "Ischemic stroke": { agree: "An American Heart Association report puts US adults living after a stroke at about 10 million " +
-        "in 2020; GBD's three stroke entries add up to 7.8 million, of which ischemic stroke is 6.7 million. Roughly in line.",
-      src: { cite: "American Heart Association. Projections of stroke prevalence in the US to 2050 (Stroke, 2026).",
-        url: "https://www.eurekalert.org/news-releases/1152331" } },
-    "Motor neuron disease": { note: "The CDC's National ALS Registry estimates about 30,000 people living with ALS; GBD's " +
-        "figure is 40% higher, partly because motor neuron disease includes rarer conditions besides ALS.",
-      src: { cite: "CDC National ALS Registry. Incidence and Prevalence Fact Sheet, 2024.",
-        url: "https://www.cdc.gov/mmwr/volumes/67/wr/mm6707a3.htm" } },
-    "Opioid use disorders": { alt: 5000000, note: "The National Survey on Drug Use and Health found about 5 million adults with " +
-        "an opioid use disorder in the past year in 2023 (NCHS Data Brief 544); GBD's figure is 40% higher.",
+    "Ischemic stroke": { agree: "An American Heart Association report projects nearly 20 million US adults living after a stroke by 2050, about twice the current number; the AHA's 2025 statistics give 9.4 million adults aged 20 and over who report a stroke (NHANES 2017-2020); GBD's three stroke entries add up to 7.8 million, of which ischemic stroke is 6.7 million. " +
+        "Roughly in line.",
+      src: STROKE.src },
+    "Motor neuron disease": { note: "The CDC's National ALS Registry estimates close to 33,000 people living with ALS " +
+        "in 2022; GBD's figure is about 27% higher, partly because motor neuron disease includes rarer conditions besides ALS, " +
+        "such as spinal muscular atrophy and primary lateral sclerosis.",
+      src: { cite: "Mehta P, et al. Prevalence of ALS in the United States, 2022, and projections to 2030. Amyotroph Lateral " +
+          "Scler Frontotemporal Degener 2025. doi:10.1080/21678421.2024.2447919.",
+        url: "https://www.cdc.gov/als/php/abstracts-publications-reports/prevalence-2022-2030.html" } },
+    "Opioid use disorders": { alt: 5000000, note: "NCHS Data Brief 544, from the National Survey on Drug Use and " +
+        "Health, puts adults with an opioid use disorder in the past year in 2023 at about 5 million. The survey leaves out " +
+        "people in institutions and homeless people; GBD's figure is 40% higher.",
       src: { cite: "NCHS Data Brief No. 544 (2025), from the 2023 NSDUH.", url: "https://www.cdc.gov/nchs/data/databriefs/db544.pdf" } },
-    "Chronic kidney disease due to diabetes mellitus type 2": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
-        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
-      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
-    "Chronic kidney disease due to hypertension": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
-        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
-      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
-    "Chronic kidney disease due to glomerulonephritis": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
-        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
-      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
-    "Chronic kidney disease due to other and unspecified causes": { agree: "GBD's four kinds of chronic kidney disease add up to 38.8 million; the CDC estimates 35.5 million US " +
-        "adults with chronic kidney disease (2017 to March 2020 NHANES). The total agrees; the split by cause is GBD's own.",
-      src: { cite: "CDC. Chronic Kidney Disease in the United States, 2023.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to diabetes mellitus type 2": { agree: "GBD's four kinds of chronic kidney disease shown here add up to 38.8 million (GBD's fifth, CKD due to " +
+        "type 1 diabetes, is smaller and not shown); the CDC estimates 37 million US adults (14%) with chronic kidney disease " +
+        "(NHANES August 2021 to August 2023). The totals agree; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to hypertension": { agree: "GBD's four kinds of chronic kidney disease shown here add up to 38.8 million (GBD's fifth, CKD due to " +
+        "type 1 diabetes, is smaller and not shown); the CDC estimates 37 million US adults (14%) with chronic kidney disease " +
+        "(NHANES August 2021 to August 2023). The totals agree; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to glomerulonephritis": { agree: "GBD's four kinds of chronic kidney disease shown here add up to 38.8 million (GBD's fifth, CKD due to " +
+        "type 1 diabetes, is smaller and not shown); the CDC estimates 37 million US adults (14%) with chronic kidney disease " +
+        "(NHANES August 2021 to August 2023). The totals agree; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } },
+    "Chronic kidney disease due to other and unspecified causes": { agree: "GBD's four kinds of chronic kidney disease shown here add up to 38.8 million (GBD's fifth, CKD due to " +
+        "type 1 diabetes, is smaller and not shown); the CDC estimates 37 million US adults (14%) with chronic kidney disease " +
+        "(NHANES August 2021 to August 2023). The totals agree; the split by cause is GBD's own.",
+      src: { cite: "CDC. Chronic Kidney Disease in the United States.", url: "https://www.cdc.gov/kidney-disease/php/data-research/index.html" } , name: "CKD, other and unspecified causes" },
     "Congenital heart anomalies": { alt: 2400000, note: "A CDC study estimated 2.4 million people living with a congenital " +
-        "heart defect in the US in 2010, 1.4 million of them adults; GBD's figure is under a quarter of that.",
-      src: { cite: "CDC. Estimating the Number of People with Congenital Heart Defects Living in the United States.",
-        url: "https://www.cdc.gov/ncbddd/heartdefects/features/kf-chd-estimates-us.html" } },
+        "heart defect in the US in 2010, 1.4 million of them adults; GBD's figure is under a quarter of that. The 2.4 million is " +
+        "modelled from Québec data and includes mild defects.",
+      src: { cite: "CDC. Data and Statistics on Congenital Heart Defects (Gilboa SM, et al. Circulation 2016;134:101-109).",
+        url: "https://www.cdc.gov/heart-defects/data/index.html" } },
     "Cirrhosis due to alcohol": { agree: "NHANES 1999-2010 put US adults with cirrhosis of any cause at about 633,000 " +
         "(Scaglione 2015); GBD's two cirrhosis entries add up to 555,000, before cirrhosis from hepatitis and fatty liver, which " +
-        "GBD counts under those diseases. Roughly in line.",
+        "GBD counts under those diseases, so the comparison is rough. GBD's cause also counts other chronic liver disease due to " +
+        "alcohol, not only cirrhosis.",
       src: { cite: "Scaglione S, et al. The epidemiology of cirrhosis in the United States: a population-based study. J Clin " +
           "Gastroenterol 2015.", url: "https://pubmed.ncbi.nlm.nih.gov/25291348/" } },
     "Cirrhosis due to other causes": { agree: "NHANES 1999-2010 put US adults with cirrhosis of any cause at about 633,000 " +
-        "(Scaglione 2015); GBD's two cirrhosis entries add up to 555,000. Roughly in line.",
+        "(Scaglione 2015); GBD's two cirrhosis entries add up to 555,000 before cirrhosis from hepatitis B, hepatitis C and fatty " +
+        "liver, which GBD counts under those diseases. Roughly in line.",
       src: { cite: "Scaglione S, et al. The epidemiology of cirrhosis in the United States: a population-based study. J Clin " +
           "Gastroenterol 2015.", url: "https://pubmed.ncbi.nlm.nih.gov/25291348/" } },
-    "Major depressive disorder": { alt: 21700000, note: "NAMI, citing NIMH's survey figures, gives 8.3% of US adults with a " +
-        "major depressive episode in a year, about 21.7 million (my multiplication by about 262 million adults); GBD's figure is " +
-        "under two thirds of that. The two definitions differ.",
-      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
-    "Bipolar disorder": { alt: 7300000, note: "NAMI, citing NIMH, gives 2.8% of US adults with bipolar disorder in a year, " +
-        "about 7.3 million (my multiplication); GBD's figure is under a third of that.",
-      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
-    "Schizophrenia": { agree: "NAMI, citing NIMH, gives under 1% of US adults with schizophrenia; GBD's 1.6 million is about 0.5% " +
-        "of the population, which fits.",
-      src: { cite: "NAMI. Mental Health by the Numbers (citing NIMH).", url: "https://www.nami.org/mhstats" } },
+    "Major depressive disorder": { alt: 21000000, note: "NIMH gives 21.0 million US adults (8.3%) with a major depressive " +
+        "episode in the past year in 2021 (NSDUH), not counting 5.0 million adolescents aged 12 to 17; GBD's figure for all ages " +
+        "is under two thirds of that. The survey counts an episode in the past year, GBD its model of the disorder at one time.",
+      src: { cite: "NIMH. Major Depression (NSDUH 2021).", url: "https://www.nimh.nih.gov/health/statistics/major-depression" } },
+    "Bipolar disorder": { alt: 7300000, note: "NIMH gives 2.8% of US adults with bipolar disorder in the past year " +
+        "(National Comorbidity Survey Replication, 2001 to 2003), about 7.3 million at today's adult population; GBD's figure is " +
+        "under a third of that.",
+      src: { cite: "NIMH. Bipolar Disorder.", url: "https://www.nimh.nih.gov/health/statistics/bipolar-disorder" } },
+    "Schizophrenia": { agree: "NIMH gives 0.25% to 0.64% of US adults with schizophrenia and related psychotic " +
+        "disorders; GBD's 1.6 million is about 0.5% of the population, which fits.",
+      src: { cite: "NIMH. Schizophrenia.", url: "https://www.nimh.nih.gov/health/statistics/schizophrenia" } },
     "Gout": { agree: "NHANES 2015-2016 found gout in 3.9% of US adults, about 9.2 million; GBD's 7.9 million is close.",
       src: { cite: "Chen-Xu M, et al. Contemporary prevalence of gout and hyperuricemia in the United States and decadal trends: " +
         "NHANES 2007-2016. Arthritis Rheumatol 2019.", url: "https://pubmed.ncbi.nlm.nih.gov/30618180/" } },
     "Attention-deficit/hyperactivity disorder": { alt: 22500000, note: "The CDC counts about 7 million children aged 3 to 17 " +
-        "with a current ADHD diagnosis in 2022 and 15.5 million adults in 2023, about 22.5 million together; GBD's 4.3 million " +
+        "with a current ADHD diagnosis in 2024 and 15.5 million adults in 2023, about 22.5 million together; GBD's 4.3 million " +
         "is a fifth of that. The CDC figures are diagnoses as parents and adults report them; GBD's is its model of people " +
         "meeting the diagnostic criteria.",
-      src: { cite: "CDC. Data on ADHD in Children; and ADHD Diagnosis and Treatment Among Adults, MMWR 2024;73(40).",
-        url: "https://www.cdc.gov/mmwr/volumes/73/wr/mm7340a1.htm" } },
+      src: { cite: "CDC. Data and Statistics on ADHD; and ADHD Diagnosis and Treatment Among Adults, MMWR 2024;73(40).",
+        url: "https://www.cdc.gov/adhd/data/index.html" } },
     "Autism spectrum disorders": { alt: 5440000, note: "The CDC estimated 5.4 million US adults with autism in 2017, before " +
         "children are counted; GBD's figure for all ages is 3.3 million.",
       src: { cite: "CDC. Estimated Number of Adults Living with Autism Spectrum Disorder in the United States, 2017.",
         url: "https://archive.cdc.gov/www_cdc_gov/autism/publications/adults-living-with-autism-spectrum-disorder.html" } },
     "Atopic dermatitis": { alt: 29000000, note: "A US survey study found atopic dermatitis in 7.6% of adults and 12.7% of " +
-        "children in 2024, about 19.8 million adults and 9.2 million children; GBD's 4.6 million is a sixth of that.",
-      src: { cite: "HealthDay report of a study of atopic dermatitis prevalence in the US, 2021 to 2024.",
-        url: "https://www.healthday.com/dermatology-special/2021-to-2024-saw-increase-in-prevalence-of-atopic-dermatitis" } },
-    "Migraine": { note: "The National Health Interview Survey found 15.3% of US adults with migraine or severe headache in " +
-        "three months of 2015, about 40 million; GBD's 56 million counts children too and a longer period. The two do not " +
+        "children in 2024, about 19.8 million adults and 9.2 million children; GBD's 4.6 million is a sixth of that. The CDC's " +
+        "own briefs give 7.7% of adults and 12.7% of children.",
+      src: { cite: "Chan KR, Keddie SH, Flohr C, Tsoi MF. J Am Acad Dermatol 2026;94(2):633-635; NCHS Data Briefs 545 and 546.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/41061981/" } },
+    "Migraine": { note: "The National Health Interview Survey found 15.3% of US adults reporting migraine or severe headache " +
+        "in the past three months in 2015, about 38 million; GBD's 56 million counts children too and a longer period. The two do not " +
         "measure the same thing, so no range is drawn.",
       src: { cite: "Burch R, et al. The prevalence and impact of migraine and severe headache in the United States. Headache 2018.",
         url: "https://pubmed.ncbi.nlm.nih.gov/29527677/" } },
-    "Intracerebral hemorrhage": STROKE,
-    "Subarachnoid hemorrhage": STROKE,
-    "Non-rheumatic calcific aortic valve disease": { agree: "The PREVUE-VALVE screening study found aortic stenosis in 3.1% of Americans 65 and " +
-        "over, about 1.8 million; GBD's 2.6 million for all ages is roughly in line.",
-      src: { cite: "PREVUE-VALVE, presented at TCT 2025 (American College of Cardiology report).",
-        url: "https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/mon-2pm-prevue-valve-tct-2025" } },
-    "Non-rheumatic degenerative mitral valve disease": { note: "The PREVUE-VALVE screening study found mitral regurgitation in 2% of Americans " +
-        "65 and over, about 1.2 million, and an older estimate gives 2 to 2.5 million; GBD's 3.5 million is higher. GBD may count " +
-        "milder disease.",
-      src: { cite: "PREVUE-VALVE, presented at TCT 2025 (American College of Cardiology report).",
-        url: "https://www.acc.org/latest-in-cardiology/articles/2025/10/24/16/56/mon-2pm-prevue-valve-tct-2025" } },
+    "Intracerebral hemorrhage": { agree: STROKE.agree + " GBD's mortality here is its deaths from hemorrhage, early deaths " +
+        "after a new bleed included, over the number living after one, not the 5-year mortality of a group of survivors.", src: STROKE.src },
+    "Subarachnoid hemorrhage": { note: "GBD attributes 17,800 US deaths a year to subarachnoid hemorrhage. Death certificates " +
+        "name it in about 7,000 a year (studies of CDC WONDER: 78,260 deaths at 65 and over in 1999-2020, 85,930 at 15 to 64 in " +
+        "1999-2022). GBD reassigns deaths from unspecified stroke, so its mortality may be too high; with registered deaths it " +
+        "would be about 8%. " + STROKE.agree, src: STROKE.src },
+    "Non-rheumatic calcific aortic valve disease": { agree: "The PREVUE-VALVE screening study found moderate or greater aortic " +
+        "stenosis in 3.1% of Americans aged 65 to 85, about 1.8 million; GBD's 2.6 million for all ages, milder disease " +
+        "included, is roughly in line.",
+      src: { cite: "PREVUE-VALVE, presented at TCT 2025.",
+        url: "https://www.tctmd.com/news/now-published-prevue-valve-charts-prevalence-valvular-heart-disease-older-adults" } },
+    "Non-rheumatic degenerative mitral valve disease": { note: "The PREVUE-VALVE screening study found moderate or greater mitral " +
+        "regurgitation, of any cause, in 2% of Americans aged 65 to 85, about 1.2 million. An older estimate from US " +
+        "echocardiography studies (Nkomo, Lancet 2006) gives 2 to 2.5 million; GBD's 3.5 million is higher. GBD may count milder disease.",
+      src: { cite: "PREVUE-VALVE, presented at TCT 2025.",
+        url: "https://www.tctmd.com/news/now-published-prevue-valve-charts-prevalence-valvular-heart-disease-older-adults" } },
+    "Other cardiomyopathy": { note: "US insurance-claims studies of hypertrophic cardiomyopathy alone range from about 100,000 " +
+        "diagnosed patients (2016) to about 830,000 (1 in 327, 2016-2023), so GBD's 470,000 for all cardiomyopathy except " +
+        "alcoholic may be low, and its mortality high." },
+    "Alcoholic cardiomyopathy": { note: "GBD attributes 5,100 US deaths a year to alcoholic cardiomyopathy; the CDC counted " +
+        "about 510 a year in 2011-2015 from death certificates. GBD assumes many cardiomyopathy deaths not coded to alcohol were " +
+        "caused by it. With the CDC's count the 5-year mortality would be about 3%." },
+    "Myocarditis": { note: "GBD counts myocarditis as an acute episode, so its 27,000 is the number of people with active " +
+        "myocarditis at any one time, not everyone who has had it. The mortality computed from it is not that of a group of " +
+        "patients followed for five years." },
+    "Pancreatitis": { name: "Pancreatitis (acute and chronic)", note: "GBD's cause covers acute and chronic pancreatitis " +
+        "together. US studies put chronic pancreatitis at 42 to 92 per 100,000 (Yadav 2011, Olmsted County; Sellers 2018, " +
+        "private claims), about 140,000 to 250,000 people, well below GBD's 403,000; the rest is probably acute episodes." },
+    "Benign prostatic hyperplasia": { note: "GBD counts symptomatic BPH, 5.1 million. Claims data imply about twice as many " +
+        "diagnosed men: 30 to 35% of Medicare men aged 65 and over and 5 to 6% of men aged 40 to 64 (NIDDK, Urologic Diseases " +
+        "in America), roughly 11 million." },
+    "Cocaine use disorders": { note: "GBD attributes about 10,500 deaths a year to cocaine use disorders, against nearly 30,000 " +
+        "overdose deaths involving cocaine in 2023 (CDC), because GBD counts deaths that also involve opioids under opioids." },
+    "Anorexia nervosa": { note: "GBD counts only deaths coded to anorexia itself, 42 a year. All-cause mortality in anorexia " +
+        "cohorts is far higher, roughly 5% per decade, so the dot understates the risk of dying for someone with the disease. " +
+        "NIMH gives 0.6% lifetime prevalence in adults and no past-year figure to compare with GBD's." },
+    "Anxiety disorders": { alt: 50000000, note: "NIMH gives 19.1% of US adults with any anxiety disorder in the past year " +
+        "(National Comorbidity Survey Replication, 2001 to 2003), about 50 million; GBD's figure for all ages is about half that. " +
+        "The survey counts any anxiety disorder in the past year, GBD its model at one time.",
+      src: { cite: "NIMH. Any Anxiety Disorder.", url: "https://www.nimh.nih.gov/health/statistics/any-anxiety-disorder" } },
+    "Osteoarthritis": { alt: 33000000, note: "CDC gives about 33 million US adults with osteoarthritis; GBD's modelled figure, " +
+        "covering knee, hip, hand and other sites, is about 40% higher.",
+      src: { cite: "CDC. Osteoarthritis.", url: "https://www.cdc.gov/arthritis/osteoarthritis/index.html" } },
+    "Low back pain": { note: "GBD counts people with low back pain at one point in time. Asked about the past three months, " +
+        "39% of US adults reported back pain in the 2019 National Health Interview Survey, roughly 100 million people.",
+      src: { cite: "Lucas JW, Connor EM, Bose J. Back, lower limb, and upper limb pain among U.S. adults, 2019. NCHS Data Brief " +
+          "no. 415, 2021.", url: "https://www.cdc.gov/nchs/products/databriefs/db415.htm" } },
+    "Acne vulgaris": { note: "US estimates are far higher: the American Academy of Dermatology puts acne at up to 50 million " +
+        "Americans a year (Bickers 2006). GBD's 4.4 million counts only cases at one time, by its own case definition.",
+      src: { cite: "American Academy of Dermatology. Skin conditions by the numbers.", url: "https://www.aad.org/media/stats-numbers" } },
+    "Peptic ulcer disease": { note: "GBD counts people with a current ulcer. About 14.8 million US adults (5.9%) say a doctor " +
+        "has ever diagnosed an ulcer (NHIS 2018), a lifetime measure that cannot be compared." },
+    "Gastroesophageal reflux disease": { note: "GBD's 41.7 million is at the low end. US surveys put weekly reflux symptoms " +
+        "at 18 to 31% of adults (Delshad, Gastroenterology 2019), roughly 47 to 80 million." },
+    "Urticaria": { note: "GBD counts all urticaria at one time. Estimates for chronic urticaria alone in the US run from " +
+        "0.23% of adults in insurance claims (Wertenteil, J Am Acad Dermatol 2019) to 0.78% in a 2025 survey." },
+    "Interstitial lung disease and pulmonary sarcoidosis": { agree: "US claims put fibrosing ILD alone at 117.8 per 100,000 " +
+        "adults (Olson 2021), about 300,000 people; with sarcoidosis and non-fibrosing ILD added, GBD's 756,000 is plausible.",
+      src: { cite: "Olson AL, et al. Adv Ther 2021;38(7):4100-4114.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279991" } },
     "Pneumoconiosis": { note: "GBD's 22,000 may be far too low. A study of Medicare claims found 345,000 to 677,000 " +
         "beneficiaries with a pneumoconiosis claim over 1999-2019, about 70% of them asbestosis; that counts everyone over 21 " +
         "years with loose case definitions, so it is not a count at one time, but it is 15 to 30 times GBD's figure. If GBD's " +
@@ -384,7 +450,10 @@
         "high blood pressure, not the roughly 120 million US adults with high blood pressure; its high mortality is that of " +
         "heart failure. No US count to compare with was found." },
     "Age-related macular degeneration": { name: "Vision loss from macular degeneration", note: "GBD counts the people whose " +
-        "eyesight is moderately or severely impaired, or who are blind, because of macular degeneration, not everyone who has it." },
+        "eyesight is moderately or severely impaired, or who are blind, because of macular degeneration, not everyone who has it. " +
+        "US estimates are higher: macular degeneration caused 54% of blindness among white Americans, of 937,000 Americans over " +
+        "40 who were blind in 2000 (Congdon, Arch Ophthalmol 2004), and about 1.5 million US adults had late-stage macular " +
+        "degeneration in 2019 (Rein, JAMA Ophthalmol 2022)." },
     "Glaucoma": { name: "Vision loss from glaucoma", note: "GBD counts the people whose eyesight is moderately or severely " +
         "impaired, or who are blind, because of glaucoma, not everyone who has it." },
     "Cataract": { name: "Vision loss from cataract", note: "GBD counts the people whose eyesight is moderately or severely " +
@@ -400,7 +469,15 @@
       var chk = GBD_CHECK[c.gbd];
       if (chk) {
         if (chk.name) { n.name = chk.name; }
-        if (chk.alt) { n.prev = [Math.min(c.prev, chk.alt), Math.max(c.prev, chk.alt)]; }
+        if (chk.alt) {
+          n.prev = [Math.min(c.prev, chk.alt), Math.max(c.prev, chk.alt)];
+          // The same deaths over the other prevalence give the other end of
+          // the mortality range.
+          if (c.mort != null) {
+            var m2 = Math.round(1000 * (1 - Math.exp(-5 * c.deaths / chk.alt))) / 10;
+            if (m2 !== c.mort) { n.mort = [Math.min(c.mort, m2), Math.max(c.mort, m2)]; n.mortMid = c.mort; }
+          }
+        }
         if (chk.note) { n.note = chk.note + (n.note ? " " + n.note : ""); }
         n.gbdCheck = chk;
       }
