@@ -188,7 +188,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early."
+    "notes": "Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early. The EHR count of 67,349 is about four times the literature estimate of 17,164 for pemphigus vulgaris in the same table, so EHR coding may overcount. The UK cohort's median follow-up was 2.0 years."
    },
    {
     "name": "Bullous pemphigoid",
@@ -198,13 +198,13 @@
     "prevalence_low": 83899,
     "prevalence_high": 86324,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: published prevalence applied to US population in the same table, 86,324 (from Kridin and Ludwig 2018).",
+    "prevalence_basis": "Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: German prevalence of 259 per million (2014 insurance data, via Kridin and Ludwig 2018) applied to the US population, 86,324 (Abend 2024, published column); not a US estimate.",
     "mortality5_low": 48.3,
-    "mortality5_high": 59.9,
+    "mortality5_high": 59.8,
     "mortality5_point": 57.3,
     "control_mortality5": 40.7,
     "mortality_measure": "derived",
-    "mortality_basis": "Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.9%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%).",
+    "mortality_basis": "Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.8%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%).",
     "median_age": 80,
     "stages": [],
     "sources": [
@@ -328,7 +328,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract."
+    "notes": "Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract. In the Texas Medicaid high estimate, 50.8% of the patients identified were under 18."
    },
    {
     "name": "Warm autoimmune hemolytic anemia",
@@ -472,12 +472,12 @@
     "prevalence_high": 136384,
     "prevalence_region": "US",
     "prevalence_basis": "Low: 21.2 per 100,000 in 2015 (Lupus Midwest Network, population-based, Minnesota/Wisconsin; Hocaoglu 2023) x 334.9M = 71,000. High: EHR-computed US count 136,384 (40.9/100,000; Abend 2024). Medicaid enrollees: 30.9 per 100,000 (Feldman 2013, via review).",
-    "mortality5_low": 11,
-    "mortality5_high": 19,
+    "mortality5_low": 7.3,
+    "mortality5_high": 11,
     "mortality5_point": 11,
     "control_mortality5": null,
     "mortality_measure": "allcause",
-    "mortality_basis": "US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. High: UK cohort 5-year mortality 19% (Gisca 2021, as reported in a 2026 review).",
+    "mortality_basis": "US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. Low: UK single-centre cohort (Gisca 2021, 219 patients), 5-year mortality 7.3% (16 of 219) overall, 24.1% for patients diagnosed in its first decade and 4 to 6% since.",
     "median_age": null,
     "stages": [],
     "sources": [
@@ -503,14 +503,14 @@
       "how_read": "page"
      },
      {
-      "cite": "Barion F, Pardalidis V, Robert A, Kielar C. Understanding the Evidence Gaps in the Epidemiology and Burden of Lupus Nephritis and Membranous Nephropathy: A Targeted Literature Review. J Health Econ Outcomes Res. 2026;13(2):120-134",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651649/",
+      "cite": "Gisca E, et al. Lupus nephritis in a UK single-centre cohort over four decades. 2021 (accepted manuscript, UCL Discovery).",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10114294/3/",
       "supports": "mortality",
-      "quote": "Mortality (5-year): 19%",
+      "quote": "The 5-year mortality rates from diagnosis of LN were 24.1% in D1, 4% in D2, 4.3 % in D3 and 6.3% in D4.",
       "how_read": "page"
      }
     ],
-    "notes": "Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population. UK 19% figure read only through the review, not the original paper."
+    "notes": "Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population."
    }
   ]
  },
@@ -734,7 +734,7 @@
     "corrected_high": null,
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10065880/",
     "evidence_quote": "The survival in our cohort was 89% at five years and 70% at ten years after diagnosis of LN.",
-    "comment": "SMR 6.33 (3.81-9.89) checks out. The high figure, 19% from Barion (PMC13651649), checks out as 'Mortality (5-year): 19%'. It comes from Gisca 2021, a UK single-centre retrospective cohort of 219 patients, not a population-based study."
+    "comment": "SMR 6.33 (3.81-9.89) checks out. An independent recheck found the 19% Barion attributes to Gisca 2021 is not a 5-year mortality; Gisca's own figure is 7.3% (16 of 219), now the low end."
    }
   ]
  }

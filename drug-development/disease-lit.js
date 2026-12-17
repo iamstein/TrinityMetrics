@@ -19,7 +19,7 @@ window.DISEASE_LIT = [
 "age": 74.9,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence is the age- and sex-adjusted range across case definitions in US claims, 34.4 to 67.1 per 100,000 (Fan 2026). A meta-analysis gives 27.2 per 100,000 for North America. Mortality: Point: UK primary-care matched cohort (OPCRD, 2,210 incident IPF, 2010-2019), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range. UK abstract rounds IPF 5-year survival to 40%; Table 3 gives 39% (overall IPF clinical syndrome). The age shown is the UK mean age at diagnosis (broad IPF definition). Raghu 2014 also reports Medicare prevalence of 494.5 per 100,000 among people aged 65 and over in 2011, which would give a higher count.",
+"note": "Prevalence is the age- and sex-adjusted range across case definitions in US claims, 34.4 to 67.1 per 100,000 (Fan 2026). A meta-analysis gives 27.2 per 100,000 for North America. Mortality: Point: UK primary-care matched cohort (OPCRD, incident IPF 2010-2019; 2,210 patients in the 5-year survival analysis), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range. UK abstract rounds IPF 5-year survival to 40%; Table 3 gives 39% (overall IPF clinical syndrome). The age shown is the UK mean age at diagnosis (broad IPF definition). Raghu 2014 also reports Medicare prevalence of 494.5 per 100,000 among people aged 65 and over in 2011, which would give a higher count.",
 "sources": [
 {
 "cite": "Fan Y, Bao H, Pimple P, Olson AL, Nathan SD. Incidence rate and prevalence of idiopathic pulmonary fibrosis in the United States 2017–2022. Ann Am Thorac Soc 2026;23(2):208–218. doi:10.1513/AnnalsATS.202503-262OC.",
@@ -65,8 +65,8 @@ window.DISEASE_LIT = [
 "group": "Interstitial lung disease",
 "batch": "ild",
 "prev": [
-22103,
-64971
+49470,
+183455
 ],
 "mort": [
 42,
@@ -77,7 +77,7 @@ window.DISEASE_LIT = [
 "age": 70,
 "stages": [],
 "nonUS": "France",
-"note": "Prevalence: French national claims (SNDS) estimate of PF-ILD prevalence, 6.6 to 19.4 per 100,000 persons over 2010-2017, applied to US population 334.9 million. No US prevalence estimate found. Mortality: Point: Danish nationwide cohort of incident non-IPF fibrotic ILD (2016-2017), Kaplan-Meier 5-year survival 58% in those who developed PPF, so mortality 42% (non-PPF group: 62% survival). High is derived: French PROGRESS median overall survival 3.7 years from start of progression, constant hazard S(5) = 0.5^(5/3.7) = 0.392, so mortality 60.8%. Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival appears to run from fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard.",
+"note": "Prevalence: Low: French national claims (SNDS, PROGRESS), PF-ILD prevalence among enrollees aged 20 and over, rising each year from 6.6 to 19.4 per 100,000 in 2016; 19.4 applied to about 255 million US adults aged 20 and over. High: US MarketScan, age- and sex-adjusted prevalence of chronic fibrosing ILD with a progressive phenotype, IPF excluded, 70.3 per 100,000 adults (Olson 2021, Adv Ther 38:4100), applied to about 261 million US adults. Mortality: Point: Danish nationwide cohort of incident non-IPF fibrotic ILD (2016-2017), Kaplan-Meier 5-year survival 58% in those who developed PPF, so mortality 42% (non-PPF group: 62% survival). High is derived: French PROGRESS median overall survival 3.7 years from start of progression, constant hazard S(5) = 0.5^(5/3.7) = 0.392, so mortality 60.8%. Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival runs from the first follow-up contact after fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard.",
 "sources": [
 {
 "cite": "Kølner-Augustson L, Knarborg M, Makholm N, Prior T, Davidsen JR, Shaker SB, et al. Progressive pulmonary fibrosis in fibrotic interstitial lung disease: a Danish cohort study. ERJ Open Res 2026;12(6):476-2026. doi:10.1183/23120541.00476-2026. PMID 42974034.",
@@ -106,6 +106,13 @@ window.DISEASE_LIT = [
 "supports": "mortality",
 "quote": "Median overall survival using Kaplan-Meier estimation was 3.7 years from the start of progression.",
 "checked": true
+},
+{
+"cite": "Olson AL, et al. Estimation of the prevalence of progressive fibrosing interstitial lung diseases: systematic literature review and data from a physician survey. Adv Ther 2021;38(7):4100-4114.",
+"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279991",
+"supports": "prevalence",
+"quote": "",
+"checked": true
 }
 ],
 "mortMid": 42
@@ -116,8 +123,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-145347,
-156398
+113257,
+121868
 ],
 "mort": 46,
 "measure": "allcause",
@@ -125,7 +132,7 @@ window.DISEASE_LIT = [
 "age": 64,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by US population 334.9 million. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate. Mortality: UK primary-care matched cohort (OPCRD, incident 2010-2019): Kaplan-Meier 5-year survival 54% in CTD-ILD vs 79% in age- and sex-matched controls, so mortality 46% vs 21%. Re-check confirmed 43.4-46.7 per 100,000 (age- and sex-adjusted to the US Census; base population is adults 18 and over). Crude MarketScan prevalence was much lower (22.1). Median age 64 is Optum EHR; MarketScan median 56. The UK table header reads cases: events/at risk, 5-year survival %; controls: events/at risk, 5-year survival %.",
+"note": "Prevalence: Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by about 261 million US adults (2022 census), since the rates are per adult. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate. Mortality: UK primary-care matched cohort (OPCRD, incident 2010-2019): Kaplan-Meier 5-year survival 54% in CTD-ILD vs 79% in age- and sex-matched controls, so mortality 46% vs 21%. Re-check confirmed 43.4-46.7 per 100,000 (age- and sex-adjusted to the US Census; base population is adults 18 and over). Crude MarketScan prevalence was much lower (22.1). Median age 64 is Optum EHR; MarketScan median 56. The UK table header reads cases: events/at risk, 5-year survival %; controls: events/at risk, 5-year survival %.",
 "sources": [
 {
 "cite": "Martins D, Mu G, Irving E, Wetten S, Levy RA, Wurst K. Incidence and prevalence of connective tissue disease (CTD)-associated interstitial lung disease in the United States. Clin Rheumatol 2026;45(12):7147-7157. doi:10.1007/s10067-026-08480-6. PMID 42909770.",
@@ -156,8 +163,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-59883,
-64436
+46662,
+50210
 ],
 "mort": 37,
 "measure": "allcause",
@@ -165,7 +172,7 @@ window.DISEASE_LIT = [
 "age": 68.1,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by US population 334.9 million. Treat as rough. Mortality: NEREA registry, Madrid (158 autoimmune-ILD patients meeting PPF criteria, 2005-2024): overall Kaplan-Meier survival 63% at 5 years from PPF baseline, so all-cause mortality 37%. ILD-related survival was 69% at 5 years. Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). The age shown is the NEREA mean age at PPF onset.",
+"note": "Prevalence: Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by about 261 million US adults (2022 census), since the rates are per adult. The cohort giving 41.2% came from specialist centres and was weighted to systemic sclerosis. Treat as rough. Mortality: NEREA registry, Madrid (158 autoimmune-ILD patients meeting PPF criteria, 2005-2024): overall Kaplan-Meier survival 63% at 5 years from PPF baseline, so all-cause mortality 37%. ILD-related survival was 69% at 5 years. Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). The age shown is the NEREA mean age at PPF onset. 28% of the NEREA cohort (33 IPAF, 12 undifferentiated ILD) had no defined autoimmune disease.",
 "sources": [
 {
 "cite": "Vadillo C, Matesanz C, Nieto MA, Moreno-Fresneda P, Sanchez Pernaute O, Romero-Bueno F, et al. Survival and immunomodulatory therapy in autoimmune disease-associated progressive pulmonary fibrosis: a multicentre registry (NEREA). Rheumatology (Oxford) 2026;65(11):keag606. doi:10.1093/rheumatology/keag606. PMID 42949122.",
@@ -210,8 +217,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-76357,
-78367
+59499,
+61065
 ],
 "mort": [
 34.4,
@@ -222,7 +229,7 @@ window.DISEASE_LIT = [
 "age": 67,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by US population 334.9 million. Rates are per adult enrollee, so applying them to the total population slightly overstates the count. Mortality: Danish nationwide matched cohort (679 RA-ILD patients, RA diagnosed 2004-2016): Kaplan-Meier 5-year all-cause mortality 39.0% (95% CI 34.4-43.5). Comparator is matched RA patients without ILD (18.2%), not the general population. Re-check confirmed the figure on the page. 5-year mortality of 39.0% confirmed in the abstract. The age shown is for prevalent RA-ILD in Optum EHR; MarketScan median was 57.",
+"note": "Prevalence: Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult. Mortality: Danish nationwide matched cohort (679 RA-ILD patients, RA diagnosed 2004-2016): Kaplan-Meier 5-year all-cause mortality 39.0% (95% CI 34.4-43.5). Comparator is matched RA patients without ILD (18.2%), not the general population. Re-check confirmed the figure on the page. 5-year mortality of 39.0% confirmed in the abstract. The age shown is for prevalent RA-ILD in Optum EHR; MarketScan median was 57.",
 "sources": [
 {
 "cite": "Hyldgaard C, Hilberg O, Pedersen AB, Ulrichsen SP, Løkke A, Bendstrup E, et al. A population-based cohort study of rheumatoid arthritis-associated interstitial lung disease: comorbidity and mortality. Ann Rheum Dis 2017;76(10):1700-1706. doi:10.1136/annrheumdis-2017-211138. PMID 28611082.",
@@ -254,8 +261,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-24448,
-32820
+19050,
+25574
 ],
 "mort": [
 22,
@@ -266,7 +273,7 @@ window.DISEASE_LIT = [
 "age": 61,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry, age-adjusted 5-year survival 73.3% from ILD diagnosis (Hyldgaard 2021), so mortality 26.7%. Low: Danish matched cohort, 5-year survival 78% in SSc-ILD counted from SSc diagnosis (Knarborg 2023). High: Ontario administrative cohort, 5-year survival 44.4% (Pope 2021). Control 7% is the general-population controls matched to the whole Danish SSc cohort (93% 5-year survival), not to SSc-ILD alone. Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. The age shown, 61, is from prevalent SSc-ILD in Optum EHR (Martins Table 1).",
+"note": "Prevalence: US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by about 261 million US adults (2022 census), since the rates are per adult. Mortality: Point: Danish National Patient Registry, age-adjusted 5-year survival 73.3% from ILD diagnosis (Hyldgaard 2021), so mortality 26.7%. Low: Danish matched cohort, 5-year survival 78% in SSc-ILD counted from SSc diagnosis (Knarborg 2023). High: Ontario administrative cohort, 5-year survival 44.4% (Pope 2021). Control 7% is the general-population controls matched to the whole Danish SSc cohort (93% 5-year survival), not to SSc-ILD alone. Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. The age shown, 61, is from prevalent SSc-ILD in Optum EHR (Martins Table 1). Knarborg counts from SSc diagnosis, which can come before ILD diagnosis, so its 22% likely understates mortality from ILD diagnosis.",
 "sources": [
 {
 "cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
@@ -312,8 +319,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-13731,
-15405
+10699,
+12004
 ],
 "mort": [
 7.1,
@@ -324,7 +331,7 @@ window.DISEASE_LIT = [
 "age": 58,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Danish National Patient Registry (87 myositis-ILD patients, 2000-2015): age-adjusted 5-year survival 84.7% (95% CI 77.3-92.9) from ILD diagnosis, so mortality 15.3% (7.1-22.7). Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre cohort of 182). No US prevalence figure exists for antisynthetase syndrome alone, so it gets no separate entry. The age shown, 58, is from IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5.",
+"note": "Prevalence: IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult. Mortality: Danish National Patient Registry (87 myositis-ILD patients, 2000-2015): age-adjusted 5-year survival 84.7% (95% CI 77.3-92.9) from ILD diagnosis, so mortality 15.3% (7.1-22.7). Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre Chinese cohort of 182, Beijing). The only US prevalence found for antisynthetase syndrome is from Olmsted County, Minnesota (13 patients, 9.21 per 100,000; Coffey 2025), too small to plot separately. The age shown, 58, is from IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5.",
 "sources": [
 {
 "cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
@@ -356,8 +363,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-29136,
-30811
+22704,
+24008
 ],
 "mort": [
 15.3,
@@ -368,7 +375,7 @@ window.DISEASE_LIT = [
 "age": 65,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18%. Single-centre Chinese and Saudi cohorts report worse outcomes (for example 56% 5-year survival in an 84-patient referral cohort); those were not used. The age shown, 65, is from SjD-ILD in Optum EHR; mean age at ILD diagnosis in Denmark was 63.9.",
+"note": "Prevalence: SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult. Mortality: Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18% (9-27%); the meta-analysis is by a Chinese group. Single-centre Chinese and Saudi cohorts report worse outcomes (for example 56% 5-year survival in an 84-patient referral cohort); those were not used. The age shown, 65, is from SjD-ILD in Optum EHR; mean age at ILD diagnosis in Denmark was 63.9.",
 "sources": [
 {
 "cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
@@ -400,8 +407,8 @@ window.DISEASE_LIT = [
 "group": "Autoimmune (SARD) ILD",
 "batch": "ild",
 "prev": [
-24783,
-28801
+19311,
+22443
 ],
 "mort": [
 8.5,
@@ -412,7 +419,7 @@ window.DISEASE_LIT = [
 "age": 59,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million. Mortality: Danish National Patient Registry (118 SLE-ILD patients): age-adjusted 5-year survival 83.5% (76.2-91.5) from ILD diagnosis, so mortality 16.5% (8.5-23.8). Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 10,400-14,100 people; Danish 5-year survival 81.0%) is borderline on prevalence and was not added.",
+"note": "Prevalence: SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult. Mortality: Danish National Patient Registry (118 SLE-ILD patients): age-adjusted 5-year survival 83.5% (76.2-91.5) from ILD diagnosis, so mortality 16.5% (8.5-23.8). Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 8,100-11,000 adults; Danish 5-year survival 81.0%) is borderline on prevalence and was not added.",
 "sources": [
 {
 "cite": "Hyldgaard C, Bendstrup E, Pedersen AB, Pedersen L, Ellingsen T. Interstitial Lung Disease in Connective Tissue Diseases: Survival Patterns in a Population-Based Cohort. J Clin Med 2021;10(21):4830. doi:10.3390/jcm10214830. PMID 34768349.",
@@ -572,7 +579,7 @@ window.DISEASE_LIT = [
 "age": 39,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: CDC National Lupus Registry meta-analysis: an estimated 204,295 people (95% CI 160,902-261,725) met ACR SLE criteria in 2018 (Izmirly 2021). Helmick 2008 gave 161,000-322,000 adults. Mortality: Point: Norway population-based incident adult SLE (Nor-SLE 1999-2022), 5-year survival 96.4% vs 98.0% in matched controls, so mortality 3.6% vs 2.0%. High: UK THIN incident SLE 2007-14 cohort, 13.8 deaths/1000 PY, derived 1-exp(-0.0138*5)=6.7% (controls 7.0/1000 PY -> 3.4%), assuming constant hazard. Age is mean age at diagnosis (39) in the Norwegian adult-onset EA-2019 cohort; the UK cohort mean age at entry was about 51. No median reported.",
+"note": "Prevalence: CDC National Lupus Registry meta-analysis: an estimated 204,295 people (95% CI 160,902-261,725) met ACR SLE criteria in 2018 (Izmirly 2021). Helmick 2008 gave 161,000-322,000 adults. Mortality: Point: Norway population-based incident adult SLE (Nor-SLE 1999-2022), 5-year survival 96.4% vs 98.0% in matched controls, so mortality 3.6% vs 2.0%. High: UK THIN incident SLE 2007-14 cohort, 13.8 deaths/1000 PY, derived 1-exp(-0.0138*5)=6.7% (controls 7.0/1000 PY -> 3.4%), assuming constant hazard. Age is mean age at diagnosis (39) in the Norwegian incident EA-2019 cohort (about 5% juvenile-onset); the UK cohort mean age at entry was about 51. No median reported.",
 "sources": [
 {
 "cite": "Izmirly PM, Parton H, Wang L, McCune WJ, Lim SS, Drenkard C, et al. Prevalence of Systemic Lupus Erythematosus in the United States: Estimates From a Meta-Analysis of the Centers for Disease Control and Prevention National Lupus Registries. Arthritis Rheumatol 2021;73(6):991-996. doi:10.1002/art.41632. PMID 33474834.",
@@ -623,7 +630,7 @@ window.DISEASE_LIT = [
 "age": 58.3,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US rates applied to 334.9 million. Low: Manhattan registry, adult primary SS by physician diagnosis 13.1 per 100,000 (Izmirly 2019). High: Olmsted County 2015, physician-diagnosed primary SS 10.3 per 10,000 (Maciel 2017). Same Olmsted study by classification criteria: 2.2 per 10,000 (73,700). Adult rates applied to the total population overstate the count slightly. Mortality: Olmsted County incident primary SS 1976-2015 (n=172), Kaplan-Meier 5-year survival 93.7% (95% CI 90.0-97.6), so mortality 6.3% (2.4-10.0). The SMR vs Minnesota rates was 1.15. The paper reports no expected 5-year survival, so the control figure is null. The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted).",
+"note": "Prevalence: US rates applied to 334.9 million. Low: Manhattan registry, adult primary SS by physician diagnosis 13.1 per 100,000 (Izmirly 2019). High: Olmsted County 2015, physician-diagnosed primary SS 10.3 per 10,000 (Maciel 2017). Same Olmsted study by classification criteria: 2.2 per 10,000 (73,700). Adult rates applied to the total population overstate the count slightly. Mortality: Olmsted County incident primary SS 1976-2015 (n=172), Kaplan-Meier 5-year survival 93.7% (95% CI 90.0-97.6), so mortality 6.3% (2.4-10.0). The SMR vs Minnesota rates was 1.15. The paper reports no expected 5-year survival, so the control figure is null. The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted). Helmick 2008 estimated 0.4 to 3.1 million adults with primary Sjögren's, using broader criteria; the range here is physician-diagnosed primary Sjögren's only.",
 "sources": [
 {
 "cite": "Izmirly PM, Buyon JP, Wan I, Belmont HM, Sahl S, Salmon JE, et al. The Incidence and Prevalence of Adult Primary Sjögren's Syndrome in New York County. Arthritis Care Res (Hoboken) 2019;71(7):949-960. doi:10.1002/acr.23707. PMID 30044541.",
@@ -669,7 +676,7 @@ window.DISEASE_LIT = [
 "group": "Rheumatic",
 "batch": "rheumatic",
 "prev": [
-86739,
+67589,
 146016
 ],
 "mort": 20.2,
@@ -678,7 +685,7 @@ window.DISEASE_LIT = [
 "age": 58.7,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US rates applied to 334.9 million. Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020). High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults. Mortality: Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%. Age is the mean age at the start of follow-up (58.7) in the Swedish cohort. Olmsted SMR was 2.48, with no 5-year figure in the abstract.",
+"note": "Prevalence: Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020), applied to about 261 million US adults. High: applied to 334.9 million. High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults. Mortality: Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%. Low: French multicentre cohort (625 patients, 2000-2013, tertiary centres), 5-year survival 85.9% from diagnosis (Pokeerbux 2019). Age is the mean age at the start of follow-up (58.7) in the Swedish cohort. Olmsted SMR was 2.48, with no 5-year figure in the abstract.",
 "sources": [
 {
 "cite": "Fan Y, Bender S, Shi W, Zoz D. Incidence and prevalence of systemic sclerosis and systemic sclerosis with interstitial lung disease in the United States. J Manag Care Spec Pharm 2020;26(12):1539-1547. doi:10.18553/jmcp.2020.20136. PMID 32996805.",
@@ -735,7 +742,7 @@ window.DISEASE_LIT = [
 "age": 57,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: MarketScan commercial/Medicare supplemental annual IIM prevalence 2004-2008 of 20.62-25.32 per 100,000 (ICD-9 DM, PM, interstitial myositis), applied to 334.9 million (Smoyer-Tomic 2012). Olmsted County dermatomyositis alone: 13 per 100,000. Mortality: Point: Olmsted County incident dermatomyositis 1995-2019, 5-year survival 74% vs expected 95% (Minnesota life tables), so 26% vs 5%. Low: Swedish nationwide IIM 2002-2011, 60 deaths/1000 PY, derived 1-exp(-0.060*5)=25.9% (general population 20/1000 PY -> 9.5%), assuming constant hazard. The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases.",
+"note": "Prevalence: MarketScan commercial/Medicare supplemental annual IIM prevalence 2004-2008 of 20.62-25.32 per 100,000 (ICD-9 DM, PM, interstitial myositis), applied to 334.9 million (Smoyer-Tomic 2012). Olmsted County dermatomyositis alone: 13 per 100,000. Mortality: Point: Olmsted County incident dermatomyositis 1995-2019, 5-year survival 74% vs expected 95% (Minnesota life tables), so 26% vs 5%. Low: Swedish nationwide IIM 2002-2011, 60 deaths/1000 PY, derived 1-exp(-0.060*5)=25.9% (general population 20/1000 PY -> 9.5%), assuming constant hazard. The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases. The Olmsted 95% CI on 5-year mortality is 7 to 41%; excess mortality was confined to myopathic dermatomyositis (SMR 3.1) and absent in clinically amyopathic dermatomyositis (SMR 1.1).",
 "sources": [
 {
 "cite": "Smoyer-Tomic KE, Amato AA, Fernandes AW. Incidence and prevalence of idiopathic inflammatory myopathies among commercially insured, Medicare supplemental insured, and Medicaid enrolled populations: an administrative claims analysis. BMC Musculoskelet Disord 2012;13:103. doi:10.1186/1471-2474-13-103. PMID 22703603.",
@@ -767,8 +774,8 @@ window.DISEASE_LIT = [
 "group": "Rheumatic",
 "batch": "rheumatic",
 "prev": [
-520000,
-608848
+474425,
+520000
 ],
 "mort": [
 4.2,
@@ -779,7 +786,7 @@ window.DISEASE_LIT = [
 "age": 51.7,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). High: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021) applied to 334.9 million. Mortality: Point: Clalit (Israel) newly diagnosed PsA 2003-2018 matched to controls, crude mortality 1238 vs 1096 per 100,000 PY; 1-exp(-0.01238*5)=6.0% vs 5.3%, assuming constant hazard. Low: Olmsted incident PsA, 40 deaths in 4607 PY (8.7/1000 PY) -> 4.2%. No source with a directly reported 5-year mortality was found. Both derivations average the hazard over long follow-up (7.2 years and 13 years), which overstates early mortality somewhat. Age is the mean age at index in the Israeli cohort (Olmsted incident cases: 46.4).",
+"note": "Prevalence: High: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). Low: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021), applied to about 261 million US adults. Mortality: Point: Clalit (Israel) newly diagnosed PsA 2003-2018 matched to controls, crude mortality 1238 vs 1096 per 100,000 PY; 1-exp(-0.01238*5)=6.0% vs 5.3%, assuming constant hazard. Low: Olmsted incident PsA, 40 deaths in 4607 PY (8.7/1000 PY) -> 4.2%. No source with a directly reported 5-year mortality was found. Both derivations average the hazard over long follow-up (7.2 years and 13 years), which overstates early mortality somewhat. Age is the mean age at index in the Israeli cohort (Olmsted incident cases: 46.4).",
 "sources": [
 {
 "cite": "Gelfand JM, Gladman DD, Mease PJ, Smith N, Margolis DJ, Nijsten T, et al. Epidemiology of psoriatic arthritis in the population of the United States. J Am Acad Dermatol 2005;53(4):573. doi:10.1016/j.jaad.2005.03.046. PMID 16198775.",
@@ -825,16 +832,19 @@ window.DISEASE_LIT = [
 "group": "Rheumatic",
 "batch": "rheumatic",
 "prev": [
-301410,
+234864,
 1700000
 ],
-"mort": 9.5,
+"mort": [
+7.2,
+9.5
+],
 "measure": "derived",
 "control": 5.3,
 "age": 48.5,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: diagnosed AS in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to 334.9 million. High: NHANES 2009-2010 survey, SpA by Amor criteria 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million. Mortality: Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard. The mortality cohort counts AS identified at hospitalization, which likely overstates mortality relative to all diagnosed AS; the Israeli HMO cohort found a smaller excess (HR 1.19) but reports no person-years in the abstract. Age is the mean age at baseline in the WA cohort. The prevalence range spans diagnosed AS up to survey-defined SpA.",
+"note": "Prevalence: Low: diagnosed ankylosing spondylitis (at least one ICD code) in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to about 261 million US adults. This counts AS only, not all axSpA. High: NHANES 2009-2010 survey, SpA by Amor criteria, axial and peripheral, 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million. Mortality: Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard. Low: Israeli HMO cohort, 667 deaths among 5,930 patients over a median 7.5 years, roughly 15 per 1000 person-years, so about 7.2% at 5 years. The mortality cohort counts AS identified at hospitalization, which likely overstates mortality relative to all diagnosed AS; the Israeli HMO cohort found a smaller excess (HR 1.19) but reports no person-years in the abstract. Age is the mean age at baseline in the WA cohort. The prevalence range spans diagnosed AS up to survey-defined SpA.",
 "sources": [
 {
 "cite": "Walsh J, Hunter T, Schroeder K, Sandoval D, Bolce R. Trends in diagnostic prevalence and treatment patterns of male and female ankylosing spondylitis patients in the United States, 2006-2016. BMC Rheumatol 2019;3:39. doi:10.1186/s41927-019-0086-3. PMID 31559383.",
@@ -891,7 +901,7 @@ window.DISEASE_LIT = [
 "age": 75,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008). Mortality: Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes (my subtraction; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%. No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. The age shown is the mean age (75.1) of the Danish GCA-only group, not a median.",
+"note": "Prevalence: US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008). Mortality: Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes, and the same paper's relative risk of 1.5 gives 34.6/1.5 = 23.1%; the point is their midpoint, 21.3% (both derived here; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%. No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. The age shown is the mean age (75.1) of the Danish GCA-only group, not a median. Sorensen's GCA-only group was indexed up to 1 year after diagnosis, so early deaths are partly missed and the figure understates mortality from diagnosis. ARTESER's rate comes from a mean follow-up of 2.18 years.",
 "sources": [
 {
 "cite": "Lawrence RC, Felson DT, Helmick CG, Arnold LM, Choi H, Deyo RA, et al. Estimates of the prevalence of arthritis and other rheumatic conditions in the United States. Part II. Arthritis Rheum 2008;58(1):26-35. doi:10.1002/art.23176. PMID 18163497.",
@@ -929,7 +939,7 @@ window.DISEASE_LIT = [
 "checked": true
 }
 ],
-"mortMid": 19.5
+"mortMid": 21.3
 },
 {
 "name": "Polymyalgia rheumatica",
@@ -1069,7 +1079,7 @@ window.DISEASE_LIT = [
 "age": 40.5,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Olmsted County point prevalence in 2000 of 5.2 per 100,000 x 334.9 million = 17,400 (high; the only US population-based estimate). A cited US range starts at 0.33 per 100,000 x 334.9 million = 1,100 (low). Mortality: Korean nationwide cohort (24,669 BD patients, mean age 40.5): 0.36 deaths per 100 person-years vs 0.29 in age/sex-matched controls. With constant hazard, 1-exp(-0.0036*5)=1.8% and controls 1-exp(-0.0029*5)=1.4%. Mortality is from Korea, not the US. Borderline on the 10,000 threshold. The Olmsted estimate rests on 13 cases (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. The age shown is the Korean cohort mean age; the Olmsted mean age was 31.",
+"note": "Prevalence: Olmsted County point prevalence in 2000 of 5.2 per 100,000 x 334.9 million = 17,400 (high; the only US population-based estimate). A cited US range starts at 0.33 per 100,000 x 334.9 million = 1,100 (low). Mortality: Korean nationwide cohort (24,669 BD patients, mean age 40.5): 0.36 deaths per 100 person-years vs 0.29 in age/sex-matched controls. With constant hazard, 1-exp(-0.0036*5)=1.8% and controls 1-exp(-0.0029*5)=1.4%. Mortality is from Korea, not the US. Borderline on the 10,000 threshold. The Olmsted study found 13 incident cases in total; the 2000 point prevalence rests on far fewer (its CI implies about 5) (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. The age shown is the Korean cohort mean age; the Olmsted mean age was 31.",
 "sources": [
 {
 "cite": "Calamia KT, Wilson FC, Icen M, Crowson CS, Gabriel SE, Kremers HM. Epidemiology and clinical characteristics of Behçet's disease in the US: a population-based study. Arthritis Rheum 2009;61(5):600-604. doi:10.1002/art.24423. PMID 19405011.",
@@ -1112,7 +1122,7 @@ window.DISEASE_LIT = [
 "age": 51,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (Baughman 2016, Optum, adults) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population. Mortality: England CPRD incident cohort 2003-2023 (n=18,554, mean age 51): 14.4 deaths per 1000 PY vs 10.8 in matched comparators. With constant hazard, 1-exp(-0.0144*5)=6.9% and controls 1-exp(-0.0108*5)=5.3%. Low: Spanish SARCOGEAS registry, 10-yr survival 88.3%; constant hazard gives 1-sqrt(0.883)=6.0%. The mortality figures are from England and Spain; no US population-based 5-yr survival was found. The England rates are age/sex-adjusted. Prevalence is much higher in Black Americans (141 per 100,000 in Optum).",
+"note": "Prevalence: US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (attributed to Baughman 2016 by Nam 2022 and review tables; Baughman's abstract gives only rates by race, such as 49.8 in white and 141.4 in Black adults, Optum 2010-2013) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population. Mortality: England CPRD incident cohort 2003-2023 (n=18,554, mean age 51): 14.4 deaths per 1000 PY vs 10.8 in matched comparators. With constant hazard, 1-exp(-0.0144*5)=6.9% and controls 1-exp(-0.0108*5)=5.3%. Low: Spanish SARCOGEAS registry, 10-yr survival 88.3%; constant hazard gives 1-sqrt(0.883)=6.0%. The mortality figures are from England and Spain; no US population-based 5-yr survival was found. The England rates are age/sex-adjusted. Prevalence is much higher in Black Americans (141 per 100,000 in Optum).",
 "sources": [
 {
 "cite": "Nam HH, Washington A, Butt M, Maczuga S, Guck D, Yanosky JD, et al. The prevalence and geographic distribution of sarcoidosis in the United States. JAAD Int 2022;9:30-32. doi:10.1016/j.jdin.2022.07.006. PMID 36089937.",
@@ -1174,7 +1184,7 @@ window.DISEASE_LIT = [
 "age": 8,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Olmsted County JIA prevalence of 57.6 per 100,000 children (2010) x about 72.1 million US children under 18. That population is implied by the CDC MMWR's 220,000 at 305 per 100,000; it is not stated directly. High: CDC MMWR 2017-2021 parent-reported diagnosed arthritis in children under 18, 220,000 (all juvenile arthritis, broader than JIA). Mortality: Olmsted County JRA incident cohort 1960-2013: 4 deaths over 2,180.7 person-years (1.83 per 1000 PY). With constant hazard, 1-exp(-0.00183*5)=0.9%. Expected deaths were 2.7, i.e. 1.24 per 1000 PY, giving 0.6% for controls. There were no deaths in the 1994-2013 JIA cohort. Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and I could not confirm from the page text whether its denominator is children under 16 or under 19. The mortality figure comes from the older JRA definition and rests on only 4 deaths. The age shown is the mean age at diagnosis (8.2).",
+"note": "Prevalence: Low: Olmsted County JIA prevalence of 57.6 per 100,000 children (2010) x about 72.1 million US children under 18. That population is implied by the CDC MMWR's 220,000 at 305 per 100,000; it is not stated directly. High: CDC MMWR 2017-2021 parent-reported diagnosed arthritis in children under 18, 220,000 (all juvenile arthritis, broader than JIA). Mortality: Olmsted County JRA incident cohort 1960-2013: 4 deaths over 2,180.7 person-years (1.83 per 1000 PY). With constant hazard, 1-exp(-0.00183*5)=0.9%. Expected deaths were 2.7, i.e. 1.24 per 1000 PY, giving 0.6% for controls. There were no deaths in the 1994-2013 JIA cohort. Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and The paper names only the Olmsted County population as the denominator, but 71 incident cases at 10.3 per 100,000 over 20 years implies about 34,000 people, so children aged 18 or under; the rate is age- and sex-adjusted to the 2010 US white population. The mortality figure comes from the older JRA definition and rests on only 4 deaths. The age shown is the mean age at diagnosis (8.2).",
 "sources": [
 {
 "cite": "Krause ML, Crowson CS, Michet CJ, Mason T, Muskardin TW, Matteson EL. Juvenile Idiopathic Arthritis in Olmsted County, Minnesota, 1960-2013. Arthritis Rheumatol 2016;68(1):247-254. doi:10.1002/art.39323. PMID 26316119.",
@@ -1465,7 +1475,7 @@ window.DISEASE_LIT = [
 "batch": "neuro-endocrine",
 "prev": [
 15405400,
-16745000
+32150000
 ],
 "mort": 23.2,
 "measure": "derived",
@@ -1473,7 +1483,7 @@ window.DISEASE_LIT = [
 "age": 60,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: No US count of Hashimoto's exists; NIDDK says the number is unknown. As a proxy for its most common consequence, hypothyroidism: low, NHANES III 4.6% (0.3% clinical, 4.3% subclinical) x 334.9 million = 15.4 million; high, NIDDK's 'about 5 in 100 Americans' = 16.7 million. Mortality: Danish nationwide register, hypothyroidism of any cause (Thvilum 2013): 1062 deaths among 3587 singletons and 3771 among 14,348 matched controls, mean follow-up 5.6 years. Person-years taken as N x 5.6. Rates of 52.9 and 46.9 per 1,000 person-years give a constant-hazard 5-year mortality of 23.2% and 20.9%. Both figures are proxies. Prevalence is hypothyroidism, not Hashimoto's specifically; TPO antibodies, at 11.3%, would give about 38 million. The mortality cohort is hypothyroidism of any cause diagnosed in Danish hospital or prescription registers (mean age 60), and the paper states the cause was unknown. High absolute mortality mostly reflects age: matched controls had 20.9%, HR 1.52. The Table 2 quote was reconstructed from a fetch summary. No absolute all-cause figure was found for the Danish Hashimoto-specific cohort (Brix 2019, 111,565 cases).",
+"note": "Prevalence: No US count of Hashimoto's exists; NIDDK says the number is unknown. As a proxy for its most common consequence, hypothyroidism: low, NHANES III (1988-94, ages 12 and over) biochemical hypothyroidism 4.6% (0.3% clinical, 4.3% subclinical) x 334.9 million = 15.4 million, which leaves out treated patients whose TSH is normal on levothyroxine; NIDDK's 'about 5 in 100 Americans' gives 16.7 million. High: NHANES 2009-2012, 9.6% counting TSH above 4.0 or thyroid hormone treatment (Wyne 2022), x 334.9 million = 32.2 million. Optum claims give 9.5% in 2012 rising to 11.7% in 2019, about 39 million. Mortality: Danish nationwide register, hypothyroidism of any cause (Thvilum 2013): 1062 deaths among 3587 singletons and 3771 among 14,348 matched controls, mean follow-up 5.6 years. Person-years taken as N x 5.6. Rates of 52.9 and 46.9 per 1,000 person-years give a constant-hazard 5-year mortality of 23.2% and 20.9%. Both figures are proxies. Prevalence is hypothyroidism, not Hashimoto's specifically; TPO antibodies, at 11.3%, would give about 38 million. The mortality cohort is hypothyroidism of any cause diagnosed in Danish hospital or prescription registers (mean age 60), and the paper states the cause was unknown. High absolute mortality mostly reflects age: matched controls had 20.9%, HR 1.52. The Table 2 quote was reconstructed from a fetch summary. No absolute all-cause figure was found for the Danish Hashimoto-specific cohort (Brix 2019, 111,565 cases).",
 "sources": [
 {
 "cite": "National Institute of Diabetes and Digestive and Kidney Diseases. Hashimoto's disease. Bethesda, MD: NIDDK. Patient information page, read 10 December 2026.",
@@ -1513,7 +1523,7 @@ window.DISEASE_LIT = [
 "age": 45,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: High: NIDDK, 'nearly 1 in 100 Americans' = 3.35 million. Low: NHANES III clinical hyperthyroidism of 0.5%, times NIDDK's statement that about 4 in 5 hyperthyroidism cases are Graves', gives 0.4% x 334.9 million = 1.34 million with active disease. Mortality: Korean NHIS national sample cohort (Choi 2023): 116 deaths in 29,712 person-years (3.90 per 1,000) vs 4.26 per 1,000 in age- and sex-matched non-GD controls. Constant hazard: 1-exp(-0.0039*5) = 1.9%; controls 2.1%. Mortality comes from Korea, where the cohort showed no excess (HR 0.86). A Danish hospital-treated cohort found HR 1.42, but it gives no absolute rate in the abstract. The age shown is the mean age of 45.3 in the Korean GD group. The low prevalence bound is a derived count of active disease; the high bound includes everyone ever affected.",
+"note": "Prevalence: High: NIDDK, 'nearly 1 in 100 Americans' = 3.35 million. Low: NHANES III (1988-94, ages 12 and over) biochemical clinical hyperthyroidism of 0.5%, applied to all ages, times NIDDK's statement that about 4 in 5 hyperthyroidism cases are Graves', gives 0.4% x 334.9 million = 1.34 million with active disease. Mortality: Korean NHIS national sample cohort (Choi 2023): 116 deaths in 29,712 person-years (3.90 per 1,000) vs 4.26 per 1,000 in age- and sex-matched non-GD controls. Constant hazard: 1-exp(-0.0039*5) = 1.9%; controls 2.1%. Mortality comes from Korea, where the cohort showed no excess (HR 0.86). A Danish hospital-treated cohort found HR 1.42, but it gives no absolute rate in the abstract. The age shown is the mean age of 45.3 in the Korean GD group. The low prevalence bound is a derived count of active disease; the high bound includes everyone ever affected.",
 "sources": [
 {
 "cite": "National Institute of Diabetes and Digestive and Kidney Diseases. Graves' disease. Bethesda, MD: NIDDK. Patient information page, read 10 December 2026.",
@@ -1607,7 +1617,7 @@ window.DISEASE_LIT = [
 "age": 34,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: High: Lewis 2023 US claims (Medicare, Medicaid, two commercial databases), age-, sex- and insurance-standardized 305 per 100,000. Low: Olmsted County MN 2011 adjusted 246.7 per 100,000. Both rates applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): CD 1096 vs controls 902. Pre-biologic era (1984-2000): 677 vs 631. Assumed constant hazard over 5 years: 1-exp(-0.01096*5)=5.3% (controls 4.4%). The pre-biologic rate gives 3.3% (low). The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract.",
+"note": "Prevalence: High: Lewis 2023 US claims (Medicare, Medicaid, two commercial databases), age-, sex- and insurance-standardized 305 per 100,000. Low: Olmsted County MN 2011 adjusted 246.7 per 100,000. Both rates applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): CD 1096 vs controls 902. Pre-biologic era (1984-2000): 677 vs 631. Assumed constant hazard over 5 years: 1-exp(-0.01096*5)=5.3% (controls 4.4%). The pre-biologic rate gives 3.3% (low). The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract. The lower pre-biologic rate partly reflects the cohort's younger age in 1984-2000, not only the era; its matched controls had 631 per 100,000 (3.1%).",
 "sources": [
 {
 "cite": "Lewis JD, Parlett LE, Jonsson Funk ML, Brensinger C, Pate V, Wu Q, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology 2023;165(5):1197-1205.e2. doi:10.1053/j.gastro.2023.07.003. PMID 37481117.",
@@ -1658,7 +1668,7 @@ window.DISEASE_LIT = [
 "age": 40,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: High: Lewis 2023 US claims, standardized 378 per 100,000. Low: Olmsted County MN 2011 adjusted 286.3 per 100,000. Both applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): UC 1211 vs controls 1167. Pre-biologic era: 843 vs 918. Assumed constant hazard over 5 years: 1-exp(-0.01211*5)=5.9% (controls 5.7%). The pre-biologic rate gives 4.1% (low). Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates.",
+"note": "Prevalence: High: Lewis 2023 US claims, standardized 378 per 100,000. Low: Olmsted County MN 2011 adjusted 286.3 per 100,000. Both applied to a US population of 334.9 million. Mortality: Manitoba population-based matched cohort, crude all-cause mortality per 100,000 person-years. Biologic era (2001-2019): UC 1211 vs controls 1167. Pre-biologic era: 843 vs 918. Assumed constant hazard over 5 years: 1-exp(-0.01211*5)=5.9% (controls 5.7%). The pre-biologic rate gives 4.1% (low). Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates. The lower pre-biologic rate partly reflects the cohort's younger age in 1984-2000; its matched controls had 918 per 100,000 (4.5%), above the UC cases.",
 "sources": [
 {
 "cite": "Lewis JD, Parlett LE, Jonsson Funk ML, Brensinger C, Pate V, Wu Q, et al. Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in the United States. Gastroenterology 2023;165(5):1197-1205.e2. doi:10.1053/j.gastro.2023.07.003. PMID 37481117.",
@@ -1803,7 +1813,7 @@ window.DISEASE_LIT = [
 "batch": "gi-liver",
 "prev": [
 98100,
-137000
+105506
 ],
 "mort": [
 10.8,
@@ -1814,7 +1824,7 @@ window.DISEASE_LIT = [
 "age": 59.7,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults. Both applied to a US population of 334.9 million. Mortality: Danish nationwide biopsy-confirmed PBC cohort (1998-2020) with 5:1 matched comparators. 5-year risk of death before transplant: 34.2% with cirrhosis at diagnosis (16.2% of patients) and 9.6% without (83.8%). Weighted by group size: 0.162*34.2+0.838*9.6=13.6%. Comparators: 6.8% and 6.0%, size-weighted 6.1%. Low and high are the same weighting applied to the lower and upper 95% CI bounds of each group. Death is death before liver transplantation, with transplant as a competing risk. The 13.6% figure is a size-weighted mix of the published cirrhotic and non-cirrhotic 5-year cumulative risks, not a single published number. The Danish prevalence was 22.3 per 100,000.",
+"note": "Prevalence: Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. applied to a US population of 334.9 million; it is a 12-year period prevalence, which counts everyone with PBC at any time in those years, so it overstates a count at one time. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults, which the authors give as 105,506 US adults (Levy 2025). Mortality: Danish nationwide biopsy-confirmed PBC cohort (1998-2020) with 5:1 matched comparators. 5-year risk of death before transplant: 34.2% with cirrhosis at diagnosis (16.2% of patients) and 9.6% without (83.8%). Weighted by group size: 0.162*34.2+0.838*9.6=13.6%. Comparators: 6.8% and 6.0%, size-weighted 6.1%. Low and high are the same weighting applied to the lower and upper 95% CI bounds of each group. Death is death before liver transplantation, with transplant as a competing risk. The 13.6% figure is a size-weighted mix of the published cirrhotic and non-cirrhotic 5-year cumulative risks, not a single published number. The Danish prevalence was 22.3 per 100,000.",
 "sources": [
 {
 "cite": "Lu M, Li J, Haller IV, Romanelli RJ, VanWormer JJ, Rodriguez CV, et al. Factors Associated With Prevalence and Treatment of Primary Biliary Cholangitis in United States Health Systems. Clin Gastroenterol Hepatol 2018;16(8):1333-1341.e6. doi:10.1016/j.cgh.2017.10.018. PMID 29066370.",
@@ -1872,7 +1882,7 @@ window.DISEASE_LIT = [
 "age": 44,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean, about 13.6 per 100,000, is my own average. Both applied to a US population of 334.9 million. Mortality: Point and low: KPNC population-based cohort, cumulative average yearly mortality 1.9%, so 1-(1-0.019)^5=9.1%. High: Dutch population-based cohort, median survival to liver transplant or PSC-related death of 21.3 years; constant hazard gives 1-0.5^(5/21.3)=15.0%. That endpoint differs, since it counts transplant and excludes non-PSC deaths. US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Low is above 10,000 in either case. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The age shown is a mean age at diagnosis (44).",
+"note": "Prevalence: Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean of the two, about 13.6 per 100,000, is not a published figure. Both applied to a US population of 334.9 million. Mortality: Point and low: KPNC population-based cohort, cumulative average yearly mortality 1.9%, so 1-(1-0.019)^5=9.1%. High: Dutch population-based cohort, median survival to liver transplant or PSC-related death of 21.3 years; constant hazard gives 1-0.5^(5/21.3)=15.0%. That endpoint differs, since it counts transplant and excludes non-PSC deaths. US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Either figure gives a low of about 13,500 to 13,900. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The age shown is a mean age at diagnosis (44).",
 "sources": [
 {
 "cite": "Toy E, Balasubramanian S, Selmi C, Li CS, Bowlus CL. The prevalence, incidence and natural history of primary sclerosing cholangitis in an ethnically diverse population. BMC Gastroenterol 2011;11:83. doi:10.1186/1471-230x-11-83. PMID 21767410.",
@@ -2102,7 +2112,7 @@ window.DISEASE_LIT = [
 "age": 71,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: standardized point prevalence of pemphigus (all types) 5.2 per 100,000 adults (Wertenteil 2019, Explorys EHR) x 260.96M US adults (2022 census, Abend 2024 Suppl. Table 3) = 13,570. High: EHR-computed US pemphigus vulgaris count 67,349 (20.2/100,000; Abend 2024). Mortality: UK GPRD population-based cohort (138 PV patients, median age 71): crude mortality 94.64/1000 PY vs 32.89/1000 PY in matched controls. Constant hazard: 1-exp(-5*0.0946)=37.7%; controls 15.2%. One-year mortality was 12%. Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early.",
+"note": "Prevalence: Low: standardized point prevalence of pemphigus (all types) 5.2 per 100,000 adults (Wertenteil 2019, Explorys EHR) x 260.96M US adults (2022 census, Abend 2024 Suppl. Table 3) = 13,570. High: EHR-computed US pemphigus vulgaris count 67,349 (20.2/100,000; Abend 2024). Mortality: UK GPRD population-based cohort (138 PV patients, median age 71): crude mortality 94.64/1000 PY vs 32.89/1000 PY in matched controls. Constant hazard: 1-exp(-5*0.0946)=37.7%; controls 15.2%. One-year mortality was 12%. Low prevalence figure covers all pemphigus subtypes (PV is the majority). UK cohort small (36 PV deaths); adjusted HR 3.3. Constant-hazard assumption likely overstates 5-year mortality because hazard is highest early. The EHR count of 67,349 is about four times the literature estimate of 17,164 for pemphigus vulgaris in the same table, so EHR coding may overcount. The UK cohort's median follow-up was 2.0 years.",
 "sources": [
 {
 "cite": "Wertenteil S, Garg A, Strunk A, Alloo A. Prevalence Estimates for Pemphigus in the United States: A Sex- and Age-Adjusted Population Analysis. JAMA Dermatol 2019;155(5):627-629. doi:10.1001/jamadermatol.2018.5954. PMID 30892569.",
@@ -2138,14 +2148,14 @@ window.DISEASE_LIT = [
 ],
 "mort": [
 48.3,
-59.9
+59.8
 ],
 "measure": "derived",
 "control": 40.7,
 "age": 80,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: published prevalence applied to US population in the same table, 86,324 (from Kridin and Ludwig 2018). Mortality: Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.9%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%). Median age 80 at presentation (Langan 2008 abstract). Swedish adjusted HR 2.15; UK HR 2.3. Much of the 5-year mortality reflects old age (matched controls 27-41%).",
+"note": "Prevalence: Low: EHR-computed US count 83,899 (25.2 per 100,000; Abend 2024). High: German prevalence of 259 per million (2014 insurance data, via Kridin and Ludwig 2018) applied to the US population, 86,324 (Abend 2024, published column); not a US estimate. Mortality: Swedish nationwide cohort (5,738 BP, mean age 78.6): 1-year mortality 21.2% and 10-year 80.2% (controls 8.0%, 65.7%); constant hazard between years 1 and 10 gives 5-year 57.3% (controls 40.7%). Same cohort median survival 3.8 y -> exponential 59.8%. UK GPRD: 131.99/1000 PY -> 1-exp(-0.66)=48.3% (controls 61.86/1000 PY -> 26.6%). Median age 80 at presentation (Langan 2008 abstract). Swedish adjusted HR 2.15; UK HR 2.3. Much of the 5-year mortality reflects old age (matched controls 27-41%).",
 "sources": [
 {
 "cite": "Abend AH, He I, Bahroos N, Christianakis S, Crew AB, Wise LM, et al. Estimation of prevalence of autoimmune diseases in the United States using electronic health record data. J Clin Invest 2024;135(4):e178722. doi:10.1172/jci178722. PMID 39666393. Table 1.",
@@ -2233,7 +2243,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: age-adjusted prevalence 9.5 per 100,000 (Segal and Powe 2006, Maryland private claims 2002) x 334.9M = 31,816. High: 21.5 per 100,000 among Texas Medicaid beneficiaries 2012-2015 (Liang 2019) x 334.9M = 72,004. Mortality: Danish population-based cohort of adults with newly diagnosed primary ITP: 5-year mortality 22% (10-year 34%, 20-year 49%); adjusted HR 1.5 vs general population. Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract.",
+"note": "Prevalence: Low: age-adjusted prevalence 9.5 per 100,000 (Segal and Powe 2006, Maryland private claims 2002) x 334.9M = 31,816. High: 21.5 per 100,000 among Texas Medicaid beneficiaries 2012-2015 (Liang 2019) x 334.9M = 72,004. Mortality: Danish population-based cohort of adults with newly diagnosed primary ITP: 5-year mortality 22% (10-year 34%, 20-year 49%); adjusted HR 1.5 vs general population. Abend 2024 EHR count of 527,378 for 'autoimmune thrombocytopenic purpura' is far above claims estimates and likely captures nonspecific thrombocytopenia codes; not used. Mortality cohort is adults only; childhood ITP is mostly self-limiting. Control 5-year mortality not in abstract. In the Texas Medicaid high estimate, 50.8% of the patients identified were under 18.",
 "sources": [
 {
 "cite": "Segal JB, Powe NR. Prevalence of immune thrombocytopenia: analyses of administrative data. J Thromb Haemost 2006;4(11):2377-2383. doi:10.1111/j.1538-7836.2006.02147.x. PMID 16869934.",
@@ -2370,15 +2380,15 @@ window.DISEASE_LIT = [
 136384
 ],
 "mort": [
-11,
-19
+7.3,
+11
 ],
 "measure": "allcause",
 "control": null,
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: 21.2 per 100,000 in 2015 (Lupus Midwest Network, population-based, Minnesota/Wisconsin; Hocaoglu 2023) x 334.9M = 71,000. High: EHR-computed US count 136,384 (40.9/100,000; Abend 2024). Medicaid enrollees: 30.9 per 100,000 (Feldman 2013, via review). Mortality: US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. High: UK cohort 5-year mortality 19% (Gisca 2021, as reported in a 2026 review). Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population. UK 19% figure read only through the review, not the original paper.",
+"note": "Prevalence: Low: 21.2 per 100,000 in 2015 (Lupus Midwest Network, population-based, Minnesota/Wisconsin; Hocaoglu 2023) x 334.9M = 71,000. High: EHR-computed US count 136,384 (40.9/100,000; Abend 2024). Medicaid enrollees: 30.9 per 100,000 (Feldman 2013, via review). Mortality: US population-based Lupus Midwest Network: 5-year survival 89% (mortality 11%), 10-year 70%; SMR 6.33. Low: UK single-centre cohort (Gisca 2021, 219 patients), 5-year mortality 7.3% (16 of 219) overall, 24.1% for patients diagnosed in its first decade and 4 to 6% since. Mean age at LN diagnosis 38.4 (no median reported). No matched-control 5-year figure; SMR 6.33 vs general population.",
 "sources": [
 {
 "cite": "Hocaoǧlu M, Valenzuela-Almada MO, Dabit JY, Osei-Onomah SA, Chevet B, Giblon RE, et al. Incidence, Prevalence, and Mortality of Lupus Nephritis: A Population-Based Study Over Four Decades Using the Lupus Midwest Network. Arthritis Rheumatol 2023;75(4):567-573. doi:10.1002/art.42375. PMID 36227575.",
@@ -2402,10 +2412,10 @@ window.DISEASE_LIT = [
 "checked": true
 },
 {
-"cite": "Barion F, Pardalidis V, Robert A, Kielar C. Understanding the Evidence Gaps in the Epidemiology and Burden of Lupus Nephritis and Membranous Nephropathy: A Targeted Literature Review. J Health Econ Outcomes Res 2026;13(2):120-134. doi:10.36469/001c.166255. PMID 42857648.",
-"url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651649/",
+"cite": "Gisca E, et al. Lupus nephritis in a UK single-centre cohort over four decades. 2021 (accepted manuscript, UCL Discovery).",
+"url": "https://discovery.ucl.ac.uk/id/eprint/10114294/3/",
 "supports": "mortality",
-"quote": "Mortality (5-year): 19%",
+"quote": "The 5-year mortality rates from diagnosis of LN were 24.1% in D1, 4% in D2, 4.3 % in D3 and 6.3% in D4.",
 "checked": true
 }
 ],

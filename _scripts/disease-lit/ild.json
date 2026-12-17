@@ -6,10 +6,10 @@
     "short": "RA-ILD",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 76357,
-    "prevalence_high": 78367,
+    "prevalence_low": 59499,
+    "prevalence_high": 61065,
     "prevalence_region": "US",
-    "prevalence_basis": "Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by US population 334.9 million. Rates are per adult enrollee, so applying them to the total population slightly overstates the count.",
+    "prevalence_basis": "Age- and sex-adjusted RA-ILD prevalence 22.8 (Optum EHR) and 23.4 (MarketScan) per 100,000 adults, 2019-2024 (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult.",
     "mortality5_low": 34.4,
     "mortality5_high": 43.5,
     "mortality5_point": 39,
@@ -48,10 +48,10 @@
     "short": "CTD-ILD (all)",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 145347,
-    "prevalence_high": 156398,
+    "prevalence_low": 113257,
+    "prevalence_high": 121868,
     "prevalence_region": "US",
-    "prevalence_basis": "Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by US population 334.9 million. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate.",
+    "prevalence_basis": "Age- and sex-adjusted prevalence 43.4 (MarketScan) and 46.7 (Optum EHR) per 100,000 adults, 2019-2024, multiplied by about 261 million US adults (2022 census), since the rates are per adult. Covers RA, SSc, SLE, IIM, MCTD and Sjögren's ILD. Per-subtype adjusted rates (Optum/MarketScan): RA 22.8/23.4, SSc 9.8/7.7, SLE 8.6/7.4, IIM 4.6/4.1, MCTD 4.2/3.1, SjD 9.2/8.7. Patients can carry more than one CTD, so subtypes add up to more than the overall rate.",
     "mortality5_low": 46,
     "mortality5_high": 46,
     "mortality5_point": 46,
@@ -90,10 +90,10 @@
     "short": "SSc-ILD",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 24448,
-    "prevalence_high": 32820,
+    "prevalence_low": 19050,
+    "prevalence_high": 25574,
     "prevalence_region": "US",
-    "prevalence_basis": "US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by US population 334.9 million.",
+    "prevalence_basis": "US adjusted prevalence 7.3 per 100,000 (Fan 2020, Optum Clinformatics 2011-2016) to 9.8 per 100,000 (Martins 2026, Optum EHR; MarketScan 7.7), multiplied by about 261 million US adults (2022 census), since the rates are per adult.",
     "mortality5_low": 22,
     "mortality5_high": 55.6,
     "mortality5_point": 26.7,
@@ -139,17 +139,17 @@
       "how_read": "page"
      }
     ],
-    "notes": "Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. median_age 61 is prevalent SSc-ILD in Optum EHR (Martins Table 1)."
+    "notes": "Hyldgaard counts time from ILD diagnosis; mean age at ILD diagnosis was 58.4. The Ontario figure (55.6%) comes from administrative data and is an outlier. median_age 61 is prevalent SSc-ILD in Optum EHR (Martins Table 1). Knarborg counts from SSc diagnosis, which can come before ILD diagnosis, so its 22% likely understates mortality from ILD diagnosis."
    },
    {
     "name": "Myositis-associated ILD (idiopathic inflammatory myopathy, including antisynthetase syndrome)",
     "short": "Myositis ILD",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 13731,
-    "prevalence_high": 15405,
+    "prevalence_low": 10699,
+    "prevalence_high": 12004,
     "prevalence_region": "US",
-    "prevalence_basis": "IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "prevalence_basis": "IIM-ILD age- and sex-adjusted prevalence 4.1 (MarketScan) and 4.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult.",
     "mortality5_low": 7.1,
     "mortality5_high": 22.7,
     "mortality5_point": 15.3,
@@ -181,23 +181,23 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre cohort of 182). No US prevalence figure exists for antisynthetase syndrome alone, so it gets no separate entry. median_age 58 is IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5."
+    "notes": "Survival varies by antibody: antisynthetase (ARS) ILD does well and anti-MDA5 ILD badly (single-centre Chinese cohort of 182, Beijing). The only US prevalence found for antisynthetase syndrome is from Olmsted County, Minnesota (13 patients, 9.21 per 100,000; Coffey 2025), too small to plot separately. median_age 58 is IIM-ILD in Optum EHR; mean age at ILD diagnosis in the Danish cohort was 56.5."
    },
    {
     "name": "Sjögren's disease-associated ILD",
     "short": "Sjögren's ILD",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 29136,
-    "prevalence_high": 30811,
+    "prevalence_low": 22704,
+    "prevalence_high": 24008,
     "prevalence_region": "US",
-    "prevalence_basis": "SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "prevalence_basis": "SjD-ILD age- and sex-adjusted prevalence 8.7 (MarketScan) and 9.2 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult.",
     "mortality5_low": 15.3,
     "mortality5_high": 18,
     "mortality5_point": 15.3,
     "control_mortality5": null,
     "mortality_measure": "allcause",
-    "mortality_basis": "Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18%.",
+    "mortality_basis": "Point: Danish National Patient Registry (142 patients), age-adjusted 5-year survival 84.7% (78.4-91.6) from ILD diagnosis, so mortality 15.3%. High: meta-analysis of 7 studies, pooled 5-year survival 82% (73-91), so mortality 18% (9-27%); the meta-analysis is by a Chinese group.",
     "median_age": 65,
     "stages": [],
     "sources": [
@@ -230,10 +230,10 @@
     "short": "SLE-ILD",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 24783,
-    "prevalence_high": 28801,
+    "prevalence_low": 19311,
+    "prevalence_high": 22443,
     "prevalence_region": "US",
-    "prevalence_basis": "SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by US population 334.9 million.",
+    "prevalence_basis": "SLE-ILD age- and sex-adjusted prevalence 7.4 (MarketScan) and 8.6 (Optum EHR) per 100,000 adults (Martins 2026, Table 3), multiplied by about 261 million US adults (2022 census), since the rates are per adult.",
     "mortality5_low": 8.5,
     "mortality5_high": 23.8,
     "mortality5_point": 16.5,
@@ -258,17 +258,17 @@
       "how_read": "page"
      }
     ],
-    "notes": "Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 10,400-14,100 people; Danish 5-year survival 81.0%) is borderline on prevalence and was not added."
+    "notes": "Not in the requested list. Added because it is clearly above 10,000 and has its own figures in the same two sources. MCTD-ILD (3.1-4.2 per 100,000, about 8,100-11,000 adults; Danish 5-year survival 81.0%) is borderline on prevalence and was not added."
    },
    {
     "name": "Progressive pulmonary fibrosis in autoimmune (SARD) ILD",
     "short": "SARD-ILD PPF",
     "parent": "Autoimmune (SARD) ILD",
     "above10k": true,
-    "prevalence_low": 59883,
-    "prevalence_high": 64436,
+    "prevalence_low": 46662,
+    "prevalence_high": 50210,
     "prevalence_region": "US",
-    "prevalence_basis": "Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by US population 334.9 million. Treat as rough.",
+    "prevalence_basis": "Derived, not a direct count: US CTD-ILD adjusted prevalence 43.4-46.7 per 100,000 (Martins 2026) multiplied by 41.2%, the share of 357 CTD-ILD patients who met PPF criteria over a mean 60.5 months (international cohort, Rheumatol Int 2026), then by about 261 million US adults (2022 census), since the rates are per adult. The cohort giving 41.2% came from specialist centres and was weighted to systemic sclerosis. Treat as rough.",
     "mortality5_low": 37,
     "mortality5_high": 37,
     "mortality5_point": 37,
@@ -314,17 +314,17 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). median_age holds the NEREA mean age at PPF onset."
+    "notes": "Re-check confirmed 63% overall 5-year survival in the full text. No second SARD-PPF cohort reporting 5-year all-cause mortality turned up in PubMed or Europe PMC; the US ILD-PRO registry gives only 24-month death or transplant (9.3-37.6% by subtype). median_age holds the NEREA mean age at PPF onset. 28% of the NEREA cohort (33 IPAF, 12 undifferentiated ILD) had no defined autoimmune disease."
    },
    {
     "name": "Progressive pulmonary fibrosis (non-IPF fibrotic ILD)",
     "short": "PPF (non-IPF)",
     "parent": "Interstitial lung disease",
     "above10k": true,
-    "prevalence_low": 22103,
-    "prevalence_high": 64971,
+    "prevalence_low": 49470,
+    "prevalence_high": 183455,
     "prevalence_region": "France",
-    "prevalence_basis": "French national claims (SNDS) estimate of PF-ILD prevalence, 6.6 to 19.4 per 100,000 persons over 2010-2017, applied to US population 334.9 million. No US prevalence estimate found.",
+    "prevalence_basis": "Low: French national claims (SNDS, PROGRESS), PF-ILD prevalence among enrollees aged 20 and over, rising each year from 6.6 to 19.4 per 100,000 in 2016; 19.4 applied to about 255 million US adults aged 20 and over. High: US MarketScan, age- and sex-adjusted prevalence of chronic fibrosing ILD with a progressive phenotype, IPF excluded, 70.3 per 100,000 adults (Olson 2021, Adv Ther 38:4100), applied to about 261 million US adults.",
     "mortality5_low": 42,
     "mortality5_high": 60.8,
     "mortality5_point": 42,
@@ -361,9 +361,16 @@
       "supports": "mortality",
       "quote": "Median overall survival using Kaplan-Meier estimation was 3.7 years from the start of progression.",
       "how_read": "abstract"
+     },
+     {
+      "cite": "Olson AL, et al. Estimation of the prevalence of progressive fibrosing interstitial lung diseases: systematic literature review and data from a physician survey. Adv Ther 2021;38(7):4100-4114.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8279991",
+      "supports": "prevalence",
+      "quote": "",
+      "how_read": "page"
      }
     ],
-    "notes": "Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival appears to run from fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard."
+    "notes": "Re-check confirmed 58% 5-year survival in the abstract and full text. In the Danish study survival runs from the first follow-up contact after fibrotic-ILD diagnosis, and PPF and non-PPF survival did not differ significantly. A Dutch single-centre cohort (Medicina 2023) reported median transplant-free survival of 2.9 years for PPF, which implies about 70% 5-year mortality under constant hazard."
    },
    {
     "name": "Idiopathic pulmonary fibrosis",
@@ -379,7 +386,7 @@
     "mortality5_point": 61,
     "control_mortality5": 29,
     "mortality_measure": "allcause",
-    "mortality_basis": "Point: UK primary-care matched cohort (OPCRD, 2,210 incident IPF, 2010-2019), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range.",
+    "mortality_basis": "Point: UK primary-care matched cohort (OPCRD, incident IPF 2010-2019; 2,210 patients in the 5-year survival analysis), Kaplan-Meier 5-year survival 39% vs 71% in matched controls, so mortality 61% vs 29%. Low: FinnishIPF nationwide registry (453 incident cases, 2011-2015), 5-year transplant-free survival 45%, so 55%. A US Medicare 5% sample (Raghu 2014) gives median survival 3.8 years, which implies 59.8% at 5 years under constant hazard; consistent with the range.",
     "median_age": 74.9,
     "stages": [],
     "sources": [

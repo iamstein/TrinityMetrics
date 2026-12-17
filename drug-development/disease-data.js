@@ -565,7 +565,7 @@
     "Essential thrombocythemia": "All-cause mortality in an older registry population, not excess mortality.",
     "Neuroendocrine tumours": "Mortality is from overall survival, not relative survival, so it counts deaths from other causes.",
     "Juvenile idiopathic arthritis": "Prevalence counts children only, and mortality rests on 4 deaths.",
-    "Behçet's disease": "The only US prevalence rests on 13 cases; the true count may be under 10,000.",
+    "Behçet's disease": "The only US prevalence rests on a handful of cases; the true count may be under 10,000.",
     "Pulmonary sarcoidosis with fibrosis (Scadding stage IV)": "Prevalence ranges from 2,400 to 40,000; the dot sits at a guess.",
     "Mantle cell lymphoma": "Survival is for 2010-2016; more recent SEER data suggest mortality is now lower.",
     "Hypothyroidism (mostly Hashimoto's)": null
@@ -614,24 +614,27 @@
       "years from diagnosis, so 14.1% mortality, lower than the Swedish 20.2%; mortality is now the range between them.",
       src: { cite: "Survival and prognosis factors in systemic sclerosis: data of a French multicenter cohort, systematic review, " +
         "and meta-analysis. Arthritis Res Ther 2019.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6446383/" } },
-    "SARD-ILD, all": { status: "changed", mort: [15.3, 46], text: "A Danish population-based cohort found 5-year survival of 73 to " +
-      "85% across the kinds of autoimmune ILD, so 15 to 27% mortality, much lower than the UK primary-care cohort's 46%. " +
-      "Mortality is now the range from the lowest to the highest; the matched controls' 21% belong to the UK figure.",
+    "SARD-ILD, all": { status: "changed", mort: [27, 46], text: "A Danish population-based cohort found 5-year survival of 73 to " +
+      "85% across the kinds of autoimmune ILD other than rheumatoid arthritis, which it left out; Danish RA-ILD had 39% " +
+      "mortality. Weighted by how common each kind is in the US, the Danish figures give about 27%, against the UK " +
+      "primary-care cohort's 46%; mortality is the range between them. The matched controls' 21% belong to the UK figure.",
       src: { cite: "Interstitial lung disease in connective tissue diseases: survival patterns in a population-based cohort. " +
         "J Clin Med 2021.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8584507/" } },
-    "Progressive SARD-ILD": { status: "caveat", text: "A Shanghai cohort of progressive fibrosing ILD of mixed causes, 39% of it " +
-      "autoimmune, found 48% alive at five years, so 52% mortality, higher than the figure here; no second cohort of progressive " +
-      "autoimmune ILD alone was found.", src: { cite: "Predictors of mortality in progressive fibrosing interstitial lung diseases. " +
+    "Progressive SARD-ILD": { status: "caveat", text: "A Shanghai cohort of progressive fibrosing ILD (132 patients) found 48% " +
+      "alive at five years overall, but 62% in its subgroup with autoimmune or autoimmune-featured ILD, close to the 63% here. " +
+      "The prevalence is derived from a share in one specialist cohort.", src: { cite: "Predictors of mortality in progressive fibrosing interstitial lung diseases. " +
         "Front Pharmacol 2021.", url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8546258/" } },
-    "Pemphigus vulgaris": { status: "caveat", text: "An Israeli cohort of 245 people with pemphigus found 93.4% alive at five " +
-      "years, so 6.6% mortality, far below the UK cohort's 37.7%. The UK patients were around 71, and their matched controls had " +
-      "15.2%; both studies find mortality two to three times that of people the same age.", src: { cite: "Kridin K, et al. " +
+    "Pemphigus vulgaris": { status: "changed", mort: [6.6, 37.7], text: "An Israeli cohort of 245 people with pemphigus found " +
+      "93.4% alive at five years, so 6.6% mortality, far below the UK cohort's 37.7%; mortality is now the range between them. " +
+      "The UK patients were around 71 and followed for a median of 2 years, and their matched controls had 15.2%; both studies " +
+      "find mortality two to three times that of people the same age. The excess view subtracts the UK controls' 15.2% from " +
+      "both ends, so its low end reads zero; the Israeli cohort's standardized mortality ratio of 2.4 means about 4% excess.", src: { cite: "Kridin K, et al. " +
       "Mortality and cause of death in patients with pemphigus. Acta Derm Venereol 2017.",
       url: "https://www.medicaljournals.se/acta/content/html/10.2340/00015555-2611" } },
     "Eosinophilic esophagitis": { text: "A second claims study, for 2020-2023, gives 147.4 per 100,000, about 490,000 people, " +
       "agreeing with the prevalence here; the mortality has one source." },
     "Immune thrombocytopenia": { text: "An Oklahoma study gives 11.2 per 100,000, about 37,500 people, inside the prevalence " +
-      "range here; the mortality has one source.", src: { cite: "Terrell DR, et al. Prevalence of primary immune thrombocytopenia " +
+      "range here; the mortality has one source.", supports: "prevalence", src: { cite: "Terrell DR, et al. Prevalence of primary immune thrombocytopenia " +
       "in Oklahoma. Am J Hematol 2012.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3429719" } }
   };
   SECOND["Pulmonary sarcoidosis with fibrosis (Scadding stage IV)"] = { status: "changed", text: "An independent check found " +
@@ -659,6 +662,8 @@
   // The full recheck: every entry read again by separate agents told to
   // look for errors. Where it changed a figure or the note, the result is
   // added here; "status" replaces the entry's result.
+  var ADULT = "The rates are per adult, and had been multiplied by the whole population; the prevalence now uses US adults, " +
+    "about a fifth lower.";
   var RECHECK = {
     "Pancreas, metastatic": { status: "changed", text: "The constant rate overstates years lived for a cancer this lethal; " +
       "calibrated on lung cancer, where a published count exists, the count is about 29,000, now the low end of a range." },
@@ -689,7 +694,32 @@
     "Acute lymphocytic leukemia": { text: "The note now says that most of the people counted are childhood survivors, probably cured." },
     "Brain and nervous system": { text: "The note now says the count is of malignant tumours only." },
     "Breast (female), metastatic": { text: "The note's explanation of the derived check was corrected." },
-    "Non-small cell lung cancer, metastatic (stage IV)": { text: "The note now says the derivation only explains the cap." }
+    "Non-small cell lung cancer, metastatic (stage IV)": { text: "The note now says the derivation only explains the cap." },
+    "SARD-ILD, all": { text: ADULT },
+    "Rheumatoid arthritis ILD": { status: "changed", text: ADULT },
+    "Systemic sclerosis ILD": { status: "changed", text: ADULT },
+    "Myositis ILD": { status: "changed", text: ADULT + " A US prevalence for antisynthetase syndrome does exist, from 13 " +
+      "patients; the note now says so." },
+    "Sjögren's ILD": { status: "changed", text: ADULT },
+    "Lupus ILD": { status: "changed", text: ADULT },
+    "Progressive SARD-ILD": { status: "changed", text: ADULT + " 28% of the mortality cohort had no defined autoimmune disease." },
+    "Systemic sclerosis": { status: "changed", text: "The low prevalence applied a rate per adult to the whole population; it " +
+      "now uses US adults, 67,600." },
+    "Psoriatic arthritis": { status: "changed", text: "The high prevalence applied a rate per adult to the whole population; " +
+      "with US adults it is 474,000, now the low end." },
+    "Axial spondyloarthritis": { status: "changed", text: "The low prevalence now uses US adults, 235,000. An Israeli cohort " +
+      "gives about 7% mortality, now the low end." },
+    "Giant cell arteritis": { status: "changed", text: "The point mortality was one of two derivations from the same paper that " +
+      "disagree (19.5 and 23.1%); it is now their midpoint, 21.3%, and the note says why the paper's figure runs low." },
+    "Hypothyroidism (mostly Hashimoto's)": { text: "The prevalence counted only people with an abnormal blood test, leaving out " +
+      "those treated; with them, NHANES 2009-2012 gives 32 million, now the high end." },
+    "Primary biliary cholangitis": { status: "changed", text: "The high prevalence applied a rate per adult to the whole " +
+      "population; it is now the authors' own count, 105,506 adults." },
+    "Lupus nephritis": { status: "changed", text: "The 19% high mortality, taken from a review, is not in the paper it cites, " +
+      "which gives 7.3%; mortality is now 7.3 to 11%." },
+    "Progressive pulmonary fibrosis, not IPF": { status: "changed", text: "A US estimate exists (Olson 2021, 70.3 per 100,000 " +
+      "adults), and the French rate was per adult aged 20 and over; prevalence is now 49,000 to 183,000." },
+    "Bullous pemphigoid": { text: "The high prevalence is a German rate applied to the US; the note now says so." }
   };
   function audit(n) {
     var a = auditSecond(n), re = RECHECK[n.name];
@@ -773,7 +803,7 @@
       var sec = SECOND[n.name];
       if (sec && sec.mort) { n.mort = sec.mort; delete n.mortMid; }
       if (sec && sec.src && n.sources) {
-        n.sources = n.sources.concat([{ cite: sec.src.cite, url: sec.src.url, supports: "mortality", checked: true, quote: "" }]);
+        n.sources = n.sources.concat([{ cite: sec.src.cite, url: sec.src.url, supports: sec.supports || "mortality", checked: true, quote: "" }]);
       }
       n.audit = audit(n); n.excess = excess(n);
     }

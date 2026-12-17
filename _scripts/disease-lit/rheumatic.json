@@ -97,7 +97,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Age is mean age at diagnosis (39) in the Norwegian adult-onset EA-2019 cohort; the UK cohort mean age at entry was about 51. No median reported."
+    "notes": "Age is mean age at diagnosis (39) in the Norwegian incident EA-2019 cohort (about 5% juvenile-onset); the UK cohort mean age at entry was about 51. No median reported."
    },
    {
     "name": "Sjögren's disease",
@@ -153,23 +153,23 @@
       "how_read": "page"
      }
     ],
-    "notes": "The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted)."
+    "notes": "The Olmsted survival sentence lists four numbers for three time points. 93.7% is read as 5-year because it fits the ordering of the 10- and 20-year values, but the text is garbled. Western Australia hospital-registry primary SjD (204 deaths/4527.5 PY, median index age 64) gives a derived constant-hazard 5-year figure of about 20% vs 13% in controls, averaged over 25 years of follow-up. Age is mean age at diagnosis (Olmsted). Helmick 2008 estimated 0.4 to 3.1 million adults with primary Sjögren's, using broader criteria; the range here is physician-diagnosed primary Sjögren's only."
    },
    {
     "name": "Systemic sclerosis",
     "short": "Scleroderma",
     "parent": "Rheumatic",
     "above10k": true,
-    "prevalence_low": 86739,
+    "prevalence_low": 67589,
     "prevalence_high": 146016,
     "prevalence_region": "US",
-    "prevalence_basis": "US rates applied to 334.9 million. Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020). High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults.",
+    "prevalence_basis": "Low: Optum commercially insured adults 2011-2016, age/sex-adjusted 25.9 per 100,000 (Fan 2020), applied to about 261 million US adults. High: applied to 334.9 million. High: Olmsted County 2015, 436 per million (Coffey 2021). MarketScan with 2 or more claims gave 41.5 per 100,000 (139,000). The ≥1 claim definition gave 72.1. Helmick 2008: 49,000 adults.",
     "mortality5_low": 20.2,
     "mortality5_high": 20.2,
     "mortality5_point": 20.2,
     "control_mortality5": 7.1,
     "mortality_measure": "allcause",
-    "mortality_basis": "Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%.",
+    "mortality_basis": "Swedish nationwide incident SSc 2004-2015 vs 1:5 matched general-population comparators. Kaplan-Meier 5-year survival 79.8% vs 92.9%. Low: French multicentre cohort (625 patients, 2000-2013, tertiary centres), 5-year survival 85.9% from diagnosis (Pokeerbux 2019).",
     "median_age": 58.7,
     "stages": [],
     "sources": [
@@ -251,17 +251,17 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases."
+    "notes": "The Olmsted cohort is small (29 incident DM cases; 95% CI on 5-year survival 59-93%) and covers DM only. Swedish IIM mortality is front-loaded (HR 9.6 in the first year), so a constant-hazard derivation is rough. Age is the mean age in the Olmsted DM cohort. Claims prevalence counts can include miscoded cases. The Olmsted 95% CI on 5-year mortality is 7 to 41%; excess mortality was confined to myopathic dermatomyositis (SMR 3.1) and absent in clinically amyopathic dermatomyositis (SMR 1.1)."
    },
    {
     "name": "Psoriatic arthritis",
     "short": "Psoriatic arth.",
     "parent": "Rheumatic",
     "above10k": true,
-    "prevalence_low": 520000,
-    "prevalence_high": 608848,
+    "prevalence_low": 474425,
+    "prevalence_high": 520000,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). High: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021) applied to 334.9 million.",
+    "prevalence_basis": "High: US random-digit telephone survey, self-reported physician-diagnosed PsA 0.25%, about 520,000 people (Gelfand 2005). Low: Olmsted County adult point prevalence 181.8 per 100,000 in 2015 (Karmacharya 2021), applied to about 261 million US adults.",
     "mortality5_low": 4.2,
     "mortality5_high": 6,
     "mortality5_point": 6,
@@ -314,16 +314,16 @@
     "short": "Axial SpA / AS",
     "parent": "Rheumatic",
     "above10k": true,
-    "prevalence_low": 301410,
+    "prevalence_low": 234864,
     "prevalence_high": 1700000,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: diagnosed AS in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to 334.9 million. High: NHANES 2009-2010 survey, SpA by Amor criteria 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million.",
-    "mortality5_low": 9.5,
+    "prevalence_basis": "Low: diagnosed ankylosing spondylitis (at least one ICD code) in MarketScan adults, 0.09% in 2016 (Walsh 2019), applied to about 261 million US adults. This counts AS only, not all axSpA. High: NHANES 2009-2010 survey, SpA by Amor criteria, axial and peripheral, 0.9%, an estimated 1.7 million adults aged 20-69, which includes undiagnosed cases (Reveille 2012). Kaiser Northern California coded prevalence: axSpA 2.26 and AS 1.07 per 1000. ESSG criteria gave 2.7 million.",
+    "mortality5_low": 7.2,
     "mortality5_high": 9.5,
-    "mortality5_point": 9.5,
+    "mortality5_point": null,
     "control_mortality5": 5.3,
     "mortality_measure": "derived",
-    "mortality_basis": "Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard.",
+    "mortality_basis": "Western Australia hospitalized AS vs matched comparators: 20.0 vs 10.8 deaths per 1000 PY; 1-exp(-0.020*5)=9.5% vs 1-exp(-0.0108*5)=5.3%, assuming constant hazard. Low: Israeli HMO cohort, 667 deaths among 5,930 patients over a median 7.5 years, roughly 15 per 1000 person-years, so about 7.2% at 5 years.",
     "median_age": 48.5,
     "stages": [],
     "sources": [

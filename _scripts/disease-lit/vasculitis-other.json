@@ -12,10 +12,10 @@
     "prevalence_basis": "US counts of adults aged 50 and over: 214,000 in 2015 (Olmsted County rates applied to 2015 US population, Crowson & Matteson 2017) and 228,000 in 2005 (National Arthritis Data Workgroup, Lawrence 2008).",
     "mortality5_low": 17.2,
     "mortality5_high": 25.8,
-    "mortality5_point": 19.5,
+    "mortality5_point": 21.3,
     "control_mortality5": null,
     "mortality_measure": "derived",
-    "mortality_basis": "Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes (my subtraction; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%.",
+    "mortality_basis": "Point: Danish nationwide cohort (Sorensen 2026). GCA+diabetes 5-yr cumulative mortality 34.6% minus risk difference 15.1% vs GCA-only patients gives 19.5% for GCA without diabetes, and the same paper's relative risk of 1.5 gives 34.6/1.5 = 23.1%; the point is their midpoint, 21.3% (both derived here; the GCA-only group was matched to the diabetic group on sex and birth year, mean age 75.1). Low: Spanish ARTESER registry, 37.86 deaths per 1000 person-years over 5 years; 1-exp(-0.03786*5)=17.2%. High: Danish nationwide cohort (Therkildsen 2022), 10-yr mortality 45%; constant hazard gives 1-sqrt(0.55)=25.8%.",
     "median_age": 75,
     "stages": [],
     "sources": [
@@ -55,7 +55,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. median_age is the mean age (75.1) of the Danish GCA-only group, not a median."
+    "notes": "No population-based study opened gives 5-yr all-cause mortality directly for all GCA patients, so all three figures are derived. In Therkildsen, excess mortality over matched controls is concentrated in year 1; the adjusted 10-yr risk difference was only 2.1%. Control mortality is left null because the point-estimate cohort reports no matched non-GCA group. median_age is the mean age (75.1) of the Danish GCA-only group, not a median. Sorensen's GCA-only group was indexed up to 1 year after diagnosis, so early deaths are partly missed and the figure understates mortality from diagnosis. ARTESER's rate comes from a mean follow-up of 2.18 years."
    },
    {
     "name": "Polymyalgia rheumatica",
@@ -216,7 +216,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Borderline on the 10,000 threshold. The Olmsted estimate rests on 13 cases (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. median_age is the Korean cohort mean age; the Olmsted mean age was 31."
+    "notes": "Borderline on the 10,000 threshold. The Olmsted study found 13 incident cases in total; the 2000 point prevalence rests on far fewer (its CI implies about 5) (95% CI 0.64-9.84 per 100,000, i.e. about 2,100-33,000 people). above10k is set true because that is the only population-based US estimate, but the true count could be well under 10,000. The Korean mortality hazard is highest in year 1 (HR 2.66), so constant hazard slightly understates 5-yr mortality. median_age is the Korean cohort mean age; the Olmsted mean age was 31."
    },
    {
     "name": "Sarcoidosis",
@@ -226,7 +226,7 @@
     "prevalence_low": 118000,
     "prevalence_high": 201000,
     "prevalence_region": "US",
-    "prevalence_basis": "US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (Baughman 2016, Optum, adults) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population.",
+    "prevalence_basis": "US claims rates x 334.9 million: MarketScan 7-yr prevalence of 35.22 per 100,000 gives 118,000 (low, strict definition of 2+ claims at least 1 year apart). The commonly cited 60 per 100,000 (attributed to Baughman 2016 by Nam 2022 and review tables; Baughman's abstract gives only rates by race, such as 49.8 in white and 141.4 in Black adults, Optum 2010-2013) gives 201,000 (high). Both rates come from adults or insured people and were applied to the total population.",
     "mortality5_low": 6,
     "mortality5_high": 6.9,
     "mortality5_point": 6.9,
@@ -335,7 +335,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and I could not confirm from the page text whether its denominator is children under 16 or under 19. The mortality figure comes from the older JRA definition and rests on only 4 deaths. median_age is the mean age at diagnosis (8.2)."
+    "notes": "Prevalence counts only children. Adults living with JIA that began in childhood are not counted, so the true number living with JIA is higher. The Olmsted rate rests on small numbers (CI 31-85 per 100,000), and The paper names only the Olmsted County population as the denominator, but 71 incident cases at 10.3 per 100,000 over 20 years implies about 34,000 people, so children aged 18 or under; the rate is age- and sex-adjusted to the 2010 US white population. The mortality figure comes from the older JRA definition and rests on only 4 deaths. median_age is the mean age at diagnosis (8.2)."
    },
    {
     "name": "Antiphospholipid syndrome",

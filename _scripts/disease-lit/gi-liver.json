@@ -48,7 +48,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract."
+    "notes": "The 5-year figure is derived from crude rates over long follow-up, not from a cumulative incidence at 5 years. The cohort is Canadian (Manitoba). The Swedish nationwide cohort (Olen, Gut 2020) gives a CD hazard ratio of 1.6 vs matched references but no subtype absolute rates in the abstract. The lower pre-biologic rate partly reflects the cohort's younger age in 1984-2000, not only the era; its matched controls had 631 per 100,000 (3.1%)."
    },
    {
     "name": "Ulcerative colitis",
@@ -97,7 +97,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates."
+    "notes": "Excess mortality over matched controls is small (HR 1.03 in Manitoba; 1.4 in the Swedish nationwide cohort, Olen Gut 2020). The 5-year figure is derived from crude long-term rates. The lower pre-biologic rate partly reflects the cohort's younger age in 1984-2000; its matched controls had 918 per 100,000 (4.5%), above the UC cases."
    },
    {
     "name": "Celiac disease",
@@ -210,9 +210,9 @@
     "parent": "Gastrointestinal and liver",
     "above10k": true,
     "prevalence_low": 98100,
-    "prevalence_high": 137000,
+    "prevalence_high": 105506,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults. Both applied to a US population of 334.9 million.",
+    "prevalence_basis": "Low: FOLD consortium (11 US health systems, 2003-2014), 12-year prevalence 29.3 per 100,000. applied to a US population of 334.9 million; it is a 12-year period prevalence, which counts everyone with PBC at any time in those years, so it overstates a count at one time. High: Komodo national claims 2021, adjusted 40.9 per 100,000 adults, which the authors give as 105,506 US adults (Levy 2025).",
     "mortality5_low": 10.8,
     "mortality5_high": 16.6,
     "mortality5_point": 13.6,
@@ -268,7 +268,7 @@
     "prevalence_low": 13900,
     "prevalence_high": 45500,
     "prevalence_region": "US",
-    "prevalence_basis": "Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean, about 13.6 per 100,000, is my own average. Both applied to a US population of 334.9 million.",
+    "prevalence_basis": "Low: Kaiser Permanente Northern California 2005, age-adjusted 4.15 per 100,000. High: Olmsted County MN 2000, 20.9 per 100,000 men and 6.3 per 100,000 women; the unweighted mean of the two, about 13.6 per 100,000, is not a published figure. Both applied to a US population of 334.9 million.",
     "mortality5_low": 9.1,
     "mortality5_high": 15,
     "mortality5_point": 9.1,
@@ -307,7 +307,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Low is above 10,000 in either case. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The median_age field holds a mean age at diagnosis (44)."
+    "notes": "US prevalence estimates are small and old (KPNC 2005, Olmsted 2000, 22 cases). The KPNC full text gives 4.03 per 100,000 overall, against 4.15 in the abstract. Either figure gives a low of about 13,500 to 13,900. No matched-control 5-year mortality was found. A UK GPRD cohort (Card 2008) reported HR 2.92 vs the general population. The median_age field holds a mean age at diagnosis (44)."
    },
    {
     "name": "Eosinophilic esophagitis",
