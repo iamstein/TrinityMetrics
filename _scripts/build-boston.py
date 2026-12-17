@@ -50,6 +50,8 @@ PARKS = {
     "Millennium Park": "Millennium Park", "Olmsted Park": "Olmsted Park", "Back Bay Fens": "The Fens",
     "Constitution Beach": "Constitution Beach", "Brook Farm": "Brook Farm", "Jamaica Pond Park": "",
 }
+# Names that give a neighbourhood away without holding the whole of its name.
+GIVES_AWAY = {"Jamaica Pond"}
 LAKE_KM2 = 0.04
 LAKE_LABEL_KM2 = 0.1
 
@@ -183,7 +185,7 @@ def main(nbhd_path, census_path, parks_path, lakes_path, river_path, dst):
                 "shape": s, "lx": round(lp.x, 5), "ly": round(lp.y, 5)}
         if p["gnis_name"] and km2 >= LAKE_LABEL_KM2:
             item["label"] = p["gnis_name"]
-            if hood_re.search(p["gnis_name"]):
+            if hood_re.search(p["gnis_name"]) or p["gnis_name"] in GIVES_AWAY:
                 item["hint"] = True
         data.append(item)
         print("water", p["gnis_name"], round(km2, 2), "km2")

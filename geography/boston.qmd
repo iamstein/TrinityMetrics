@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612122000">
+<link rel="stylesheet" href="countries.css?v=202612161200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -44,9 +44,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="boston-data.js?v=202612122000"></script>
-<script src="boston-notes.js?v=202612122000"></script>
-<script src="countries.js?v=202612122000"></script>
+<script src="boston-data.js?v=202612161200"></script>
+<script src="boston-notes.js?v=202612161200"></script>
+<script src="countries.js?v=202612161200"></script>
 ```
 
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
@@ -59,6 +59,9 @@ resources:
   returns to the one before. Tap a neighbourhood to show it instead; Next
   carries on from there. *Find it* names a neighbourhood and you tap it.
   *Name it* shows one in a darker colour and you name it.
+- **Learn it, no names on the map** is *Learn it* with the neighbourhood
+  names left off the map, so only the one shown is named, above it. Pick a
+  neighbourhood you think you know, then tap it to check.
 - **Once done** says what happens to a neighbourhood once it is done in
   *Find it* and *Name it*; in *Learn it* a neighbourhood always goes back to
   plain when you move on. *Stays coloured* keeps it in green, yellow or red,
@@ -93,8 +96,8 @@ Somerville, Brookline, Newton, Quincy, Milton and the rest.
 No roads are drawn. The bigger parks are shaded green, such as Franklin Park, the
 Arnold Arboretum and Boston Common, and the Charles River and the bigger
 ponds blue. A park or pond whose name holds a neighbourhood's, such as
-Jamaica Pond, is named only in *Learn it*, since the name would give the
-neighbourhood away. Where two names would overlap, one is left off until
+Jamaica Pond, is named only in *Learn it* with names on the map, since the
+name would give the neighbourhood away. Where two names would overlap, one is left off until
 the map is zoomed in. **Search the map**, above it, takes the name of any
 neighbourhood, park or pond drawn on the map, offers names as you
 type, and moves the map to it with a red pin on it; *Clear pin* takes the

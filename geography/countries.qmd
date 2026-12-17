@@ -17,7 +17,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612122000">
+<link rel="stylesheet" href="countries.css?v=202612161200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -45,9 +45,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612122000"></script>
-<script src="yakko-order.js?v=202612122000"></script>
-<script src="countries.js?v=202612122000"></script>
+<script src="world-countries.js?v=202612161200"></script>
+<script src="yakko-order.js?v=202612161200"></script>
+<script src="countries.js?v=202612161200"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -57,7 +57,8 @@ resources:
   it. Next, the right arrow key or the space bar moves on; Back or the left
   arrow key returns to the one before. Tap a country in the round to show it
   instead, coloured and named, and Next carries on from there; tap any other
-  to have it named. *Find it* names a
+  to have it named. The map has no names written on it, so you can guess a
+  country, then tap it to check. *Find it* names a
   country and you tap it. *Name it* colours a country orange and you name
   it.
 - **Once done** says what happens to a country once it is done. *Stays
@@ -125,7 +126,7 @@ it again to sort the other way.
 
 ```{=html}
 <div id="geo-worldtable"></div>
-<script src="world-population.js?v=202612122000"></script>
+<script src="world-population.js?v=202612161200"></script>
 <script>
 (function () {
   var figs = window.WORLD_POPULATION || {};

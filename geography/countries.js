@@ -1,7 +1,9 @@
 /* Countries of the World: a map quiz.
 
    Three ways to play. "Learn it" colours each country in turn and names it,
-   on screen and aloud, and the player presses Next. "Find it" names a
+   on screen and aloud, and the player presses Next. On a map that writes
+   the places' names in Learn it, a second choice leaves them off, so the
+   player can guess a place and tap it to check. "Find it" names a
    country and the player taps it on the map. "Name it" colours a country
    and the player picks its name from four, or types it. The map can show the whole world or one continent, and it
    pans and zooms with a drag, a pinch, the mouse wheel or the buttons.
@@ -119,6 +121,7 @@ window.geoSortTable = function (table) {
     if (q.level) { settings.level = Number(q.level) - 1; }
     if (q.groups) { settings.groups = q.groups.split(","); }
     if (q.speak) { settings.speak = q.speak === "on"; }
+    if (q.names) { settings.names = q.names === "on"; }
   })();
   if (!VIEWS[settings.view]) { settings.view = CFG ? VIEW_NAMES[0] : "Europe"; }
   if (SETS && !SETS.some(function (x) { return x.key === settings.set; })) { settings.set = SETS[0].key; }
@@ -126,6 +129,9 @@ window.geoSortTable = function (table) {
   if (typeof settings.speak !== "boolean") { settings.speak = false; }
   // keep: a place stays coloured once it is done; false is the harder game.
   if (typeof settings.keep !== "boolean") { settings.keep = true; }
+  // names: Learn it writes the places' names on the map, where the map has
+  // them; false names only the place shown, above the map.
+  if (typeof settings.names !== "boolean") { settings.names = true; }
   // follow: in Learn it the map moves and zooms to each place. It starts
   // off on the Massachusetts and Newton maps, which fit on one screen, and
   // on for the world, whose small countries are lost without it.
@@ -175,6 +181,11 @@ window.geoSortTable = function (table) {
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function inSet(c) { return !SETS || c.set === settings.set; }
   function sayOf(e) { return e.say || e.name; }
+  // Whether Learn it has names to write on this map: not on the world's,
+  // nor for roads.
+  function writesNames() {
+    return !!CFG && DATA.some(function (c) { return c.quiz && inSet(c) && !c.line && (CFG.learnNames || c.cx !== undefined); });
+  }
 
   // ---- data -----------------------------------------------------------
 
@@ -565,17 +576,18 @@ window.geoSortTable = function (table) {
     // Labels, on top: a reference street's name always, and in Learn it
     // the name of each place with a centre, under its dot.
     labelEls = [];
+    var learnLabels = settings.mode === "learn" && (settings.names || !writesNames());
     DATA.forEach(function (c) {
       // A map that asks for it (Massachusetts) names every town in the
       // view in Learn it, at its label point, the round's own first and
       // then the biggest.
-      var named = CFG && CFG.learnNames && settings.mode === "learn" && !c.line &&
+      var named = CFG && CFG.learnNames && learnLabels && !c.line &&
         c.set === settings.set && inView(c, viewName());
       // A river's or park's name that holds a town's (Westfield River) is
-      // shown in Learn it only, where it gives nothing away.
-      if (natureOff(c) || (c.hint && settings.mode !== "learn")) { return; }
+      // shown only with the towns' own names, where it gives nothing away.
+      if (natureOff(c) || (c.hint && !learnLabels)) { return; }
       var text = (c.ref || c.deco || c.town || c.state) && c.label ? c.label :
-        (c.cx !== undefined && settings.mode === "learn" && inGame(c)) || named ? c.name : "";
+        (c.cx !== undefined && learnLabels && inGame(c)) || named ? c.name : "";
       if (!text) { return; }
       var t = document.createElementNS(SVGNS, "text");
       t.setAttribute("class", "geo-label" + (c.ref ? " is-street" : c.deco ? " is-" + c.deco : c.town || c.state ? " is-town" : " is-place") +
@@ -1393,10 +1405,17 @@ window.geoSortTable = function (table) {
           save(); start();
         }));
     }
+    // "quiet" is Learn it with no names on the map.
+    var quiet = writesNames();
     opts.appendChild(radioRow("geo-mode", "Game",
-      [["learn", "Learn it: see each " + noun().one + " named, then Next"], ["find", "Find it: tap the named " + noun().one],
-       ["name", "Name it: name the orange " + noun().one]],
-      settings.mode, function (v) { settings.mode = v; save(); start(); }));
+      [["learn", "Learn it: see each " + noun().one + " named, then Next"]]
+        .concat(quiet ? [["quiet", "Learn it, no names on the map: guess a " + noun().one + ", then tap it to check"]] : [])
+        .concat([["find", "Find it: tap the named " + noun().one], ["name", "Name it: name the orange " + noun().one]]),
+      quiet && settings.mode === "learn" && !settings.names ? "quiet" : settings.mode, function (v) {
+        if (quiet && (v === "learn" || v === "quiet")) { settings.names = v === "learn"; }
+        settings.mode = v === "quiet" ? "learn" : v;
+        save(); start();
+      }));
     opts.appendChild(radioRow("geo-answer", "Naming",
       [["choose", "Choose from four"], ["type", "Type the name"]],
       settings.answer, function (v) { settings.answer = v; save(); start(); }));

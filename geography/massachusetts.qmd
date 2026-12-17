@@ -16,7 +16,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612122000">
+<link rel="stylesheet" href="countries.css?v=202612161200">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -48,9 +48,9 @@ starts that map, as the Map setting below does.
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="massachusetts-data.js?v=202612122000"></script>
-<script src="massachusetts-notes.js?v=202612122000"></script>
-<script src="countries.js?v=202612122000"></script>
+<script src="massachusetts-data.js?v=202612161200"></script>
+<script src="massachusetts-notes.js?v=202612161200"></script>
+<script src="countries.js?v=202612161200"></script>
 ```
 
 - **What to learn** is the cities and towns, or the major roads: the
@@ -100,6 +100,10 @@ starts that map, as the Map setting below does.
   Metro Boston town, and about fifty of the best-known towns in the rest
   of the state, also say what they are known for. *Find it* names one
   and you tap it. *Name it* shows one the same way and you name it.
+- **Learn it, no names on the map** is *Learn it* with the town names left
+  off the map, so only the one shown is named, above it. Pick a town you
+  think you know, then tap it to check. It is offered for the towns; the
+  roads asked are never named on the map.
 - **Once done** says what happens to a town or road once it is done in
   *Find it* and *Name it*; in *Learn it* a town always goes back to its
   plain colour when you move on. *Stays
@@ -114,8 +118,8 @@ starts that map, as the Map setting below does.
   forests and reservations, such as the Blue Hills, Mount Greylock and the
   Cape Cod National Seashore. They are there to help find the way and are
   never asked. A name that holds a town's name, such as the Westfield River
-  or Savoy Mountain State Forest, is written only in *Learn it*, since it
-  would give the town away. *Hidden* takes them off the map.
+  or Savoy Mountain State Forest, is written only in *Learn it* with names
+  on the map, since it would give the town away. *Hidden* takes them off the map.
 - **Read aloud** starts off. Turned on, it says the names: the one being
   learned, the one to find (once; a right tap moves on without saying it
   again), and the answer in *Name it* once it is shown. The 🔊 button says it
