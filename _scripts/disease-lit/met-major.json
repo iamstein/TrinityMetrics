@@ -48,7 +48,7 @@
     "prevalence_method": "published",
     "prevalence_low": 140230,
     "prevalence_high": 169347,
-    "prevalence_basis": "Published back-calculation (Gallicchio et al., JNCI 2022), women, de novo plus recurrent: 140,230 on 1 Jan 2018; 169,347 projected for 1 Jan 2025 (latest, preferred). Earlier Mariotto et al. 2017: 154,794 by 1 Jan 2017. Derived check (de novo only): 321,910 x 0.06 = 19,315/yr; mean years = -5/ln(0.338) = 4.61; 19,315 x 4.61 = 89,031, well below the published figure because about 60% of prevalent cases are recurrences.",
+    "prevalence_basis": "Published back-calculation (Gallicchio et al., JNCI 2022), women, de novo plus recurrent: 140,230 on 1 Jan 2018; 169,347 projected for 1 Jan 2025 (latest, preferred). Earlier Mariotto et al. 2017: 154,794 by 1 Jan 2017. Derived check (de novo only): 321,910 x 0.06 = 19,315/yr; mean years = -5/ln(0.338) = 4.61; 19,315 x 4.61 = 89,031, below the published total because about 61% of prevalent cases are recurrences (Gallicchio Table 1: de novo 54,117 of 140,230). The derived de novo figure itself overshoots the published de novo 54,117, because a constant rate overstates years lived.",
     "new_cases_per_year": 321910,
     "distant_share_pct": 6,
     "distant_rel_survival5": 33.8,
@@ -156,9 +156,9 @@
     "short": "Pancreas met.",
     "above10k": true,
     "prevalence_method": "derived",
-    "prevalence_low": null,
+    "prevalence_low": 29000,
     "prevalence_high": 50926,
-    "prevalence_basis": "Derived: 67,530 new cases x 0.51 distant = 34,440 de novo metastatic/yr; mean years = -5/ln(0.034) = 1.48; 34,440 x 1.48 = 50,926. Counts only people metastatic at diagnosis (excludes recurrences), so in that sense a lower bound; but constant hazard overstates years lived when most deaths come in the first months, so this may overstate the de novo pool.",
+    "prevalence_basis": "Derived: 67,530 new cases x 0.51 distant = 34,440 de novo metastatic/yr; mean years = -5/ln(0.034) = 1.48; 34,440 x 1.48 = 50,926. Leaving out recurrences pulls it down, but for a cancer this lethal the constant rate pulls it up more. Calibrated on lung, where the published count of people metastatic at diagnosis (121,943; Gallicchio 2022) over those diagnosed a year (95,723) gives 1.27 years lived against 2.22 from the constant rate, a ratio of 0.57, this gives about 29,000, the low end.",
     "new_cases_per_year": 67530,
     "distant_share_pct": 51,
     "distant_rel_survival5": 3.4,
@@ -181,9 +181,9 @@
     "short": "Liver met.",
     "above10k": true,
     "prevalence_method": "derived",
-    "prevalence_low": null,
+    "prevalence_low": 7700,
     "prevalence_high": 13374,
-    "prevalence_basis": "Derived: 42,340 new cases x 0.21 distant = 8,891 de novo metastatic/yr; mean years = -5/ln(0.036) = 1.50; 8,891 x 1.50 = 13,374. Counts only people metastatic at diagnosis, so a lower bound on that account; constant hazard likely overstates years lived for a cancer this lethal.",
+    "prevalence_basis": "Derived: 42,340 new cases x 0.21 distant = 8,891 de novo metastatic/yr; mean years = -5/ln(0.036) = 1.50; 8,891 x 1.50 = 13,374. Counts only people metastatic at diagnosis, so a lower bound on that account; constant hazard likely overstates years lived for a cancer this lethal. Calibrated on lung, where the published count of people metastatic at diagnosis (121,943; Gallicchio 2022) over those diagnosed a year (95,723) gives 1.27 years lived against 2.22 from the constant rate, a ratio of 0.57, the count is about 7,700, the low end.",
     "new_cases_per_year": 42340,
     "distant_share_pct": 21,
     "distant_rel_survival5": 3.6,
@@ -198,7 +198,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "SEER site is liver and intrahepatic bile duct only; extrahepatic bile duct is not included. No published metastatic prevalence estimate found. Close to the 10,000 line: above10k is true only because the derived central value is 13,374, and the constant-hazard caveat could take it below."
+    "notes": "SEER site is liver and intrahepatic bile duct only; extrahepatic bile duct is not included. No published metastatic prevalence estimate found. Close to the 10,000 line: above10k is true only because the derived central value is 13,374, and the lung calibration takes it below, so the entry may not belong on the chart."
    },
    {
     "parent": "Stomach",
@@ -462,7 +462,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "No published estimate found. SEER summary-stage 'distant' for head and neck sites can include some extensive nodal or local spread, not only distant organ metastasis, which may explain the fairly high 36% 5-year survival; treat as broader than strict M1."
+    "notes": "No published estimate found. The 36% 5-year survival is high for metastatic disease. Why was not checked: SEER summary stage counts distant lymph nodes as distant, and HPV-positive oropharyngeal cancer does better. Treat the group as possibly broader than strict M1."
    }
   ]
  },

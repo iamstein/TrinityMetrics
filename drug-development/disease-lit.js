@@ -2546,7 +2546,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": null,
-"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 71.8% (SEER 21 excl. IL, 2016-2022) Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry.",
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 Mortality: 100 minus SEER 5-year relative survival 71.8% (SEER 21 excl. IL, 2016-2022) Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry. The 28% mortality is a blend: carcinoid tumours, which do well, pull it down; adenocarcinoma alone does far worse (SEER-based cancer-specific 5-year survival 65% at stage I, 55% at stage II, 40% at stage III).",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Small Intestine Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -2699,7 +2699,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": null,
-"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 (site: soft tissue including heart) Mortality: 100 minus SEER 5-year relative survival 65.7% (SEER 21 excl. IL, 2016-2022) GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139.",
+"note": "Prevalence: SEER Stat Facts complete prevalence, 1 Jan 2023 (site: soft tissue including heart) Mortality: 100 minus SEER 5-year relative survival 65.7% (SEER 21 excl. IL, 2016-2022) GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139. SEER's site group is soft tissue including heart, by anatomical site: sarcomas arising in organs (uterus, gastrointestinal tract including GIST) and the retroperitoneum are counted under those sites.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Soft Tissue including Heart Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -2756,7 +2756,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": null,
-"note": "Prevalence: Low: SEER*Explorer complete prevalence, gallbladder only, 1 Jan 2023. High: GBD 2023 US prevalence (10-year), gallbladder and biliary tract cancer. Mortality: Point/low: 100 minus SEER*Explorer gallbladder 5-year relative survival 21.7% (SEER 21, 2016-2022). High: 100 minus SEER CSR 'Other biliary' 5-year RS 18.7% (2010-2016). No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort.",
+"note": "Prevalence: Low: SEER*Explorer complete prevalence, gallbladder only, 1 Jan 2023. High: GBD 2023 US prevalence (10-year), gallbladder and biliary tract cancer. Mortality: Point/low: 100 minus SEER*Explorer gallbladder 5-year relative survival 21.7% (SEER 21, 2016-2022). High: 100 minus SEER CSR 'Other biliary' 5-year RS 18.7% (2010-2016). No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort. Other biliary (extrahepatic ducts, ampulla) is more common than gallbladder cancer (SEER incidence 1.9 vs 1.2 per 100,000, 2013-2017), so the gallbladder-only low end misses more than half the label; prevalence is probably near the high end. Intrahepatic bile duct cancer is counted with liver cancer, not here.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER*Explorer: Gallbladder, complete prevalence 1 Jan 2023. Surveillance Research Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -2949,10 +2949,10 @@ window.DISEASE_LIT = [
 "batch": "cancer-sites",
 "prev": [
 171321,
-214068
+248546
 ],
 "mort": [
-31.1,
+25.4,
 40.7
 ],
 "measure": "allcause",
@@ -2960,7 +2960,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: Dasari 2017, 20-year limited-duration US prevalence on 1 Jan 2014. High: Yu 2025, SEER-22 21-year limited-duration prevalence 0.06392% in 2021 applied to US population 334.9 million. Mortality: Point/high: 100 minus 5-year overall survival 59.3% (SEER-22, 2000-2021, Yu 2025). Low: derived from median OS 9.3 years (Dasari 2017) assuming constant hazard, 1 - 0.5^(5/9.3) = 31.1%. No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported.",
+"note": "Prevalence: Low: Dasari 2017, 20-year limited-duration US prevalence on 1 Jan 2014. High: Yu 2025, SEER-22 21-year limited-duration prevalence 0.06392% in 2021 applied to US population 334.9 million. Mortality: Point/high: 100 minus 5-year overall survival 59.3% (SEER-22, 2000-2021, Yu 2025). Low: derived from median OS 9.3 years (Dasari 2017) assuming constant hazard, 1 - 0.5^(5/9.3) = 31.1%. No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported. High prevalence: Dasari 2025, 20-year limited-duration prevalence 248,546 on 1 January 2021 (all neuroendocrine neoplasms). Low mortality: median overall survival 11.8 years in Dasari 2025, so 1 - 0.5^(5/11.8) = 25.4%. Both sources include poorly differentiated neuroendocrine carcinomas.",
 "sources": [
 {
 "cite": "Dasari A, Shen C, Halperin D, Zhao B, Zhou S, Xu Y, et al. Trends in the Incidence, Prevalence, and Survival Outcomes in Patients With Neuroendocrine Tumors in the United States. JAMA Oncol 2017;3(10):1335-1342. doi:10.1001/jamaoncol.2017.0589. PMID 28448665.",
@@ -2976,8 +2976,7 @@ window.DISEASE_LIT = [
 "quote": "From 2001 to 2021, the cumulative limited-duration prevalence increased from 0.0037% to 0.064% ... 1-year, 3-year, and 5-year OS for all patients diagnosed with NET were 77.4%, 66.1%, and 59.3%, respectively",
 "checked": true
 }
-],
-"mortMid": 40.7
+]
 },
 {
 "name": "Diffuse large B-cell lymphoma",
@@ -3023,7 +3022,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": "UK (HMRN rates applied to US population)",
-"note": "Prevalence: No published US count found (SEER Stat Facts page for DLBCL gives no prevalence). UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 43.3 per 100,000 (Smith 2015) = 145,012 (low); modelled total prevalence 55.1 per 100,000 at 31 Aug 2011 (Li 2016) = 184,530 (high). Mortality: 100 minus SEER 5-year relative survival: 64.8% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 35.2; SEER CSR 1975-2017 Table 19.29 gives 63.8% (SEER 18, 2010-2016), i.e. 36.2. Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; UK age structure is younger than US so US prevalence may be somewhat higher.",
+"note": "Prevalence: No published US count found (SEER Stat Facts page for DLBCL gives no prevalence). UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 43.3 per 100,000 (Smith 2015) = 145,012 (low); modelled total prevalence 55.1 per 100,000 at 31 Aug 2011 (Li 2016) = 184,530 (high). Mortality: 100 minus SEER 5-year relative survival: 64.8% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 35.2; SEER CSR 1975-2017 Table 19.29 gives 63.8% (SEER 18, 2010-2016), i.e. 36.2. Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; HMRN total prevalence counts everyone alive after a diagnosis, cured or not. A US SEER-based model (Chihara 2022) gives 179,475 with no cure assumed and 63,883 to 142,889 once cured patients are left out.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: NHL - Diffuse Large B-Cell Lymphoma (DLBCL). Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -3107,7 +3106,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": "UK (HMRN rates applied to US population)",
-"note": "Prevalence: No published US count found. UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 25.2 per 100,000 (Smith 2015) = 84,395 (low); modelled total prevalence 38.5 per 100,000 (Li 2016) = 128,937 (high). Mortality: 100 minus SEER 5-year relative survival: 88.9% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 11.1; SEER CSR Table 19.29 gives 89.0% (2010-2016), i.e. 11.0. Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found.",
+"note": "Prevalence: No published US count found. UK HMRN rates applied to US population of 334.9 million: 10-year limited-duration prevalence 25.2 per 100,000 (Smith 2015) = 84,395 (low); modelled total prevalence 38.5 per 100,000 (Li 2016) = 128,937 (high). Mortality: 100 minus SEER 5-year relative survival: 88.9% (SEER 21 excl. IL, 2016-2022, Stat Facts) gives 11.1; SEER CSR Table 19.29 gives 89.0% (2010-2016), i.e. 11.0. Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found. US incidence is about 3.5 per 100,000 a year (about 11,700 cases), and many patients live 15 years or more, so the UK-based range may understate US prevalence.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: NHL - Follicular Lymphoma. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -3154,7 +3153,7 @@ window.DISEASE_LIT = [
 "batch": "blood-subtypes",
 "prev": [
 10047,
-15000
+28000
 ],
 "mort": 38.1,
 "measure": "relative",
@@ -3162,7 +3161,7 @@ window.DISEASE_LIT = [
 "age": 67,
 "stages": [],
 "nonUS": "US (high); UK HMRN rate applied to US population (low)",
-"note": "Prevalence: High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047. Mortality: 100 minus SEER 5-year relative survival 61.9% (SEER 18, 2010-2016, CSR Table 19.29). No MCL Stat Facts page exists. Central estimate ~12,500, so above10k but near the line. The 15,000 figure is a 2014 statement without its own reference. Recent SEER-17 data (Munir 2026) show 3-year RS rising to 73.6% in the latest era, so 5-year mortality may now be lower than 38%.",
+"note": "Prevalence: High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047. High: about 3,400 US cases a year (SEER-21, Lin 2026, via AJMC) x about 8 years mean survival at a constant rate, from about 55% all-cause 5-year survival. The 15,000 figure (Wang and Ma 2014) is uncited, and the range probably understates current US prevalence. Mortality: 100 minus SEER 5-year relative survival 61.9% (SEER 18, 2010-2016, CSR Table 19.29). No MCL Stat Facts page exists. Central estimate ~12,500, so above10k but near the line. The 15,000 figure is a 2014 statement without its own reference. Recent SEER-17 data (Munir 2026) show 3-year RS rising to 73.6% in the latest era, so 5-year mortality may now be lower than 38%.",
 "sources": [
 {
 "cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
@@ -3203,13 +3202,16 @@ window.DISEASE_LIT = [
 79706,
 96786
 ],
-"mort": 8.9,
+"mort": [
+8.9,
+9.7
+],
 "measure": "relative",
 "control": null,
 "age": null,
 "stages": [],
 "nonUS": "UK (HMRN rates applied to US population)",
-"note": "Prevalence: No published US count found. UK HMRN 10-year limited-duration prevalence 23.8 per 100,000 (Smith 2015) = 79,706 (low); modelled total prevalence 28.9 per 100,000 (Li 2016) = 96,786 (high); both x 334.9 million. Mortality: 100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%. No SEER Stat Facts page for MZL. HMRN's MZL grouping may differ from SEER's (whether lymphoplasmacytic lymphoma is included was not checked). Median age not found.",
+"note": "Prevalence: No published US count found. UK HMRN 10-year limited-duration prevalence 23.8 per 100,000 (Smith 2015) = 79,706 (low); modelled total prevalence 28.9 per 100,000 (Li 2016) = 96,786 (high); both x 334.9 million. Mortality: 100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%. High: CSR 1975-2016 Table 19.29 gives 90.3% (2009-2015), so 9.7. No SEER Stat Facts page for MZL. HMRN's MZL grouping may differ from SEER's (whether lymphoplasmacytic lymphoma is included was not checked). Median age not found.",
 "sources": [
 {
 "cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
@@ -3232,14 +3234,18 @@ window.DISEASE_LIT = [
 "quote": "Marginal zone lymphoma 0.59 17.1 28.9",
 "checked": true
 }
-]
+],
+"mortMid": 8.9
 },
 {
 "name": "Waldenström macroglobulinemia",
 "short": "Waldenström",
 "group": "Non-Hodgkin lymphoma",
 "batch": "blood-subtypes",
-"prev": 13800,
+"prev": [
+9400,
+13800
+],
 "mort": [
 14.6,
 15.9
@@ -3249,7 +3255,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": "Australia (rate applied to US population)",
-"note": "Prevalence: Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Limited-duration, so likely an underestimate. No US prevalence count found. Mortality: 100 minus SEER 5-year relative survival: WM alone 85.4% (14.6); lymphoplasmacytic lymphoma/WM combined 84.1% (15.9). SEER 18, 2010-2016, CSR Table 19.29. Only one prevalence source, non-US and 10-year limited. Korean national data give a much lower 0.42 per 100,000 (Jeong 2020), not used because of a different population. Central estimate (13,800) is above 10,000 but uncertain.",
+"note": "Prevalence: Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Australian WM incidence (0.93 per 100,000 crude) is 2 to 3 times the US rate (ACS: 1,000 to 1,500 cases a year), so the rate may overstate US prevalence, partly offsetting the 10-year limit. Low: about 1,250 US cases a year x about 7.5 years lived within 10 years = 9,400. No US prevalence count found. Mortality: 100 minus SEER 5-year relative survival: WM alone 85.4% (14.6); lymphoplasmacytic lymphoma/WM combined 84.1% (15.9). SEER 18, 2010-2016, CSR Table 19.29. Only one prevalence source, non-US and 10-year limited. Korean national data give a much lower 0.42 per 100,000 (Jeong 2020), not used because of a different population. Central estimate (13,800) is above 10,000 but uncertain.",
 "sources": [
 {
 "cite": "Howlader N, Noone AM, Krapcho M, et al, eds. SEER Cancer Statistics Review, 1975-2017, Table 19.29. Bethesda, MD: National Cancer Institute; 2020.",
@@ -3316,7 +3322,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US estimate of 60,000-170,000 from a review of registry and claims data (Cogle 2015). For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US. Mortality: 100 minus SEER-18 5-year relative survival from period analysis: 37.6% for 2014-2016 (point, 62.4) and 42.3% for 2008-2010 (low, 57.7) (Pulte 2022). Registries are known to undercount MDS, so prevalence estimates vary widely. No SEER Stat Facts page for MDS. A 2026 SEER cross-sectional study (Fu et al.) reported 5,747 cases, apparently counted within SEER areas only; not used.",
+"note": "Prevalence: US estimate of 60,000-170,000 from Cogle 2015. The low end extrapolates a German registry (Düsseldorf, about 7 per 100,000); the high end extrapolates unexplained anemia in NHANES III adults 65 and over, without marrow confirmation, and may be too high. For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US. Mortality: 100 minus SEER-18 5-year relative survival from period analysis: 37.6% for 2014-2016 (point, 62.4) and 42.3% for 2008-2010 (low, 57.7) (Pulte 2022). Registries are known to undercount MDS, so prevalence estimates vary widely. No SEER Stat Facts page for MDS. A 2026 SEER cross-sectional study (Fu et al.) reported 5,747 cases, apparently counted within SEER areas only; not used.",
 "sources": [
 {
 "cite": "Cogle CR. Incidence and Burden of the Myelodysplastic Syndromes. Curr Hematol Malig Rep 2015;10(3):272-281. doi:10.1007/s11899-015-0269-y. PMID 26134527.",
@@ -3348,7 +3354,7 @@ window.DISEASE_LIT = [
 "group": "Leukemia and myeloid neoplasms",
 "batch": "blood-subtypes",
 "prev": [
-147356,
+88943,
 190893
 ],
 "mort": 19,
@@ -3357,7 +3363,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893. Mortality: 5-year all-cause mortality 19.0% among 15,141 PV cases in SEER 18, 2002-2016 (Verstovsek 2022). Prevalence comes from claims data in two health plans, not a registry. A matched-control comparison exists only as medians in Medicare patients (mean age 76), so control_mortality5 is left null.",
+"note": "Prevalence: US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893. Low: SEER-based modelled prevalence of 25.6 per 100,000, 88,943 people in 2025 (Vachhani et al., J Clin Oncol 2026;44 suppl 16). The claims-based rate may count coding errors or secondary polycythemia. Mortality: 5-year all-cause mortality 19.0% among 15,141 PV cases in SEER 18, 2002-2016 (Verstovsek 2022). Prevalence comes from claims data in two health plans, not a registry. A matched-control comparison exists only as medians in Medicare patients (mean age 76), so control_mortality5 is left null.",
 "sources": [
 {
 "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
@@ -3388,7 +3394,7 @@ window.DISEASE_LIT = [
 "group": "Leukemia and myeloid neoplasms",
 "batch": "blood-subtypes",
 "prev": [
-127262,
+80400,
 190893
 ],
 "mort": 19.2,
@@ -3397,7 +3403,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893. Mortality: 5-year all-cause mortality 19.2% among 14,676 ET cases in SEER 18, 2002-2016 (Verstovsek 2022). All-cause mortality in an older population, not excess mortality. Prevalence comes from claims data.",
+"note": "Prevalence: US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893. Low: an older claims estimate (Ma 2008, Connecticut rates applied to the US, 2003) of 24 per 100,000, about 80,400 at today's population. Mortality: 5-year all-cause mortality 19.2% among 14,676 ET cases in SEER 18, 2002-2016 (Verstovsek 2022). All-cause mortality in an older population, not excess mortality. Prevalence comes from claims data.",
 "sources": [
 {
 "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
@@ -3430,7 +3436,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: US prevalence of MF 4-6 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 13,396-20,094. This figure appears to cover all myelofibrosis; post-PV (0.3-0.7) and post-ET (0.5-1.1 per 100,000) MF are reported as subgroups, so primary MF alone may be roughly 2,000-6,000 lower. Mortality: 5-year all-cause mortality 51.0% among 4,214 PMF cases in SEER 18, 2002-2016 (Verstovsek 2022). The prevalence figure covers MF generally, and primary MF alone is probably near or just above 10,000. Mortality is for primary MF only.",
+"note": "Prevalence: US prevalence of MF 4-6 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 13,396-20,094. This figure appears to cover all myelofibrosis; post-PV (0.3-0.7) and post-ET (0.5-1.1 per 100,000) MF are reported as subgroups, so primary MF alone may be roughly 2,000-6,000 lower. Mortality: 5-year all-cause mortality 51.0% among 4,214 PMF cases in SEER 18, 2002-2016 (Verstovsek 2022). The prevalence figure covers MF generally, and if post-PV and post-ET MF (0.8 to 1.8 per 100,000) are inside the 4 to 6 figure, primary MF alone would be roughly 7,000 to 17,000; the abstract does not say whether they are. Mortality is for primary MF only.",
 "sources": [
 {
 "cite": "Mehta J, Wang H, Iqbal SU, Mesa R. Epidemiology of myeloproliferative neoplasms in the United States. Leuk Lymphoma 2014;55(3):595-600. doi:10.3109/10428194.2013.813500. PMID 23768070.",
@@ -3529,7 +3535,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure. Mortality: 100 minus the SEER 21 5-year relative survival for HR-/HER2+ of 87.0%, diagnoses 2016-2022. Stage-specific survival is 97.8% localized, 86.4% regional and 43.1% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 5.3 per 100,000 women.",
+"note": "Prevalence: Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure. Survival for this subtype (87.0%) is below the breast total (91.9%), so its share of survivors is probably below its share of new cases, and these figures may be slightly high. The share comes from 2019-2023 diagnoses and is applied to survivors diagnosed earlier, before HER2 status was recorded. Mortality: 100 minus the SEER 21 5-year relative survival for HR-/HER2+ of 87.0%, diagnoses 2016-2022. Stage-specific survival is 97.8% localized, 86.4% regional and 43.1% distant. There is no stage mix by subtype, so stages are left empty. The new-case rate is 5.3 per 100,000 women.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer Subtypes. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -3734,7 +3740,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived as new cases times about 1.8 expected years lived per case; no published US prevalence was found. The 1.8 years assumes about 91% die within 5 years, averaging about 1 year each, and about 9% survive long term, averaging about 10 years. Low: SEER's age-adjusted incidence of 4.6 per 100,000 (2020) times 334.9 million is about 15,400 cases a year, giving 28,000. High: 13% of the 229,410 lung cancers ACS projects (about 29,800 cases) gives 54,000. Mortality: 100 minus the ACS (SEER) SCLC 5-year relative survival of 9%, all stages, diagnoses 2012-2018. Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018).",
+"note": "Prevalence: Derived as new cases times about 1.8 expected years lived per case; no published US prevalence was found. The 1.8 years assumes about 91% die within 5 years, averaging about 1 year each, and about 9% survive long term, averaging about 10 years. Low: SEER's age-adjusted incidence of 4.6 per 100,000 (2020) times 334.9 million is about 15,400 cases a year, giving 28,000. High: 13% of the 229,410 lung cancers ACS projects (about 29,800 cases) gives 54,000. Mortality: 100 minus the ACS (SEER) SCLC 5-year relative survival of 9%, all stages, diagnoses 2012-2018. Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018). The low end understates: 4.6 per 100,000 is age-adjusted to the 2000 US population, younger than today's, and 2020 incidence was depressed by COVID-19.",
 "sources": [
 {
 "cite": "American Cancer Society. Lung Cancer Survival Rates. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
@@ -3774,7 +3780,7 @@ window.DISEASE_LIT = [
 "age": 65,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Low: CBTRUS/SEER complete prevalence of 19,972 people in 2010 (Zhang et al. 2017). High: that paper's age-adjusted rate of 6.46 per 100,000 applied to a US population of 334.9 million. Mortality: 100 minus the CBTRUS 5-year relative survival for glioblastoma, all ages, of 7.0% (CBTRUS 2018-2022 report, Table 13). The prevalence figure is for 2010. With about 13,450 cases a year and 7% 5-year survival, the current figure is probably similar. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39.",
+"note": "Prevalence: Low: CBTRUS/SEER complete prevalence of 19,972 people in 2010 (Zhang et al. 2017). High: that paper's age-adjusted rate of 6.46 per 100,000 applied to a US population of 334.9 million. Mortality: 100 minus the CBTRUS 5-year relative survival for glioblastoma, all ages, of 7.0% (CBTRUS 2018-2022 report, Table 13). The prevalence figure is for 2010. With 7% 5-year survival, incidence has risen since 2010 (13,450 a year in 2018-2022), so current prevalence is probably somewhat higher than the 2010 count. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39.",
 "sources": [
 {
 "cite": "Zhang AS, Ostrom QT, Kruchko C, Rogers L, Peereboom DM, Barnholtz-Sloan JS. Complete prevalence of malignant primary brain tumors registry data in the United States compared with other common cancers, 2010. Neuro Oncol 2017;19(5):726-735. doi:10.1093/neuonc/now252. PMID 28039365.",
@@ -3838,7 +3844,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": null,
-"note": "Prevalence: Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. put HCC at about 80% of liver neoplasms, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers. Mortality: 100 minus the NPCR adult HCC 5-year relative survival of 20.7% (95% CI 20.5-20.9), diagnoses 2001-2019 (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022). Stages are SEER's figures for all liver and intrahepatic bile duct cancer, which is about 80% HCC, used as a stand-in. Median age for all liver cancer is 68; none was found for HCC alone.",
+"note": "Prevalence: Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. give about 80% as a general background figure for HCC's share of liver cancers, not a US count, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers. Mortality: 100 minus the NPCR 5-year relative survival for adult HCC (ages 20 and over) of 20.7% (95% CI 20.5-20.9), pooled over diagnoses 2001-2019, a period in which survival improved (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022). Stages are SEER's figures for all liver and intrahepatic bile duct cancer, which is about 80% HCC, used as a stand-in. Median age for all liver cancer is 68; none was found for HCC alone.",
 "sources": [
 {
 "cite": "Arnett A, Siegel DA, Dai S, Thompson TD, Foster J, di Pierro EJ, et al. Incidence and survival of pediatric and adult hepatocellular carcinoma, United States, 2001-2020. Cancer Epidemiol 2024;92:102610. doi:10.1016/j.canep.2024.102610. PMID 38986355.",
@@ -3882,7 +3888,7 @@ window.DISEASE_LIT = [
 "age": null,
 "stages": [],
 "nonUS": null,
-"note": "Prevalence: Derived; no published US prevalence was found. ACS reports about 8,000 US diagnoses a year, intrahepatic and extrahepatic combined. Times 1.5-2.5 expected years lived per case (about 89% die within 5 years; about 11% survive long term), that gives 12,000-20,000. ACS says the true number of cases is likely higher. Mortality: SEER 5-year relative survival in the latest period: 10.99% for intrahepatic and 10.44% for extrahepatic (Medha et al. 2025), so mortality is about 89.0-89.6%. The low figure is 100 minus the ACS (SEER 2015-2021) extrahepatic figure of 13%, all stages. Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty.",
+"note": "Prevalence: Derived; no published US prevalence was found. ACS reports about 8,000 US diagnoses a year, intrahepatic and extrahepatic combined. Times 1.5-2.5 expected years lived per case (about 89% die within 5 years; about 11% survive long term), that gives 12,000-20,000. ACS says the true number of cases is likely higher. Mortality: SEER 5-year relative survival in the latest period: 10.99% for intrahepatic and 10.44% for extrahepatic (Medha et al. 2025), so mortality is about 89.0-89.6%. The low figure is 100 minus the ACS (SEER 2015-2021) extrahepatic figure of 13%, all stages. Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty. A SEER 18 estimate of 16-year limited-duration prevalence, 5.92 per 100,000 on 1 January 2017 (about 19,800 people at today's population; Oncologist 2022, doi:10.1093/oncolo/oyac150), puts the count near the top of the range, and intrahepatic cases were rising. Medha's latest 5-year figure, for diagnoses up to 2020, is a trend estimate, not observed 5-year follow-up.",
 "sources": [
 {
 "cite": "Medha R, Sreeram PSS, Daaboul O, Sophia D, Rahul S, Adejoke J, et al. Forty-five-year trends in intra- and extrahepatic cholangiocarcinoma: sex- and race-based insights. Ann Gastroenterol 2025;38(2):214-220. doi:10.20524/aog.2025.0951. PMID 40124423.",
@@ -3917,10 +3923,7 @@ window.DISEASE_LIT = [
 619000,
 654000
 ],
-"mort": [
-20.8,
-24.8
-],
+"mort": 20.8,
 "measure": "relative",
 "control": null,
 "age": null,
@@ -3947,7 +3950,7 @@ window.DISEASE_LIT = [
 ]
 ],
 "nonUS": null,
-"note": "Prevalence: Derived from SEER's count of 687,999 people living with kidney and renal pelvis cancer in 2023, times 90-95%. ACS says about 9 in 10 kidney cancers are RCC and 5-10 in 100 are urothelial (renal pelvis). Mortality: 100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. The high figure is 100 minus 75.2%, which Almatari et al. 2023 attribute to RCC from SEER. No RCC-only SEER survival figure was found. ACS states its kidney survival figures (79% overall) include all kidney cancer types. Stages are SEER's kidney and renal pelvis figures, used as a stand-in. Median age for kidney and renal pelvis cancer is 65.",
+"note": "Prevalence: Derived from SEER's count of 687,999 people living with kidney and renal pelvis cancer in 2023, times 90-95%. ACS says about 9 in 10 kidney cancers are RCC and 5-10 in 100 are urothelial (renal pelvis). Mortality: 100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. Almatari et al. 2023 give 75.2% as RCC survival, but that is SEER's kidney and renal pelvis figure for 2010-2016, an older period of the same group, so it is not used. RCC alone should do slightly better than the whole site, since renal pelvis tumours do worse. No RCC-only SEER survival figure was found. ACS states its kidney survival figures (79% overall) include all kidney cancer types. Stages are SEER's kidney and renal pelvis figures, used as a stand-in. Median age for kidney and renal pelvis cancer is 65.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -3970,8 +3973,7 @@ window.DISEASE_LIT = [
 "quote": "RCC is one of the most lethal of the common cancers urologists will encounter with a 5-year relative survival of 75.2%.",
 "checked": true
 }
-],
-"mortMid": 20.8
+]
 },
 {
 "name": "Lung and bronchus, metastatic",
@@ -4024,7 +4026,7 @@ window.DISEASE_LIT = [
 ],
 "mort": 66.2,
 "measure": "relative",
-"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), women, de novo plus recurrent: 140,230 on 1 Jan 2018; 169,347 projected for 1 Jan 2025 (latest, preferred). Earlier Mariotto et al. 2017: 154,794 by 1 Jan 2017. Derived check (de novo only): 321,910 x 0.06 = 19,315/yr; mean years = -5/ln(0.338) = 4.61; 19,315 x 4.61 = 89,031, well below the published figure because about 60% of prevalent cases are recurrences. Mortality: 100 - 33.8 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 66.2; measure: relative. Gogate et al. 2021 (PMC8364673, abstract) projected 158,997 prevalent mBC cases in 2015 and 246,194 in 2030 with a stock/flow model; not used, since it is a projection model rather than a registry back-calculation. The 2026 JNCI update has 2022 figures but per-cancer counts were not readable.",
+"note": "Prevalence is a published estimate of people living with it.  Prevalence: Published back-calculation (Gallicchio et al., JNCI 2022), women, de novo plus recurrent: 140,230 on 1 Jan 2018; 169,347 projected for 1 Jan 2025 (latest, preferred). Earlier Mariotto et al. 2017: 154,794 by 1 Jan 2017. Derived check (de novo only): 321,910 x 0.06 = 19,315/yr; mean years = -5/ln(0.338) = 4.61; 19,315 x 4.61 = 89,031, below the published total because about 61% of prevalent cases are recurrences (Gallicchio Table 1: de novo 54,117 of 140,230). The derived de novo figure itself overshoots the published de novo 54,117, because a constant rate overstates years lived. Mortality: 100 - 33.8 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 66.2; measure: relative. Gogate et al. 2021 (PMC8364673, abstract) projected 158,997 prevalent mBC cases in 2015 and 246,194 in 2030 with a stock/flow model; not used, since it is a projection model rather than a registry back-calculation. The 2026 JNCI update has 2022 figures but per-cancer counts were not readable.",
 "sources": [
 {
 "cite": "Gallicchio L, Devasia TP, Tonorezos E, Mollica MA, Mariotto A. Estimation of the Number of Individuals Living With Metastatic Cancer in the United States. J Natl Cancer Inst 2022;114(11):1476-1483. doi:10.1093/jnci/djac158. PMID 35993614.",
@@ -4125,10 +4127,13 @@ window.DISEASE_LIT = [
 "batch": "met-major",
 "met": true,
 "prevMethod": "derived",
-"prev": 50926,
+"prev": [
+29000,
+50926
+],
 "mort": 96.6,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 67,530 new cases x 0.51 distant = 34,440 de novo metastatic/yr; mean years = -5/ln(0.034) = 1.48; 34,440 x 1.48 = 50,926. Counts only people metastatic at diagnosis (excludes recurrences), so in that sense a lower bound; but constant hazard overstates years lived when most deaths come in the first months, so this may overstate the de novo pool. Mortality: 100 - 3.4 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.6; measure: relative. No published US estimate of people living with metastatic pancreatic cancer found (Europe PMC and web search). For lung, the same formula gave 259,560 against a published 160,743-174,090, so for very lethal cancers the derived figure is probably too high rather than a lower bound.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 67,530 new cases x 0.51 distant = 34,440 de novo metastatic/yr; mean years = -5/ln(0.034) = 1.48; 34,440 x 1.48 = 50,926. Leaving out recurrences pulls it down, but for a cancer this lethal the constant rate pulls it up more. Calibrated on lung, where the published count of people metastatic at diagnosis (121,943; Gallicchio 2022) over those diagnosed a year (95,723) gives 1.27 years lived against 2.22 from the constant rate, a ratio of 0.57, this gives about 29,000, the low end. Mortality: 100 - 3.4 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.6; measure: relative. No published US estimate of people living with metastatic pancreatic cancer found (Europe PMC and web search). For lung, the same formula gave 259,560 against a published 160,743-174,090, so for very lethal cancers the derived figure is probably too high rather than a lower bound.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Pancreatic Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4146,10 +4151,13 @@ window.DISEASE_LIT = [
 "batch": "met-major",
 "met": true,
 "prevMethod": "derived",
-"prev": 13374,
+"prev": [
+7700,
+13374
+],
 "mort": 96.4,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 42,340 new cases x 0.21 distant = 8,891 de novo metastatic/yr; mean years = -5/ln(0.036) = 1.50; 8,891 x 1.50 = 13,374. Counts only people metastatic at diagnosis, so a lower bound on that account; constant hazard likely overstates years lived for a cancer this lethal. Mortality: 100 - 3.6 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.4; measure: relative. SEER site is liver and intrahepatic bile duct only; extrahepatic bile duct is not included. No published metastatic prevalence estimate found. Close to the 10,000 line: above10k is true only because the derived central value is 13,374, and the constant-hazard caveat could take it below.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 42,340 new cases x 0.21 distant = 8,891 de novo metastatic/yr; mean years = -5/ln(0.036) = 1.50; 8,891 x 1.50 = 13,374. Counts only people metastatic at diagnosis, so a lower bound on that account; constant hazard likely overstates years lived for a cancer this lethal. Calibrated on lung, where the published count of people metastatic at diagnosis (121,943; Gallicchio 2022) over those diagnosed a year (95,723) gives 1.27 years lived against 2.22 from the constant rate, a ratio of 0.57, the count is about 7,700, the low end. Mortality: 100 - 3.6 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 96.4; measure: relative. SEER site is liver and intrahepatic bile duct only; extrahepatic bile duct is not included. No published metastatic prevalence estimate found. Close to the 10,000 line: above10k is true only because the derived central value is 13,374, and the lung calibration takes it below, so the entry may not belong on the chart.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Liver and Intrahepatic Bile Duct Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4170,7 +4178,7 @@ window.DISEASE_LIT = [
 "prev": 21940,
 "mort": 91.9,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 31,510 new cases x 0.35 distant = 11,028 de novo metastatic/yr; mean years = -5/ln(0.081) = 1.99; 11,028 x 1.99 = 21,940. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 8.1 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 91.9; measure: relative. No published US metastatic prevalence estimate found.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 31,510 new cases x 0.35 distant = 11,028 de novo metastatic/yr; mean years = -5/ln(0.081) = 1.99; 11,028 x 1.99 = 21,940. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 8.1 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 91.9; measure: relative. No published US metastatic prevalence estimate found.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Stomach Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4191,7 +4199,7 @@ window.DISEASE_LIT = [
 "prev": 14956,
 "mort": 94.7,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 22,530 new cases x 0.39 distant = 8,787 de novo metastatic/yr; mean years = -5/ln(0.053) = 1.70; 8,787 x 1.70 = 14,956. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 5.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 94.7; measure: relative. No published US metastatic prevalence estimate found. Near the 10,000 line given the constant-hazard caveat.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 22,530 new cases x 0.39 distant = 8,787 de novo metastatic/yr; mean years = -5/ln(0.053) = 1.70; 8,787 x 1.70 = 14,956. Counts only people metastatic at diagnosis (lower bound on that account); constant hazard likely overstates years lived. Mortality: 100 - 5.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 94.7; measure: relative. No published US metastatic prevalence estimate found. Near the 10,000 line given the constant-hazard caveat.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Esophageal Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4212,7 +4220,7 @@ window.DISEASE_LIT = [
 "prev": 49107,
 "mort": 68.5,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 21,010 new cases x 0.54 distant = 11,345 de novo metastatic/yr; mean years = -5/ln(0.315) = 4.33; 11,345 x 4.33 = 49,107. Counts only people with distant-stage disease at diagnosis, so it leaves out recurrences (lower bound on that account). Mortality: 100 - 31.5 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 68.5; measure: relative. No published US estimate of women living with metastatic or recurrent ovarian cancer found. SEER summary-stage 'distant' for ovary includes peritoneal spread beyond the pelvis, so it covers much of FIGO stage III as well as stage IV; this entry is broader than strict stage IV.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 21,010 new cases x 0.54 distant = 11,345 de novo metastatic/yr; mean years = -5/ln(0.315) = 4.33; 11,345 x 4.33 = 49,107. Counts only people with distant-stage disease at diagnosis, so it leaves out recurrences (lower bound on that account). Mortality: 100 - 31.5 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 68.5; measure: relative. No published US estimate of women living with metastatic or recurrent ovarian cancer found. SEER summary-stage 'distant' for ovary includes peritoneal spread beyond the pelvis, so it covers much of FIGO stage III as well as stage IV; this entry is broader than strict stage IV.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Ovarian Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4233,7 +4241,7 @@ window.DISEASE_LIT = [
 "prev": 23258,
 "mort": 80.1,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 68,270 new cases x 0.11 distant = 7,510 de novo metastatic/yr; mean years = -5/ln(0.199) = 3.10; 7,510 x 3.10 = 23,258. Counts only people metastatic at diagnosis, so a lower bound on that account. Mortality: 100 - 19.9 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 80.1; measure: relative. SEER site is corpus and uterus, NOS. No published metastatic prevalence estimate found.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 68,270 new cases x 0.11 distant = 7,510 de novo metastatic/yr; mean years = -5/ln(0.199) = 3.10; 7,510 x 3.10 = 23,258. Counts only people metastatic at diagnosis, so a lower bound on that account. Mortality: 100 - 19.9 (SEER distant-stage 5-year relative survival, females, SEER 21 excl. IL 2016-2022) = 80.1; measure: relative. SEER site is corpus and uterus, NOS. No published metastatic prevalence estimate found.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Uterine Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4254,7 +4262,7 @@ window.DISEASE_LIT = [
 "prev": 37840,
 "mort": 79.7,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 80,450 new cases x 0.15 distant = 12,068 de novo metastatic/yr; mean years = -5/ln(0.203) = 3.14; 12,068 x 3.14 = 37,840. Counts only people metastatic at diagnosis, so a lower bound on that account (recurrence after nephrectomy is common in RCC). Mortality: 100 - 20.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 79.7; measure: relative. Searched specifically for a US published estimate of people living with metastatic RCC (Europe PMC, web); none found. The Gallicchio back-calculation papers cover only breast, prostate, lung, colorectal, bladder and melanoma.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 80,450 new cases x 0.15 distant = 12,068 de novo metastatic/yr; mean years = -5/ln(0.203) = 3.14; 12,068 x 3.14 = 37,840. Counts only people metastatic at diagnosis, so a lower bound on that account (recurrence after nephrectomy is common in RCC). Mortality: 100 - 20.3 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 79.7; measure: relative. Searched specifically for a US published estimate of people living with metastatic RCC (Europe PMC, web); none found. The Gallicchio back-calculation papers cover only breast, prostate, lung, colorectal, bladder and melanoma.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4337,7 +4345,7 @@ window.DISEASE_LIT = [
 "prev": 35519,
 "mort": 64,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Derived: 60,480 new cases x 0.12 distant = 7,258 de novo metastatic/yr; mean years = -5/ln(0.360) = 4.89; 7,258 x 4.89 = 35,519. Counts only people with distant stage at diagnosis, so a lower bound on that account. Mortality: 100 - 36.0 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 64.0; measure: relative. No published estimate found. SEER summary-stage 'distant' for head and neck sites can include some extensive nodal or local spread, not only distant organ metastasis, which may explain the fairly high 36% 5-year survival; treat as broader than strict M1.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Derived: 60,480 new cases x 0.12 distant = 7,258 de novo metastatic/yr; mean years = -5/ln(0.360) = 4.89; 7,258 x 4.89 = 35,519. Counts only people with distant stage at diagnosis, so a lower bound on that account. Mortality: 100 - 36.0 (SEER distant-stage 5-year relative survival, SEER 21 excl. IL 2016-2022) = 64.0; measure: relative. No published estimate found. The 36% 5-year survival is high for metastatic disease. Why was not checked: SEER summary stage counts distant lymph nodes as distant, and HPV-positive oropharyngeal cancer does better. Treat the group as possibly broader than strict M1.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Oral Cavity and Pharynx Cancer. National Cancer Institute. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4361,7 +4369,7 @@ window.DISEASE_LIT = [
 ],
 "mort": 28,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 9,810 new cases (2026) x 12% distant x 15.22 mean years [-5/ln(0.72)] = 17,918. Counts only people metastatic at diagnosis, so it is a lower bound on that count. But most men with metastatic germ-cell tumours are cured, so a constant hazard is a poor fit here, and this figure mostly counts survivors of a metastatic diagnosis rather than people living with active metastatic disease. Mortality: 100 - 72% (distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS). The SEER CSR gives 72.5% for 2010-2016. The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted. For them a constant rate understates the years lived: most are cured at a median age of 33 and live for decades, so the high end, about 34,000, takes 1,177 men a year diagnosed metastatic x 72% surviving x about 40 years (a rough estimate made in the check of 16 December 2026). Men living with active metastatic disease number a few thousand, below this page's 10,000 threshold.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 9,810 new cases (2026) x 12% distant x 15.22 mean years [-5/ln(0.72)] = 17,918. Counts only people metastatic at diagnosis, so it is a lower bound on that count. But most men with metastatic germ-cell tumours are cured, so a constant hazard is a poor fit here, and this figure mostly counts survivors of a metastatic diagnosis rather than people living with active metastatic disease. Mortality: 100 - 72% (distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS). The SEER CSR gives 72.5% for 2010-2016. The SEER Stat Facts page for testis gives no stage breakdown, so the distant share (12%) and the cross-check survival come from the SEER Cancer Statistics Review (SEER 18, 2010-2016). No published US prevalence of metastatic testicular cancer found. The figure clears 10,000 only because cured survivors are counted. For them a constant rate understates the years lived: most are cured at a median age of 33 and live for decades, so the high end, about 34,000, takes 1,177 men a year diagnosed metastatic x 72% surviving x about 40 years (a rough estimate made in the check of 16 December 2026). Men living with active metastatic disease number a few thousand, below this page's 10,000 threshold.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Testicular Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4396,7 +4404,7 @@ window.DISEASE_LIT = [
 "prev": 26503,
 "mort": 52.1,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, so it is a lower bound. Mortality: 100 - 47.9% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) The small intestine site includes neuroendocrine (carcinoid) tumours, which drive the relatively high distant-stage survival. Those patients overlap with the Neuroendocrine tumours entry.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, which pushes it low; read it as a rough size, not a bound. Mortality: 100 - 47.9% (distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) The small intestine site includes neuroendocrine (carcinoid) tumours, which drive the relatively high distant-stage survival. Those patients overlap with the Neuroendocrine tumours entry.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Small Intestine Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4416,8 +4424,8 @@ window.DISEASE_LIT = [
 "prevMethod": "derived",
 "prev": 18984,
 "mort": 73.9,
-"measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, so it is a lower bound. Mortality: 100 - 26.1% (5-year OVERALL survival for distant-stage NETs, SEER 22, 2000-2021; Yu et al. 2025). No relative survival available. Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. For well-differentiated distant NETs only, Dasari 2025 gives a median OS of 6.7 years, which would imply a much larger prevalence. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found.",
+"measure": "allcause",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, which pushes it low; read it as a rough size. Mortality: 100 - 26.1% (5-year OVERALL survival for distant-stage NETs, SEER 22, 2000-2021; Yu et al. 2025). No relative survival available. Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. Dasari 2025 gives a median overall survival of 1.2 years for all distant-stage neuroendocrine neoplasms, which at a constant rate means about 94% 5-year mortality and a prevalence nearer 9,000 (5,100 x 1.73); its 6.7 years is for well-differentiated tumours only, and would imply a much larger prevalence. In Dasari 2025, 26% of staged cases were distant at diagnosis; the 18.3% here includes unstaged cases in the denominator. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found.",
 "sources": [
 {
 "cite": "Yu Q, Cao F, Hosein P, Huang B, Pinheiro PS, Wang Y, et al. Dethroning of Neuroendocrine Tumor as an Orphan Disease: US Incidence, Prevalence, and Survival in the 21st Century. Cancers (Basel) 2025;17(20):3323. doi:10.3390/cancers17203323. PMID 41154379.",
@@ -4452,7 +4460,7 @@ window.DISEASE_LIT = [
 "prev": 51448,
 "mort": 61.9,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 70.1% HR+/HER2− = 225,659; x 4.4% stage IV = 9,929; x 5.18 mean years [-5/ln(0.381)] = 51,448. Counts only de novo stage IV, so it is a lower bound. Most metastatic HR+ disease is recurrent. Mortality: 100 - 38.1% (HR+/HER2− distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give about 169,000 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 70.1% HR+/HER2− = 225,659; x 4.4% stage IV = 9,929; x 5.18 mean years [-5/ln(0.381)] = 51,448. Counts only de novo stage IV, so it is a lower bound. Most metastatic HR+ disease is recurrent. Mortality: 100 - 38.1% (HR+/HER2− distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give 169,347 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'. Applying the 70% HR+/HER2− share to that 169,347 gives roughly 120,000, so the de novo figure here is likely less than half the true number.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4487,7 +4495,7 @@ window.DISEASE_LIT = [
 "prev": 16834,
 "mort": 51.3,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 9.29% HR+/HER2+ = 29,905; x 8.1% stage IV = 2,422; x 6.95 mean years [-5/ln(0.487)] = 16,834. Counts only de novo stage IV, so it is a lower bound. Mortality: 100 - 48.7% (HR+/HER2+ distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No subtype-specific published prevalence found. The stage IV share is AJCC stage IV (SEER 2010-2021). The survival figure uses SEER summary stage 'distant'.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 321,910 female cases (2026) x 9.29% HR+/HER2+ = 29,905; x 8.1% stage IV = 2,422; x 6.95 mean years [-5/ln(0.487)] = 16,834. Counts only de novo stage IV, so it is a lower bound. Mortality: 100 - 48.7% (HR+/HER2+ distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022) No subtype-specific published prevalence found. The stage IV share is AJCC stage IV (SEER 2010-2021). The survival figure uses SEER summary stage 'distant'.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Female Breast Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",
@@ -4525,7 +4533,7 @@ window.DISEASE_LIT = [
 ],
 "mort": 88,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: Capped at the published count for all metastatic lung cancer, 160,743 (Gallicchio et al., JNCI 2022, projected to 1 January 2025), since NSCLC is part of it; the low figure is 77% of that count, the NSCLC share of new lung cancers, which is not itself a published number. The derived figure was too high: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high. Mortality: 100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017).",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: Capped at Gallicchio et al.'s back-calculated count of everyone living with metastatic lung cancer, de novo and recurrent, 160,743 (JNCI 2022, projected to 1 January 2025), since NSCLC is part of it. The derivation from new cases below is shown only to explain the cap; the low figure is 77% of that count, the NSCLC share of new lung cancers, which is not itself a published number. The derived figure was too high: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high. Mortality: 100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) Mortality is for SEER distant stage at diagnosis, close to but not the same as AJCC stage IV. No NSCLC-specific published prevalence found. Gallicchio et al. (back-calculation, de novo plus recurrent) give 160,743 for ALL metastatic lung cancer in 2025. A 2026 JNCI update (PMID 43116584) covers 2022, but its lung number is not in the abstract. The derived 199,625 exceeds that all-lung figure, which confirms that the formula overstates for lung. A rough cross-check of 77% of 160,743 gives about 124,000, but that is not a published number. Stage IV share is AJCC stage IV (SEER 18, 2017).",
 "sources": [
 {
 "cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
@@ -4564,10 +4572,13 @@ window.DISEASE_LIT = [
 "batch": "met-other",
 "met": true,
 "prevMethod": "derived",
-"prev": 30884,
+"prev": [
+17700,
+22000
+],
 "mort": 96,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x 1.55 mean years [-5/ln(0.04)] = 30,884. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival (median survival in extensive SCLC is around a year), so this figure is probably too high. Mortality: 100 - 4% (SCLC distant-stage 5-year relative survival, SEER, diagnosed 2012-2018, via ACS) Extensive stage is used as a proxy for distant. It is close but not identical, since extensive stage also includes some disease confined to the chest. No SCLC-specific published prevalence found. Gallicchio et al. 2022 give 160,743 for all metastatic lung cancer (2025 projection).",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x mean years lived. The constant rate gives 1.55 years [-5/ln(0.04)] and 30,884, too high, since median survival in extensive SCLC is about a year, and more than the low end of the all-SCLC entry this is part of. High: about 1.1 years, giving 22,000. Low: the lung calibration (0.57 x 1.55 = 0.89 years), giving 17,700. Mortality: 100 - 4% (SCLC distant-stage 5-year relative survival, SEER, diagnosed 2012-2018, via ACS) Extensive stage is used as a proxy for distant. It is close but not identical, since extensive stage also includes some disease confined to the chest. No SCLC-specific published prevalence found. Gallicchio et al. 2022 give 160,743 for all metastatic lung cancer (2025 projection).",
 "sources": [
 {
 "cite": "American Cancer Society. American Cancer Society. Cancer Facts & Figures 2026. Atlanta, GA: American Cancer Society. Web page, read 10 December 2026.",
@@ -4602,7 +4613,7 @@ window.DISEASE_LIT = [
 "prev": 35569,
 "mort": 79.7,
 "measure": "relative",
-"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Read it as a rough size.  Prevalence: 80,450 kidney and renal pelvis cases (2026) x ~94% RCC (excluding renal pelvis 5% and Wilms 1%) = 75,623; x 15% distant = 11,343; x 3.14 mean years [-5/ln(0.203)] = 35,569. Counts only people metastatic at diagnosis, so it is a lower bound. About a third of localised RCC later relapses. Mortality: 100 - 20.3% (kidney and renal pelvis, distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022; used as a proxy for RCC) No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site.",
+"note": "Prevalence is derived: new cases a year x share diagnosed at this stage x mean years lived, from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, not those whose cancer spread later, which makes it too low. A constant rate overstates years lived where most die within a few years, which makes it too high, and understates them where most survive and are cured, which makes it too low. Years lived come from relative survival, which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size.  Prevalence: 80,450 kidney and renal pelvis cases (2026) x ~94% RCC (excluding renal pelvis 5% and Wilms 1%) = 75,623; x 15% distant = 11,343; x 3.14 mean years [-5/ln(0.203)] = 35,569. Counts only people metastatic at diagnosis, so it is a lower bound. About a third of localised RCC later relapses. Mortality: 100 - 20.3% (kidney and renal pelvis, distant-stage 5-year relative survival, SEER 21 excl. IL, 2016-2022; used as a proxy for RCC) No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site. ACS says about 9 in 10 kidney cancers are RCC; at 90% the estimate is about 34,000.",
 "sources": [
 {
 "cite": "National Cancer Institute. SEER Cancer Stat Facts: Kidney and Renal Pelvis Cancer. Surveillance, Epidemiology, and End Results Program, Bethesda, MD. Web page, read 10 December 2026.",

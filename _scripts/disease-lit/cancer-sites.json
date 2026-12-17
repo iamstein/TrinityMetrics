@@ -167,7 +167,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry."
+    "notes": "Includes small-intestine NETs (carcinoids), which overlap the neuroendocrine tumour entry. The 28% mortality is a blend: carcinoid tumours, which do well, pull it down; adenocarcinoma alone does far worse (SEER-based cancer-specific 5-year survival 65% at stage I, 55% at stage II, 40% at stage III)."
    },
    {
     "name": "Larynx cancer",
@@ -335,7 +335,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139."
+    "notes": "GBD 2023 10-year prevalence for soft tissue and other extraosseous sarcomas: 134,139. SEER's site group is soft tissue including heart, by anatomical site: sarcomas arising in organs (uterus, gastrointestinal tract including GIST) and the retroperitoneum are counted under those sites."
    },
    {
     "name": "Gallbladder and other biliary cancer",
@@ -405,7 +405,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort."
+    "notes": "No Stat Facts page. SEER*Explorer covers gallbladder only; other biliary has no prevalence figure in SEER, so GBD (gallbladder + biliary tract, 10-year prevalence) is the high bound. Stages are gallbladder only; stage % = stage cases / 10,941 survival cohort. Other biliary (extrahepatic ducts, ampulla) is more common than gallbladder cancer (SEER incidence 1.9 vs 1.2 per 100,000, 2013-2017), so the gallbladder-only low end misses more than half the label; prevalence is probably near the high end. Intrahepatic bile duct cancer is counted with liver cancer, not here."
    },
    {
     "name": "Vulvar cancer",
@@ -730,12 +730,12 @@
     "parent": "Solid tumours",
     "above10k": true,
     "prevalence_low": 171321,
-    "prevalence_high": 214068,
+    "prevalence_high": 248546,
     "prevalence_region": "US",
     "prevalence_basis": "Low: Dasari 2017, 20-year limited-duration US prevalence on 1 Jan 2014. High: Yu 2025, SEER-22 21-year limited-duration prevalence 0.06392% in 2021 applied to US population 334.9 million.",
-    "mortality5_low": 31.1,
+    "mortality5_low": 25.4,
     "mortality5_high": 40.7,
-    "mortality5_point": 40.7,
+    "mortality5_point": null,
     "control_mortality5": null,
     "mortality_measure": "allcause",
     "mortality_basis": "Point/high: 100 minus 5-year overall survival 59.3% (SEER-22, 2000-2021, Yu 2025). Low: derived from median OS 9.3 years (Dasari 2017) assuming constant hazard, 1 - 0.5^(5/9.3) = 31.1%.",
@@ -757,7 +757,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported."
+    "notes": "No SEER Stat Facts page. Yu 2025 abstract mislabels 77.4% as 5-year OS; results text and Table 3 give 59.3%. OS by stage (Yu): localized 82.3%, regional 66.9%, distant 26.1% (overall survival, not relative, so not entered as stages). Overlaps small intestine, lung, pancreas, rectum and appendix entries. Median age not reported. High prevalence: Dasari 2025, 20-year limited-duration prevalence 248,546 on 1 January 2021 (all neuroendocrine neoplasms). Low mortality: median overall survival 11.8 years in Dasari 2025, so 1 - 0.5^(5/11.8) = 25.4%. Both sources include poorly differentiated neuroendocrine carcinomas."
    }
   ]
  },

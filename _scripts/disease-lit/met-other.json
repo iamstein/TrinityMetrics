@@ -73,7 +73,7 @@
     "prevalence_method": "derived",
     "prevalence_low": 26503,
     "prevalence_high": 26503,
-    "prevalence_basis": "14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "prevalence_basis": "14,450 new cases (2026) x 27% distant x 6.79 mean years [-5/ln(0.479)] = 26,503. Counts only people metastatic at diagnosis, which pushes it low; read it as a rough size, not a bound.",
     "new_cases_per_year": 14450,
     "distant_share_pct": 27,
     "distant_rel_survival5": 47.9,
@@ -336,7 +336,7 @@
     "prevalence_method": "derived",
     "prevalence_low": 18984,
     "prevalence_high": 18984,
-    "prevalence_basis": "New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, so it is a lower bound.",
+    "prevalence_basis": "New distant-stage NETs = 1.5 per 100,000 (2021, SEER 22) x 340 million = 5,100 a year (18.3% of 8.2 per 100,000 total = 27,880). 5,100 x 3.72 mean years [-5/ln(0.261)] = 18,984. S5 is 5-year overall, not relative, survival. Counts only people metastatic at diagnosis, which pushes it low; read it as a rough size.",
     "new_cases_per_year": 27880,
     "distant_share_pct": 18.3,
     "distant_rel_survival5": 26.1,
@@ -365,7 +365,8 @@
       "how_read": "page"
      }
     ],
-    "notes": "Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. For well-differentiated distant NETs only, Dasari 2025 gives a median OS of 6.7 years, which would imply a much larger prevalence. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found."
+    "notes": "Overall survival understates relative survival, which pushes mortality up and the prevalence down. Yu et al. include G3/G4 tumours and pulmonary NETs, which have poor survival. Dasari 2025 gives a median overall survival of 1.2 years for all distant-stage neuroendocrine neoplasms, which at a constant rate means about 94% 5-year mortality and a prevalence nearer 9,000 (5,100 x 1.73); its 6.7 years is for well-differentiated tumours only, and would imply a much larger prevalence. In Dasari 2025, 26% of staged cases were distant at diagnosis; the 18.3% here includes unstaged cases in the denominator. The cases overlap with organ-site entries such as small intestine, pancreas and lung. No published US prevalence of metastatic NETs found.",
+    "mortality_measure": "allcause"
    },
    {
     "parent": "Breast, HR+/HER2−",
@@ -404,7 +405,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give about 169,000 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'."
+    "notes": "No published US prevalence specific to metastatic HR+/HER2− was found. Gallicchio et al. (JNCI 2022) give 169,347 for all metastatic breast cancer (projected to 1 January 2025), not by subtype. The stage IV share is AJCC stage IV in SEER 2010-2021. The survival figure uses SEER summary stage 'distant'. Applying the 70% HR+/HER2− share to that 169,347 gives roughly 120,000, so the de novo figure here is likely less than half the true number."
    },
    {
     "parent": "Breast, HR+/HER2+",
@@ -570,12 +571,12 @@
     "prevalence_method": "derived",
     "prevalence_low": 123772,
     "prevalence_high": 160743,
-    "prevalence_basis": "Capped at the published count for all metastatic lung cancer, 160,743 (Gallicchio et al., JNCI 2022, projected to 1 January 2025), since NSCLC is part of it; the low figure is 77% of that count, the NSCLC share of new lung cancers, which is not itself a published number. The derived figure was too high: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high.",
+    "prevalence_basis": "Capped at Gallicchio et al.'s back-calculated count of everyone living with metastatic lung cancer, de novo and recurrent, 160,743 (JNCI 2022, projected to 1 January 2025), since NSCLC is part of it. The derivation from new cases below is shown only to explain the cap; the low figure is 77% of that count, the NSCLC share of new lung cancers, which is not itself a published number. The derived figure was too high: 229,410 lung cases (2026) x 77% NSCLC = 176,646; x 47.9% stage IV (19.6 of 40.9 per 100,000 in 2017) = 84,652; x 2.36 mean years [-5/ln(0.12)] = 199,625. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival, because deaths in metastatic NSCLC concentrate in year one, so this figure is probably too high.",
     "new_cases_per_year": 176646,
     "distant_share_pct": 47.9,
     "distant_rel_survival5": 12,
     "mortality5": 88,
-    "mortality_basis": "100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS)",
+    "mortality_basis": "100 - 12% (NSCLC distant-stage 5-year relative survival, SEER, diagnosed 2015-2021, via ACS) Mortality is for SEER distant stage at diagnosis, close to but not the same as AJCC stage IV.",
     "sources": [
      {
       "cite": "American Cancer Society. Cancer Facts & Figures 2026",
@@ -614,9 +615,9 @@
     "short": "SCLC met.",
     "above10k": true,
     "prevalence_method": "derived",
-    "prevalence_low": 30884,
-    "prevalence_high": 30884,
-    "prevalence_basis": "229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x 1.55 mean years [-5/ln(0.04)] = 30,884. In principle this counts only de novo metastatic cases and is a lower bound. Here the constant-hazard assumption overstates mean survival (median survival in extensive SCLC is around a year), so this figure is probably too high.",
+    "prevalence_low": 17700,
+    "prevalence_high": 22000,
+    "prevalence_basis": "229,410 lung cases (2026) x 13% SCLC = 29,823; x 66.7% extensive stage ('about 2 out of 3') = 19,882; x mean years lived. The constant rate gives 1.55 years [-5/ln(0.04)] and 30,884, too high, since median survival in extensive SCLC is about a year, and more than the low end of the all-SCLC entry this is part of. High: about 1.1 years, giving 22,000. Low: the lung calibration (0.57 x 1.55 = 0.89 years), giving 17,700.",
     "new_cases_per_year": 29823,
     "distant_share_pct": 66.7,
     "distant_rel_survival5": 4,
@@ -748,7 +749,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site."
+    "notes": "No published US prevalence of metastatic RCC was found in Europe PMC searches. The 94% RCC share is a residual, not stated by ACS. The distant share and survival are for the whole kidney and renal pelvis site. ACS says about 9 in 10 kidney cancers are RCC; at 90% the estimate is about 34,000."
    }
   ]
  },

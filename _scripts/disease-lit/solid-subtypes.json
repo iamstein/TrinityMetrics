@@ -79,7 +79,7 @@
     "prevalence_low": 169000,
     "prevalence_high": 179000,
     "prevalence_region": "US",
-    "prevalence_basis": "Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure.",
+    "prevalence_basis": "Derived. SEER's 2023 female breast prevalence of 4,238,585 times the HR-/HER2+ share of new cases in SEER 21 (2019-2023): 3.99% of all cases for the low figure, 4.22% of cases with known subtype for the high figure. Survival for this subtype (87.0%) is below the breast total (91.9%), so its share of survivors is probably below its share of new cases, and these figures may be slightly high. The share comes from 2019-2023 diagnoses and is applied to survivors diagnosed earlier, before HER2 status was recorded.",
     "mortality5_low": 13,
     "mortality5_high": 13,
     "mortality5_point": 13,
@@ -316,7 +316,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018)."
+    "notes": "Prevalence is a rough model estimate. Both ends are above 10,000. ACS stage survival is 34% localized, 20% regional and 4% distant, but no SCLC stage mix was found, so stages are left empty. The ACS SCLC survival data are older (2012-2018). The low end understates: 4.6 per 100,000 is age-adjusted to the 2000 US population, younger than today's, and 2020 incidence was depressed by COVID-19."
    },
    {
     "name": "Glioblastoma",
@@ -358,7 +358,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "The prevalence figure is for 2010. With about 13,450 cases a year and 7% 5-year survival, the current figure is probably similar. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39."
+    "notes": "The prevalence figure is for 2010. With 7% 5-year survival, incidence has risen since 2010 (13,450 a year in 2018-2022), so current prevalence is probably somewhat higher than the 2010 count. Median age 65 is from CBTRUS Table 3, for the IDH-wildtype astrocytoma and glioblastoma group. 5-year relative survival is 5.6% at age 40+ and 28.5% at ages 15-39."
    },
    {
     "name": "Hepatocellular carcinoma",
@@ -368,13 +368,13 @@
     "prevalence_low": 87000,
     "prevalence_high": 99000,
     "prevalence_region": "US",
-    "prevalence_basis": "Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. put HCC at about 80% of liver neoplasms, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers.",
+    "prevalence_basis": "Derived from SEER's count of 116,514 people living with liver and intrahepatic bile duct cancer in 2023, times 75-85% for HCC. Arnett et al. give about 80% as a general background figure for HCC's share of liver cancers, not a US count, and ACS puts intrahepatic bile duct cancer at 10-20% of liver cancers.",
     "mortality5_low": 78.1,
     "mortality5_high": 79.3,
     "mortality5_point": 79.3,
     "control_mortality5": null,
     "mortality_measure": "relative",
-    "mortality_basis": "100 minus the NPCR adult HCC 5-year relative survival of 20.7% (95% CI 20.5-20.9), diagnoses 2001-2019 (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022).",
+    "mortality_basis": "100 minus the NPCR 5-year relative survival for adult HCC (ages 20 and over) of 20.7% (95% CI 20.5-20.9), pooled over diagnoses 2001-2019, a period in which survival improved (Arnett et al. 2024). The low figure is 100 minus SEER's 21.9% for all liver and intrahepatic bile duct cancer (2016-2022).",
     "median_age": null,
     "stages": [
      {
@@ -463,7 +463,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty."
+    "notes": "Prevalence is a rough model estimate near the 10,000 threshold. above10k is set true on a central estimate of about 16,000. ACS gives intrahepatic stage survival (37% localized, 13% regional, 4% distant) but no all-stage figure, and no stage mix was found, so stages are left empty. A SEER 18 estimate of 16-year limited-duration prevalence, 5.92 per 100,000 on 1 January 2017 (about 19,800 people at today's population; Oncologist 2022, doi:10.1093/oncolo/oyac150), puts the count near the top of the range, and intrahepatic cases were rising. Medha's latest 5-year figure, for diagnoses up to 2020, is a trend estimate, not observed 5-year follow-up."
    },
    {
     "name": "Renal cell carcinoma",
@@ -475,11 +475,11 @@
     "prevalence_region": "US",
     "prevalence_basis": "Derived from SEER's count of 687,999 people living with kidney and renal pelvis cancer in 2023, times 90-95%. ACS says about 9 in 10 kidney cancers are RCC and 5-10 in 100 are urothelial (renal pelvis).",
     "mortality5_low": 20.8,
-    "mortality5_high": 24.8,
-    "mortality5_point": 20.8,
+    "mortality5_high": 20.8,
+    "mortality5_point": null,
     "control_mortality5": null,
     "mortality_measure": "relative",
-    "mortality_basis": "100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. The high figure is 100 minus 75.2%, which Almatari et al. 2023 attribute to RCC from SEER.",
+    "mortality_basis": "100 minus SEER's 5-year relative survival of 79.2% for kidney and renal pelvis cancer (2016-2022), used because about 90% of those cases are RCC. Almatari et al. 2023 give 75.2% as RCC survival, but that is SEER's kidney and renal pelvis figure for 2010-2016, an older period of the same group, so it is not used. RCC alone should do slightly better than the whole site, since renal pelvis tumours do worse.",
     "median_age": null,
     "stages": [
      {

@@ -81,7 +81,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; UK age structure is younger than US so US prevalence may be somewhat higher."
+    "notes": "Stat Facts page has no prevalence statement. Prevalence uses UK HMRN rates; HMRN total prevalence counts everyone alive after a diagnosis, cured or not. A US SEER-based model (Chihara 2022) gives 179,475 with no cure assumed and 63,883 to 142,889 once cured patients are left out."
    },
    {
     "name": "Follicular lymphoma",
@@ -163,7 +163,7 @@
       "how_read": "page"
      }
     ],
-    "notes": "Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found."
+    "notes": "Stat Facts stage I text says 22.6% vs 23% in table. Prevalence from UK rates; no US count found. US incidence is about 3.5 per 100,000 a year (about 11,700 cases), and many patients live 15 years or more, so the UK-based range may understate US prevalence."
    },
    {
     "name": "Mantle cell lymphoma",
@@ -171,9 +171,9 @@
     "parent": "Non-Hodgkin lymphoma",
     "above10k": true,
     "prevalence_low": 10047,
-    "prevalence_high": 15000,
+    "prevalence_high": 28000,
     "prevalence_region": "US (high); UK HMRN rate applied to US population (low)",
-    "prevalence_basis": "High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047.",
+    "prevalence_basis": "High: US statement 'about 15,000 MCL patients in total' (Wang & Ma 2014, unreferenced in that paper). Low: UK HMRN modelled total prevalence 3.0 per 100,000 x 334.9 million = 10,047. High: about 3,400 US cases a year (SEER-21, Lin 2026, via AJMC) x about 8 years mean survival at a constant rate, from about 55% all-cause 5-year survival. The 15,000 figure (Wang and Ma 2014) is uncited, and the range probably understates current US prevalence.",
     "mortality5_low": 38.1,
     "mortality5_high": 38.1,
     "mortality5_point": 38.1,
@@ -224,11 +224,11 @@
     "prevalence_region": "UK (HMRN rates applied to US population)",
     "prevalence_basis": "No published US count found. UK HMRN 10-year limited-duration prevalence 23.8 per 100,000 (Smith 2015) = 79,706 (low); modelled total prevalence 28.9 per 100,000 (Li 2016) = 96,786 (high); both x 334.9 million.",
     "mortality5_low": 8.9,
-    "mortality5_high": 8.9,
+    "mortality5_high": 9.7,
     "mortality5_point": 8.9,
     "control_mortality5": null,
     "mortality_measure": "relative",
-    "mortality_basis": "100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%.",
+    "mortality_basis": "100 minus SEER 5-year relative survival 91.1% for all MZL (SEER 18, 2010-2016, CSR Table 19.29). Subtypes: extranodal/MALT 94.7%, nodal 84.4%, splenic 86.5%. High: CSR 1975-2016 Table 19.29 gives 90.3% (2009-2015), so 9.7.",
     "median_age": null,
     "stages": [],
     "sources": [
@@ -261,10 +261,10 @@
     "short": "Waldenström",
     "parent": "Non-Hodgkin lymphoma",
     "above10k": true,
-    "prevalence_low": 13800,
+    "prevalence_low": 9400,
     "prevalence_high": 13800,
     "prevalence_region": "Australia (rate applied to US population)",
-    "prevalence_basis": "Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Limited-duration, so likely an underestimate. No US prevalence count found.",
+    "prevalence_basis": "Australian registry 10-year observed point prevalence 412.07 per 10,000,000 (= 4.12 per 100,000) at end of 2018 x US population 334.9 million = 13,800. Australian WM incidence (0.93 per 100,000 crude) is 2 to 3 times the US rate (ACS: 1,000 to 1,500 cases a year), so the rate may overstate US prevalence, partly offsetting the 10-year limit. Low: about 1,250 US cases a year x about 7.5 years lived within 10 years = 9,400. No US prevalence count found.",
     "mortality5_low": 14.6,
     "mortality5_high": 15.9,
     "mortality5_point": 14.6,
@@ -334,7 +334,7 @@
     "prevalence_low": 60000,
     "prevalence_high": 170000,
     "prevalence_region": "US",
-    "prevalence_basis": "US estimate of 60,000-170,000 from a review of registry and claims data (Cogle 2015). For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US.",
+    "prevalence_basis": "US estimate of 60,000-170,000 from Cogle 2015. The low end extrapolates a German registry (Düsseldorf, about 7 per 100,000); the high end extrapolates unexplained anemia in NHANES III adults 65 and over, without marrow confirmation, and may be too high. For comparison, the UK HMRN total prevalence of 10.0 per 100,000 would give 33,490 in the US.",
     "mortality5_low": 57.7,
     "mortality5_high": 62.4,
     "mortality5_point": 62.4,
@@ -373,10 +373,10 @@
     "short": "Polycythemia vera",
     "parent": "Leukemia and myeloid neoplasms",
     "above10k": true,
-    "prevalence_low": 147356,
+    "prevalence_low": 88943,
     "prevalence_high": 190893,
     "prevalence_region": "US",
-    "prevalence_basis": "US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893.",
+    "prevalence_basis": "US prevalence 44-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 147,356-190,893. Low: SEER-based modelled prevalence of 25.6 per 100,000, 88,943 people in 2025 (Vachhani et al., J Clin Oncol 2026;44 suppl 16). The claims-based rate may count coding errors or secondary polycythemia.",
     "mortality5_low": 19,
     "mortality5_high": 19,
     "mortality5_point": 19,
@@ -415,10 +415,10 @@
     "short": "Essential thromb.",
     "parent": "Leukemia and myeloid neoplasms",
     "above10k": true,
-    "prevalence_low": 127262,
+    "prevalence_low": 80400,
     "prevalence_high": 190893,
     "prevalence_region": "US",
-    "prevalence_basis": "US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893.",
+    "prevalence_basis": "US prevalence 38-57 per 100,000 (two large health plans, 2008-2010; Mehta 2014) x 334.9 million = 127,262-190,893. Low: an older claims estimate (Ma 2008, Connecticut rates applied to the US, 2003) of 24 per 100,000, about 80,400 at today's population.",
     "mortality5_low": 19.2,
     "mortality5_high": 19.2,
     "mortality5_point": 19.2,
@@ -478,7 +478,7 @@
       "how_read": "abstract"
      }
     ],
-    "notes": "The prevalence figure covers MF generally, and primary MF alone is probably near or just above 10,000. Mortality is for primary MF only."
+    "notes": "The prevalence figure covers MF generally, and if post-PV and post-ET MF (0.8 to 1.8 per 100,000) are inside the 4 to 6 figure, primary MF alone would be roughly 7,000 to 17,000; the abstract does not say whether they are. Mortality is for primary MF only."
    }
   ]
  },

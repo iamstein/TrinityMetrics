@@ -109,7 +109,9 @@
               seer("Melanoma of the skin", "melan", 1573288, 94.7, lrd([77, 100.0], [10, 76.0], [5, 34.0]), 67),
               seer("Thyroid", "thyro", 1035274, 98.3, lrd([63, 99.9], [31, 98.1], [3, 48.3]), 51),
               seer("Oral cavity and pharynx", "oralcav", 461008, 69.9, lrd([26, 88.7], [55, 69.7], [12, 36.0]), 65),
-              seer("Brain and nervous system", "brain", 196343, 32.9, lrd([77, 35.3], [14, 20.1], [2, 28.0]), 61)
+              withNote(seer("Brain and nervous system", "brain", 196343, 32.9, lrd([77, 35.3], [14, 20.1], [2, 28.0]), 61),
+                "Malignant tumours only: benign and borderline tumours such as meningiomas are left out. CBTRUS estimates about " +
+                "1.3 million people living with a primary brain or central nervous system tumour of any kind.")
             ]
           },
           {
@@ -138,7 +140,9 @@
               // is not that of CML. Mortality here is for confirmed
               // Ph-positive CML (Sasaki 2023); prevalence stays SEER's.
               cmlFix(seer("Chronic myeloid leukemia", "cmyl", 76692, 71.1, null, 67)),
-              withNote(seer("Acute lymphocytic leukemia", "alyl", 126118, 73.2, null, 18),
+              withNote(seer("Acute lymphocytic leukemia", "alyl", 126118, 73.2, null, 18), "Prevalence counts everyone alive who " +
+              "was ever diagnosed. Most are childhood survivors years past treatment and probably cured, so the people counted are " +
+              "not the people the mortality describes. " +
                 "SEER's category covers B- and T-lymphoblastic leukemia and Burkitt cell leukemia. The median age at diagnosis is " +
                 "18, and survival is far better in children than in adults, so the figure is an average of two very different groups.")
             ]
@@ -538,8 +542,8 @@
     "Liver and intrahepatic bile duct": 22, "Stomach": 38, "Esophagus": 22, "Ovary": 52, "Uterus": 81, "Cervix": 68,
     "Kidney and renal pelvis": 79, "Bladder": 79, "Melanoma of the skin": 95, "Thyroid": 98, "Oral cavity and pharynx": 69,
     "Brain and nervous system": 33, "Non-Hodgkin lymphoma": 74, "Hodgkin lymphoma": 89, "Multiple myeloma": 62,
-    "Acute myeloid leukemia": "30 in adults", "Chronic lymphocytic leukemia": "89 in adults", "Chronic myeloid leukemia": "70 in adults",
-    "Acute lymphocytic leukemia": "49 in adults and 90 in under-20s" };
+    "Acute myeloid leukemia": "30% in adults", "Chronic lymphocytic leukemia": "89% in adults", "Chronic myeloid leukemia": "70% in adults",
+    "Acute lymphocytic leukemia": "49% in adults and 90% in under-20s" };
   var SEER_CAVEAT = ["Non-Hodgkin lymphoma", "Multiple myeloma", "Acute myeloid leukemia", "Chronic lymphocytic leukemia",
     "Acute lymphocytic leukemia", "Bladder"];
   // Literature entries read against their notes: a label that did not match
@@ -581,16 +585,18 @@
     "Anus": acs("anal cancer", "anal-cancer/detection-diagnosis-staging/survival-rates.html", 71, "2015-2018"),
     "Kaposi sarcoma": acs("Kaposi sarcoma", "kaposi-sarcoma/detection-diagnosis-staging/survival.html", 75, "2015-2021"),
     "Vulva": acs("vulvar cancer", "vulvar-cancer/detection-diagnosis-staging/survival-rates.html", 71, "2008-2014"),
-    "Small intestine": { status: "passed", text: "The American Cancer Society gives 69% 5-year relative survival for small " +
-      "intestine adenocarcinoma, all stages, close to the figure here; SEER's group also counts carcinoid tumours, which do better.",
+    "Small intestine": { status: "caveat", text: "The American Cancer Society gives no all-stages figure; its stage figures " +
+      "(86, 80 and 47%, 2015-2021) equal SEER's for every kind of small intestine cancer. Adenocarcinoma alone does much worse, " +
+      "so the mortality here is a blend that carcinoid tumours pull down (see the note).",
       src: { cite: "American Cancer Society. Survival rates for small intestine cancer.", url: ACSURL + "small-intestine-cancer/detection-diagnosis-staging/survival-rates.html" } },
     "Larynx": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 62% 5-year " +
       "relative survival for 2015-2021, so 38% mortality; the figure here agrees. Its website gives 57% for all stages " +
       "combined over the same years, so 43%." },
     "Testis": { status: "passed", text: "The American Cancer Society's Cancer Facts & Figures 2026, Table 7, gives 95% 5-year " +
       "relative survival for 2015-2021; the figure here agrees." },
-    "Soft tissue sarcoma": { status: "passed", text: "An older SEER figure, for 2000-2018, gives 65 to 68% 5-year survival " +
-      "across all stages, so 32 to 35% mortality; the figure here agrees." },
+    "Soft tissue sarcoma": { status: "passed", text: "The American Cancer Society, for diagnoses in 2015-2021, gives 83% " +
+      "5-year relative survival localized, 60% regional and 17% distant, matching SEER's stage figures here." ,
+      src: { cite: "American Cancer Society. Survival rates for soft tissue sarcoma.", url: ACSURL + "soft-tissue-sarcoma/detection-diagnosis-staging/survival-rates.html" } },
     "Eye and orbit": { status: "caveat", text: "SEER studies of uveal melanoma, the commonest eye cancer in adults, give 76 to 81% " +
       "5-year relative survival, so 19 to 24% mortality, a little worse than the figure here; SEER's eye and orbit group also " +
       "counts retinoblastoma in children, which nearly always survive.", src: { cite: "Survival rates with uveal melanoma in the " +
@@ -602,8 +608,8 @@
       "small cell lung cancer diagnosed 2010-2016, so 93.5% mortality, close to the figure here.", src: CSR },
     "Hairy cell leukemia": { status: "passed", text: "SEER's Cancer Statistics Review gives 93.5 to 94.7% 5-year relative " +
       "survival in two editions; the figure here agrees.", src: CSR },
-    "Marginal zone lymphoma": { status: "passed", text: "SEER's Cancer Statistics Review gives 88.7 to 90.0% 5-year relative " +
-      "survival in two editions, so 10 to 11% mortality, close to the figure here.", src: CSR },
+    "Marginal zone lymphoma": { status: "changed", text: "SEER's Cancer Statistics Review gives 90.0 to 90.3% 5-year relative " +
+      "survival in other editions, so 9.7 to 10.0% mortality; the mortality is now a range from 8.9 to 9.7.", src: CSR },
     "Systemic sclerosis": { status: "changed", mort: [14.1, 20.2], text: "A French multicentre cohort found 85.9% alive at five " +
       "years from diagnosis, so 14.1% mortality, lower than the Swedish 20.2%; mortality is now the range between them.",
       src: { cite: "Survival and prognosis factors in systemic sclerosis: data of a French multicenter cohort, systematic review, " +
@@ -650,7 +656,47 @@
       "page, so it checks the copying.", src: { cite: "SEER Cancer Stat Facts: Female Breast Cancer Subtypes.",
       url: "https://seer.cancer.gov/statfacts/html/breast-subtypes.html" } };
   });
+  // The full recheck: every entry read again by separate agents told to
+  // look for errors. Where it changed a figure or the note, the result is
+  // added here; "status" replaces the entry's result.
+  var RECHECK = {
+    "Pancreas, metastatic": { status: "changed", text: "The constant rate overstates years lived for a cancer this lethal; " +
+      "calibrated on lung cancer, where a published count exists, the count is about 29,000, now the low end of a range." },
+    "Liver and intrahepatic bile duct, metastatic": { status: "changed", text: "The same lung calibration gives about 7,700, " +
+      "now the low end of a range, so this entry may be under the 10,000 threshold." },
+    "Neuroendocrine tumours": { status: "changed", text: "A 2025 US study gives a higher prevalence and longer survival; both " +
+      "ranges now reach it." },
+    "Neuroendocrine tumours, metastatic (distant)": { status: "caveat", text: "The mortality is from overall survival, so it " +
+      "is all-cause, and now labelled so. For all distant neuroendocrine neoplasms, not only well-differentiated tumours, " +
+      "survival is far shorter and the count would be nearer 9,000 (see the note)." },
+    "Small cell lung cancer": { status: "caveat", text: "The low end uses an age-adjusted rate from 2020, a year depressed by " +
+      "COVID-19, so it understates." },
+    "Small cell lung cancer, extensive stage / distant": { status: "changed", text: "The count, 30,884, was larger than the low " +
+      "end for all small cell lung cancer, which it is part of, because the constant rate overstates years lived. It is now " +
+      "17,700 to 22,000." },
+    "Cholangiocarcinoma": { status: "caveat", text: "A SEER estimate of people diagnosed in the past 16 years, about 19,800, " +
+      "puts the count near the top of the range." },
+    "Renal cell carcinoma": { status: "changed", text: "The high mortality, from a figure a paper called RCC survival, was " +
+      "SEER's older figure for all kidney and renal pelvis cancer; it is dropped." },
+    "Mantle cell lymphoma": { status: "changed", text: "US case counts and survival imply 25,000 to 30,000 people, about twice " +
+      "the old high end; the range now reaches 28,000." },
+    "Waldenström macroglobulinemia": { status: "changed", text: "The Australian rate used is 2 to 3 times the US incidence, so " +
+      "it may overstate; the range now starts at 9,400, from US cases." },
+    "Polycythemia vera": { status: "changed", text: "A SEER-based model gives 88,943 people in 2025, well below the claims " +
+      "figures; the range now starts there." },
+    "Essential thrombocythemia": { status: "changed", text: "An older claims estimate gives about 80,000 at today's " +
+      "population; the range now starts there." },
+    "Acute lymphocytic leukemia": { text: "The note now says that most of the people counted are childhood survivors, probably cured." },
+    "Brain and nervous system": { text: "The note now says the count is of malignant tumours only." },
+    "Breast (female), metastatic": { text: "The note's explanation of the derived check was corrected." },
+    "Non-small cell lung cancer, metastatic (stage IV)": { text: "The note now says the derivation only explains the cap." }
+  };
   function audit(n) {
+    var a = auditSecond(n), re = RECHECK[n.name];
+    if (!re) { return a; }
+    return { status: re.status || a.status, text: a.text + " Independent recheck: " + re.text };
+  }
+  function auditSecond(n) {
     var sec = SECOND[n.name];
     if (sec) {
       var base = auditFirst(n);
@@ -667,7 +713,7 @@
     if (n.seer) {
       var acs = ACS[n.name];
       var t = CHECKED + "Survival agrees with the American Cancer Society's figure from SEER, " + acs +
-        "% for diagnoses in 2015-2021 (Cancer Facts & Figures 2026). The ACS uses SEER's own groups, so this checks the copying, " +
+        (typeof acs === "number" ? "%" : "") + " for diagnoses in 2015-2021 (Cancer Facts & Figures 2026). The ACS uses SEER's own groups, so this checks the copying, " +
         "not what the group contains" + (SEER_CAVEAT.indexOf(n.name) >= 0 ? "; SEER's definition was read for that, and the note says what it includes." :
           "; for a solid tumour the group is the organ named.");
       return { status: SEER_CAVEAT.indexOf(n.name) >= 0 ? "caveat" : "passed", text: t };

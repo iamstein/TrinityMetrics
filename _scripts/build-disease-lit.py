@@ -230,13 +230,15 @@ def build_met(batch_key, data, cites):
                "from the 5-year survival at a constant rate. It counts only people at this stage when diagnosed, "
                "not those whose cancer spread later, which makes it too low. A constant rate overstates "
                "years lived where most die within a few years, which makes it too high, and understates them "
-               "where most survive and are cured, which makes it too low. Read it as a rough size. ")
+               "where most survive and are cured, which makes it too low. Years lived come from relative survival, "
+               "which leaves out deaths from other causes, and that also makes it too high. Read it as a rough size. ")
         notes = [how, "Prevalence: " + d["prevalence_basis"], "Mortality: " + d["mortality_basis"]]
         if d["notes"]:
             notes.append(d["notes"])
         out.append({"name": d["name"], "short": d["short"], "parentName": d["parent"], "batch": batch_key, "met": True,
                     "prevMethod": d["prevalence_method"], "prev": prev, "mort": mort,
-                    "measure": "relative" if mort is not None else None, "note": " ".join(notes), "sources": sources})
+                    "measure": d.get("mortality_measure", "relative") if mort is not None else None,
+                    "note": " ".join(notes), "sources": sources})
     return out
 
 
