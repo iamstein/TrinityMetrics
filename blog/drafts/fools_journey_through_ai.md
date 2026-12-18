@@ -1,12 +1,35 @@
 ---
-title: "Cognitive Surrender, and What We Take Up in Its Place"
-description: "Handing a skill to a machine has always been part of progress. Handing it over and taking nothing up in its place is the danger."
+title: "The Fool's Journey Through AI in 2026"
+description: "Seven tarot cards, from the Magician to the Fool, for the year AI changed how we think and work."
 categories:
   - ai
   - pharmacometrics
 ---
 
 <!-- Draft. Claims marked [check] need a source read before this moves to blog/posts. -->
+
+<!--
+STRUCTURE, set by Andy 2026-12-18. The sections below this comment were
+drafted before it and need reorganizing into this order.
+
+Title chosen by Andy: "The Fool's Journey Through AI in 2026".
+
+1. The Magician (I): the power of the tools. Everything on the table, and
+   for $20 a month you can make almost anything. Cognitive enabling.
+2. The Hanged Man (XII): cognitive surrender. Handing over the thinking.
+3. Death (XIII): the world is totally changing.
+4. The Devil (XV): compulsion. Creating more and more because there seems
+   to be no limit.
+5. Temperance (XIV): standing in the center, paying attention, holding the
+   tension between surrender and compulsion. (In the deck Temperance comes
+   before the Devil; here it comes after. Andy: "it might not match
+   perfectly." The post could say so.)
+6. The World (XXI): finding meaning. The click of understanding, learning
+   and teaching, music, the book flip.
+7. The Fool (0): unplugging, breathing, being in the world, and not taking
+   any of this too seriously. The Fool is numbered 0, so it is both where
+   the journey starts and where it comes back to.
+-->
 
 AI is changing how much thinking we do ourselves. Researchers have started calling the danger *cognitive surrender*: accepting what the AI produces without the reasoning that would let you judge it [check: Shaw and Nave 2026, Wharton]. The worry is real, but surrender itself is old. People have surrendered skills to tools for as long as there have been tools, and most of the time we came out ahead. The problem is surrendering a skill and taking up nothing in its place.
 
@@ -91,6 +114,7 @@ Added 2026-12-18, from conversation, not yet drafted:
 - Maybe what we take up in place of what we surrender is building human understanding.
 - It has to rest on the joy we felt as kids, or as PhD students: the click of understanding. That click is what it is all for, and the bots can't replace it. Some people describe it as almost an orgasm. It is part of what it means to be human and alive. (Possible ending for the post.)
 - Holding the tension between the two poles. Surrender leaves time and capacity free, so you feel pulled to do more and more: you feel dumber and take on more at the same time, which is a strange state to be in. The work is to sit in that tension, remember what it means to be human and where you find meaning, and then choose what to do. My choice: I love learning and teaching, and I love music even though I'm not an accomplished musician. There is so much creative force available that I've been building these websites. (Possible frame for the whole post: surrender and compulsion as the two poles, Temperance as holding the tension, the click as the reason.)
+- Unplugging from it all: remembering to breathe and be in the world. Holding the tension between compulsive creation and cognitive offloading is one part; stepping away from the screens altogether is another. (Andy wants this in the post. Card: the Fool, see the structure at the top.)
 - An example of the click I'm still chasing: the book flipping problem. (Andy: is this the tennis racket theorem, where a book tossed about its middle axis flips over unexpectedly? Confirm.) A friend from college never understood it, and I never did either, but I liked trying to understand it better and teach it to him. Doing that over and over again, and sharing it with my daughter and the people in my communities, would be a happy life.
 
 ---
