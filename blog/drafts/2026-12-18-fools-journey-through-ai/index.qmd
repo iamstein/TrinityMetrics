@@ -1,5 +1,6 @@
 ---
 title: "The Fool's Journey Through AI in 2026"
+date: 2026-12-18
 description: "Seven tarot cards, from the Magician to the Fool, for the year AI changed how we think and work."
 categories:
   - ai
@@ -16,6 +17,10 @@ each section gets written.
 
 Claude's earlier prose draft was removed so that it doesn't set the voice.
 It is in git history at commit 5167db9 if anything in it is wanted.
+
+The card images are the first printing of the Smith-Waite deck ("Pam-A",
+1909-1910), the coloring the Smith-Waite Centennial deck reproduces. They are
+public domain, from Wikimedia Commons, and credited at the bottom of the page.
 
 Order note: in the deck Temperance (XIV) comes before the Devil (XV). Here it
 comes after, because standing in the center comes once you have felt both
@@ -39,6 +44,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 
 ## 1. The Magician
 
+::: {.column-margin}
+![The Magician (I)](cards/01-magician.jpg){fig-alt="The Magician (I), the card as Pamela Colman Smith drew it in 1909"}
+:::
+
 **The card (I):** A figure with one hand raised to the sky and one pointing to the ground, with the tools of all four suits on the table in front of him. Usually read as having everything you need to make something happen.
 
 **Says:** The tools can do so much already.
@@ -56,6 +65,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 - Which one story carries this card best?
 
 ## 2. The Hanged Man
+
+::: {.column-margin}
+![The Hanged Man (XII)](cards/12-hanged-man.jpg){fig-alt="The Hanged Man (XII), the card as Pamela Colman Smith drew it in 1909"}
+:::
 
 **The card (XII):** A man hanging upside down by one foot from a tree, calm, often with a halo. Usually read as surrender, letting go, and seeing things from a new angle.
 
@@ -76,6 +89,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 
 ## 3. Death
 
+::: {.column-margin}
+![Death (XIII)](cards/13-death.jpg){fig-alt="Death (XIII), the card as Pamela Colman Smith drew it in 1909"}
+:::
+
 **The card (XIII):** A skeleton in armor on a white horse, often with a sun rising in the background. Rarely read as literal death: an ending, so that something else can begin.
 
 **Says:** The world is totally changing, and some ways of working are ending.
@@ -94,6 +111,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 
 ## 4. The Devil
 
+::: {.column-margin}
+![The Devil (XV)](cards/15-devil.jpg){fig-alt="The Devil (XV), the card as Pamela Colman Smith drew it in 1909"}
+:::
+
 **The card (XV):** Two people chained to the Devil's pedestal, with the chains loose enough to lift off. Usually read as compulsion, addiction and bondage that is partly chosen.
 
 **Says:** The other side of surrender is compulsion: there seems to be no limit, so you always feel you should be doing more.
@@ -110,6 +131,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 - The loose chains: what would lifting them off look like?
 
 ## 5. Temperance
+
+::: {.column-margin}
+![Temperance (XIV)](cards/14-temperance.jpg){fig-alt="Temperance (XIV), the card as Pamela Colman Smith drew it in 1909"}
+:::
 
 **The card (XIV):** An angel pouring water between two cups, one foot on land and one in water. Usually read as balance, moderation, and mixing two things into something new.
 
@@ -129,6 +154,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 
 ## 6. The World
 
+::: {.column-margin}
+![The World (XXI)](cards/21-world.jpg){fig-alt="The World (XXI), the card as Pamela Colman Smith drew it in 1909"}
+:::
+
 **The card (XXI):** A dancer inside a wreath, with four creatures at the corners. The last numbered card, usually read as completion and wholeness.
 
 **Says:** Find the meaning: the click of understanding.
@@ -147,6 +176,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 
 ## 7. The Fool
 
+::: {.column-margin}
+![The Fool (0)](cards/00-fool.jpg){fig-alt="The Fool (0), the card as Pamela Colman Smith drew it in 1909"}
+:::
+
 **The card (0):** A young traveler about to step off a cliff, carrying a small bundle, with a dog at his heels. Numbered zero, so he is both the start of the journey and the traveler through all of it.
 
 **Says:** Unplug, breathe, be in the world, and don't take any of this too seriously.
@@ -160,6 +193,10 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 **Questions:**
 
 - Does the post end here, or on the click in section 6?
+
+## Card Images {.unnumbered}
+
+Card images: Pamela Colman Smith, from the first printing of the Smith-Waite tarot deck (1909), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)).
 
 ---
 
