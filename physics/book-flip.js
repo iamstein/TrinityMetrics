@@ -1,9 +1,13 @@
-// The Book Flip: a spinning book, a chart of where its spin points, and the
-// globe of spin directions with the energy contours the spin travels along.
+// The Book Flip: a spinning tennis racket or book, a chart of where its spin
+// points, and the globe of spin directions with the energy contours the spin
+// travels along.
 //
 // The book is a uniform box. Body axis 0 runs along the spine (the long
 // axis), axis 1 across the cover (the middle axis), axis 2 through the cover
-// (the short axis). The state is the angular momentum in the book's own frame
+// (the short axis). The racket is flat, with the same axes: 0 along the
+// handle, 1 across the strings, 2 through them. Its moments of inertia are
+// summed from point masses along the handle, the throat, the frame and the
+// strings. The state is the angular momentum in the book's own frame
 // and a quaternion turning the book's frame into the world's. Torque-free
 // Euler equations, integrated with fourth-order Runge-Kutta.
 (function () {
@@ -14,8 +18,54 @@
 
   var H = 2.3, W = 1.5, T = 0.35;
   var HALF = [H / 2, W / 2, T / 2];
-  var MOI = [(W * W + T * T) / 12, (H * H + T * T) / 12, (H * H + W * W) / 12];
-  var A = [1 / MOI[0], 1 / MOI[1], 1 / MOI[2]];
+  var BOOK_MOI = [(W * W + T * T) / 12, (H * H + T * T) / 12, (H * H + W * W) / 12];
+
+  // The racket, in its own coordinates before centring: u along the handle
+  // from the butt, v across the face. Head is an ellipse of half-axes RA, RB.
+  var RA = 0.6, RB = 0.45, R_GRIP = 0.55, R_SHAFT = 1.0, R_HC = 1.25 + RA, R_THROAT = 0.9;
+  var racket = (function () {
+    var pts = [], i, n, th;
+    function seg(u0, v0, u1, v1, mass, count) {
+      for (var j = 0; j < count; j++) {
+        var f = (j + 0.5) / count;
+        pts.push([u0 + (u1 - u0) * f, v0 + (v1 - v0) * f, mass / count]);
+      }
+    }
+    seg(0, 0, R_SHAFT, 0, 0.45, 60);                                 // handle
+    for (var sg = -1; sg <= 1; sg += 2) {                            // throat arms
+      th = Math.PI + sg * R_THROAT;
+      seg(R_SHAFT, 0, R_HC + RA * Math.cos(th), RB * Math.sin(th), 0.05, 20);
+    }
+    for (i = 0; i < 180; i++) {                                      // frame
+      th = 2 * Math.PI * (i + 0.5) / 180;
+      pts.push([R_HC + RA * Math.cos(th), RB * Math.sin(th), 0.38 / 180]);
+    }
+    var grid = [];                                                   // strings
+    for (i = 0; i < 40; i++) for (n = 0; n < 40; n++) {
+      var x = -1 + (i + 0.5) / 20, y = -1 + (n + 0.5) / 20;
+      if (x * x + y * y < 1) grid.push([R_HC + RA * x, RB * y]);
+    }
+    for (i = 0; i < grid.length; i++) pts.push([grid[i][0], grid[i][1], 0.07 / grid.length]);
+    var m = 0, mu = 0;
+    for (i = 0; i < pts.length; i++) { m += pts[i][2]; mu += pts[i][2] * pts[i][0]; }
+    var uc = mu / m, I0 = 0, I1 = 0;
+    for (i = 0; i < pts.length; i++) {
+      I0 += pts[i][2] * pts[i][1] * pts[i][1];
+      I1 += pts[i][2] * (pts[i][0] - uc) * (pts[i][0] - uc);
+    }
+    var thick = 0.0004 * m;  // a frame about 7 cm deep, so the moments are not exactly flat
+    return { uc: uc, moi: [I0 + thick, I1 + thick, I0 + I1] };
+  })();
+
+  var shape = "racket", A = [0, 0, 0], EXT = [[0, 0], [0, 0], [0, 0]];
+  function setShapeNumbers() {
+    var moi = shape === "book" ? BOOK_MOI : racket.moi;
+    A = [1 / moi[0], 1 / moi[1], 1 / moi[2]];
+    EXT = shape === "book" ?
+      [[-HALF[0], HALF[0]], [-HALF[1], HALF[1]], [-HALF[2], HALF[2]]] :
+      [[-racket.uc, R_HC + RA - racket.uc], [-RB, RB], [-0.03, 0.03]];
+  }
+  setShapeNumbers();
   var AXIS_COLOR = ["#257de0", "#f47230", "#00b894"];
   var AXIS_NAME = ["long axis", "middle axis", "short axis"];
   var GLOBE_WORD = ["peak", "pass", "pit"];
@@ -137,7 +187,12 @@
   var speedSel = app.querySelector(".bf-speed");
   var axesBox = app.querySelector(".bf-show-axes");
   var pauseBtn = app.querySelector(".bf-pause");
+  var shapeSel = app.querySelector(".bf-shape");
   var axisButtons = document.querySelectorAll(".bf-axis-buttons [data-axis]");
+  var SHAPE_LABEL = {
+    racket: "A tennis racket spinning about a vertical direction, with its three axes drawn through it in blue, orange and green",
+    book: "A book spinning about a vertical direction, with its three axes drawn through it in blue, orange and green"
+  };
 
   function markButtons(k) {
     for (var i = 0; i < axisButtons.length; i++) {
@@ -161,6 +216,17 @@
   for (var i = 0; i < axisButtons.length; i++) {
     axisButtons[i].addEventListener("click", function (e) {
       startAxis(parseInt(e.currentTarget.dataset.axis, 10));
+    });
+  }
+  if (shapeSel) {
+    shape = shapeSel.value;
+    shapeSel.addEventListener("change", function () {
+      shape = shapeSel.value;
+      setShapeNumbers();
+      buildContours();
+      globe.image = null;
+      bookCanvas.setAttribute("aria-label", SHAPE_LABEL[shape]);
+      startAxis(sim.axis === null ? 1 : sim.axis);
     });
   }
   wobbleSel.addEventListener("change", function () {
@@ -265,20 +331,21 @@
     ctx.textBaseline = "middle";
     ctx.fillText("spin direction, fixed in space", cx + 10, tip - 2);
 
-    var showAxes = axesBox.checked, END = 1.55, front = [];
+    var showAxes = axesBox.checked, front = [];
     if (showAxes) {
       for (var k = 0; k < 3; k++) {
         for (var s = -1; s <= 1; s += 2) {
-          var p1 = [0, 0, 0], p2 = [0, 0, 0];
-          p1[k] = s * HALF[k];
-          p2[k] = s * END;
+          var p1 = [0, 0, 0], p2 = [0, 0, 0], edge = EXT[k][s < 0 ? 0 : 1];
+          p1[k] = edge;
+          p2[k] = s * Math.max(1.55, Math.abs(edge) + 0.3);
           if (s * dot(E[k], VIEW) > 0) front.push([p1, p2, AXIS_COLOR[k]]);
           else line(p1, p2, AXIS_COLOR[k], 3);
         }
       }
     }
 
-    for (var fk = 0; fk < 3; fk++) {
+    if (shape === "racket") drawRacket(E, world, scr, line, sc);
+    for (var fk = 0; fk < 3 && shape === "book"; fk++) {
       for (var fs = -1; fs <= 1; fs += 2) {
         var nW = [fs * E[fk][0], fs * E[fk][1], fs * E[fk][2]];
         if (dot(nW, VIEW) <= 0) continue;
@@ -344,6 +411,51 @@
       }
     }
     for (var fi = 0; fi < front.length; fi++) line(front[fi][0], front[fi][1], front[fi][2], 3);
+  }
+
+  // ---- the racket ---------------------------------------------------------
+  var FRAME = "#2f3e4e", STRING = "#c9c2ad", GRIP = "#ece6d6";
+  function drawRacket(E, world, scr, line, px) {
+    var ctx = bookCanvas.getContext("2d");
+    var f = 0.62 + 0.38 * Math.abs(dot(E[2], LIGHT));
+    var uc = racket.uc;
+    function P(u, v) { return [u - uc, v, 0]; }
+    // px is pixels per racket unit, so line widths below are in racket units.
+    var i, u, v, d;
+    // Strings: mains along the handle direction, crosses across it.
+    for (i = 1; i < 14; i++) {
+      v = -RB + 2 * RB * i / 14;
+      d = RA * Math.sqrt(1 - (v / RB) * (v / RB));
+      line(P(R_HC - d, v), P(R_HC + d, v), shade(STRING, f), 1);
+    }
+    for (i = 1; i < 16; i++) {
+      u = R_HC - RA + 2 * RA * i / 16;
+      d = RB * Math.sqrt(1 - ((u - R_HC) / RA) * ((u - R_HC) / RA));
+      line(P(u, -d), P(u, d), shade(STRING, f), 1);
+    }
+    // Throat and shaft.
+    for (var sg = -1; sg <= 1; sg += 2) {
+      var th = Math.PI + sg * R_THROAT;
+      line(P(R_SHAFT, 0), P(R_HC + RA * Math.cos(th), RB * Math.sin(th)), shade(FRAME, f), 0.045 * px);
+    }
+    line(P(R_GRIP, 0), P(R_SHAFT + 0.02, 0), shade(FRAME, f), 0.06 * px);
+    // Frame of the head.
+    ctx.beginPath();
+    for (i = 0; i <= 72; i++) {
+      var a = 2 * Math.PI * i / 72, s0 = scr(world(P(R_HC + RA * Math.cos(a), RB * Math.sin(a))));
+      if (i === 0) ctx.moveTo(s0[0], s0[1]); else ctx.lineTo(s0[0], s0[1]);
+    }
+    ctx.strokeStyle = shade(FRAME, f);
+    ctx.lineWidth = 0.06 * px;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    // Grip, with a dark outline and a butt cap.
+    line(P(0, 0), P(R_GRIP, 0), shade(FRAME, f), 0.1 * px);
+    line(P(0.015, 0), P(R_GRIP - 0.015, 0), shade(GRIP, f), 0.08 * px);
+    for (i = 1; i < 6; i++) {
+      u = R_GRIP * i / 6;
+      line(P(u - 0.01, 0), P(u + 0.01, 0), shade("#bdb6a3", f), 0.08 * px);
+    }
   }
 
   // ---- the chart ----------------------------------------------------------
@@ -473,7 +585,9 @@
 
   // Contours of energy at fixed angular momentum, written out exactly.
   var contours = [], separatrix = [];
-  (function () {
+  function buildContours() {
+    contours.length = 0;
+    separatrix.length = 0;
     var levels = [0.08, 0.25, 0.45, 0.65, 0.85], N = 160, l, sg, m, ph, curve;
     var r0 = (A[0] - A[1]) / (A[0] - A[2]), r2 = (A[1] - A[2]) / (A[0] - A[2]);
     for (l = 0; l < levels.length; l++) {
@@ -499,10 +613,11 @@
       }
       separatrix.push(curve);
     }
-  })();
+  }
+  buildContours();
 
   function shadedGlobe(G, M) {
-    var key = G + ":" + globe.yaw.toFixed(4) + ":" + globe.pitch.toFixed(4);
+    var key = shape + ":" + G + ":" + globe.yaw.toFixed(4) + ":" + globe.pitch.toFixed(4);
     if (globe.image && globe.imageKey === key) return globe.image;
     var off = document.createElement("canvas");
     off.width = off.height = G;

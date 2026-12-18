@@ -2,7 +2,7 @@
 title: "The Book Flip"
 subtitle: "Why a book spins steadily about its longest and shortest axes, and tumbles about the middle one"
 description: >
-  A spinning-book simulation and five ways to explain the intermediate axis
+  A spinning tennis racket or book and five ways to explain the intermediate axis
   theorem, from a map with peaks and passes to the signs in Euler's equations.
 toc: true
 resources:
@@ -38,9 +38,15 @@ scratch.
 
 ```{=html}
 <div id="bf-app" class="bf-app">
-  <canvas class="bf-book" role="img" aria-label="A book spinning about a vertical direction, with its three axes drawn through it in blue, orange and green"></canvas>
+  <canvas class="bf-book" role="img" aria-label="A tennis racket spinning about a vertical direction, with its three axes drawn through it in blue, orange and green"></canvas>
   <p class="bf-status" role="status" aria-live="polite"></p>
   <div class="bf-options">
+    <label>Object
+      <select class="bf-shape">
+        <option value="racket" selected>Tennis racket</option>
+        <option value="book">Book</option>
+      </select>
+    </label>
     <label>Start off the axis by
       <select class="bf-wobble">
         <option value="0.001">0.1%</option>
@@ -58,20 +64,24 @@ scratch.
     <label><input type="checkbox" class="bf-show-axes" checked> Show the axes</label>
     <button type="button" class="bf-pause">Pause</button>
   </div>
-  <p class="bf-chart-title">Where the spin points, seen from the book: the share of it about each axis, from −1 to +1</p>
+  <p class="bf-chart-title">Where the spin points, seen from the object: the share of it about each axis, from −1 to +1</p>
   <canvas class="bf-chart" role="img" aria-label="A chart of the share of the spin about each of the book's three axes over the last twelve seconds"></canvas>
 </div>
 ```
 
-- **The buttons** start the book spinning about one axis, set slightly off it,
-  by the amount in *Start off the axis by*. Nobody can throw a book exactly on
-  an axis, so the simulation does not either.
-- **The dashed arrow** is the book's angular momentum: the amount and the
+- **The buttons** start the object spinning about one axis, set slightly off
+  it, by the amount in *Start off the axis by*. Nobody can throw a book exactly
+  on an axis, so the simulation does not either.
+- **Object** switches between a tennis racket and a book. The racket's long
+  axis runs along the handle, its middle axis across the strings, and its
+  short axis through them. Each object uses its own moments of inertia, so the
+  racket flips sooner than the book.
+- **The dashed arrow** is the object's angular momentum: the amount and the
   direction of its spin. Nothing twists the book once it is in the air, so the
-  arrow never moves. The book moves around it.
-- **The chart** shows the spin from the book's side. A line at +1 means the
-  book is spinning entirely about that axis, and a line at −1 means the same
-  spin seen with the book upside down. Each flip takes the orange line from
+  arrow never moves. The object moves around it.
+- **The chart** shows the spin from the object's side. A line at +1 means the
+  object is spinning entirely about that axis, and a line at −1 means the same
+  spin seen with the object upside down. Each flip takes the orange line from
   one end to the other.
 
 The middle axis flips whatever the starting offset. A smaller offset only
