@@ -6,116 +6,160 @@ categories:
   - pharmacometrics
 ---
 
-<!-- Draft. Claims marked [check] need a source read before this moves to blog/posts. -->
-
 <!--
-STRUCTURE, set by Andy 2026-12-18. The sections below this comment were
-drafted before it and need reorganizing into this order.
+OUTLINE. Andy writes the first draft of all seven sections himself.
 
-Title chosen by Andy: "The Fool's Journey Through AI in 2026".
+Each section below has the card, what the section says in one line, the
+material Andy has already given for it (his words from conversation, lightly
+tidied), and questions to answer while writing. Delete the scaffolding as
+each section gets written.
 
-1. The Magician (I): the power of the tools. Everything on the table, and
-   for $20 a month you can make almost anything. Cognitive enabling.
-2. The Hanged Man (XII): cognitive surrender. Handing over the thinking.
-3. Death (XIII): the world is totally changing.
-4. The Devil (XV): compulsion. Creating more and more because there seems
-   to be no limit.
-5. Temperance (XIV): standing in the center, paying attention, holding the
-   tension between surrender and compulsion. (In the deck Temperance comes
-   before the Devil; here it comes after. Andy: "it might not match
-   perfectly." The post could say so.)
-6. The World (XXI): finding meaning. The click of understanding, learning
-   and teaching, music, the book flip.
-7. The Fool (0): unplugging, breathing, being in the world, and not taking
-   any of this too seriously. The Fool is numbered 0, so it is both where
-   the journey starts and where it comes back to.
+Claude's earlier prose draft was removed so that it doesn't set the voice.
+It is in git history at commit 5167db9 if anything in it is wanted.
+
+Order note: in the deck Temperance (XIV) comes before the Devil (XV). Here it
+comes after, because standing in the center comes once you have felt both
+pulls. Andy: "it might not match perfectly." The post could say so.
 -->
 
-AI is changing how much thinking we do ourselves. Researchers have started calling the danger *cognitive surrender*: accepting what the AI produces without the reasoning that would let you judge it [check: Shaw and Nave 2026, Wharton]. The worry is real, but surrender itself is old. People have surrendered skills to tools for as long as there have been tools, and most of the time we came out ahead. The problem is surrendering a skill and taking up nothing in its place.
+## Introduction
 
-## Surrender Is Old
+**Says:** This year AI changed how I think and work, and the tarot's Fool's journey is a way to map that.
 
-We surrendered our memory to the book. Socrates complained that writing would make people forgetful, because they would rely on marks on a page instead of what they held in their own heads [check: Plato, *Phaedrus* 275a]. He was probably right. Few people today could recite a long poem from memory, and yet far more is open to us than to anyone who had to memorize what they knew.
+**Material:**
 
-We surrendered to the Industrial Revolution too, and gave up making most things by hand. But we did not surrender completely: we drew lines against pollution, against child labor, against unsafe work, at least to some extent. The surrender came with boundaries.
+- In so many ways AI offers both tremendous promise and danger.
+- I like the idea of framing our AI journey in the tarot deck and the tarot story.
+- The major arcana is often read as the journey of the Fool, the traveler, through the other cards. [check: Pollack, *Seventy-Eight Degrees of Wisdom*]
 
-I've surrendered my ability to program, which I never really had. Building Belementary School, a set of music lessons for kids, I wrote almost none of the code. In return I explored far more than I could have otherwise. After a page on the harmonics of a plucked string and a struck bell, I asked what other harmonics I could hear, and a page appeared. That led to the theory of why some chords sound good together, and to a scaffold I could keep building on. An architect could learn how each brick, beam and pane of glass is made, or could focus on the building. I chose the building.
+**Questions:**
 
-## Surrender Alone Loses
+- How much tarot does a reader need explained up front, and how much card by card?
+- Why tarot, for a mathematician? One sentence on that may be the whole "mathematical perspective".
 
-A student who uses ChatGPT to answer every test question has surrendered and put nothing in its place. They lose: the test measured nothing, and they learned nothing.
+## 1. The Magician
 
-The same can happen to a modeler. A pharmacometrician who hands the whole analysis to an AI and passes the output along adds nothing to it. Soon the clinical lead will notice they can ask the AI directly, and take over the modeling themselves. I wrote about this in [The Bitter Lesson for Pharmacometricians](../../posts/2026-10-13-bitter-lesson-for-pharmacometricians/index.qmd): what keeps its value is scoping the work before it goes to an AI and validating what comes back.
+**The card (I):** A figure with one hand raised to the sky and one pointing to the ground, with the tools of all four suits on the table in front of him. Usually read as having everything you need to make something happen.
 
-So the question is what we take up in place of what we surrender. The answer will keep changing as the tools improve, so I doubt there is one answer. Here are two directions I'm working on.
+**Says:** The tools can do so much already.
 
-## Uncertainty
+**Material:**
 
-When the AI does the building, the modeler can spend the time on what the model does not know. Which parameters are poorly identified, which assumptions drive the prediction, and how much would the decision change if they were wrong? Our [cheat sheet for model uncertainty assessment](https://zenodo.org/records/4409236) lays out that assessment step by step. I'd like to apply it to quantitative systems pharmacology (QSP) models, which carry many more parameters and assumptions than a typical population model, and where the uncertainty is the hardest part to see.
+- For $20 a month these things can do so much. If that's not enough, you can spend $100 a month.
+- Building Belementary School: I made the string and bell harmonics page, then asked what other cool harmonics there were, and it did it. Then I realized there's a whole theory of how chords sound good together, and I could build a whole scaffold.
+- Faster trial simulation and exploration. Claude can go through the literature and come up with realistic numbers. There will be problems with them, but if I did it there would be problems too. For exploration that's fine.
+- Cognitive enabling, or cognitive discovery: the other side of cognitive surrender.
 
-<!-- TODO: one paragraph, or a separate post, on the QSP application. -->
+**Questions:**
 
-## Exploration
+- "Enabling" or "discovery"? Your first note asked.
+- Which one story carries this card best?
 
-The second direction is exploration. AI makes it fast to simulate a trial, try a design, and change it. It can also go through the literature and come back with realistic numbers to put into the simulation.
+## 2. The Hanged Man
 
-Those numbers will have problems. The [Disease Landscape](../../../drug-development/disease-landscape.qmd) page lists US prevalence and mortality for about 200 diseases, gathered by Claude from the literature. When a separate agent rechecked each entry, roughly a third had a problem with a figure or how it was derived, and one figure was wrong. But if I had gathered those numbers myself, they would have had problems too, and I would have gathered far fewer of them. For exploration, that is fine. When a number is going to inform a real decision, that is when you apply validation.
+**The card (XII):** A man hanging upside down by one foot from a tree, calm, often with a halo. Usually read as surrender, letting go, and seeing things from a new angle.
 
-So there is cognitive surrender, and there is also what I'd call cognitive enabling: giving up one skill so that you can do something you could not do before.
+**Says:** Cognitive surrender, and surrender is an important part of life.
 
-<!-- Andy: "enabling" or "discovery"? Your first note asked whether "discovery" was the right word. -->
+**Material:**
 
-## Compulsion
+- "Cognitive surrender" is a term researchers have started to use. [check: Shaw and Nave 2026, Wharton]
+- We surrendered to the book, so we're not as good at memorizing as we once were, but so much more is open before us. [check: Socrates on writing and memory, Plato, *Phaedrus* 275a]
+- We surrendered to the Industrial Revolution, but drew boundaries against pollution, to some extent.
+- I surrendered my ability to program, which I never had, and now there's so much possibility.
+- Mathematicians surrendering proofs to AI and proof checkers. How does their journey compare?
+- An architect could learn how each brick is made, how steel is made, how copper is made, how glass is made. Or he could focus on the overall building. At what point do you get lost? Are we already lost?
 
-I'm less sure about this part. The other side of cognitive surrender may be a compulsion to work every moment. For $20 a month these tools can already do a great deal, and if that isn't enough there is a $100 plan. It feels like there is no limit, so there is a pull to always be doing more: one more page, one more analysis, one more agent running while I sleep.
+**Questions:**
 
-Surrender gives up too much of the work. Compulsion takes on too much of it. Both need the same correction: judgment about when to hand something over, when to keep working, and when to step back.
+- Where is the line between surrender that frees you and surrender that empties you? (That line may belong in section 3 or 5 instead.)
 
-## Three Cards
+## 3. Death
 
-I love the tarot's version of this. Three cards sit next to each other in the major arcana.
+**The card (XIII):** A skeleton in armor on a white horse, often with a sun rising in the background. Rarely read as literal death: an ending, so that something else can begin.
 
-**The Hanged Man (XII)** hangs upside down from a tree by one foot, and looks calm about it. The card means surrender: letting go, giving up control, and seeing the world from a new angle as a result.
+**Says:** The world is totally changing, and some ways of working are ending.
 
-**Death (XIII)** usually stands for an ending, something that has to close so that something else can begin. The skill we surrendered is gone, and the job we used to do in a particular way is over.
+**Material:**
 
-**Temperance (XIV)** shows an angel pouring water from one cup into another, with one foot on land and one in water. It is about mixing: combining two things into something neither was alone.
+- We can't only surrender. The student who uses ChatGPT to take all their tests and doesn't replace it with something just loses.
+- The modeler who surrenders and outsources all the work: soon the clinical lead will just take over the modeling.
+- So the trick is: what do we replace it with? And that might keep changing with time.
+- Earlier post: [The Bitter Lesson for Pharmacometricians](../../posts/2026-10-13-bitter-lesson-for-pharmacometricians/index.qmd).
 
-The order is what I like. Surrender, then an ending, then a new mixture. The student and the modeler in the examples above stopped at the second card. The danger lies in stopping at Death, short of Temperance, where what we gave up is mixed with what we take on: our judgment with the machine's speed.
+**Questions:**
 
-Temperance is also the right name for the correction to compulsion. Its angel measures what goes from one cup to the other, and how much: what to surrender, what to keep doing, and when to stop.
+- What exactly is dying, for a pharmacometrician? For you?
+- Is the sun rising behind Death worth using?
 
-## The Rest of the Journey
+## 4. The Devil
 
-The major arcana is often laid out as a journey in three rows of seven cards, with the Fool (0) as the traveler [check: Pollack, *Seventy-Eight Degrees of Wisdom*]. The three cards above end the second row. The third row begins with two harder cards before it reaches the World (XXI), where the journey is complete.
+**The card (XV):** Two people chained to the Devil's pedestal, with the chains loose enough to lift off. Usually read as compulsion, addiction and bondage that is partly chosen.
 
-**The Devil (XV)** shows two people chained to a pedestal. The chains are loose around their necks, and they could lift them off. The card stands for compulsion and addiction, which is where the previous section ends up.
+**Says:** The other side of surrender is compulsion: there seems to be no limit, so you always feel you should be doing more.
 
-**The Tower (XVI)** shows lightning striking a tower and people falling from it. It is the fall: a crisis that knocks down what was built on a false foundation. I don't know what the Tower will be for AI, or for drug development. A model nobody could check that informs a bad decision is one candidate.
+**Material:**
 
-After the Tower come the Star (hope), the Moon, the Sun, Judgement, and finally the World. If the tarot is any guide, the World is reached only by passing through the Tower.
+- It feels like there's no limit, so there's a compulsion to always be doing more.
+- As you surrender and feel dumber, you can also take on more and more. It's a weird state.
+- There are people (someone at Anthropic) who are proving everything: compulsion that is productive. [find: who, and a source]
 
-<!-- Andy: this may be bigger than one post. A series, one post per stage of the journey, is an option: surrender (Hanged Man), ending (Death), mixing (Temperance), compulsion (Devil), crisis (Tower). -->
+**Questions:**
 
-## Open Questions
+- Is all compulsion bad? The productive kind complicates the card, and that may be the interesting part.
+- The loose chains: what would lifting them off look like?
 
-- At what point does the architect who never learned how steel is made get lost? Are we already?
-- What boundaries, like the ones we drew against pollution, should we draw now?
-- What do new pharmacometricians need to learn by hand before they can judge what an AI builds?
-- How do we tell productive work from compulsion when the tools never tire?
+## 5. Temperance
 
-## Ideas to Work In
+**The card (XIV):** An angel pouring water between two cups, one foot on land and one in water. Usually read as balance, moderation, and mixing two things into something new.
 
-Added 2026-12-18, from conversation, not yet drafted:
+**Says:** Stand in the center, pay attention, and hold the tension between surrender and compulsion, then choose.
 
-- Mathematicians surrendering proofs to AI and to formal proof checkers. How does their journey compare with the modeler's?
-- The person at Anthropic who is proving everything: compulsion that is productive. (Who? Find the name and source.)
-- Standing at the center of all of it, between surrender and compulsion, and working out what is truly important, then working toward that.
-- Maybe what we take up in place of what we surrender is building human understanding.
-- It has to rest on the joy we felt as kids, or as PhD students: the click of understanding. That click is what it is all for, and the bots can't replace it. Some people describe it as almost an orgasm. It is part of what it means to be human and alive. (Possible ending for the post.)
-- Holding the tension between the two poles. Surrender leaves time and capacity free, so you feel pulled to do more and more: you feel dumber and take on more at the same time, which is a strange state to be in. The work is to sit in that tension, remember what it means to be human and where you find meaning, and then choose what to do. My choice: I love learning and teaching, and I love music even though I'm not an accomplished musician. There is so much creative force available that I've been building these websites. (Possible frame for the whole post: surrender and compulsion as the two poles, Temperance as holding the tension, the click as the reason.)
-- Unplugging from it all: remembering to breathe and be in the world. Holding the tension between compulsive creation and cognitive offloading is one part; stepping away from the screens altogether is another. (Andy wants this in the post. Card: the Fool, see the structure at the top.)
-- An example of the click I'm still chasing: the book flipping problem. (Andy: is this the tennis racket theorem, where a book tossed about its middle axis flips over unexpectedly? Confirm.) A friend from college never understood it, and I never did either, but I liked trying to understand it better and teach it to him. Doing that over and over again, and sharing it with my daughter and the people in my communities, would be a happy life.
+**Material:**
+
+- When there are polarities, hold the tension. Sit in it, remember what it means to be human and where you find meaning, then make a choice for what you're going to do.
+- Temperance about when to surrender, what to do compulsively, and how to step back.
+- What we replace surrender with. One direction is thinking about uncertainty, which leads into applying my uncertainty analysis to QSP models. [link: uncertainty cheat sheet, https://zenodo.org/records/4409236]
+- For exploration, rough numbers are fine. If it's going to inform something decision critical, then you apply validation.
+
+**Questions:**
+
+- Does uncertainty and validation belong here or in its own post? It's the most pharmacometric part of the outline.
+- The order note at the top: say in the post that Temperance comes before the Devil in the deck?
+
+## 6. The World
+
+**The card (XXI):** A dancer inside a wreath, with four creatures at the corners. The last numbered card, usually read as completion and wholeness.
+
+**Says:** Find the meaning: the click of understanding.
+
+**Material:**
+
+- It has to rest in the joy we felt as kids, or as PhD students. That's what it's all for: the click of understanding.
+- The bots can't replace that click. Some people describe it as almost an orgasm. It's what it means to be human and alive.
+- Maybe it's a building of human understanding.
+- My version: I love learning and teaching. I love music, even though I'm not an accomplished musician. There's so much creative force in the world, and I've been creating these websites.
+- The book flip (the tennis racket theorem). A buddy from college never understood it, and I never did either, but I liked trying to understand it better and teach it to him. If I could do that over and over again, and share it with my daughter and those in my communities, that would be a happy life. [link: ../../../physics/book-flip.qmd]
+
+**Questions:**
+
+- Is the World where meaning is found, or where the journey is complete? You said you weren't sure which card this is.
+
+## 7. The Fool
+
+**The card (0):** A young traveler about to step off a cliff, carrying a small bundle, with a dog at his heels. Numbered zero, so he is both the start of the journey and the traveler through all of it.
+
+**Says:** Unplug, breathe, be in the world, and don't take any of this too seriously.
+
+**Material:**
+
+- Unplugging from it all. Remembering to breathe and be in the world.
+- Not taking any of this too seriously, because what the fuck.
+- Coming back to the Fool, where the journey started.
+
+**Questions:**
+
+- Does the post end here, or on the click in section 6?
 
 ---
 
