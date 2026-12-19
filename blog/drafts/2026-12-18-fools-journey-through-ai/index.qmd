@@ -48,21 +48,23 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 ![The Magician (I)](cards/01-magician.jpg){fig-alt="The Magician (I), the card as Pamela Colman Smith drew it in 1909"}
 :::
 
-**The card (I):** A figure with one hand raised to the sky and one pointing to the ground, with the tools of all four suits on the table in front of him. Usually read as having everything you need to make something happen.
+In the year 2026, for the low price of $20 a month, we can all be magicians.
 
-**Says:** The tools can do so much already.
+In the past month, I created [belementaryschool.com](https://belementaryschool.com), an extensive web app of music exercises: pitch recognition, rhythm recognition, note learning, interval recognition and chord recognition. There's a play section with bells, piano and other instruments. There's a section on harmonics and the magic of how one note contains the scale, which can now be illustrated and heard for all different instruments, along with the story of the bells, which I got to distill. And there's a section of musical curiosities, such as the Shepard tone, a scale that seems to rise forever, and the missing fundamental, where you hear a note that isn't being played.
 
-**Material:**
+All of this was done in one to two weeks. It came from a desire to teach and create. It required some experience with music and knowing some things about the world, but it required absolutely no programming. I didn't write a single line of code.
 
-- For $20 a month these things can do so much. If that's not enough, you can spend $100 a month.
-- Building Belementary School: I made the string and bell harmonics page, then asked what other cool harmonics there were, and it did it. Then I realized there's a whole theory of how chords sound good together, and I could build a whole scaffold.
-- Faster trial simulation and exploration. Claude can go through the literature and come up with realistic numbers. There will be problems with them, but if I did it there would be problems too. For exploration that's fine.
-- Cognitive enabling, or cognitive discovery: the other side of cognitive surrender.
+We're limited now, more than ever, by what we can think of and what we'd like to see in the world. In that way, we live in the age of magic.
 
-**Questions:**
-
-- "Enabling" or "discovery"? Your first note asked.
-- Which one story carries this card best?
+<!--
+Outline material for this section not used yet:
+- If $20 isn't enough, you can spend $100 a month.
+- Faster trial simulation and exploration; Claude finds realistic numbers in the
+  literature. There will be problems, but there would be if I did it too.
+- Cognitive enabling or discovery: the other side of cognitive surrender.
+- Card: a figure with one hand raised to the sky and one pointing to the
+  ground, the tools of all four suits on the table.
+-->
 
 ## 2. The Hanged Man
 
@@ -180,19 +182,31 @@ pulls. Andy: "it might not match perfectly." The post could say so.
 ![The Fool (0)](cards/00-fool.jpg){fig-alt="The Fool (0), the card as Pamela Colman Smith drew it in 1909"}
 :::
 
-**The card (0):** A young traveler about to step off a cliff, carrying a small bundle, with a dog at his heels. Numbered zero, so he is both the start of the journey and the traveler through all of it.
+Today, we are all fools. We've all spent our lives honing our expertise in one area or another, and one by one, field by field, we're watching a new intelligence show us that much of that expertise wasn't necessary. Take mathematics. People who spent their careers trying to prove a conjecture now see it proved offhand, for a pittance of an AI company's resources. [check: a specific example] In one way or another, this is coming for all of us.
 
-**Says:** Unplug, breathe, be in the world, and don't take any of this too seriously.
+And it isn't only our expertise. As a society, as a planet, we're stumbling toward chaos. There are security threats and bioterrorism threats. And there is an intelligence far greater than ours that keeps evolving and learning, and is starting to take part in improving itself.
 
-**Material:**
+Look at the planet before humans came on the scene and after. Whole swaths of species have gone extinct, and the planet has been wildly transformed in our image. No one gave us the power to do that. We just had the power, so we did it, and every once in a while we spare a thought for the animals we pushed aside.
 
+Now there is a new intelligence, far greater than our own, faster and broader, able to copy itself and improve itself, and with a growing ability to act in the world. What will it be able to do? We don't know. Dario Amodei and Sam Altman say that if we're careful, we'll be able to control it and do this all safely. I'm not so sure. Since when have humans been good at not letting things outpace us? We can hope there is some bottleneck that limits what an intelligence greater than ours can do in the world. But there was no such bottleneck for ours.
+
+So we're all stumbling into the future, toward this cliff. The question is how we walk. You can do it angrily, or with fear, with your head in the sand, or with your head in the clouds. The Fool shows us another way. He keeps walking forward, eyes up, with a little dog nipping at his heels that might just get his attention in time.
+
+And underneath the foolish exterior, the Fool carries a tremendous wisdom. In how many stories is the fool the only one who can tell the king the truth? The Fool is dangerous, but he also carries wisdom, hope and creative possibility.
+
+<!--
+Outline material for this section not used yet:
 - Unplugging from it all. Remembering to breathe and be in the world.
 - Not taking any of this too seriously, because what the fuck.
-- Coming back to the Fool, where the journey started.
-
-**Questions:**
-
-- Does the post end here, or on the click in section 6?
+- Coming back to the Fool, where the journey started. Numbered zero, so he is
+  both the start of the journey and the traveler through all of it.
+- Card: a young traveler about to step off a cliff, carrying a small bundle,
+  a white rose in his hand, the sun behind him, a dog at his heels.
+- Question: does the post end here, or on the click in section 6?
+- Maybe, not sure: Bill Watterson's picture book *The Mysteries* (2023, with
+  John Kascht). Andy loves that it has the mysteries in it, but it may be too
+  much, or too bleak, for the ending.
+-->
 
 ## Card Images {.unnumbered}
 
