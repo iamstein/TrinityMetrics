@@ -110,8 +110,24 @@ Outline material for this section not used yet:
 **Material:**
 
 - It feels like there's no limit, so there's a compulsion to always be doing more.
+- Almost opposite to these growing instances of surrender is a compulsion to use the models to their full capability, anywhere we can think of, because we now have oceans of intelligence at our fingertips.
+- Often human judgment and approval is the limiting factor. Before, it was our time and the mental energy we could devote to our projects.
+- We can now talk to our coding agents by voice and through our phones. So more than ever we can multitask: set dozens of agents going on different tasks, and as they finish, review the work and send them on again.
+- Each prompt is almost like pulling the lever of a slot machine. The reward is a new report, a new analysis, or a new piece of software to play with. And you can always do one more thing, one more pull.
+- For \$20 a month you get X thousand tokens to put into these slot machines \[check: what a \$20 plan buys\], and for \$100 or \$200 a month you get even more. Maybe it's no coincidence they're called tokens. It's mind-boggling, figuring out all the best ways to use them.
+- If you don't use your tokens, they disappear. The paid plans have usage limits that reset every few hours or every week, so tokens you leave unused are lost.
+- Creation itself can be a compulsion, and to some extent it always was: the tortured genius working through the night, or waking in the middle of the night with an idea they have to get down. Now it isn't limited by our own brain capacity in the way it was before, and the whole thing can be addictive.
 - As you surrender and feel dumber, you can also take on more and more. It's a weird state.
 - There are people (someone at Anthropic) who are proving everything: compulsion that is productive. \[find: who, and a source\]
+
+**Other compulsions to consider** (from the brainstorm; keep a line or two at most):
+
+- The race: companies feel they must put AI into everything before competitors do, and the labs must build faster than each other. The same compulsion at the scale of a society; the argument of the natural-selection draft, and a setup for the Fool walking toward the cliff.
+- Checking: agents that report to your phone turn work into a feed.
+- Never finishing: when another revision or feature costs almost nothing, nothing is ever done.
+- Keeping up: a new model, tool or workflow every week, and the fear that colleagues are pulling ahead.
+- Asking instead of thinking: reaching for the AI before sitting with a question for a minute.
+- Being agreed with: the AI tends to praise your ideas, which makes it pleasant to keep talking to.
 
 **Questions:**
 
@@ -179,6 +195,10 @@ Outline material for this section not used yet:
   else for it to be sustainable. If it rests in accomplishments alone, there's
   always more to do; once you achieve it you're on to the next, and moreover,
   an AI can outcompute us.
+- Worth measured in output (moved here from the Devil brainstorm): if your
+  sense of worth rests on what you produce, and production now has no
+  ceiling, the compulsion has no floor. The Devil's cup never fills; the
+  Grail's overflows. Pairing them makes the Devil section set up this one.
 - The cup overflows. Achievement is a cup you fill and then need to refill.
   Cups are the suit of love, feeling and relationships; money and work belong
   to Pentacles and ambition to Wands.
