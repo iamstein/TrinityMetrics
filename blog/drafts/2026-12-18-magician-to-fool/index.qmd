@@ -1,81 +1,41 @@
 ---
 title: "From Magician to Fool: Seven Archetypes for the Age of AI"
 date: 2026-12-18
-description: "Seven tarot cards, from the Magician to the Fool, for the year AI changed how we think and work."
+description: "This year AI changed how I exist and interact with the world, as a father, as pharmacometrician, and as one who plays with music and ideas."
 image: banner.jpg
+css: tarot.css
 categories:
   - ai
   - pharmacometrics
 ---
 
+```{=html}
 <!--
 PUBLISHING PLAN (Andy, 2026-12-19): when finished, this is to be the first
 article on Andy's Substack, with the blog linking to it. Possibly send it to
 a friend to read first.
 -->
-
-<!--
-OUTLINE. Andy writes the first draft of all seven sections himself.
-
-Each section below has the card, what the section says in one line, the
-material Andy has already given for it (his words from conversation, lightly
-tidied), and questions to answer while writing. Delete the scaffolding as
-each section gets written.
-
-Claude's earlier prose draft was removed so that it doesn't set the voice.
-It is in git history at commit 5167db9 if anything in it is wanted.
-
-The card images are the first printing of the Smith-Waite deck ("Pam-A",
-1909-1910), the coloring the Smith-Waite Centennial deck reproduces. They are
-public domain, from Wikimedia Commons, and credited at the bottom of the page.
-
-Order note: in the deck Temperance (XIV) comes before the Devil (XV). Here it
-comes after, because standing in the center comes once you have felt both
-pulls. Andy: "it might not match perfectly." The post could say so.
--->
+```
 
 ![](banner.jpg){fig-alt="The seven cards of this post in order, left to right: the Magician, the Hanged Man, Death, the Devil, Temperance, the World and the Fool, joined by circuit-board traces on a dark grid, each labelled with its tarot number in binary. A trace runs from the Fool back round to the Magician."}
 
-## Introduction
-
-**Says:** This year AI changed how I think and work, and the tarot's Fool's journey is a way to map that.
-
-**Material:**
-
-- In so many ways AI offers both tremendous promise and danger.
-- I like the idea of framing our AI journey in the tarot deck and the tarot story.
-- The major arcana is often read as the journey of the Fool, the traveler, through the other cards. [check: Pollack, *Seventy-Eight Degrees of Wisdom*]
-
-**Questions:**
-
-- How much tarot does a reader need explained up front, and how much card by card?
-- Why tarot, for a mathematician? One sentence on that may be the whole "mathematical perspective".
-
 ## 1. The Magician
 
-::: {.column-margin}
-![The Magician (I)](cards/01-magician.jpg){fig-alt="The Magician (I), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-In 2026, for only $20 a month, we can all be magicians.
+![The Magician (I), the card as Pamela Colman Smith drew it in 1909](cards/01-magician.jpg){.card-initial}In 2026, for only \$20 a month, we can all be magicians.
 
 In only a couple weeks, I created [belementaryschool.com](https://belementaryschool.com), a music education web app with practice exercises, instruments for play, an exploration of harmonics, and some music curiosities. While I came in with some knowledge of music and a strong desire to teach my daughter and myself, I had no knowledge on how to code any of the elements. In a growing number of areas, such as mathematics, coding, music, digital art, video, creation is becoming almost frictionless. We live in an age of magic.
 
-## 2. The Hanged Man
+## 2. Surrender (The Hanged Man)
 
-::: {.column-margin}
-![The Hanged Man (XII)](cards/12-hanged-man.jpg){fig-alt="The Hanged Man (XII), the card as Pamela Colman Smith drew it in 1909"}
-:::
+![The Hanged Man (XII), the card as Pamela Colman Smith drew it in 1909](cards/12-hanged-man.jpg){.card-initial}This is an age of surrender. By surrender, I don't mean giving up, not entirely. The archetype of surrender is the Hanged Man. Jesus on the cross was a surrender. The Buddha, sitting under the tree, was also a surrender.
 
-This is an age of surrender. By surrender, I don't mean giving up, not entirely. The archetype of surrender is the Hanged Man. Jesus on the cross was a surrender. The Buddha, sitting under the tree, was also a surrender.
+One much talked about idea today is cognitive surrender: what do we give up and hand over to the AI? \[check: Shaw and Nave 2026, Wharton\] The answer shouldn't be everything, but it also shouldn't be nothing.
 
-One much talked about idea today is cognitive surrender: what do we give up and hand over to the AI? [check: Shaw and Nave 2026, Wharton] The answer shouldn't be everything, but it also shouldn't be nothing.
-
-Socrates complained of a form of surrender that books made possible. He never wrote any of his teachings down; they were all captured by his student, Plato. He thought that by writing things down we would lose the power of memory, and that this would weaken our minds. [check: Plato, *Phaedrus* 275a] Individually, perhaps he was even right in some ways. But I don't think he could have anticipated how much writing would let us collaborate as a culture.
+Socrates complained of a form of surrender that books made possible. He never wrote any of his teachings down; they were all captured by his student, Plato. He thought that by writing things down we would lose the power of memory, and that this would weaken our minds. \[check: Plato, *Phaedrus* 275a\] Individually, perhaps he was even right in some ways. But I don't think he could have anticipated how much writing would let us collaborate as a culture.
 
 The camera meant another kind of surrender. A photorealistic image once took tremendous time, effort and skill, and it has only gotten easier and easier to create. The calculator and the computer brought more forms of surrender, and then Google Translate, Google Maps, Google Search, and the ability to look anything up. With each of these technological surrenders we lost, in some ways, the capacity to think in certain ways, but we also gained so much more.
 
-Now we can literally surrender our thinking and decision-making to an AI, at an individual level, but also at a corporate level, and even at a governmental level. This is sometimes called handoverism. [check: source for "handoverism"]
+Now we can literally surrender our thinking and decision-making to an AI, at an individual level, but also at a corporate level, and even at a governmental level. This is sometimes called handoverism. \[check: source for "handoverism"\]
 
 It's also a struggle for artists. How much of the artistic process can you surrender and still call it art? Can you become an AI artist, or an AI craftsman? If you have some nebulous internal sense of what you want, can you, through time and blood and sweat, use AI to create it? Does the back and forth with the AI, over a long enough time, get enough of the human soul into the work that it becomes meaningful art? I don't know.
 
@@ -87,7 +47,7 @@ Until this year, that was how I used computers. I always loved math and visualiz
 
 Then came Claude Code, and I could just ask for anything I wanted.
 
-It started with a song sheet for my daughter. I had made one with her for "Ode to a Superhero", which for a while was her favorite song. You almost know it: the chorus goes "Sling us a web, you're the Spider-Man", in place of "Sing us a song, you're the Piano Man". There are three choruses, not four, and she was confused about when to sing them, so we made a sheet together to show her. [image: the Ode to a Superhero song sheet] Only now do I realize that what I made her was a spreadsheet.
+It started with a song sheet for my daughter. I had made one with her for "Ode to a Superhero", which for a while was her favorite song. You almost know it: the chorus goes "Sling us a web, you're the Spider-Man", in place of "Sing us a song, you're the Piano Man". There are three choruses, not four, and she was confused about when to sing them, so we made a sheet together to show her. \[image: the Ode to a Superhero song sheet\] Only now do I realize that what I made her was a spreadsheet.
 
 Months later, my mom and I were teaching her about money, and at one point we spontaneously started singing "Alexander Hamilton", the opening song of the musical *Hamilton*. She asked what it was, so we played it for her, and after a couple of days she asked for another sheet. I had been happy to do "Piano Man" by hand, but this song had so many words, and it was so complicated, and she couldn't even read yet. There was no way I could do it by hand. And there was no way I was going to build a giant PowerPoint presentation and push things around on it either.
 
@@ -99,7 +59,7 @@ In doing so, I surrendered. I had no idea how to code any of it. But holy shit, 
 
 But a lot is lost, and there's another side to the surrender as well, at work. Nowadays, for any part of my job, if I can think of a way to feed it through AI and organize the information so an AI can read it, I'll do it. Parts of that process are on [trinitymetrics.com](https://trinitymetrics.com); most of it must remain confidential.
 
-
+```{=html}
 <!--
 Outline material for this section not used yet:
 - We surrendered to the Industrial Revolution, but drew boundaries against
@@ -116,19 +76,17 @@ Outline material for this section not used yet:
 - Question: where is the line between surrender that frees you and surrender
   that empties you?
 -->
+```
 
-## 3. Death
+## 3. Change (Death)
 
-::: {.column-margin}
-![Death (XIII)](cards/13-death.jpg){fig-alt="Death (XIII), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-If you know anything about tarot, you know that drawing the Death card doesn't mean you're going to die. Here, Death symbolizes change.
+![Death (XIII), the card as Pamela Colman Smith drew it in 1909](cards/13-death.jpg){.card-initial}If you know anything about tarot, you know that drawing the Death card doesn't mean you're going to die. Here, Death symbolizes change.
 
 Oceans of digital ink are spilled every day on how fast the world is changing: how the job market is changing, how art is changing, how school is changing, how everything is changing. It's so obvious, and so well written about, that I'm not sure I have much to add.
 
 Except this. If we see change as a form of death, then one natural part of the process is to grieve. Another is anger. Death is one of the great tragedies we humans face, at least for now, and dramatic change is a form of death. So all the wild emotions we're feeling are part of the human condition, and they deserve space. Maybe we can all be a little more compassionate towards each other as we each go through our own form of death, change and uncertainty.
 
+```{=html}
 <!--
 Outline material for this section not used yet:
 - The student who uses ChatGPT for every test and replaces it with nothing
@@ -141,14 +99,11 @@ Outline material for this section not used yet:
 - Card: a skeleton in armor on a white horse, with a sun rising in the
   background.
 -->
+```
 
-## 4. The Devil
+## 4. Compulsion (The Devil)
 
-::: {.column-margin}
-![The Devil (XV)](cards/15-devil.jpg){fig-alt="The Devil (XV), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-**The card (XV):** Two people chained to the Devil's pedestal, with the chains loose enough to lift off. Usually read as compulsion, addiction and bondage that is partly chosen.
+![The Devil (XV), the card as Pamela Colman Smith drew it in 1909](cards/15-devil.jpg){.card-initial}**The card (XV):** Two people chained to the Devil's pedestal, with the chains loose enough to lift off. Usually read as compulsion, addiction and bondage that is partly chosen.
 
 **Says:** The other side of surrender is compulsion: there seems to be no limit, so you always feel you should be doing more.
 
@@ -156,20 +111,16 @@ Outline material for this section not used yet:
 
 - It feels like there's no limit, so there's a compulsion to always be doing more.
 - As you surrender and feel dumber, you can also take on more and more. It's a weird state.
-- There are people (someone at Anthropic) who are proving everything: compulsion that is productive. [find: who, and a source]
+- There are people (someone at Anthropic) who are proving everything: compulsion that is productive. \[find: who, and a source\]
 
 **Questions:**
 
 - Is all compulsion bad? The productive kind complicates the card, and that may be the interesting part.
 - The loose chains: what would lifting them off look like?
 
-## 5. Temperance
+## 5. Balance (Temperance)
 
-::: {.column-margin}
-![Temperance (XIV)](cards/14-temperance.jpg){fig-alt="Temperance (XIV), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-**The card (XIV):** An angel pouring water between two cups, one foot on land and one in water. Usually read as balance, moderation, and mixing two things into something new.
+![Temperance (XIV), the card as Pamela Colman Smith drew it in 1909](cards/14-temperance.jpg){.card-initial}**The card (XIV):** An angel pouring water between two cups, one foot on land and one in water. Usually read as balance, moderation, and mixing two things into something new.
 
 **Says:** Stand in the center, pay attention, and hold the tension between surrender and compulsion, then choose.
 
@@ -177,7 +128,7 @@ Outline material for this section not used yet:
 
 - When there are polarities, hold the tension. Sit in it, remember what it means to be human and where you find meaning, then make a choice for what you're going to do.
 - Temperance about when to surrender, what to do compulsively, and how to step back.
-- What we replace surrender with. One direction is thinking about uncertainty, which leads into applying my uncertainty analysis to QSP models. [link: uncertainty cheat sheet, https://zenodo.org/records/4409236]
+- What we replace surrender with. One direction is thinking about uncertainty, which leads into applying my uncertainty analysis to QSP models. \[link: uncertainty cheat sheet, https://zenodo.org/records/4409236\]
 - For exploration, rough numbers are fine. If it's going to inform something decision critical, then you apply validation.
 
 **Questions:**
@@ -185,28 +136,25 @@ Outline material for this section not used yet:
 - Does uncertainty and validation belong here or in its own post? It's the most pharmacometric part of the outline.
 - The order note at the top: say in the post that Temperance comes before the Devil in the deck?
 
-## 6. The World
+## 6. Meaning (The World)
 
-::: {.column-margin}
-![The World (XXI)](cards/21-world.jpg){fig-alt="The World (XXI), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-In a recent interview, Steven Strogatz, a mathematician, and Grant Sanderson, a self-described mathematical storyteller, ponder the place of a mathematician today, when in one year a computer contributed 99% of the mathematical discoveries, including the biggest of our time. [check: link to the interview, and the 99% figure] [image: Zvi's graph, with a link]
+![The World (XXI), the card as Pamela Colman Smith drew it in 1909](cards/21-world.jpg){.card-initial}In a recent interview, Steven Strogatz, a mathematician, and Grant Sanderson, a self-described mathematical storyteller, ponder the place of a mathematician today, when in one year a computer contributed 99% of the mathematical discoveries, including the biggest of our time. \[check: link to the interview, and the 99% figure\] \[image: Zvi's graph, with a link\]
 
 Strogatz talks about meaning: to be in the world today, it becomes even more important to figure out what gives our lives meaning.
 
-My own vision for my life is something like this: to teach, to learn, and to connect with the world. [Andy: look up your wording] That's part of why I created [belementaryschool.com](https://belementaryschool.com). It's a way to share so much of what brings me joy. It's a way to build my own understanding of things. It's a way to teach my daughter about music. It's a way to connect with the rest of the world. It's not something I ever thought I'd be able to do, and it's not something I make any money from or ever plan to. It's something I can do only because I now possess the powers of a magician.
+My own vision for my life is something like this: to teach, to learn, and to connect with the world. \[Andy: look up your wording\] That's part of why I created [belementaryschool.com](https://belementaryschool.com). It's a way to share so much of what brings me joy. It's a way to build my own understanding of things. It's a way to teach my daughter about music. It's a way to connect with the rest of the world. It's not something I ever thought I'd be able to do, and it's not something I make any money from or ever plan to. It's something I can do only because I now possess the powers of a magician.
 
 In the interview they talk about why so many people go into math, often from a young age. The feeling you get when you understand something new is a form of art. We call it a click, or a flash, but it's something like an orgasm. For many, that's what gives life meaning.
 
 When Grant asked Steve why he went into academia, and about his research, I learned something. He said he did his research so that he could teach: so he could be at a really good school, Cornell, with lots of really good students, and be the best teacher he could be. And he wrote all those books. People will still want to learn, still feel that joy in learning, in improving their craft and understanding the world. Even if AI becomes a better teacher, will it become a better teacher of kids? We are still biological beings. There's still so much to teach and so much to learn about the world, and we're all muddling through.
 
-I come to this at 48, in the second half of my life. Richard Rohr talks about life having two halves. [check: Rohr, *Falling Upward: A Spirituality for the Two Halves of Life*, 2011] In the first, you build your skills and fight your battles. Then comes a crisis where you ask the question from the Grail myth: what does the Grail serve? What is it all for? [Andy: explain more of the Parsifal myth here, with a link]
+I come to this at 48, in the second half of my life. Richard Rohr talks about life having two halves. \[check: Rohr, *Falling Upward: A Spirituality for the Two Halves of Life*, 2011\] In the first, you build your skills and fight your battles. Then comes a crisis where you ask the question from the Grail myth: what does the Grail serve? What is it all for? \[Andy: explain more of the Parsifal myth here, with a link\]
 
 That question creates a kind of existential crisis. You've been trying to succeed in all these ways, and maybe you have, and you became who you are through that process. But now you ask what it's all for. When the crisis leads to affairs and sports cars and wild purchases, maybe it's because underneath, you don't know, and you're trying to fill that. Money, power and sex generally can't fill it, because they can never be filled; you can always have more. What fills it is finding what makes life meaningful, through spiritual paths or what have you.
 
 If you can find that, the world can open up to you. So much becomes accessible, and so much becomes possible. And with magic at our fingertips, even more becomes possible.
 
+```{=html}
 <!--
 Outline material for this section not used yet:
 - It has to rest in the joy we felt as kids, or as PhD students.
@@ -221,14 +169,11 @@ Outline material for this section not used yet:
 - Card: a dancer inside a wreath, with four creatures at the corners. The
   last numbered card, read as completion and wholeness.
 -->
+```
 
 ## 7. The Fool
 
-::: {.column-margin}
-![The Fool (0)](cards/00-fool.jpg){fig-alt="The Fool (0), the card as Pamela Colman Smith drew it in 1909"}
-:::
-
-Today, we are all fools. We've all spent our lives honing our expertise in one area or another, and one by one, field by field, we're watching a new intelligence show us that much of that expertise wasn't necessary. Take mathematics. People who spent their careers trying to prove a conjecture now see it proved offhand, for a pittance of an AI company's resources. [check: a specific example] In one way or another, this is coming for all of us.
+![The Fool (0), the card as Pamela Colman Smith drew it in 1909](cards/00-fool.jpg){.card-initial}Today, we are all fools. We've all spent our lives honing our expertise in one area or another, and one by one, field by field, we're watching a new intelligence show us that much of that expertise wasn't necessary. Take mathematics. People who spent their careers trying to prove a conjecture now see it proved offhand, for a pittance of an AI company's resources. \[check: a specific example\] In one way or another, this is coming for all of us.
 
 And it isn't only our expertise. As a society, as a planet, we're stumbling toward chaos. There are security threats and bioterrorism threats. And there is an intelligence far greater than ours that keeps evolving and learning, and is starting to take part in improving itself.
 
@@ -242,6 +187,7 @@ And underneath the foolish exterior, the Fool carries a tremendous wisdom. In ho
 
 The Fool is also a bit like a kid. A kid meets the world with curiosity, creativity and openness, and we need that now too, maybe more than ever. As best I can tell, that's what everyone is trying to teach their kids these days.
 
+```{=html}
 <!--
 Outline material for this section not used yet:
 - Unplugging from it all. Remembering to breathe and be in the world.
@@ -263,6 +209,7 @@ Outline material for this section not used yet:
   John Kascht). Andy loves that it has the mysteries in it, but it may be too
   much, or too bleak, for the ending.
 -->
+```
 
 ## Card Images {.unnumbered}
 

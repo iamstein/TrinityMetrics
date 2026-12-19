@@ -1,0 +1,21 @@
+/* Each card sits at the start of its section like an illuminated initial:
+   small, floated left, with the first paragraphs wrapping round it. */
+.card-initial {
+  float: left;
+  width: 5.5rem;
+  margin: 0.3rem 1.1rem 0.4rem 0;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* A short section must not let its card hang into the next heading. */
+h2 {
+  clear: both;
+}
+
+@media (max-width: 576px) {
+  .card-initial {
+    width: 4.5rem;
+    margin-right: 0.8rem;
+  }
+}
