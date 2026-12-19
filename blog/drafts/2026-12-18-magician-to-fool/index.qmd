@@ -72,22 +72,55 @@ Outline material for this section not used yet:
 ![The Hanged Man (XII)](cards/12-hanged-man.jpg){fig-alt="The Hanged Man (XII), the card as Pamela Colman Smith drew it in 1909"}
 :::
 
-**The card (XII):** A man hanging upside down by one foot from a tree, calm, often with a halo. Usually read as surrender, letting go, and seeing things from a new angle.
+This is an age of surrender. By surrender, I don't mean giving up, not entirely. The archetype of surrender is the Hanged Man. Jesus on the cross was a surrender. The Buddha, sitting under the tree, was also a surrender.
 
-**Says:** Cognitive surrender, and surrender is an important part of life.
+One much talked about idea today is cognitive surrender: what do we give up and hand over to the AI? [check: Shaw and Nave 2026, Wharton] The answer shouldn't be everything, but it also shouldn't be nothing.
 
-**Material:**
+Socrates complained of a form of surrender that books made possible. He never wrote any of his teachings down; they were all captured by his student, Plato. He thought that by writing things down we would lose the power of memory, and that this would weaken our minds. [check: Plato, *Phaedrus* 275a] Individually, perhaps he was even right in some ways. But I don't think he could have anticipated how much writing would let us collaborate as a culture.
 
-- "Cognitive surrender" is a term researchers have started to use. [check: Shaw and Nave 2026, Wharton]
-- We surrendered to the book, so we're not as good at memorizing as we once were, but so much more is open before us. [check: Socrates on writing and memory, Plato, *Phaedrus* 275a]
-- We surrendered to the Industrial Revolution, but drew boundaries against pollution, to some extent.
-- I surrendered my ability to program, which I never had, and now there's so much possibility.
-- Mathematicians surrendering proofs to AI and proof checkers. How does their journey compare?
-- An architect could learn how each brick is made, how steel is made, how copper is made, how glass is made. Or he could focus on the overall building. At what point do you get lost? Are we already lost?
+The camera meant another kind of surrender. A photorealistic image once took tremendous time, effort and skill, and it has only gotten easier and easier to create. The calculator and the computer brought more forms of surrender, and then Google Translate, Google Maps, Google Search, and the ability to look anything up. With each of these technological surrenders we lost, in some ways, the capacity to think in certain ways, but we also gained so much more.
 
-**Questions:**
+Now we can literally surrender our thinking and decision-making to an AI, at an individual level, but also at a corporate level, and even at a governmental level. This is sometimes called handoverism. [check: source for "handoverism"]
 
-- Where is the line between surrender that frees you and surrender that empties you? (That line may belong in section 3 or 5 instead.)
+It's also a struggle for artists. How much of the artistic process can you surrender and still call it art? Can you become an AI artist, or an AI craftsman? If you have some nebulous internal sense of what you want, can you, through time and blood and sweat, use AI to create it? Does the back and forth with the AI, over a long enough time, get enough of the human soul into the work that it becomes meaningful art? I don't know.
+
+But surrender can bring tremendous freedom as well.
+
+I was born in 1978. My first computer was a Texas Instruments machine that took cartridges, and my second was an Apple IIgs. I loved computers, for video games but also for writing reports for school. When I got my first PC, I learned to code in BASIC, and I got a book on DOS. It was so fun. But whatever set of neural patterns lets coders make computers do all sorts of magical things, I didn't have it. I would read instructions. I would get books from the library and buy them from the bookstore. I could do algorithmic things, but I couldn't get the screen and the sound card to do what I wanted. I would always run into some error, get frustrated, and give up.
+
+Until this year, that was how I used computers. I always loved math and visualization, and I love spreadsheets, so I learned to program in MATLAB and then R. I work as a pharmacometrician, which for a broader audience could be described as a data scientist who supports pharma. That was great, and I picked up bits and pieces of how to use computers along the way.
+
+Then came Claude Code, and I could just ask for anything I wanted.
+
+It started with a song sheet for my daughter. I had made one with her for "Ode to a Superhero", which for a while was her favorite song. You almost know it: the chorus goes "Sling us a web, you're the Spider-Man", in place of "Sing us a song, you're the Piano Man". There are three choruses, not four, and she was confused about when to sing them, so we made a sheet together to show her. [image: the Ode to a Superhero song sheet] Only now do I realize that what I made her was a spreadsheet.
+
+Months later, my mom and I were teaching her about money, and at one point we spontaneously started singing "Alexander Hamilton", the opening song of the musical *Hamilton*. She asked what it was, so we played it for her, and after a couple of days she asked for another sheet. I had been happy to do "Piano Man" by hand, but this song had so many words, and it was so complicated, and she couldn't even read yet. There was no way I could do it by hand. And there was no way I was going to build a giant PowerPoint presentation and push things around on it either.
+
+I asked ChatGPT for help, and it made a PowerPoint presentation that looked terrible. Then it said that what it would really do is write some code, with a YAML file and rules for how to lay out the sheet. I said, you can do that? And it did, right from the chat window. That was my first moment.
+
+Then I kept asking: what about this? What about that? What if we color code the names? What if we put pictures in each box? I started using Claude Code, and I built the whole thing. I added more songs. Her other favorite, "Farmer Refuted", has two characters singing at the same time, and I worked with Claude Code to build a different sort of sheet for that, even more of a spreadsheet.
+
+In doing so, I surrendered. I had no idea how to code any of it. But holy shit, it enabled so much creativity. From there I created Belementary School and everything else. By surrendering, in some ways, I became the Magician.
+
+But a lot is lost, and there's another side to the surrender as well, at work. Nowadays, for any part of my job, if I can think of a way to feed it through AI and organize the information so an AI can read it, I'll do it. Parts of that process are on [trinitymetrics.com](https://trinitymetrics.com); most of it must remain confidential.
+
+
+<!--
+Outline material for this section not used yet:
+- We surrendered to the Industrial Revolution, but drew boundaries against
+  pollution, to some extent.
+- I surrendered my ability to program, which I never had, and now there's so
+  much possibility.
+- Mathematicians surrendering proofs to AI and proof checkers.
+- The architect who could learn how each brick, steel, copper and glass is
+  made, or focus on the building. At what point do you get lost? Are we
+  already lost?
+- Card: a man hanging upside down by one foot from a living tree, calm, with
+  a halo. Often linked to Odin, who hung from the world tree for nine days
+  and came down with the runes.
+- Question: where is the line between surrender that frees you and surrender
+  that empties you?
+-->
 
 ## 3. Death
 
@@ -95,21 +128,24 @@ Outline material for this section not used yet:
 ![Death (XIII)](cards/13-death.jpg){fig-alt="Death (XIII), the card as Pamela Colman Smith drew it in 1909"}
 :::
 
-**The card (XIII):** A skeleton in armor on a white horse, often with a sun rising in the background. Rarely read as literal death: an ending, so that something else can begin.
+If you know anything about tarot, you know that drawing the Death card doesn't mean you're going to die. Here, Death symbolizes change.
 
-**Says:** The world is totally changing, and some ways of working are ending.
+Oceans of digital ink are spilled every day on how fast the world is changing: how the job market is changing, how art is changing, how school is changing, how everything is changing. It's so obvious, and so well written about, that I'm not sure I have much to add.
 
-**Material:**
+Except this. If we see change as a form of death, then one natural part of the process is to grieve. Another is anger. Death is one of the great tragedies we humans face, at least for now, and dramatic change is a form of death. So all the wild emotions we're feeling are part of the human condition, and they deserve space. Maybe we can all be a little more compassionate towards each other as we each go through our own form of death, change and uncertainty.
 
-- We can't only surrender. The student who uses ChatGPT to take all their tests and doesn't replace it with something just loses.
-- The modeler who surrenders and outsources all the work: soon the clinical lead will just take over the modeling.
-- So the trick is: what do we replace it with? And that might keep changing with time.
-- Earlier post: [The Bitter Lesson for Pharmacometricians](../../posts/2026-10-13-bitter-lesson-for-pharmacometricians/index.qmd).
-
-**Questions:**
-
-- What exactly is dying, for a pharmacometrician? For you?
-- Is the sun rising behind Death worth using?
+<!--
+Outline material for this section not used yet:
+- The student who uses ChatGPT for every test and replaces it with nothing
+  just loses.
+- The modeler who outsources everything: soon the clinical lead will take
+  over the modeling.
+- What do we replace it with? That might keep changing with time.
+- Earlier post: The Bitter Lesson for Pharmacometricians,
+  ../../posts/2026-10-13-bitter-lesson-for-pharmacometricians/index.qmd
+- Card: a skeleton in armor on a white horse, with a sun rising in the
+  background.
+-->
 
 ## 4. The Devil
 
