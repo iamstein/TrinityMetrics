@@ -17,7 +17,7 @@ a friend to read first.
 -->
 ```
 
-![](banner.jpg){fig-alt="The seven cards of this post in order, left to right: the Magician, the Hanged Man, Death, the Devil, Temperance, the World and the Fool, joined by circuit-board traces on a dark grid, each labelled with its tarot number in binary. A trace runs from the Fool back round to the Magician."}
+![](banner.jpg){fig-alt="The seven cards of this post in order, left to right: the Magician, the Hanged Man, Death, the Devil, Temperance, the Ace of Cups and the Fool, joined by circuit-board traces on a dark grid, each labelled with its tarot number in binary. A trace runs from the Fool back round to the Magician."}
 
 ## 1. The Magician
 
@@ -136,9 +136,9 @@ Outline material for this section not used yet:
 - Does uncertainty and validation belong here or in its own post? It's the most pharmacometric part of the outline.
 - The order note at the top: say in the post that Temperance comes before the Devil in the deck?
 
-## 6. Meaning (The World)
+## 6. Purpose (The Grail; Ace of Cups)
 
-![The World (XXI), the card as Pamela Colman Smith drew it in 1909](cards/21-world.jpg){.card-initial}In a recent interview, Steven Strogatz, a mathematician, and Grant Sanderson, a self-described mathematical storyteller, ponder the place of a mathematician today, when in one year a computer contributed 99% of the mathematical discoveries, including the biggest of our time. \[check: link to the interview, and the 99% figure\] \[image: Zvi's graph, with a link\]
+![The Ace of Cups, the card as Pamela Colman Smith drew it in 1909](cards/cups-01-ace.jpg){.card-initial}In a recent interview, Steven Strogatz, a mathematician, and Grant Sanderson, a self-described mathematical storyteller, ponder the place of a mathematician today, when in one year a computer contributed 99% of the mathematical discoveries, including the biggest of our time. \[check: link to the interview, and the 99% figure\] \[image: Zvi's graph, with a link\]
 
 Strogatz talks about meaning: to be in the world today, it becomes even more important to figure out what gives our lives meaning.
 
@@ -166,8 +166,28 @@ Outline material for this section not used yet:
   better and teach it to him. If I could do that over and over again, and
   share it with my daughter and those in my communities, that would be a
   happy life. Link: ../../../physics/book-flip.qmd
-- Card: a dancer inside a wreath, with four creatures at the corners. The
-  last numbered card, read as completion and wholeness.
+- Card: the Ace of Cups. A hand comes out of a cloud holding a cup, a dove
+  brings the communion wafer down into it, and water overflows on all sides.
+  In this deck it is drawn as the Grail on purpose: A. E. Waite, who designed
+  the deck, published The Hidden Church of the Holy Graal in 1909, the year
+  the deck came out. [check]
+- It replaces the World. It is the only card here from outside the major
+  arcana, which can be the point: the Grail isn't a step on the journey,
+  it's what the journey is for.
+- Andy: the Grail is our search for our life's purpose, which is not in
+  accomplishments but in something else. Or at least you need that something
+  else for it to be sustainable. If it rests in accomplishments alone, there's
+  always more to do; once you achieve it you're on to the next, and moreover,
+  an AI can outcompute us.
+- The cup overflows. Achievement is a cup you fill and then need to refill.
+  Cups are the suit of love, feeling and relationships; money and work belong
+  to Pentacles and ambition to Wands.
+- Parsifal fails the first time because he does what he was trained to do and
+  asks no questions. The wound heals only when he asks, out of compassion,
+  what ails the Fisher King. The Grail goes to the one who asks the right
+  question out of care, not to the strongest knight. Sources: Robert A.
+  Johnson, He (the short Jungian reading); Emma Jung and Marie-Louise von
+  Franz, The Grail Legend (the full one). [check both]
 -->
 ```
 
@@ -196,7 +216,14 @@ Outline material for this section not used yet:
   both the start of the journey and the traveler through all of it.
 - Card: a young traveler about to step off a cliff, carrying a small bundle,
   a white rose in his hand, the sun behind him, a dog at his heels.
-- Question: does the post end here, or on the click in section 6?
+- Question: does the post end here, or on the Grail in section 6?
+- The order, addressed here at the end. In the deck the Fool is card zero and
+  starts the journey; here he comes last, because as a culture, more than
+  anything, we're in the Fool stage. Temperance (XIV) comes before the Devil
+  (XV) in the deck, and could be confessed in the same paragraph.
+- Andy on the Fool: he offers so much. Hope, and power. He's childlike. He's
+  possibility. He'll speak truth to power. But he can also go right off a
+  cliff. He's brilliant and idiotic at the same time.
 - Mickey Mouse in "The Sorcerer's Apprentice" (Disney's *Fantasia*, 1940,
   from Goethe's 1797 poem). The apprentice uses his master's magic without
   understanding it, and the brooms copy themselves and can't be stopped. It

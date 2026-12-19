@@ -1,5 +1,7 @@
 """Banner for the Magician-to-Fool post: the seven cards in post order on a
-circuit-board ground, each labelled with its number in binary."""
+circuit-board ground, each labelled with its number in binary. The Ace of
+Cups, the one card from outside the major arcana, is the first of its suit,
+so it shares 00001 with the Magician."""
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -8,13 +10,13 @@ post = Path(sys.argv[1])
 out = Path(sys.argv[2])
 
 cards = [
-    ("01-magician.jpg", 1, "THE MAGICIAN"),
-    ("12-hanged-man.jpg", 12, "THE HANGED MAN"),
-    ("13-death.jpg", 13, "DEATH"),
-    ("15-devil.jpg", 15, "THE DEVIL"),
-    ("14-temperance.jpg", 14, "TEMPERANCE"),
-    ("21-world.jpg", 21, "THE WORLD"),
-    ("00-fool.jpg", 0, "THE FOOL"),
+    ("01-magician.jpg", 1, ""),
+    ("12-hanged-man.jpg", 12, ""),
+    ("13-death.jpg", 13, ""),
+    ("15-devil.jpg", 15, ""),
+    ("14-temperance.jpg", 14, ""),
+    ("cups-01-ace.jpg", 1, "CUPS"),
+    ("00-fool.jpg", 0, ""),
 ]
 
 S = 2  # draw at 2x, then downsample for clean lines
@@ -103,7 +105,7 @@ d = ImageDraw.Draw(img)
 for x in xs:
     d.rectangle([x, TOP, x + CW - 1, TOP + CH - 1], outline=TRACE, width=2 * S)
 
-# labels: number in binary, then the name
+# labels: number in binary
 mono = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 26 * S)
 mono_small = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 15 * S)
 for (_, n, name), x in zip(cards, xs):
