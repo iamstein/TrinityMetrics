@@ -4,7 +4,11 @@ date: 2026-12-20
 description: "Humans drove countless species to extinction once our intelligence outpaced theirs. The case for why a superior artificial intelligence could do the same to us."
 categories:
   - ai
+image: shadow.jpg
+image-alt: "A parent and child walk hand in hand beside a tall concrete wall at dusk. The parent's shadow is ordinary; the child's shadow towers over it, traced with glowing circuit lines."
 ---
+
+![](shadow.jpg){fig-alt="A parent and child walk hand in hand beside a tall concrete wall at dusk. The parent's shadow is ordinary; the child's shadow towers over it, traced with glowing circuit lines."}
 
 ## The Evolutionary Problem
 

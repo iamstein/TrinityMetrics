@@ -30,6 +30,9 @@ project:
 website:
   title: "TrinityMetrics"
   site-url: "https://trinitymetrics.com"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   favicon: favicon.png
   repo-url: "https://github.com/iamstein/TrinityMetrics"
   repo-actions: [source, issue]
