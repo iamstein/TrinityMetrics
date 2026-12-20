@@ -8,7 +8,7 @@ categories:
 
 ## The Evolutionary Problem
 
-Humans are the canonical example of what a superior intelligence can do when introduced into a stable environment. In a short amount of time relative to how long life has existed on Earth, humans came down from the trees, reshaped the planet, and drove countless species to extinction, often unintentionally. We didn't hate them. Most were simply in the way of what we wanted: farmland, lumber, cities. An AI pursuing its own goals wouldn't need to hate us either.
+Humans are the canonical example of what a superior intelligence can do when introduced into a stable environment. In a short amount of time relative to how long life has existed on Earth, humans came down from the trees, reshaped the planet, and drove countless species to extinction, often unintentionally. We didn't hate them. Most were simply in the way of what we wanted: farmland, lumber, cities. An AI pursuing its own goals wouldn't necessarily hate us either.
 
 What happens then when we introduce a far superior intelligence into our own ecosystem, one that can replicate and potentially improve itself far faster than genetic evolution allows? AI already has some ability to act in the world: agents can browse the web, write and run code, and spend money. And we continue handing aspects of decisions to AI. It's not clear why this would ever stop.
 
