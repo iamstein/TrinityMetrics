@@ -5,7 +5,12 @@ listing:
   sort: "date desc"
   type: default
   categories: true
-  fields: [title, date, categories, description]
+  fields: [image, title, date, categories, description]
+  image-align: left
+  image-height: 120px
+  image-placeholder: placeholder.jpg
   feed: true
 toc: false
+resources:
+  - placeholder.jpg
 ---
