@@ -1,0 +1,54 @@
+<style>
+.post-back { font-size: 0.9rem; margin-bottom: 0.75rem; }
+.post-back a, .post-nav a { text-decoration: none; }
+.post-nav { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--bs-border-color, #dee2e6); }
+.post-nav a { max-width: 48%; }
+.post-nav .next { margin-left: auto; text-align: right; }
+.post-nav .label { display: block; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bs-secondary-color, #6c757d); }
+</style>
+<script>
+// Adds "All posts" above the title, and links to the older and newer posts
+// below the text, in the order of the blog listing (/listings.json).
+document.addEventListener("DOMContentLoaded", async () => {
+  const header = document.querySelector("#title-block-header");
+  if (header) {
+    const back = document.createElement("p");
+    back.className = "post-back";
+    back.innerHTML = '<a href="/blog/">← All posts</a>';
+    header.prepend(back);
+  }
+  let here = location.pathname;
+  if (here.endsWith("/")) here += "index.html";
+  try {
+    const listings = await (await fetch("/listings.json")).json();
+    const blog = listings.find(l => l.listing === "/blog/index.html");
+    const items = blog ? blog.items : [];
+    const i = items.indexOf(here);
+    if (i < 0) return;
+    const make = async (url, label, cls) => {
+      if (!url) return null;
+      const html = await (await fetch(url)).text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const h1 = doc.querySelector("h1.title");
+      const a = document.createElement("a");
+      a.className = cls;
+      a.href = url.replace(/index\.html$/, "");
+      const span = document.createElement("span");
+      span.className = "label";
+      span.textContent = label;
+      a.append(span, h1 ? h1.textContent.trim() : doc.title);
+      return a;
+    };
+    const links = (await Promise.all([
+      make(items[i + 1], "← Older", "prev"),
+      make(items[i - 1], "Newer →", "next"),
+    ])).filter(Boolean);
+    if (!links.length) return;
+    const nav = document.createElement("nav");
+    nav.className = "post-nav";
+    nav.setAttribute("aria-label", "More posts");
+    nav.append(...links);
+    document.querySelector("main").append(nav);
+  } catch (e) {}
+});
+</script>

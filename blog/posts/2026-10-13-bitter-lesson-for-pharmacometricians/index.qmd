@@ -6,6 +6,8 @@ categories:
   - pharmacometrics
   - ai
 toc: false
+image: bitter-lesson.jpg
+image-alt: "Title card from The Bitter Lesson music video: It's a bitter, bitter lesson."
 ---
 
 ## The Bitter Lesson

@@ -11,3 +11,4 @@ comments:
     mapping: pathname
     reactions-enabled: true
     input-position: bottom
+include-after-body: _post-nav.html
