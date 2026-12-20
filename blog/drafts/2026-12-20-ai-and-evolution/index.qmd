@@ -1,0 +1,25 @@
+---
+title: "AI and Evolution: Why Human Extinction Is a Real Risk"
+date: 2026-12-20
+description: "Humans drove countless species to extinction once our intelligence outpaced theirs. An easy-to-read case for why a superior artificial intelligence could do the same to us."
+categories:
+  - ai
+---
+
+## The Evolutionary Problem
+
+Humans are the canonical example of what a superior intelligence can do when introduced into a stable environment. In a short amount of time relative to how long life has existed on Earth, humans came down from the trees, terraformed the planet, and drove countless species to extinction, often unintentionally.
+
+What happens then when we introduce a far superior intelligence into our own ecosystem, one that can replicate and potentially improve itself far faster than genetic evolution allows? AI already has some ability to act in the world. And we continue handing aspects of decisions to AI.  It's not clear why this would ever stop. 
+
+What chance could slightly smarter apes have had in banding together to stop a potential human threat?  That might have been possible 100,000 years ago, but today the idea is laughable.  Similarly, what chance would humans have if AI capabilities continue improving at the current pace?  
+
+## AI Development Is Difficult to Control
+
+Consider competing AI research labs, some that go slowly, ensuring that they understand each step of the process, and some that go quickly, allowing the AI to drive. If the AI-driven lab develops better AIs, then uncontrolled selection dominates and eventually, we could very well lose our ability to understand and control the process.
+
+Some people, like Nvidia's Jensen Huang [on Ezra Klein's podcast](https://www.nytimes.com/2026/09/23/opinion/ezra-klein-podcast-jensen-huang.html), think that we can treat AI development as we treat software development: an engineering problem with bugs to be worked out.  Some compare our current fears to those from 1999, when people were worried about Y2K.  But Y2K was a problem we understood and could fix.  But we do not understand how to fix or control the AI systems we are building.  Consider the parent who thinks of their child as bioware which can be successfully controlled and optimized.  Perhaps the parent is even successful.  How often does this success carry over into teenage and adult years?  
+
+## Acknowledgements
+
+I've distilled the idea here from reading Zvi Mowshowitz ([Don't Worry About the Vase](https://thezvi.substack.com)), Scott Alexander ([Astral Codex Ten](https://www.astralcodexten.com)) and Eliezer Yudkowsky ([*If Anyone Builds It, Everyone Dies*](https://ifanyonebuildsit.com), with Nate Soares), and from discussions with a good friend, Mike. For readability, I did not include citations for every point.
