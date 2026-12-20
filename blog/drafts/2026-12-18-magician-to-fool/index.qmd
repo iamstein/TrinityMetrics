@@ -138,11 +138,18 @@ Outline material for this section not used yet:
 
 ![Temperance (XIV), the card as Pamela Colman Smith drew it in 1909](cards/14-temperance.jpg){.card-initial}**The card (XIV):** An angel pouring water between two cups, one foot on land and one in water. Usually read as balance, moderation, and mixing two things into something new.
 
-**Says:** Stand in the center, pay attention, and hold the tension between surrender and compulsion, then choose.
+**Says:** Surrender and compulsion aren't opposites to balance against each other. Each has its own tension, and each needs some of both sides: hold the tension, feel both pulls, then choose. Both are hard.
 
 **Material:**
 
 - When there are polarities, hold the tension. Sit in it, remember what it means to be human and where you find meaning, then make a choice for what you're going to do.
+- Are surrender and compulsion exactly polarities? You can surrender so much thinking and still keep asking for things, and in a way embrace both at once. (The Devil notes back this up: as you surrender and feel dumber, you can take on more and more. One feeds the other.)
+- So maybe there are two polarities, each with a Temperance side to it, and you need some of each:
+  - Surrender versus continuing to learn and engage with the material. Which material not to surrender.
+  - Compulsion: when to dive in and go hard, and when to pull back. Sitting with both, feeling the pull and the need to disengage, and then choosing.
+- Both are hard; neither is easy. Andy: "I like that more than the temperance balancing the two."
+- The card has two pairs: two cups, and two footings, one on land and one in water. One pair could map to each tension, though that may be too neat to say outright.
+- Temperance is often read as alchemy, mixing two things into something new rather than finding a midpoint. Holding a tension and then choosing gives a third thing that is neither side: Jung's holding the tension of opposites. \[check: Jung, the transcendent function\]
 - Temperance about when to surrender, what to do compulsively, and how to step back.
 - What we replace surrender with. One direction is thinking about uncertainty, which leads into applying my uncertainty analysis to QSP models. \[link: uncertainty cheat sheet, https://zenodo.org/records/4409236\]
 - For exploration, rough numbers are fine. If it's going to inform something decision critical, then you apply validation.
