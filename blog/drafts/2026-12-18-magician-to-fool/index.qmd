@@ -19,6 +19,8 @@ a friend to read first.
 
 ![](banner.jpg){fig-alt="The seven cards of this post in order, left to right: the Magician, the Hanged Man, Death, the Devil, Temperance, the Ace of Cups and the Fool, joined by circuit-board traces on a dark grid, each labelled with its tarot number in binary. A trace runs from the Fool back round to the Magician."}
 
+I've spent some time studying myth and religion from the perspective of Carl Jung, and it feels natural to apply his archetypes to this age of AI that we're all stumbling through as best we can.
+
 ## 1. The Magician
 
 ![The Magician (I), the card as Pamela Colman Smith drew it in 1909](cards/01-magician.jpg){.card-initial}In 2026, for only \$20 a month, we can all be magicians.
@@ -153,6 +155,7 @@ Outline material for this section not used yet:
 - Temperance about when to surrender, what to do compulsively, and how to step back.
 - What we replace surrender with. One direction is thinking about uncertainty, which leads into applying my uncertainty analysis to QSP models. \[link: uncertainty cheat sheet, https://zenodo.org/records/4409236\]
 - For exploration, rough numbers are fine. If it's going to inform something decision critical, then you apply validation.
+- Link to my video *Gentle Awareness*, made to help with this: https://www.youtube.com/watch?v=fwXcud6Bs5A
 
 **Questions:**
 
