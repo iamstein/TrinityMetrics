@@ -188,6 +188,8 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 
 ## Movies
 
+- [Movies to Watch](movies/movies.qmd). Films I want to see, in theaters or
+  at home.
 - [Stutz](movies/stutz.qmd). Tools to be used at the moment the difficulty
   arrives, and the three conditions Stutz says cannot be escaped.
 

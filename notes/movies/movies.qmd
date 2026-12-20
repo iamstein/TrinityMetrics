@@ -1,0 +1,17 @@
+---
+title: "Movies to Watch"
+description: >
+  Films I want to see, in theaters or at home.
+categories: [Movie notes]
+date: last-modified
+toc: false
+---
+
+*Last updated: December 19, 2026*
+
+## Watchlist
+
+| Movie | Notes | Where |
+|---|---|---|
+| **The Debut** (2026) | Written and directed by Jesse Eisenberg | In theaters |
+| **Little Miss Sunshine** (2006) | Rewatch. Has Sufjan Stevens's "Chicago" ("All things go") | At home |
