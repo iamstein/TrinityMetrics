@@ -6,6 +6,8 @@ categories:
   - pharmacometrics
   - communication
 toc: false
+image: frosted-screen.jpg
+image-alt: "A speaker at a podium in front of an audience, beside a large screen of model diagrams behind frosted glass, too blurred to read."
 ---
 
 I just filled in the ACoP survey, which asks what you'd like to see more of and less of next year. I had a great time at ACoP, and what I'd most like to see more of is modeling work I can truly learn from. That requires the details of the model to be made publicly available: the equations, the assumptions and the parameters. That way, I can build my own understanding and even try the model myself.
