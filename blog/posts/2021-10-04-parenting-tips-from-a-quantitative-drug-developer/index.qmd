@@ -6,6 +6,8 @@ categories:
   - parenting
 listing: false
 toc: false
+image: height-marks.jpg
+image-alt: "A parent's hand pencils a new height mark on a white door frame above a child's head, below a column of older marks, in warm lamp light."
 ---
 
 **1. Uncertainty + Lack of control:** There is so much that is unknown; so much you can't predict; and so much that's determined by genetics or environmental factors outside your control. The best you can do is to be present and happy with your kids and love and listen to them. They will probably turn out to be like their genetic parents [1–2].
