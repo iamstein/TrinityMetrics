@@ -20,7 +20,7 @@ Consider competing AI research labs, some that go slowly, ensuring that they und
 
 Some people, like Nvidia's Jensen Huang [on Ezra Klein's podcast](https://www.nytimes.com/2026/09/23/opinion/ezra-klein-podcast-jensen-huang.html), think that we can treat AI development as we treat software development: an engineering problem with bugs to be worked out. Some compare our current fears to those from 1999, when people were worried about Y2K. But Y2K was a problem we understood and could fix. Unfortunately we do not yet understand how to reliably control the AI systems we are building. The way we are working now, intelligence is evolved, rather than designed and understood.
 
-Consider the parent who thinks of their child as bioware which can be successfully controlled and optimized. Perhaps the parent is even initially successful. How often does this success carry over into teenage and adult years? And now, what if we knew that child would be far more intelligent and powerful than its parents?
+Consider the parent who thinks of their child as bioware which can be successfully controlled and optimized. Perhaps the parent is initially successful and they have successfully raised an intelligent and well behaved 10 year old. How often does this success carry over into teenage and adult years? And now, what if we knew that child would be far more intelligent and powerful than its parents?
 
 The apes never had a chance to see what was coming. But we do.
 
