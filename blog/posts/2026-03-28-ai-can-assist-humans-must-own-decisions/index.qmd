@@ -9,6 +9,8 @@ categories:
   - ai
 listing: false
 toc: false
+image: signing.jpg
+image-alt: "A hand signs an analysis report at a lamp-lit desk, beside a tablet showing a glowing dose-response curve."
 ---
 
 Generative AI is capable of writing code, fitting models, and producing analyses in minutes that only a year ago would have taken days. This creates clear productivity gains.  But in drug development, analytical outputs are not just information—they lead to claims with consequences.  These claims ultimately support decisions that must be owned.
