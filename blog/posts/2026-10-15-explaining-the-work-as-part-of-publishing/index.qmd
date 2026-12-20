@@ -7,6 +7,8 @@ categories:
   - ai
   - communication
 toc: false
+image: manuscript-and-video.jpg
+image-alt: "A printed manuscript with model figures on a lamp-lit desk, beside a laptop playing a video of a person explaining a physiological model at a whiteboard."
 ---
 
 ## The Proposal
