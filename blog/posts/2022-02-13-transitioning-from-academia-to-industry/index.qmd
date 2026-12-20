@@ -6,6 +6,8 @@ categories:
   - career
 listing: false
 toc: false
+image: campus-path.jpg
+image-alt: "A person with a backpack walks a path from an old stone university building toward a modern glass office building at sunrise."
 ---
 
 Every so often, a PhD student or post-doc asks me for advice on transitioning from academia to industry. All conversations have had some topics in common, so I've created a [short career guide](../../../guides/career-advice.qmd), to serve as a pre-read.
