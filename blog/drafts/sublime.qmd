@@ -24,6 +24,18 @@ astounding nature of what we are living through.
 - The vast uncertainty.
 - The tremendous power and capability of AI, in the palm of our hand.
 - Tremendous creative power, and tremendous destructive power.
+- William Blake, "The Tyger" (Songs of Experience, 1794), from ChatGPT
+  2026-12-21:
+
+  > Tyger Tyger, burning bright,
+  > In the forests of the night;
+  > What immortal hand or eye,
+  > Could frame thy fearful symmetry?
+
+  and toward the end, "Did he who made the Lamb make thee?" The same
+  creative force made the tenderness of the lamb and the tiger that would
+  tear it apart. And the tiger is beautiful: its beauty and its terrifying
+  power are connected. [check the quotation against a printed text]
 
 How the people around me are taking it (Andy, 2026-12-21):
 
@@ -47,6 +59,15 @@ How the people around me are taking it (Andy, 2026-12-21):
 <!--
 - Perhaps this is the greatest human achievement: we are manufacturing
   something smarter than ourselves.
+- Prometheus (from ChatGPT, 2026-12-21): he stole fire from the gods and
+  gave it to humanity. Fire illuminates, warms, cooks our food and makes
+  civilization possible, and it consumes everything in its path. We have
+  always gathered around fire, mesmerized by something that could destroy
+  us. Now we are making another kind of fire.
+- The turn: in the sublime of nature, we face the creative and destructive
+  powers of the universe. With AI, we are discovering that we hold some of
+  those powers ourselves. We are Prometheus, the people receiving his gift,
+  and the people standing round the fire, transfixed by it, all at once.
 -->
 
 ## What It Means
@@ -74,6 +95,9 @@ How the people around me are taking it (Andy, 2026-12-21):
 
 <!--
 - Possibly return to the dinner party: what would I say to the host now?
+- A possible last line, back to Blake (from ChatGPT, 2026-12-21): we are
+  beginning to wonder whether we have made a lamb or a tiger, or something
+  capable of being both.
 -->
 
 <!--
@@ -98,8 +122,12 @@ of it)
   popular version. [check]
 - Numinous (Andy, 2026-12-21). Rudolf Otto, The Idea of the Holy (Das
   Heilige, 1917), coined it for the experience of the sacred as "wholly
-  other": a mysterium tremendum et fascinans, a mystery that makes us tremble
-  and draws us in at the same time. Jung took the word up for the pull of an
+  other": a mysterium tremendum et fascinans. Mysterium: profoundly
+  mysterious, beyond comprehension. Tremendum: it makes us tremble, with awe,
+  dread, even terror. Fascinans: irresistibly attractive, drawing us toward
+  it despite our fear. The impulse to approach and to recoil at the same
+  time. The sublime is the aesthetic version and the numinous the religious
+  one, with a lot of overlap between them. Jung took the word up for the pull of an
   archetype, an experience that seizes us rather than one we choose, and
   treated it as the heart of religious experience. [check]
 - Sublime, awe and numinous may be three rungs of one ladder: the aesthetic
