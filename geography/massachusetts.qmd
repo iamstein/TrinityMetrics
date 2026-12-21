@@ -2,7 +2,9 @@
 title: "Massachusetts"
 description: >
   A map quiz on the 351 cities and towns of Massachusetts and its major
-  roads, for metro Boston or the whole state.
+  roads, for metro Boston or the whole state. Scroll down to the Game menu
+  to select a quiz or learn mode and select the regions you'd like to
+  explore.
 toc: false
 resources:
   - massachusetts-data.js
