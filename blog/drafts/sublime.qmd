@@ -90,6 +90,12 @@ of it)
 - David Nye, American Technological Sublime (1994): the same awe felt toward
   human-made things, such as the railroad, the Hoover Dam, the first atomic
   test and the Moon landing. The closest prior art for this essay. [check]
+- Awe goes with the sublime (Andy, 2026-12-21). Dacher Keltner and Jonathan
+  Haidt, "Approaching awe" (2003): awe has two parts, perceived vastness and
+  a need for accommodation, meaning the experience does not fit what we
+  already understand and we have to change our understanding to take it in.
+  Keltner's book Awe: The New Science of Everyday Wonder (2023) is the
+  popular version. [check]
 - Burke's "relative safety" condition is the open question here: the sublime
   needs a safe place to stand, and part of what is new now is not knowing
   whether we have one.
