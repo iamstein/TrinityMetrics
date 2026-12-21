@@ -1,0 +1,69 @@
+---
+title: "The Sublime"
+date: 2026-12-21
+description: "What it means to be alive now, as we build something smarter than ourselves."
+categories:
+  - ai
+---
+
+The other night I went to a dinner party with some work friends and their
+families. As the evening was drawing to a close, the host said that people are
+saying this could be our last normal, familiar Christmas. I didn't know what to
+say. I think we mumbled a few words. This essay is an attempt to explore the
+astounding nature of what we are living through.
+
+## What We Are Living Through
+
+<!--
+- The vast uncertainty.
+- The tremendous power and capability of AI, in the palm of our hand.
+- Tremendous creative power, and tremendous destructive power.
+-->
+
+## The Greatest Human Achievement
+
+<!--
+- Perhaps this is the greatest human achievement: we are manufacturing
+  something smarter than ourselves.
+-->
+
+## What It Means
+
+<!--
+- For consciousness.
+- For our place in the universe.
+- For what the future will be.
+-->
+
+## Closer to Home
+
+<!--
+- How to be a father.
+- How to plan a career.
+- How we will provide.
+-->
+
+## Ending
+
+<!--
+- Possibly return to the dinner party: what would I say to the host now?
+-->
+
+<!--
+NOTES ON THE WORD "SUBLIME" (Claude, 2026-12-21; check before relying on any
+of it)
+
+- Edmund Burke, A Philosophical Enquiry into the Origin of Our Ideas of the
+  Sublime and Beautiful (1757): the sublime is the feeling of awe mixed with
+  terror before something vast or powerful, felt from a position of relative
+  safety. The beautiful is the pleasant, the sublime the overwhelming. [check]
+- Immanuel Kant, Critique of Judgment (1790): the "mathematical" sublime
+  (vastness, such as the night sky) and the "dynamical" sublime (overwhelming
+  power, such as a storm at sea). AI may be both at once. [check]
+- David Nye, American Technological Sublime (1994): the same awe felt toward
+  human-made things, such as the railroad, the Hoover Dam, the first atomic
+  test and the Moon landing. The closest prior art for this essay. [check]
+- Burke's "relative safety" condition is the open question here: the sublime
+  needs a safe place to stand, and part of what is new now is not knowing
+  whether we have one.
+-->
