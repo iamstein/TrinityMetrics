@@ -6,6 +6,12 @@ categories:
   - ai
 ---
 
+<!--
+PLAN (Andy, 2026-12-21): this becomes a holiday card in two versions, this
+blog post and a more personal one. The personal version is kept outside this
+repository.
+-->
+
 The other night I went to a dinner party with some work friends and their
 families. As the evening was drawing to a close, the host said that people are
 saying this could be our last normal, familiar Christmas. I didn't know what to
@@ -18,6 +24,22 @@ astounding nature of what we are living through.
 - The vast uncertainty.
 - The tremendous power and capability of AI, in the palm of our hand.
 - Tremendous creative power, and tremendous destructive power.
+
+How the people around me are taking it (Andy, 2026-12-21):
+
+- Most people are muddling through.
+- A friend profoundly affected by the possibility that human existence could
+  be coming to an end.
+- A friend who asked me not to talk to them about AI, because it makes them so
+  angry.
+- 16-year-old artists who hate anything to do with AI, because art is what
+  they find most meaningful in life.
+- My daughter, who wants to ask it what its 10th favorite movie is at dinner.
+- Mathematicians whose source of career and meaning is being called into
+  question almost overnight.
+- Others who marvel at being able to create a custom app for anything just by
+  asking for it: they can call their desires into existence. And I can do
+  that myself.
 -->
 
 ## The Greatest Human Achievement
@@ -39,6 +61,11 @@ astounding nature of what we are living through.
 
 <!--
 - How to be a father.
+  - Not knowing how to be a parent, other than encouraging curiosity and
+    creativity and being present in the moment, which Buddhism always taught
+    was important.
+  - But is Russian Math a useful thing? Does it matter that my daughter is
+    bored in school? It surely does, but in what way?
 - How to plan a career.
 - How we will provide.
 -->
