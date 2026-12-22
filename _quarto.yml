@@ -76,6 +76,8 @@ website:
             text: Geography
           - href: physics/index.qmd
             text: Physics
+      - href: replenish.qmd
+        text: Rest
       - text: About
         menu:
           - href: about.qmd
