@@ -1,0 +1,49 @@
+---
+title: "The Numinous and the Mundane"
+date: 2026-12-22
+description: "This could be the last normal Christmas, and breakfast still needs making."
+image: temperance.jpg
+categories:
+  - ai
+---
+
+A few days ago, I had a nice holiday dinner with some friends and colleagues from work. Near the end, the host commented that some people are saying this could be the last normal Christmas we have. No one quite knew what to say. It was certainly something I'd been thinking about, and I think others had too. These conversations come up from time to time, in different ways, but how do you even talk about this?
+
+It's such a striking time to be alive. I've been searching for the right word for it, and the place I've landed is *the numinous*. The German theologian Rudolf Otto described the numinous as *mysterium tremendum et fascinans*. \[check: Otto, *The Idea of the Holy*, 1917\]
+
+*Mysterium* is the encounter with something fundamentally beyond our comprehension. We are part designing, part evolving an intelligence that is in many ways superior to our own, and we do not fully understand it. Watching it revolutionize the entire field of mathematics, at a pittance, is just one more benchmark.
+
+*Tremendum* is the trembling, the dread, the overwhelming awareness of our own smallness and vulnerability before an immense power. Security is always an illusion. We saw that on September 11th, and we saw it during COVID. The world still holds nuclear arsenals that, miraculously, no one has used in war since World War II, and that could always change. Climate change may be coming. Add to all that an intelligence we cannot fully control.
+
+*Fascinans* is the extraordinary attraction, the enchantment, wonder, even ecstasy, that draws us to this power and to our own ability to create with it. I can program seemingly anything I could possibly want, just by asking for it. It's a kind of magic, and we have access to it every day.
+
+We're dealing with all of this on a daily basis. And yet I still need to feed my daughter breakfast and get her to school on time. I still need to put gas in my car. I still need to deliver on my projects for work.
+
+Work is especially interesting, because I'm in drug development. We'll be working on a budget and a plan for bringing a drug into the clinic, hoping to test it in patients for the first time. Part of doing that is looking at an overall clinical development plan that has approval in 2034.
+
+2034. How do you even think that far ahead? What will the world be like when my daughter grows up and goes to college? What will she learn? What will be important? I have to hope curiosity and creativity will still be important then, because I don't know what else to offer.
+
+In many places in life, there are these two polarities. On one side is the holy, the numinous, the mysterious. On the other is the mundane, the everyday. We experience both, and that is best done from a place at the center.
+
+I'm reminded of the tarot card Temperance: an angel holding two cups, one filling the other.
+
+![Temperance, as Pamela Colman Smith drew it in 1909](temperance.jpg){fig-alt="The Temperance tarot card: a winged angel pours water from one cup into another, with one foot on land and one in a pool." width=45% fig-align="center"}
+
+When I was talking this over with ChatGPT, it put it this way:
+
+> The numinous can imbue the ordinary with a profound preciousness. And the ordinary can give you the grounding necessary to withstand the numinous. Each cup replenishes the other.
+
+*Card image: Pamela Colman Smith, from the first printing of the Smith-Waite tarot deck (1909), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)).*
+
+```{=html}
+<!--
+Not used yet:
+- The ChatGPT passage is shortened here. The full text, with the Christmas
+  tree lines, is in the Temperance section of
+  ../2026-12-18-magician-to-fool/index.qmd
+- It is absurd and crazy that we can find the divine in the everyday. A
+  mother's love, in a minute, can feel divine, even though it is every day.
+- Bill Burnett and Dave Evans, How to Live a Meaningful Life. Check notes for
+  their term for this; "the scandal of particularity" is a guess.
+-->
+```
