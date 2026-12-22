@@ -1,0 +1,16 @@
+---
+title: "Replenish"
+description: "Gentle Awareness, a fifteen-minute video of water, leaves and light."
+image: images/home/replenish-lake.jpg
+toc: false
+---
+
+![](images/home/replenish-lake.jpg){fig-alt="A lake at sunset, its still water reflecting orange and violet clouds."}
+
+I need to replenish for my pharmacometrics work. I need it when I'm learning. And AI makes it even more needed, because there is always one more thing I could ask it to build.
+
+I made this video for when I notice the drive pulling, or when I'm running on empty. There's nothing to learn from it and nothing to do.
+
+{{< video https://www.youtube.com/watch?v=fwXcud6Bs5A title="Gentle Awareness" >}}
+
+*Rest is not merely a reward for finishing a task. It is an essential part of the work.*

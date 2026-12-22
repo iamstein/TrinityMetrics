@@ -60,6 +60,18 @@ Project development using GenAI, skill files to support development, and a nasce
 
 :::::
 
+```{=html}
+<a class="home-replenish" href="replenish.html">
+  <svg class="replenish-icon" viewBox="-80 -84 160 140" aria-hidden="true"><circle r="21" fill="#f2b84b"/><path d="M0,-74 C40,-36 40,14 0,44 C-40,14 -40,-36 0,-74Z" transform="rotate(0)" stroke="var(--leg-edu)"/><path d="M0,-74 C40,-36 40,14 0,44 C-40,14 -40,-36 0,-74Z" transform="rotate(120)" stroke="var(--leg-genai)"/><path d="M0,-74 C40,-36 40,14 0,44 C-40,14 -40,-36 0,-74Z" transform="rotate(240)" stroke="var(--leg-pmx)"/></svg>
+  <div class="replenish-text">
+    <h2 class="replenish-title">Replenish</h2>
+    <p>Drug development, learning and working with AI all draw from the same well. All three need it refilled.</p>
+    <p class="replenish-line">Rest is not merely a reward for finishing a task. It is an essential part of the work.</p>
+  </div>
+  <span class="replenish-pill">Gentle Awareness, 15 minutes</span>
+</a>
+```
+
 ::::::
 
 ```{=html}
