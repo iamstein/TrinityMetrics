@@ -2,7 +2,7 @@
 title: "The Numinous and the Mundane"
 date: 2026-12-22
 description: "Living in epic times, and breakfast still needs making."
-image: temperance.jpg
+image: temperance-angel.jpg
 categories:
   - ai
 ---
@@ -27,13 +27,13 @@ In many places in life, there are these two polarities. On one side is the holy,
 
 I'm reminded of the tarot card Temperance: an angel holding two cups, one filling the other.
 
-![Temperance, as Pamela Colman Smith drew it in 1909](temperance.jpg){fig-alt="The Temperance tarot card: a winged angel pours water from one cup into another, with one foot on land and one in a pool." width=45% fig-align="center"}
+![Temperance, between the numinous and the mundane](temperance-angel.jpg){fig-alt="A tarot-style card of a winged angel, eyes closed. On the left it is night: one wing holds stars, a galaxy and glowing circuit traces, and one foot stands in dark water. On the right it is morning in a kitchen, with a wing of orange and gold feathers, a lunchbox, a bowl of cereal and a kettle, and the other foot on a checkered floor. The angel pours golden liquid from a starry silver chalice into a plain red mug." width=70% fig-align="center"}
 
 When I was talking this over with ChatGPT, it put it this way:
 
 > The numinous can imbue the ordinary with a profound preciousness. And the ordinary can give you the grounding necessary to withstand the numinous. Each cup replenishes the other.
 
-*Card image: Pamela Colman Smith, from the first printing of the Smith-Waite tarot deck (1909), public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)).*
+*Image: made with ChatGPT, after the Temperance card of the Smith-Waite tarot deck (1909).*
 
 ```{=html}
 <!--
