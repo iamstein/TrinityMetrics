@@ -38,9 +38,6 @@ When I was talking this over with ChatGPT, it put it this way:
 ```{=html}
 <!--
 Not used yet:
-- The ChatGPT passage is shortened here. The full text, with the Christmas
-  tree lines, is in the Temperance section of
-  ../2026-12-18-magician-to-fool/index.qmd
 - It is absurd and crazy that we can find the divine in the everyday. A
   mother's love, in a minute, can feel divine, even though it is every day.
 - Bill Burnett and Dave Evans, How to Live a Meaningful Life. Check notes for
