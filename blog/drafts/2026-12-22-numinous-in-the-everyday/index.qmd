@@ -1,0 +1,30 @@
+---
+title: "The Numinous in the Everyday"
+date: 2026-12-22
+description: "Idea draft: finding the divine in ordinary moments."
+categories:
+  - ideas
+---
+
+*Idea draft. Working title. This began as a note in the Temperance section of [From Magician to Fool](../2026-12-18-magician-to-fool/index.qmd) and is its own topic.*
+
+## The Idea
+
+It is absurd and crazy that we can find the divine in the everyday. A mother's love, in a minute, can feel divine, even though it is every day.
+
+## Material
+
+- The two cups. From ChatGPT, to adapt and not final wording:
+
+  > The numinous can imbue the ordinary with a profound preciousness. And the ordinary can give you the grounding necessary to withstand the numinous. [...] Each cup replenishes the other.
+
+- The cups are the ones on the Temperance card, where an angel pours water from one to the other.
+- The book on a meaningful life by the authors of *Designing Your Life*: Bill Burnett and Dave Evans, *How to Live a Meaningful Life: Using Design Thinking to Unlock Purpose, Joy, and Flow Every Day*. \[check: that this is the book in my notes\]
+- Their term for the absurdity of finding the divine in the everyday: \[check my notes for the term. One candidate is "the scandal of particularity", a phrase from Christian theology; not confirmed as theirs\]
+- "Numinous" is Rudolf Otto's word, from *The Idea of the Holy* (1917). \[check\]
+
+## Questions
+
+- What does the numinous mean here, in one plain sentence?
+- Which everyday moments of my own belong in this, besides a mother's love?
+- How much of the two cups stays in the Magician to Fool post, and how much moves here?
