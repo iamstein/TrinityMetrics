@@ -5,8 +5,6 @@ image: images/home/replenish-lake.jpg
 toc: false
 ---
 
-![](images/home/replenish-lake.jpg){fig-alt="A lake at sunset, its still water reflecting orange and violet clouds."}
-
 I made this video for when I notice the drive pulling, or when I'm running on empty. There's nothing to learn from it and nothing to do.
 
 {{< video https://www.youtube.com/watch?v=fwXcud6Bs5A title="Gentle Awareness" >}}
