@@ -5,17 +5,24 @@ description: "Living in epic times, and breakfast still needs making."
 image: temperance-angel.jpg
 categories:
   - ai
+resources:
+  - string-harmonics.js
+  - phone-audio.js
 ---
 
-A few days ago, I had a wonderful holiday dinner with some friends from work and their families. Near the end of the evening, the host remarked on how some people are saying that this could be the [last normal Christmas we have](https://ai-2027.com/). No one quite knew what to say, though it was certainly something a lot of us have been thinking about, and so we went back to the regular end-of-the-evening conversation.
+A few days ago, I had a wonderful holiday dinner with some friends from work and their families. Near the end of the evening, the host remarked on how some people are saying that this could be the [last normal Christmas that we experience](https://ai-2027.com/). It felt as if no one quite knew what to say to that, though I think many of us were wondering it, and so we went back to the regular end-of-the-evening conversation.
 
-It's such a remarkable time to be alive. I've been searching for the right word for it, and I think it's *numinous*. The German theologian Rudolf Otto described the numinous as *mysterium tremendum et fascinans*. \[*The Idea of the Holy*, 1917\]
+It's such a crazy time to be alive. I've been searching for the right word for it, and I think it's *numinous*. The German theologian Rudolf Otto described the [numinous](https://en.wikipedia.org/wiki/Numinous) as *mysterium tremendum et fascinans*.
 
-*Mysterium* is the encounter with something fundamentally beyond our comprehension. We are part designing, part evolving an intelligence that is in many ways superior to our own, and we do not fully understand it. This fall, it revolutionized the entire field of mathematics. In September, an AI [solved Navier–Stokes](https://thezvi.substack.com/p/brand-new-ai-solves-a-millennium), one of the million-dollar Millennium Prize problems. In October came [more than 700 new manuscripts](https://thezvi.substack.com/p/new-math-from-openai), covering 90 of the top 500 open problems in math, at an average of about three hours of computing per solution. And in November, a mathematician working with Claude [proved the Riemann hypothesis](https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the), the most famous problem in mathematics. The proof has been verified by computer. Mathematicians are still working to understand it.
+***Mysterium*** is the encounter with something fundamentally beyond our comprehension. We are part designing, part evolving an intelligence that is in many ways superior to our own. It is already changing the world and none of us understand it. This fall, it revolutionized the entire field of mathematics. In September, an AI [solved Navier–Stokes](https://thezvi.substack.com/p/brand-new-ai-solves-a-millennium), one of the million-dollar Millennium Prize problems. In October came [more than 700 new manuscripts](https://thezvi.substack.com/p/new-math-from-openai), covering 90 of the top 500 open problems in math, at an average of about three hours of computing per solution. And in November, a mathematician working with Claude [proved the Riemann hypothesis](https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the), the most famous problem in mathematics. The proof has been verified by computer. Mathematicians are still working to understand it. It is as if we are creating a new god.
 
-*Tremendum* is the trembling, the dread, the overwhelming awareness of our own smallness and vulnerability before an immense power. Security is always an illusion. We saw that on September 11th, and we saw it during COVID. The world still holds nuclear arsenals that, miraculously, no one has used in war since World War II, and that could always change. Climate change may be coming. Add to all that an intelligence we cannot fully control.
+***Tremendum*** is the trembling, the dread, the overwhelming awareness of our own smallness and vulnerability before an immense power. Security is always an illusion. We saw that on September 11th, and we saw it during COVID-19. The world still holds nuclear arsenals that, miraculously, no one has used in war since World War II. Climate change may be coming. Add to all of that an intelligence we cannot fully control that may soon be able to improve itself, and of course it's completely understandable that moments of utter terror and existential dread would become a part of our lives.
 
-*Fascinans* is the extraordinary attraction, the enchantment, wonder, even ecstasy, that draws us to this power and to our own ability to create with it. I can program seemingly anything I could possibly want, just by asking for it. It's a kind of magic, and we have access to it every day.
+***Fascinans*** is the extraordinary attraction, the enchantment, wonder, even ecstasy, that draws us to this power and to our own ability to create with it. Today, I feel like I can create any app I could possibly want, simply by asking for it. In December, I created [Belementaryschool.com](https://belementaryschool.com/). TO DO MORE TO SAY
+
+{{< include _string-harmonics.qmd >}}
+
+- talk about how when i first learned about how the harmonic series existed in music and i could feel it in my guitar string, i was blown away. and also angry, why didn't any of my music teachers teach me this! it would have made everything so much more magical. but then they probably didn't even know. but Pythagoras knew!
 
 We're dealing with all of this on a daily basis. And yet I still need to feed my daughter breakfast and get her to school on time. I still need to put gas in my car. I still need to deliver on my projects for work.
 

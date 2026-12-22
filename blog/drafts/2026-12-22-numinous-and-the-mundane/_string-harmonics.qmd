@@ -1,0 +1,220 @@
+```{=html}
+<!-- The playable string from https://belementaryschool.com/tools/string-harmonics.html.
+     string-harmonics.js and phone-audio.js are copies from that site; the settings
+     are hidden here because the script needs them on the page. -->
+<div id="hv-tool" class="hv-tool">
+  <div class="hv-string"><canvas aria-label="A guitar string over a fretboard. Tap it while it is still to pluck it there; hold a fret to touch the string there." role="img"></canvas></div>
+  <p class="hv-status" role="status" aria-live="polite"></p>
+  <div class="hv-controls">
+    <button type="button" class="hv-pluck">Pluck</button>
+    <button type="button" class="hv-mute">Mute</button>
+  </div>
+  <div class="hv-bars" role="group" aria-label="Harmonics, as loud as they are now"></div>
+</div>
+
+<style>
+.hv-tool {
+  max-width: 52rem;
+  margin: 1rem auto 1.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.hv-tool button {
+  font: inherit;
+  border: 2px solid #b9844f;
+  background: #fff;
+  color: #6b4a2b;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hv-tool button[aria-pressed="true"] { background: #b9844f; color: #fff; }
+.hv-string canvas {
+  display: block;
+  width: 100%;
+  height: 12rem;
+  border-radius: 0.8rem;
+  background: #fdf3e3;
+  touch-action: none;
+  cursor: pointer;
+}
+.hv-status { min-height: 1.6rem; margin: 0.6rem 0 0.3rem; text-align: center; font-size: 1.15rem; color: #3b2314; }
+.hv-status b { font-size: 1.3rem; padding: 0 0.45rem; border-radius: 0.5rem; }
+.hv-controls { display: flex; justify-content: center; gap: 0.8rem; }
+.hv-tool .hv-pluck {
+  min-height: 3rem;
+  padding: 0 2.2rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: #b9844f;
+  color: #fff;
+  box-shadow: 0 4px 0 #8a5d33;
+}
+.hv-tool .hv-pluck:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a5d33; }
+.hv-tool .hv-mute { min-height: 3rem; padding: 0 1.6rem; font-size: 1.25rem; font-weight: 700; }
+.hv-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin-top: 1rem;
+  padding: 0.6rem 0.5rem 0.4rem;
+  background: #fdf3e3;
+  border-radius: 0.8rem;
+}
+.hv-tool .hv-bar {
+  --hv: #e0352b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.2rem 0 0.1rem;
+  border: none;
+  background: none;
+}
+.hv-num { font-size: 0.8rem; font-weight: 700; color: #8a6a4a; }
+.hv-well {
+  position: relative;
+  width: 70%;
+  max-width: 2.2rem;
+  height: 6.5rem;
+  border-radius: 0.4rem;
+  background: #efe2cc;
+  overflow: hidden;
+}
+.hv-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: var(--hv);
+  border-radius: 0.4rem 0.4rem 0 0;
+}
+.hv-bar.is-ringing .hv-well { box-shadow: 0 0 0 3px var(--hv); }
+.hv-name {
+  min-width: 80%;
+  padding: 0.05rem 0.15rem;
+  border-radius: 0.45rem;
+  background: var(--hv);
+  color: var(--hv-ink, #fff);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.hv-name sub { font-size: 0.6em; font-weight: 700; }
+.hv-step { min-height: 1rem; font-size: 0.8rem; font-weight: 700; color: #5a3a1e; line-height: 1.2; white-space: nowrap; }
+.hv-off { min-height: 0.8rem; font-size: 0.65rem; color: #8a6a4a; line-height: 1; }
+.hv-band {
+  margin: 0.1rem 0.1rem 0;
+  padding: 0.15rem 0.2rem 0;
+  border-top: 3px solid #b9844f;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #6b4a2b;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.hv-band-0 { border-color: #d9c6aa; }
+.hv-caption { margin-top: 0.7rem; font-size: 0.85rem; font-weight: 600; color: #6b4a2b; text-align: center; }
+.hv-frets { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding-top: 0.25rem; }
+.hv-tool .hv-fret {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 2px solid #6b4226;
+  border-radius: 50%;
+  background: #efe4cc;
+  color: #3b2314;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.hv-tool .hv-fret.is-open { width: auto; min-width: 2.1rem; padding: 0 0.3rem; border-radius: 1rem; font-size: 0.7rem; }
+.hv-tool .hv-fret:active { background: #6b4226; color: #fff; }
+.hv-band-2 { border-color: #8a5d33; }
+.hv-band-3 { border-color: #5a3a1e; }
+.hv-label { font-weight: 600; margin-right: 0.25rem; min-width: 9rem; }
+.hv-graph { max-width: 40rem; margin: 0.5rem auto 1rem; padding: 0.6rem 0.6rem 0.2rem; background: #fdf3e3; border-radius: 0.8rem; }
+.hv-graph svg { display: block; width: 100%; height: auto; font-family: system-ui, -apple-system, sans-serif; }
+.hv-graph-note { margin: 0.2rem 0 0; font-size: 0.85rem; color: #6b4a2b; text-align: center; }
+.hv-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.7rem; margin: 0.5rem 0 1rem; }
+.hv-shape { margin: 0; padding: 0.5rem 0.6rem 0.4rem; background: #fdf3e3; border-radius: 0.8rem; }
+.hv-shape figcaption { font-size: 0.95rem; color: #3b2314; }
+.hv-shape svg { display: block; width: 100%; height: auto; margin: 0.3rem 0; }
+.hv-shape p { margin: 0; font-size: 0.85rem; color: #6b4a2b; }
+.hv-chip { display: inline-block; padding: 0 0.35rem; border-radius: 0.4rem; font-weight: 800; }
+.hv-chip sub { font-size: 0.65em; }
+@media (max-width: 575.98px) {
+  .hv-string canvas { height: 10rem; }
+  .hv-bars { gap: 0.1rem; padding: 0.5rem 0.2rem 0.3rem; }
+  .hv-name { font-size: 0.9rem; }
+  .hv-step, .hv-band { font-size: 0.62rem; }
+  .hv-shapes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .hv-shape { padding: 0.4rem 0.4rem 0.3rem; }
+  .hv-shape figcaption { font-size: 0.8rem; }
+  .hv-shape p { font-size: 0.72rem; }
+  .hv-tool .hv-fret { width: 1.5rem; height: 1.5rem; border-width: 1.5px; font-size: 0.68rem; }
+  .hv-tool .hv-fret.is-open { min-width: 0; width: 100%; padding: 0; font-size: 0.5rem; }
+  .hv-band { margin: 0.1rem 0.05rem 0; padding: 0.1rem 0 0; white-space: normal; overflow: visible; line-height: 1.15; }
+  .hv-well { height: 5rem; width: 80%; }
+  .hv-label { flex-basis: 100%; }
+}
+
+.hv-settings { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.hv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.hv-row button { min-height: 2.6rem; padding: 0 0.8rem; }
+.hv-row button sub { font-size: 0.65em; }
+.hv-settings[hidden] { display: none; }
+</style>
+<div id="hv-options" hidden class="hv-tool hv-settings">
+  <div class="hv-row" role="group" aria-label="Guitar string">
+    <span class="hv-label">Guitar string</span>
+    <button type="button" data-string="E2">E<sub>2</sub></button>
+    <button type="button" data-string="A2">A<sub>2</sub></button>
+    <button type="button" data-string="D3">D<sub>3</sub></button>
+    <button type="button" data-string="G3">G<sub>3</sub></button>
+    <button type="button" data-string="B3">B<sub>3</sub></button>
+    <button type="button" data-string="E4">E<sub>4</sub></button>
+  </div>
+  <div class="hv-row" role="group" aria-label="Note">
+    <span class="hv-label">Note</span>
+    <button type="button" data-note="0">C</button>
+    <button type="button" data-note="1">C♯</button>
+    <button type="button" data-note="2">D</button>
+    <button type="button" data-note="3">E♭</button>
+    <button type="button" data-note="4">E</button>
+    <button type="button" data-note="5">F</button>
+    <button type="button" data-note="6">F♯</button>
+    <button type="button" data-note="7">G</button>
+    <button type="button" data-note="8">A♭</button>
+    <button type="button" data-note="9">A</button>
+    <button type="button" data-note="10">B♭</button>
+    <button type="button" data-note="11">B</button>
+  </div>
+  <div class="hv-row" role="group" aria-label="Finger">
+    <span class="hv-label">Finger</span>
+    <button type="button" data-snap="frets">Over a fret</button>
+    <button type="button" data-snap="anywhere">Anywhere</button>
+  </div>
+  <div class="hv-row" role="group" aria-label="Harmonics on the string">
+    <span class="hv-label">Harmonics on the string</span>
+    <button type="button" data-parts="show">Show</button>
+    <button type="button" data-parts="hide">Hide</button>
+  </div>
+  <div class="hv-row" role="group" aria-label="Sound">
+    <span class="hv-label">Sound</span>
+    <button type="button" data-sound="on">On</button>
+    <button type="button" data-sound="off">Off</button>
+  </div>
+</div>
+<script src="phone-audio.js"></script>
+<script src="string-harmonics.js"></script>
+```
+
+Try it: press **Pluck**, then press a coloured fret to hear its harmonic. The full version is on [Belementary School](https://belementaryschool.com/tools/string-harmonics.html).
