@@ -7,9 +7,9 @@ categories:
   - ai
 ---
 
-A few days ago, I had a nice holiday dinner with some friends and colleagues from work. Near the end, the host commented that some people are saying this could be the last normal Christmas we have. No one quite knew what to say. It was certainly something I'd been thinking about, and I think others had too. These conversations come up from time to time, in different ways, but how do you even talk about this?
+A few days ago, I had a wonderful holiday dinner with some friends from work and their families. Near the end of the evening, the host remarked that some are saying that this could be the last normal Christmas we have. No one quite knew what to say, though it was certainly something a lot of us have been thinking about, and so we went back to the regular end-of-the-evening conversation.
 
-It's such a striking time to be alive. I've been searching for the right word for it, and the place I've landed is *the numinous*. The German theologian Rudolf Otto described the numinous as *mysterium tremendum et fascinans*. \[check: Otto, *The Idea of the Holy*, 1917\]
+It's such a striking time to be alive. I've been searching for the right word for it, and I think it's *numinous*. The German theologian Rudolf Otto described the numinous as *mysterium tremendum et fascinans*. \[*The Idea of the Holy*, 1917\]
 
 *Mysterium* is the encounter with something fundamentally beyond our comprehension. We are part designing, part evolving an intelligence that is in many ways superior to our own, and we do not fully understand it. This fall, it revolutionized the entire field of mathematics. In September, an AI [solved Navier–Stokes](https://thezvi.substack.com/p/brand-new-ai-solves-a-millennium), one of the million-dollar Millennium Prize problems. In October came [more than 700 new manuscripts](https://thezvi.substack.com/p/new-math-from-openai), covering 90 of the top 500 open problems in math, at an average of about three hours of computing per solution. And in November, a mathematician working with Claude [proved the Riemann hypothesis](https://thezvi.substack.com/p/claude-and-levent-alpoge-prove-the), the most famous problem in mathematics. The proof has been verified by computer. Mathematicians are still working to understand it.
 
