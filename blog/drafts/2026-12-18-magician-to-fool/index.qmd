@@ -133,6 +133,10 @@ Qiaochu Yuan [shared this](https://x.com/QiaochuYuan/status/2132526802027602408)
 
 **Writing this with an AI:** something is going on here too, in writing this post with Claude and discovering whole swaths of material. But we are collaborating. Which number on the scale is this?
 
+**Possible ending for this section** (my own words, as I said them):
+
+In terms of the post I'm being left with something - the post. The connections. In terms of my brain's ability to find things and make connections. I'm not sure. I start with some connections. Then you make even more. I think it's a team. But what if you start finding more and more. Will I atrophy? I don't think so. I think here I also work with you to find more and more. Hmm. But. Hmm.
+
 **Pictures:** four ideas, with prompts, in `art-ideas/hanged-man-prompts.md`.
 
 ```{=html}
