@@ -1,0 +1,59 @@
+---
+title: "A Philosophy of Attention That Is Changing How I Live"
+subtitle: "Ezra Klein with Meghan O'Gieblyn on The Ezra Klein Show"
+description: >
+  Notes on Ezra Klein's interview with Meghan O'Gieblyn: goodness as a form of
+  beauty, an end in itself, and a way of seeing the world truly.
+categories: [Podcast notes, attention, wisdom]
+date: last-modified
+toc: false
+---
+
+[A Philosophy of Attention That Is Changing How I Live](https://podcasts.apple.com/us/podcast/a-philosophy-of-attention-that-is-changing-how-i-live/id1548604447?i=1000808835029),
+The Ezra Klein Show, 22 December 2026
+([Pocket Casts](https://pca.st/episode/5e604746-f24f-4167-bbe3-2d097a7959be)).
+
+Klein talks with Meghan O'Gieblyn about her memoir,
+[*Will and Attention*](../books/will-and-attention.qmd), and about a book they
+both draw on, Iris Murdoch's *The Sovereignty of Good* (1970).
+
+- **Being good has an aesthetic to it, like beauty.** That is a reason to be
+  good. O'Gieblyn describes a visceral, almost aesthetic response to good and
+  evil, in ourselves and in other people. When someone acts selflessly, or
+  gives up their reputation to tell the truth, there is a beauty in it that
+  draws us, even when we can't explain why.
+- **Evil and selfishness can be grotesque.** Klein picks out a passage near the
+  end of her book about the year she was drinking in secret and lying to
+  everyone. What repelled her, looking back, was that her actions were ugly,
+  more than that they were wrong.
+- **Why be good at all?** O'Gieblyn has long struggled with this question: why
+  live a moral life if there is no God and there are no absolutes?
+- **Goodness as an end in itself.** If goodness is a form of beauty, it's an end
+  in itself. It doesn't need to be justified any more than art needs to be
+  justified. If different people have different ideas of what's beautiful, you
+  get into trouble, of course, but... \[from memory of the episode; check
+  against the transcript\]
+
+## What Is Beauty?
+
+My own thoughts, after listening.
+
+Beauty can contain a sort of truth. A good novel may have great language, and a
+good movie may have beautiful shots, but there's also something in the story,
+some kind of truth or statement about life.
+
+Goodness, too, maybe allows you to see the world in a true way. One piece of
+that is the stripping away of the ego. The ego is in some ways a bit of an
+illusion, and there's something in seeing that.
+
+Murdoch says something close to this:
+
+> The self, the place where we live, is a place of illusion. Goodness is
+> connected with the attempt to see the unself, to see and to respond to the
+> real world in the light of a virtuous consciousness.
+>
+> --- Iris Murdoch, *The Sovereignty of Good*, quoted in
+> [The Marginalian](https://www.themarginalian.org/2019/10/21/iris-murdoch-unselfing/)
+
+See also the [EconTalk interview](addiction-faith-and-the-limits-of-willpower.qmd)
+with O'Gieblyn about the same book.
