@@ -61,6 +61,8 @@ In doing so, I surrendered. I had no idea how to code any of it. But holy shit, 
 
 But a lot is lost, and there's another side to the surrender as well, at work. Nowadays, for any part of my job, if I can think of a way to feed it through AI and organize the information so an AI can read it, I'll do it. Parts of that process are on [trinitymetrics.com](https://trinitymetrics.com); most of it must remain confidential.
 
+Scott Alexander wrote a short story about this in 2012, now known as ["The Whispering Earring"](https://croissanthology.com/earring). The earring whispers advice in its wearer's ear, and it is never wrong. At first it only helps with the big decisions. Then it's what time to go to sleep and what to have for breakfast, and in the end it's guiding every muscle. Its wearers usually end up rich and much loved, with large and happy families. When they die, the thinking part of the brain has wasted away. And the first thing the earring says to anyone who puts it on is, "Better for you if you take me off."
+
 Qiaochu Yuan [shared this](https://x.com/QiaochuYuan/status/2132526802027602408) from a conversation with Astra 6.3, OpenAI's model. I found it in [Zvi's post on the release](https://thezvi.substack.com/p/almost-everybody-likes-astra-63):
 
 > **evil as the consumption of the conditions of possibility of one's own existence**
@@ -78,7 +80,7 @@ Qiaochu Yuan [shared this](https://x.com/QiaochuYuan/status/2132526802027602408)
 >
 > and one of the most interesting things about this picture is that **evil can appear to be extraordinarily productive precisely because it is liquidating capital accumulated by goodness.**
 
-\[Andy: your thoughts here. An AI wrote this.\]
+\[Andy: your thoughts here. An AI wrote this. And the earring's wearers came out with less of themselves, but the "Alexander Hamilton" sheet left you with more. What was the difference?\]
 
 ```{=html}
 <!--
