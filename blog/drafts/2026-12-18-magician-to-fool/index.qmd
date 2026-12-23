@@ -61,6 +61,25 @@ In doing so, I surrendered. I had no idea how to code any of it. But holy shit, 
 
 But a lot is lost, and there's another side to the surrender as well, at work. Nowadays, for any part of my job, if I can think of a way to feed it through AI and organize the information so an AI can read it, I'll do it. Parts of that process are on [trinitymetrics.com](https://trinitymetrics.com); most of it must remain confidential.
 
+Qiaochu Yuan [shared this](https://x.com/QiaochuYuan/status/2132526802027602408) from a conversation with Astra 6.3, OpenAI's model. I found it in [Zvi's post on the release](https://thezvi.substack.com/p/almost-everybody-likes-astra-63):
+
+> **evil as the consumption of the conditions of possibility of one's own existence**
+>
+> consider the following.
+>
+> - lying consumes the trust which makes lying effective.
+> - exploiting workers consumes the human capacities which make their labor valuable.
+> - addiction consumes the capacity for pleasure which motivates the addiction.
+> - a corrupt scientific establishment consumes the epistemic credibility which gives it authority.
+> - a sufficiently successful parasite destroys its host.
+> - an AI industry which automates away the development of human expertise consumes the source of the expert judgment it uses to train its models.
+>
+> there's a common structure here. some accumulated stock of something valuable is being mistaken for a flow. the apparent profitability of a strategy depends on failing to account for the depreciation of that stock.
+>
+> and one of the most interesting things about this picture is that **evil can appear to be extraordinarily productive precisely because it is liquidating capital accumulated by goodness.**
+
+\[Andy: your thoughts here. An AI wrote this.\]
+
 ```{=html}
 <!--
 Outline material for this section not used yet:
