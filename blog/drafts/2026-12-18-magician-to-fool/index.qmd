@@ -82,6 +82,59 @@ Qiaochu Yuan [shared this](https://x.com/QiaochuYuan/status/2132526802027602408)
 
 \[Andy: your thoughts here. An AI wrote this. And the earring's wearers came out with less of themselves, but the "Alexander Hamilton" sheet left you with more. What was the difference?\]
 
+**Notes for the rest of this section** (from talking it over with Claude, 2026-12-23; to rewrite in my own voice):
+
+**Says:** There are many kinds of surrender, and from the outside they can look alike. The way to tell them apart is to ask: are you being consumed? What are you left with?
+
+**The scale, from worst to best:**
+
+| | Kind of surrender | What happens | What you're left with |
+|---|---|---|---|
+| 1 | Cordyceps | You're taken. You never chose, and it kills you. | Nothing. You were the stock. |
+| 2 | The earring | You chose it, it's good to you, and you disappear. | A wonderful life, and no one there to live it. |
+| 3 | The slot machine (the Devil) | You keep choosing, less freely each time. | The wish for another pull. |
+| 4 | The calculator | You give up a skill and get your time back. | Less arithmetic, more time. |
+| 5 | The song sheet | You know what you want, and you get help making it. | A song sheet, and a daughter who can sing along. |
+| 6 | The open question (Belementary School) | You don't know what you want yet, and find out by making things. | A better question, and more of you to ask it. |
+| 7 | The Hanged Man | You give up your self-importance, or your life, for something you love. | You spend everything, and it grows in other people. |
+
+**Cordyceps:**
+
+- A fungus that takes over an ant. The ant climbs a plant, bites down on a leaf and dies hanging there, and the fungus grows out of it to spread its spores. \[check\]
+- From Qiaochu Yuan's tweet with the Astra quote: "can't tell if astra 6.3 is dropping nonstop bangers or if i'm just being cordycepted and glazed". Glazed means flattered way over the top.
+
+**The open question:**
+
+- With the music app I can ask, what else would I find cool? And I can keep asking it more and more generally: What do I love? What do I want to share, and with whom? What is all this for? The last one is the Grail question, so this leads to section 6.
+- It's the earring in reverse. The earring tells you what you want, so you stop wondering. AI can't answer "what would I find cool?" for me. It can build my answer and hand the question back.
+- The catch: "what else?" is also what the slot machine says. From the outside, 3 and 6 look the same.
+
+**Stock and flow:**
+
+- You can't tell while it's happening. The earring feels great, and so does the slot machine. Check the next morning, or when you try to do the thing without AI.
+- Drawing down the stock isn't evil in itself. It goes wrong when you mistake it for a flow and never refill it. Link: [Rest](../../../replenish.qmd).
+- The Hanged Man breaks the accounting. Spending everything should be ruin, but he gives it away instead of having it taken. The cup overflows.
+
+**Were Jesus and the Buddha cordycepted?**
+
+- From the outside it can be hard to tell. Paul: "I live; yet not I, but Christ liveth in me." \[check: Galatians 2:20, KJV\]
+- Jesus asked for it to be taken away, "let this cup pass from me", and then chose it: "not as I will, but as thou wilt." \[check: Matthew 26:39, KJV\] The ant never gets a Gethsemane.
+- The Buddha surrendered his grasping, but not his judgment. "Be a lamp unto yourselves." \[check: Mahaparinibbana Sutta; the word is also translated "island"\] And the teaching is a raft: once you've crossed the river, you don't carry it on your back. \[check: Alagaddupama Sutta\]
+- The Buddha's raft and the earring give the same advice: take me off.
+
+**The circle that is a spiral:**
+
+- It's almost a circle. The Hanged Man looks like the ant. Both hang, both give up everything, and something larger acts through both.
+- Seen from above it's a circle. Seen from the side it's a spiral, and 1 and 7 are a whole turn apart. The ant never had a self to give. The Hanged Man had one, built it, and offered it.
+- Ken Wilber calls the confusion the pre/trans fallacy: having no self because you never got there, and having none because you went beyond it, look alike. Some see a saint and call it madness; others see madness and call it a saint. \[check: Wilber, "The Pre/Trans Fallacy", in *Eye to Eye*, 1983\]
+- You can't jump from 1 to 7. You go around, through the choosing, the making and the asking. Rohr's two halves of life, in section 6, is the same idea.
+- The gap between 7 and 1 is where cults live. From the inside, being cordycepted can feel exactly like being the Hanged Man.
+- The whole post has this shape: the Fool starts the journey and ends it, one turn up.
+
+**Writing this with an AI:** something is going on here too, in writing this post with Claude and discovering whole swaths of material. But we are collaborating. Which number on the scale is this?
+
+**Pictures:** four ideas, with prompts, in `art-ideas/hanged-man-prompts.md`.
+
 ```{=html}
 <!--
 Outline material for this section not used yet:
