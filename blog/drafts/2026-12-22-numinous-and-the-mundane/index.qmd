@@ -38,7 +38,7 @@ In many places in life, there are these two polarities. On one side is the holy,
 
 I'm reminded of the tarot card Temperance: an angel holding two cups, one filling the other.
 
-![Temperance, between the numinous and the mundane](temperance-angel.jpg){fig-alt="A tarot-style card of a winged angel, eyes closed. On the left it is night: one wing holds stars, a galaxy and glowing circuit traces, and one foot stands in dark water. On the right it is morning in a kitchen, with a wing of orange and gold feathers, a lunchbox, a bowl of cereal and a kettle, and the other foot on a checkered floor. The angel pours golden liquid from a starry silver chalice into a plain red mug." width=70% fig-align="center"}
+![Temperance, between the numinous and the mundane](temperance-angel.jpg){fig-alt="A tarot-style card of a winged angel, eyes closed. On the left it is night: one wing holds stars, a galaxy and glowing circuit traces, and one foot stands in dark water. On the right it is morning in a kitchen, with a wing of pale gold feathers, a lunchbox, a bowl of cereal and a kettle, and the other foot on a checkered floor. Glowing traces run along the folds of the robe like threads. The angel pours clear liquid from a cut-crystal goblet into a plain red mug." width=70% fig-align="center"}
 
 When I was talking this over with ChatGPT, it put it this way:
 
