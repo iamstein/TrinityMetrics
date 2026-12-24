@@ -4,7 +4,7 @@ subtitle: "Ezra Klein with Meghan O'Gieblyn on The Ezra Klein Show"
 description: >
   Notes on Ezra Klein's interview with Meghan O'Gieblyn: goodness as a form of
   beauty, an end in itself, and a way of seeing the world truly.
-categories: [Podcast notes, attention, wisdom]
+categories: [Podcast notes, beauty, attention, wisdom]
 date: last-modified
 toc: false
 ---
@@ -76,6 +76,11 @@ Murdoch says something close to this:
 >
 > --- Iris Murdoch, *The Sovereignty of Good*, quoted in
 > [The Marginalian](https://www.themarginalian.org/2019/10/21/iris-murdoch-unselfing/)
+
+Dana Gioia makes the same link between beauty and truth in his talk
+[Why Beauty Matters](../videos/why-beauty-matters.qmd). For him, beauty is a way
+of knowing the world. It arrests our attention, takes us beyond ourselves, and
+leads from pleasure to knowledge to love to transformation.
 
 See also the [EconTalk interview](addiction-faith-and-the-limits-of-willpower.qmd)
 with O'Gieblyn about the same book.

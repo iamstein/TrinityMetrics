@@ -178,6 +178,12 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
   Ethan Mollick with Derek Thompson on Plain English: three kinds of gym, for
   the body, for social life and for learning.
 
+## Videos
+
+- [Why Beauty Matters](videos/why-beauty-matters.qmd). Dana Gioia on beauty as
+  a way of knowing the world, leading from pleasure to knowledge to love to
+  transformation.
+
 ## Quotes
 
 - [Calling Things by Their Right Names](quotes/confucius-names.qmd).
