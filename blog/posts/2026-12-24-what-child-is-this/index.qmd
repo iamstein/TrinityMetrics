@@ -1,6 +1,12 @@
-# What Child Is This?
-
-*Christmas Eve, 2026*
+---
+title: "What Child Is This?"
+date: 2026-12-24
+description: "A Christmas carol, a 16th-century love song with the same melody, and the one gift that can't be bought."
+categories:
+  - ai
+image: what-child-is-this.jpg
+image-alt: "A painting in the Pre-Raphaelite style, on a snowy moonlit night. On the left, a young man in red velvet, with a lute beside him, looks up and holds out a gold ring in his open palm. On the right, a red-haired woman in a green gown with embroidered sleeves looks down at the sleeping baby in her arms, who has a gold halo. Behind them are ivy, thorns with red berries, and a single bright star."
+---
 
 ![*Image: made with ChatGPT.*](what-child-is-this.jpg){fig-alt="A painting in the Pre-Raphaelite style, on a snowy moonlit night. On the left, a young man in red velvet, with a lute beside him, looks up and holds out a gold ring in his open palm. On the right, a red-haired woman in a green gown with embroidered sleeves looks down at the sleeping baby in her arms, who has a gold halo. Behind them are ivy, thorns with red berries, and a single bright star."}
 
