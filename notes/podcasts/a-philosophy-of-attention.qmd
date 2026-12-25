@@ -55,6 +55,9 @@ both draw on, Iris Murdoch's *The Sovereignty of Good* (1970).
   > [*Conferences* 1.18](https://www.newadvent.org/fathers/350801.htm)
 
   Darnel is a weed that looks like wheat and can be poisonous.
+- **Relapse as straying attention.** O'Gieblyn's relapse happened because her
+  attention strayed. Very earthly, and simple. \[from memory of the episode;
+  check against the transcript\]
 - **Why is there good?** At the end they flip the question. Not "if God is good,
   why is there evil in the world?" but: if the universe is cold and empty and
   without feeling, just atoms bouncing around, then why is there good? Why is
@@ -81,6 +84,22 @@ Murdoch says something close to this:
 >
 > --- Iris Murdoch, *The Sovereignty of Good*, quoted in
 > [The Marginalian](https://www.themarginalian.org/2019/10/21/iris-murdoch-unselfing/)
+
+## Why Is There Good?
+
+My own thoughts on the question they end with.
+
+That there is love and beauty at all is the shocking miracle. And grace. A
+guitar string is only atoms bouncing around, and out comes music.
+
+Scott Alexander comes to the same place in his Christmas Eve essay,
+[What Child Is This](https://www.astralcodexten.com/p/what-child-is-this),
+quoting
+[The Gift We Give to Tomorrow](https://www.lesswrong.com/posts/pGvyqAQw6yqTjpKf4/the-gift-we-give-to-tomorrow):
+
+> Love has to begin somehow, it has to enter the universe somewhere.
+
+## Related Notes
 
 Dana Gioia makes the same link between beauty and truth in his talk
 [Why Beauty Matters](../videos/why-beauty-matters.qmd). For him, beauty is a way
