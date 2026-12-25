@@ -24,7 +24,6 @@ Tools, guides, checklists and talks I've developed and contributed to, that supp
 
 - [PMX Tools](pmx-tools.qmd)
 - [Disease Landscape](drug-development/disease-landscape.qmd)
-- [Statistics Flashcards](statistics/flashcards.qmd)
 - [Talks](talks.qmd)
 - [Ongoing Projects](projects/index.qmd#pharmacometrics-methods)
 

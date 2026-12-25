@@ -9,4 +9,5 @@ toc: false
 [🎵 **Music** Ear training and note reading](https://belementaryschool.com)
 [🌍 **Geography** Map quizzes on the countries of the world, Massachusetts towns and roads, and the villages of Newton](geography/index.qmd)
 [🪐 **Physics** Simulations to play with](physics/index.qmd)
+[📊 **Statistics** Flashcards on the statistics of drug development](statistics/index.qmd)
 :::
