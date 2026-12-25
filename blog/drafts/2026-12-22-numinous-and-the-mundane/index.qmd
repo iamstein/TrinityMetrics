@@ -32,6 +32,8 @@ Work is especially interesting, because I'm in drug development. We'll be workin
 
 This mix of feelings isn't new. Otto was writing about God. For most of history, life was far harder and less secure than ours is, and people truly believed in their gods. They trembled before them and were drawn to them, and then they went home and made dinner. In a way, we're coming back to something old.
 
+On Christmas morning, Pope Leo [said](https://www.vatican.va/content/leo-xiv/en/messages/urbi/documents/20261225-urbi-et-orbi-natale.html) that the mystery of the night before "needs no words." It calls for silence, he said, like that of Mary and Joseph, who wrap the baby in swaddling clothes and lay him in the manger. Even there, in the middle of the miracle, someone has to put the baby to bed. \[Claude's draft, the last sentence especially: rewrite in my own words, or credit it\]
+
 Annie Dillard found it in nature. In "Total Eclipse", she stands on a hillside as the sun goes out, and all around her people scream. Later, in a restaurant, there are fried eggs. "One turns at last even from glory itself with a sigh of relief," she writes. "From the depths of mystery, and even from the heights of splendor, we bounce back and hurry for the latitudes of home." \[check the quote against the book: *Teaching a Stone to Talk*, 1982\]
 
 In many places in life, there are these two polarities. On one side is the holy, the numinous, the mysterious. On the other is the mundane, the everyday. We experience both, and that is best done from a place at the center.
@@ -59,6 +61,13 @@ That's the shocking miracle. And grace.
 ```{=html}
 <!--
 Not used yet:
+- For the Pope Leo paragraph: swap Claude's last sentence for a true detail of
+  my own about putting a newborn to bed. It would lead to the breakfast table
+  at the end.
+- Pope Leo's homily at Mass on Christmas Day 2026 does name AI, and says
+  progress is only progress if it knows how to "become flesh":
+  https://www.vatican.va/content/leo-xiv/en/homilies/2026/documents/20261225-messa-natale.html
+  His encyclical on AI is Magnifica Humanitas (May 2026).
 - It is absurd and crazy that we can find the divine in the everyday. A
   mother's love, in a minute, can feel divine, even though it is every day.
 - Bill Burnett and Dave Evans, How to Live a Meaningful Life. Check notes for
