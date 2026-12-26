@@ -118,6 +118,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Everyone Wants a Child Like Eileen Gu](blog-posts/everyone-wants-a-child-like-eileen.qmd).
   Gordeljevic on accomplished children coming out of demanding childhoods, and
   on parenting that is warm and expects a lot at once.
+- [Meditations on Moloch](blog-posts/meditations-on-moloch.qmd). Scott Alexander
+  on the systems nobody wants and nobody can stop, and on Elua, the god of human
+  values.
 - [Prolegomena to a Theory of Fun](blog-posts/prolegomena-to-a-theory-of-fun.qmd).
   Yudkowsky on what people would do all day in a good future, and on why
   imagined heavens would be boring to live in.

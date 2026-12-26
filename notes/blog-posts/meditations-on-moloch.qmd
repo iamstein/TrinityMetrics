@@ -1,0 +1,43 @@
+---
+title: "Meditations on Moloch"
+subtitle: "Scott Alexander on Moloch and Elua"
+description: >
+  Notes on Scott Alexander's essay: Moloch is his name for the systems nobody
+  wants and nobody can stop, and Elua for the god of human values who stands
+  against them.
+categories: [Blog post notes, ai, wisdom]
+date: last-modified
+toc: false
+---
+
+[Meditations on Moloch](https://www.slatestarcodexabridged.com/Meditations-On-Moloch),
+by Scott Alexander, 30 July 2014. The link is to an abridged version. The
+original is on [Slate Star Codex](https://slatestarcodex.com/2014/07/30/meditations-on-moloch/).
+
+**If everyone hates the system, who keeps it going?** Allen Ginsberg's poem
+*Howl* answers: Moloch does. Alexander takes Moloch as the name for what happens
+when people compete and can't coordinate. Everyone follows their own incentives,
+and everyone ends up somewhere nobody wanted to be.
+
+- **The trap.** Someone finds a way to compete better by giving up something
+  everyone values. Now everyone else has to give it up too, or lose. In the end
+  they are all equally competitive again, and the valued thing is gone.
+- **The god's-eye view.** From outside, the fix is easy to see: everyone should
+  stop at once. From inside, no one can stop alone.
+- **What holds it back.** Three things that only hold for now (excess resources,
+  physical limits, and competition that happens to serve what people want), and
+  one good one: coordination.
+- **Examples.** A lake polluted by a thousand fish farms, sweatshops, arms races,
+  cancer, and the race for houses in good school districts. In education and
+  science, everyone can see the reform that's needed, and nobody has the
+  incentive to go first.
+- **Moloch's deal.** Moloch was the god of child sacrifice, and he always offers
+  the same bargain: "throw what you love most into the flames, and I can grant
+  you power."
+- **Elua.** The other god in the essay, a name taken from the Kushiel novels.
+  He is the god of "flowers and free love and all soft and fragile things. Of
+  art and science and philosophy and love." The other gods think he's a
+  weakling. But "somehow Elua is still here."
+- **AI.** Alexander expects a superintelligence to settle the matter. "In the
+  very near future, we are going to lift something to Heaven. It might be
+  Moloch. But it might be something on our side."
