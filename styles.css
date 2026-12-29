@@ -90,23 +90,29 @@
 .home-leg {
   --accent: var(--leg-pmx);
   --accent-ink: var(--leg-pmx-ink);
+  --accent-tint: #f7fbf5;
+  --accent-line: #b5d8a3;
   display: flex;
   flex-direction: column;
   padding: 1.5rem 1.5rem 1.25rem;
   border: 1px solid var(--bs-border-color, #dee2e6);
   border-top: 4px solid var(--accent);
   border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--accent) 5%, white);
+  background: var(--accent-tint);
 }
 
 .home-leg.leg-edu {
   --accent: var(--leg-edu);
   --accent-ink: var(--leg-edu-ink);
+  --accent-tint: #f4fafd;
+  --accent-line: #9ad1ec;
 }
 
 .home-leg.leg-genai {
   --accent: var(--leg-genai);
   --accent-ink: var(--leg-genai-ink);
+  --accent-tint: #f8f7fe;
+  --accent-line: #bcb9f1;
 }
 
 .home-leg > p:first-child {
@@ -155,7 +161,7 @@
   display: inline-block;
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, white);
+  border: 1px solid var(--accent-line);
   background: white;
   color: var(--accent-ink);
   font-size: 0.95rem;

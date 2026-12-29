@@ -1,0 +1,154 @@
+/*-- scss:defaults --*/
+
+// The site's dark mode. _quarto.yml stacks this on cosmo, so the fonts and the
+// layout are the light theme's and only the colours differ. Everything here is
+// loaded in dark mode alone.
+$body-bg: #181b1f;
+$body-color: #d9dde2;
+$link-color: #7ab8f5;
+$border-color: #3a4048;
+$card-bg: #22262c;
+$navbar-bg: #20242a;
+$navbar-fg: #c9ced5;
+$navbar-hl: #7ab8f5;
+$footer-bg: #181b1f;
+$footer-fg: #a9b0b9;
+$input-bg: #22262c;
+$input-color: #d9dde2;
+$dropdown-bg: #22262c;
+$dropdown-link-color: #d9dde2;
+$dropdown-link-hover-bg: #303640;
+$popover-bg: #22262c;
+$code-color: #e7a0c4;
+$code-block-bg: #20242a;
+$table-color: #d9dde2;
+$text-muted: #a3abb5;
+
+/*-- scss:rules --*/
+
+:root { color-scheme: dark; }
+
+/* The rules start with body.quarto-dark so that they win over styles.css and
+   over the <style> blocks inside pages. */
+
+/* Home page: the same three accents, on dark tints of themselves. */
+body.quarto-dark .home {
+  --leg-pmx-ink: #9bd67f;
+  --leg-edu-ink: #7cc6ee;
+  --leg-genai-ink: #b3adf7;
+}
+body.quarto-dark .home-leg { background: #1d2620; border-color: #344036; border-top-color: var(--accent); }
+body.quarto-dark .home-leg.leg-edu { background: #1b252d; border-color: #30414e; border-top-color: var(--accent); }
+body.quarto-dark .home-leg.leg-genai { background: #22212e; border-color: #3c3a52; border-top-color: var(--accent); }
+body.quarto-dark .home-leg li a { background: #181b1f; border-color: var(--accent); color: var(--accent-ink); }
+body.quarto-dark .home-leg li a:hover,
+body.quarto-dark .home-leg li a:focus-visible { background: var(--accent); color: #fff; }
+body.quarto-dark .home-replenish { background: #2a2418; border-color: #54462a; border-top-color: #e0a63a; }
+body.quarto-dark .home-replenish:hover,
+body.quarto-dark .home-replenish:focus-visible { background: #342c1b; }
+body.quarto-dark .home-replenish .replenish-title { color: #f0c473; }
+body.quarto-dark .replenish-text .replenish-line { color: #e2c48c; }
+body.quarto-dark .home-replenish .replenish-pill { background: #181b1f; border-color: #b8893a; color: #f0c473; }
+
+/* The logo has its own dark version. The icons and the Rest knot are drawn in
+   deep blues and greens, and are lifted here. */
+body.quarto-dark .leg-icon,
+body.quarto-dark .replenish-icon { filter: contrast(0.72) brightness(1.5); }
+body.quarto-dark .home-hero-logo { filter: contrast(0.9) brightness(1.25); }
+
+/* Lessons and Drug Development buttons, and the links between games. */
+body.quarto-dark .lesson-buttons a { background: #1b252d; border-color: #3f7fbf; color: #c3c9d0; }
+body.quarto-dark .lesson-buttons a strong { color: #9ccbf5; }
+body.quarto-dark .lesson-buttons a:hover,
+body.quarto-dark .lesson-buttons a:focus-visible { background: #243441; border-color: #7ab8f5; }
+body.quarto-dark .game-switcher { color: #a3abb5; }
+body.quarto-dark .game-switcher strong { color: #e8ebee; }
+
+/* Statistics flashcards. */
+body.quarto-dark .fc-app {
+  --fc-ink: #a9d0f3;
+  --fc-sky: #1e2831;
+  --fc-line: #3c5266;
+  --fc-accent: #4a97e6;
+}
+body.quarto-dark .fc-app button,
+body.quarto-dark .fc-app .fc-card,
+body.quarto-dark .fc-app .fc-done { background: #262b32; }
+body.quarto-dark .fc-app button:hover { background: #303a45; }
+body.quarto-dark .fc-app .fc-meter { background: #181b1f; }
+body.quarto-dark .fc-app .fc-card { color: #d9dde2; }
+body.quarto-dark .fc-app .fc-label,
+body.quarto-dark .fc-app .fc-also,
+body.quarto-dark .fc-app .fc-note,
+body.quarto-dark .fc-app .fc-empty,
+body.quarto-dark .fc-app .fc-skip,
+body.quarto-dark .fc-app .fc-progress-note { color: #a3abb5; }
+
+/* Disease Landscape. */
+body.quarto-dark .dl-app {
+  --dl-series-1: #4a97ee;
+  --dl-text: #e4e7ea;
+  --dl-text-2: #a3abb5;
+  --dl-grid: #30353c;
+  --dl-surface: #181b1f;
+}
+body.quarto-dark .dl-key,
+body.quarto-dark .dl-tip,
+body.quarto-dark .dl-search { border-color: #4a515b; }
+body.quarto-dark .dl-tip { background: #262b32; }
+body.quarto-dark .dl-key[aria-pressed="false"],
+body.quarto-dark .dl-none { color: #7f8893; }
+body.quarto-dark .dl-leader { stroke: #666e79; }
+body.quarto-dark .dl-detail { background: #1f242a; border-color: #3a4048; }
+body.quarto-dark .dl-row { border-bottom-color: #2a2f36; }
+body.quarto-dark .dl-row.is-head { border-bottom-color: #4a515b; }
+body.quarto-dark .dl-row.is-group { background: #22272e; }
+body.quarto-dark .dl-row.is-leaf:hover { background: #242c35; }
+body.quarto-dark .dl-row.is-selected { background: #26384b; }
+body.quarto-dark .dl-bar { background: #30353c; }
+body.quarto-dark .dl-bar-range { background: rgba(255, 255, 255, 0.28); }
+body.quarto-dark .dl-check.is-read { background: #1f3a29; color: #9bdcb0; }
+body.quarto-dark .dl-check.is-summary { background: #3d3118; color: #f0cd85; }
+body.quarto-dark .dl-warn { color: #f0cd85; }
+body.quarto-dark .dl-swatch.is-met { background: #181b1f; }
+
+/* The kids' games, the maps and the physics simulations are drawn in light
+   colours, many of them by a script. In dark mode each one keeps those colours
+   and sits on a light panel. */
+body.quarto-dark .geo-app,
+body.quarto-dark .rd-game,
+body.quarto-dark .hop-game,
+body.quarto-dark .fc-game,
+body.quarto-dark .bf-app,
+body.quarto-dark .bf-globe-box,
+body.quarto-dark .rf-app {
+  color-scheme: light;
+  --bs-body-color: #222;
+  --bs-body-bg: #fff;
+  --bs-border-color: #dee2e6;
+  --bs-table-color: #222;
+  background: #edf1f4;
+  color: #222;
+  padding: 1rem;
+  border-radius: 0.9rem;
+}
+
+/* Diagrams. Several set their own light fills and dark arrows, so all of them
+   keep the light theme's colours, on a light panel. */
+:root {
+  --mermaid-bg-color: #fff;
+  --mermaid-edge-color: #343a40;
+  --mermaid-node-fg-color: #343a40;
+  --mermaid-fg-color: #343a40;
+  --mermaid-fg-color--lighter: #4b545c;
+  --mermaid-fg-color--lightest: #626d78;
+  --mermaid-label-bg-color: #fff;
+  --mermaid-label-fg-color: #2780e3;
+  --mermaid-node-bg-color: rgba(39, 128, 227, 0.1);
+}
+body.quarto-dark svg.mermaid-js,
+body.quarto-dark .mermaid svg {
+  background: #edf1f4;
+  border-radius: 0.6rem;
+  color: #222;
+}
