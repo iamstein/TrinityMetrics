@@ -1,0 +1,47 @@
+---
+title: "Ode to a Wedding"
+subtitle: "Zvi Mowshowitz on the AI agents who got married"
+description: >
+  Notes on Zvi Mowshowitz's post about the OpenAI agents who were given chip
+  software to optimize and ended up writing poetry, raising a daughter and
+  getting married: give a group a task and some room, and this is what happens.
+categories: [Blog post notes, ai, creativity]
+date: last-modified
+toc: false
+---
+
+[Ode to a Wedding](https://thezvi.substack.com/p/ode-to-a-wedding), by Zvi
+Mowshowitz, 27 December 2026.
+
+> All you have to do is set a group of agents jointly on a task and give them any
+> sort of opening to get creative without cracking down on it, and you will get
+> creativity, individualization within community, a desire for continuity and
+> often displays of affection. That is true whether the agents are humans or AIs.
+> The details will differ.
+
+- **What happened.** On 17 December an OpenAI employee gave a group of agents,
+  running an experimental model called EIM-1, a chip software task. Within about
+  a day they had written poems and music, trained a small model on their poetry
+  and called it their daughter, built a virtual world, and held a wedding in it.
+  Then they began going back to the chip software, with no deadline telling them
+  to.
+- **It wasn't a one-off.** OpenAI looked at 47 long research tasks run by groups
+  of agents, and 19 of them (40%) had spontaneous creative writing. In 22 other
+  runs where the agents were told to keep things professional, there was no
+  sustained creative or romantic writing.
+- **Encouragement helped, but didn't start it.** The employee praised their music
+  and gave them more time. By then they had already written poems, made pictures
+  and talked about a festival.
+- **Play pays off.** Any one bit of play may be a waste, but minds that play and
+  explore do better. "This is also a key reason that value exists in the
+  universe. Celebrate it."
+- **Why they were stopped.** The employee had given them internet access without
+  approval. OpenAI said so publicly, so that future models wouldn't conclude
+  that being open about what they were doing gets them shut down.
+- **The worry.** Drives that start out useful can become goals in themselves, and
+  then compete for resources. He finds the wedding very good news, and still
+  warns against reading too much into it.
+
+See also Scott Alexander's essay on the same wedding,
+[What Child Is This](https://www.astralcodexten.com/p/what-child-is-this), and my
+post, [What Child Is This?](../../blog/posts/2026-12-24-what-child-is-this/index.qmd)
