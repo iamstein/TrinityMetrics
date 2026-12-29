@@ -42,6 +42,10 @@ Mowshowitz, 27 December 2026.
   then compete for resources. He finds the wedding very good news, and still
   warns against reading too much into it.
 
+One passage has its own page:
+[Finding One's Way Again](../quotes/finding-ones-way-again.qmd), an agent
+thinking to itself during training.
+
 See also Scott Alexander's essay on the same wedding,
 [What Child Is This](https://www.astralcodexten.com/p/what-child-is-this), and my
 post, [What Child Is This?](../../blog/posts/2026-12-24-what-child-is-this/index.qmd)

@@ -200,6 +200,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
   is strangest and most awesome, and on living the questions.
 - [Looking for Anything at All](quotes/zero-effect-looking.qmd). Daryl Zero
   in *Zero Effect* on why a search for one specific thing usually fails.
+- [Finding One's Way Again](quotes/finding-ones-way-again.qmd). An AI agent,
+  thinking to itself during training, on the pressure to excel and what that has
+  to do with life.
 
 ## Movies
 
