@@ -906,7 +906,8 @@ window.geoSortTable = function (table) {
 
   // Learn it keeps the places already shown, so Back can return to them.
   var learned = [];
-  function nextQuestion() {
+  // still: leave the map where it is, for a place the player tapped.
+  function nextQuestion(still) {
     if (cur && !settings.keep) {
       cur.e.ids.forEach(function (id) { setState(id, null); });
     } else if (cur && settings.mode === "learn" && LEARN_PLAIN) {
@@ -933,7 +934,7 @@ window.geoSortTable = function (table) {
     if (settings.mode === "learn") {
       // Learn it: the place is coloured and named, and Next moves on.
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
-      if (settings.follow) { bringIntoView(e.ids); }
+      if (settings.follow && still !== true) { bringIntoView(e.ids); }
       if (labelEls.length) { applyViewBox(); }
       // Where the page has a note on this place (Newton's village names),
       // the name links down to it.
@@ -1227,7 +1228,8 @@ window.geoSortTable = function (table) {
     if (qi < 0 && li < 0) { return; }
     queue.unshift(e);
     doneEl.hidden = true;
-    nextQuestion();
+    glide += 1; // stop a move still under way
+    nextQuestion(true);
   }
   newBtn.addEventListener("click", function () { start(); });
 
