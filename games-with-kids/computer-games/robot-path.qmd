@@ -1,0 +1,216 @@
+---
+title: "WALL·E's Robot Path"
+toc: false
+resources:
+  - robot-path.js
+---
+
+::: {.game-switcher}
+[Other games](../index.qmd): **WALL·E's Robot Path**
+:::
+
+```{=html}
+<div id="rp-game" class="rp-game">
+  <div class="rp-board">
+    <div class="rp-stars" role="img"></div>
+    <p class="rp-count"></p>
+    <div class="rp-grid" role="img"></div>
+    <p class="rp-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="rp-program" role="group" aria-label="Your plan"></div>
+  <div class="rp-edit" hidden>
+    <button type="button" data-edit="remove">Take it out</button>
+    <button type="button" data-edit="before" aria-pressed="false">Put a card before it</button>
+  </div>
+  <p class="rp-left"></p>
+  <div class="rp-cards" role="group" aria-label="Cards to add">
+    <button type="button" data-card="L"><span aria-hidden="true">↰</span>Turn left</button>
+    <button type="button" data-card="F"><span aria-hidden="true">↑</span>Forward</button>
+    <button type="button" data-card="R"><span aria-hidden="true">↱</span>Turn right</button>
+    <button type="button" data-card="repeat" hidden><span aria-hidden="true">🔁</span>Repeat</button>
+  </div>
+  <div class="rp-actions">
+    <button type="button" class="rp-go">Go!</button>
+    <button type="button" class="rp-next" hidden>Next</button>
+    <button type="button" class="rp-hint" aria-pressed="false">Hint</button>
+    <button type="button" class="rp-clear">Clear</button>
+    <button type="button" class="rp-new">New round</button>
+  </div>
+</div>
+
+<style>
+.rp-game {
+  --rp-ink: #145f97;
+  --rp-sky: #e8f5fd;
+  --rp-accent: #1e9ad6;
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.rp-game button {
+  font: inherit;
+  border: 2px solid var(--rp-accent);
+  background: #fff;
+  color: var(--rp-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.rp-game button[aria-pressed="true"] { background: var(--rp-accent); color: #fff; }
+.rp-game button[hidden], .rp-game [hidden] { display: none; }
+.rp-game button:disabled { opacity: 0.4; cursor: default; }
+.rp-board { background: var(--rp-sky); border-radius: 1rem; padding: 0.75rem 0.5rem 0.5rem; text-align: center; }
+.rp-stars { display: flex; justify-content: center; gap: 0.1rem; }
+.rp-slot { font-size: clamp(1.1rem, 5vw, 1.6rem); line-height: 1; color: #cfd8de; }
+.rp-slot.is-full { color: #f5b301; }
+.rp-count { margin: 0.2rem 0 0.4rem; font-size: 0.95rem; color: #555; }
+.rp-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  width: min(100%, 21rem);
+  margin: 0 auto;
+  background: #fff;
+  border: 3px solid #9cc9e6;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+.rp-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.6rem, 8vw, 2.2rem);
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px #d7e8f3;
+}
+.rp-cell.is-path { background: #fff0b8; }
+.rp-cell.is-plant { background: #dff5e4; }
+.rp-robot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20%;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease-in-out;
+}
+.rp-face { font-size: clamp(1.4rem, 7vw, 1.9rem); line-height: 1; }
+.rp-turn { position: absolute; inset: 0; transition: transform 0.4s ease-in-out; }
+.rp-nose {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  margin-left: -0.6rem;
+  border: 0.6rem solid transparent;
+  border-top: 0;
+  border-bottom: 0.7rem solid #e8590c;
+}
+.rp-robot.is-stuck .rp-face { animation: rp-shake 0.4s; }
+.rp-robot.is-happy .rp-face { animation: rp-hop 0.5s 3; }
+@keyframes rp-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes rp-hop { 50% { transform: translateY(-8px) scale(1.15); } }
+.rp-status { min-height: 3.3rem; margin: 0.5rem 0 0; font-size: 1.15rem; color: #222; }
+.rp-program {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 4rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border: 2px dashed #9cc9e6;
+  border-radius: 0.8rem;
+}
+.rp-program.is-off { pointer-events: none; }
+.rp-empty { opacity: 0.75; margin: 0 auto; }
+.rp-game .rp-card { width: 2.8rem; height: 2.8rem; font-size: 1.5rem; font-weight: 700; line-height: 1; padding: 0; }
+.rp-game .rp-card.is-L, .rp-game [data-card="L"] { background: #efe8fd; }
+.rp-game .rp-card.is-R, .rp-game [data-card="R"] { background: #fff1d6; }
+.rp-game .rp-card.is-F, .rp-game [data-card="F"] { background: #e3f6e9; }
+.rp-game .rp-card[aria-pressed="true"] { background: #e8590c; border-color: #e8590c; color: #fff; }
+.rp-game .rp-card.is-now { box-shadow: 0 0 0 4px #f5b301; }
+.rp-loop {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  background: #f1f1f4;
+  border: 2px solid #99a;
+  border-radius: 0.8rem;
+}
+.rp-loop.is-open { border-color: #e8590c; }
+.rp-game .rp-times, .rp-game .rp-end { min-width: 2.6rem; min-height: 2.8rem; padding: 0 0.5rem; font-weight: 700; }
+.rp-left { margin: 0.4rem 0 0; min-height: 1.4rem; font-size: 0.95rem; opacity: 0.8; text-align: center; }
+.rp-edit, .rp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.6rem; }
+.rp-edit button, .rp-actions button { min-height: 2.8rem; padding: 0 1rem; }
+.rp-cards { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.4rem; }
+.rp-cards button { flex: 0 1 7rem; min-width: 0; padding: 0.4rem 0.2rem; font-size: 0.95rem; font-weight: 600; }
+.rp-cards span { display: block; font-size: 1.8rem; line-height: 1.2; }
+.rp-game .rp-go, .rp-game .rp-next { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; padding: 0 1.8rem; }
+.rp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.rp-row button { min-width: 2.6rem; min-height: 2.6rem; }
+.rp-label { font-weight: 600; margin-right: 0.25rem; }
+.rp-note { margin: 0.5rem 0 0; font-size: 0.95rem; opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .rp-robot, .rp-turn { transition: none; }
+  .rp-robot .rp-face { animation: none !important; }
+}
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="rp-options" class="rp-game">
+  <div class="rp-row" role="group" aria-label="Level">
+    <span class="rp-label">Level</span>
+    <button type="button" data-level="1">1</button>
+    <button type="button" data-level="2">2</button>
+    <button type="button" data-level="3">3</button>
+    <button type="button" data-level="4">4</button>
+  </div>
+  <p class="rp-note"></p>
+</div>
+<script src="robot-path.js"></script>
+```
+
+- **Level** sets how long the plan is. Levels 3 and 4 add the repeat card and a
+  limit on how many cards the plan can use. The line under the buttons says
+  what the chosen level covers.
+
+## How a Game Goes
+
+WALL·E has to reach the plant 🌱 without running into the trash 🗑️. The child
+lines up cards for the whole trip, presses **Go!**, and watches WALL·E follow
+them one at a time. The orange point shows which way he is facing.
+
+- **Forward** moves him one square the way he is facing.
+- **Turn left** and **Turn right** turn him on the spot. He does not change
+  squares.
+- **Repeat** holds other cards and runs them 2, 3 or 4 times. Tap the number to
+  change it, and tap **Done** when the cards inside are right.
+
+If WALL·E hits trash or the edge of the grid, he stops, and the card that sent
+him there turns orange. Tap a new card to swap it in, take the orange card out,
+or put a card before it. The card to fix may be an earlier one, so any card in
+the plan can be tapped and changed the same way.
+
+A round is five puzzles. A puzzle earns a star when the first **Go!** reaches
+the plant. **Hint** colours the squares of one path that works, and it comes on
+by itself after two plans that miss. A hint does not change the stars.
+
+On a keyboard, the up, left and right arrows add cards, Backspace takes one out,
+and Enter presses **Go!**
+
+For a child who mixes up left and right, stand up and walk the path together
+first, turning the way WALL·E turns.

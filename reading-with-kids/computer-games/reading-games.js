@@ -258,7 +258,9 @@
   }
 
   // ---- settings shared by the games ---------------------------------------
-  function buildSettings(optionsRoot, onChange) {
+  // levelsNote, when given, says what a level covers in a game with no choice
+  // of mix, and takes the place of that choice.
+  function buildSettings(optionsRoot, onChange, levelsNote) {
     var levelsBox = optionsRoot.querySelector(".rd-levels");
     var sayBox = optionsRoot.querySelector(".rd-say");
     var current = levelById(stored(LEVEL_KEY, P.levels[0].id)).id;
@@ -275,7 +277,7 @@
       b.setAttribute("aria-pressed", m[0] === mode ? "true" : "false");
       modeRow.appendChild(b);
     });
-    levelsBox.parentNode.insertBefore(modeRow, levelsBox);
+    if (!levelsNote) levelsBox.parentNode.insertBefore(modeRow, levelsBox);
 
     var groups = {}, order = [];
     P.levels.forEach(function (lv) {
@@ -302,7 +304,9 @@
     function describe() {
       var lv = levelById(current), n = levelIndex(current) + 1;
       var head = "Level " + n + " of " + P.levels.length + ": " + lv.sound + ".";
-      if (mode === "mix") {
+      if (levelsNote) {
+        head += " " + levelsNote;
+      } else if (mode === "mix") {
         head += n === 1 ? " There is nothing easier to mix in yet." :
           " Mixed with every level from 1 (short a) to " + n + ".";
       }
@@ -804,9 +808,10 @@
     newRound();
   }
 
-  // Shared with the Hamilton game, in hamilton.js.
+  // Shared with the Hamilton game, in hamilton.js, and Silly Sentences, in
+  // silly-sentences.js.
   window.READING_GAMES = { shuffle: shuffle, el: el, stored: stored, store: store, say: say, soundNote: soundNote,
-    drawStars: drawStars, shake: shake, HEART: HEART, SAY_KEY: SAY_KEY };
+    drawStars: drawStars, shake: shake, buildSettings: buildSettings, levelIndex: levelIndex, HEART: HEART, SAY_KEY: SAY_KEY };
 
   var r = document.getElementById("ri-game");
   if (r) readIt(r, document.getElementById("ri-options"));

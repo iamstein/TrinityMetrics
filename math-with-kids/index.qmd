@@ -16,6 +16,9 @@ made the first worksheets and the first game with Claude, for my daughter.
   times or dividing fact at a time, at three levels, with a review at the end of
   the round of the cards missed. Scores stars the same way as Skip-Counting
   Hop.
+- [Potion Shop](computer-games/potion-shop.qmd). A customer orders a potion with
+  an exact number of drops, and the child pours from bottles of different sizes
+  to make it. Four levels, from numbers that add up to 10 to equal groups.
 
 ## Worksheets
 

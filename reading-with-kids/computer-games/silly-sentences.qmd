@@ -1,0 +1,143 @@
+---
+title: "Silly Sentences"
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+  - silly-sentences.js
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd) · [Movie Night](movie-night.qmd) · **Silly Sentences**
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css">
+<div id="ss-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" role="img"></div>
+    <div class="ss-request"></div>
+    <div class="ss-scene" role="img"></div>
+    <div class="ss-line rd-sentence"></div>
+    <div class="ss-tray" role="group" aria-label="Words to pick"></div>
+    <div class="ss-rows"></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="ss-check" hidden>Check</button>
+      <button type="button" class="rd-hear" hidden>🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="ss-deal">New words</button>
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+
+<style>
+#ss-game [hidden] { display: none; }
+.ss-scene {
+  position: relative;
+  height: 11rem;
+  max-width: 24rem;
+  margin: 0.5rem auto;
+  overflow: hidden;
+  background: linear-gradient(#fff 82%, #cdebc9 82%);
+  border: 3px solid #9cc9e6;
+  border-radius: 1rem;
+}
+.ss-scene.is-shaking { animation: rd-shake 0.4s; }
+.ss-thing, .ss-who { position: absolute; left: 50%; line-height: 1; }
+.ss-thing { z-index: 1; width: 4.4rem; margin-left: -2.2rem; font-size: 4.4rem; display: flex; justify-content: center; }
+.ss-who { z-index: 2; width: 1em; display: flex; justify-content: center; }
+.ss-body { display: block; }
+.ss-badge { position: absolute; top: -0.5rem; left: 85%; font-size: 1.5rem; z-index: 3; }
+.ss-badge.is-left { left: auto; right: 85%; }
+.ss-body.is-hops { animation: ss-hop 0.7s ease-in-out infinite; }
+.ss-body.is-runs { animation: ss-run 1.1s ease-in-out infinite; }
+.ss-body.is-spins { animation: ss-spin 1.2s linear infinite; }
+.ss-body.is-shakes { animation: rd-shake 0.3s linear infinite; }
+.ss-body.is-floats { animation: ss-hop 2.6s ease-in-out infinite; }
+@keyframes ss-hop { 50% { transform: translateY(-0.35em); } }
+@keyframes ss-run { 0%, 100% { transform: translateX(-0.9em); } 50% { transform: translateX(0.9em); } }
+@keyframes ss-spin { to { transform: rotate(360deg); } }
+.ss-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.3rem 0.4rem;
+  font-size: clamp(1.4rem, 6vw, 2rem); line-height: 1.4; margin: 0.8rem 0; }
+.rd-game .ss-slot { min-width: 3.4rem; min-height: 3.2rem; padding: 0 0.5rem; border-style: dashed; font-weight: 700; }
+.rd-game .ss-slot.is-how { min-width: 2.4rem; }
+.rd-game .ss-slot[aria-pressed="true"] { border-color: var(--rd-focus); border-style: solid; background: #fff1e6; }
+.ss-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; min-height: 3.6rem; }
+.rd-game .ss-tile { padding: 0 0.9rem; min-height: 3.4rem; font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif; }
+.ss-row { display: flex; justify-content: center; gap: 0.6rem; margin: 0.4rem auto; padding: 0.25rem; max-width: 18rem; border-radius: 0.9rem; }
+.ss-row.is-wrong-row { background: #ffd9bf; }
+.rd-game .ss-pic { width: 4.6rem; height: 3.9rem; font-size: 2.3rem; line-height: 1; padding: 0; display: flex; align-items: center; justify-content: center; }
+.rd-game .ss-pic[aria-pressed="true"] { background: #d5ecfa; box-shadow: 0 0 0 3px var(--rd-accent); }
+.ss-icon { position: relative; display: block; width: 3.2rem; height: 3.2rem; }
+.ss-icon-box { position: absolute; left: 0.8rem; bottom: 0.2rem; width: 1.6rem; height: 1.4rem; border: 3px solid var(--rd-ink); }
+.ss-icon-ball { position: absolute; left: 1.15rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--rd-focus); }
+.ss-icon.is-on .ss-icon-ball { bottom: 1.65rem; }
+.ss-icon.is-in .ss-icon-box { border-top: 0; }
+.ss-icon.is-in .ss-icon-ball { bottom: 0.45rem; }
+.ss-icon.is-under .ss-icon-box { bottom: 1.4rem; }
+.ss-icon.is-under .ss-icon-ball { bottom: 0.3rem; }
+.ss-icon.is-by .ss-icon-box { left: 1.4rem; }
+.ss-icon.is-by .ss-icon-ball { left: 0.2rem; bottom: 0.2rem; }
+.ss-icon.is-big .ss-icon-ball { left: 0.2rem; top: 0.2rem; width: 2.8rem; height: 2.8rem; }
+.ss-icon.is-small .ss-icon-ball { left: 1.3rem; top: 1.3rem; width: 0.6rem; height: 0.6rem; }
+.rd-game .ss-check { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.rd-game .ss-check:disabled { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) {
+  .ss-body, .ss-scene.is-shaking { animation: none !important; }
+}
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="ss-options" class="rd-game rd-settings">
+  <div class="rd-row" role="group" aria-label="How to play">
+    <span class="rd-label">Play</span>
+    <button type="button" data-play="make">Make a sentence</button>
+    <button type="button" data-play="mission">Missions</button>
+  </div>
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each sentence once it is done</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js"></script>
+<script src="silly-sentences.js"></script>
+```
+
+- **Play** picks between making up sentences and following missions.
+- **The level buttons** set the hardest letter pattern in the words, from 1
+  (short a) up. Words from every easier level are mixed in, so a later level
+  has more to choose from. The reading games with these buttons share the
+  chosen level.
+- **Say each sentence** has the computer read the sentence aloud when it is
+  done. The other reading games share this setting too.
+
+## How a Game Goes
+
+**Make a sentence** has no wrong answers and no stars. The child reads four
+words, taps one, and goes on to the next box until the sentence is done:
+"The pig hops on the bus." The picture changes with every word. Tap any box to
+change its word, or tap **+** to add a word such as *big* or *mad*. **New
+words** deals out different words and keeps the sentence.
+
+**Missions** turn it around. The child reads a sentence such as "Put the wet dog
+in the hat", taps one picture in each row to build it, and presses **Check**.
+A round is five missions, and the last three add a describing word. A mission
+earns a star when the first **Check** is right. After two misses, the rows to
+look at again turn orange.
+
+Words in purple with a heart are ones to know by heart, such as *the* and
+*put*. Names such as *Rex* are in bold.
+
+Have the child read each finished sentence aloud before the computer does, or
+turn off the voice in Settings.
+
+If **Hear it** makes no sound on an iPhone or iPad, check that the phone is
+not on silent, using the switch on its side, and that the volume is up.
