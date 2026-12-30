@@ -15,7 +15,8 @@
   if (!H || !G || !root) return;
   var el = G.el, shuffle = G.shuffle;
   var ROUND = 8, LEVEL_KEY = "reading-hamilton-level", MODE_KEY = "reading-hamilton-mode",
-      NAME_KEY = "reading-hamilton-name";
+      NAME_KEY = "reading-hamilton-name", ASKS_KEY = "reading-hamilton-asked";
+  var asks;
   function q(sel) { return root.querySelector(sel); }
   var ui = {
     stars: q(".rd-stars"), card: q(".rd-card"), people: q(".hm-people"), question: q(".hm-text"),
@@ -33,6 +34,9 @@
   if (asked) G.store(NAME_KEY, hero);
   function named(text) { return hero === "skywalker" ? text.replace(/Hamilton/g, "Skywalker") : text; }
   function nameOf(key) { return named(H.people[personOf(key)]); }
+  // When each question last came up, as a count, kept in the browser.
+  try { asks = JSON.parse(G.stored(ASKS_KEY, "{}")) || {}; } catch (e) { asks = {}; }
+  asks[""] = asks[""] || 0;
   var sayBox = opts.querySelector(".rd-say");
   var st = null;
 
@@ -62,7 +66,7 @@
       if (i) p.appendChild(document.createTextNode(" "));
       var m = tok.match(/^([A-Za-z'-]+)(.*)$/), word = m ? m[1] : tok, tail = m ? m[2] : "";
       var s = el("span", "rd-sw", word);
-      if (H.names.indexOf(word) >= 0) s.classList.add("is-name");
+      if (H.names.indexOf(word.replace(/'s$/, "")) >= 0) s.classList.add("is-name");
       else if (hearts && G.HEART[word.toLowerCase()]) s.classList.add("is-heart");
       p.appendChild(s);
       if (tail) p.appendChild(document.createTextNode(tail));
@@ -79,6 +83,7 @@
   // ---- the round ----------------------------------------------------------
   // Eight questions with a mix of kinds: two whose answer is I don't know,
   // three to choose from, and three yes-or-no.
+  function idOf(x) { return x.q + (x.p || []).join() + (x.c || []).join(); }
   function kind(x) { return x.a === "?" ? "idk" : x.c ? "pick" : "yesno"; }
   function newRound() {
     var pool = [];
@@ -87,7 +92,9 @@
         lv.qs.forEach(function (x) { pool.push({ x: x, lv: i + 1 }); });
       }
     });
-    pool = shuffle(pool);
+    // Questions asked before go to the back, the longest ago first, so none
+    // comes round again until the rest of its kind have had a turn.
+    pool = shuffle(pool).sort(function (x, y) { return (asks[idOf(x.x)] || 0) - (asks[idOf(y.x)] || 0); });
     var want = { idk: 2, pick: 3, yesno: 3 }, items = [], rest = [];
     pool.forEach(function (it) {
       var k = kind(it.x);
@@ -97,6 +104,8 @@
     rest.filter(function (it) { return kind(it.x) !== "idk"; })
       .slice(0, ROUND - items.length).forEach(function (it) { items.push(it); });
     items = shuffle(items);
+    items.forEach(function (it) { asks[idOf(it.x)] = ++asks[""]; });
+    G.store(ASKS_KEY, JSON.stringify(asks));
     items.forEach(function (it) { it.offer = it.x.a === "?" || (it.x.k !== 0 && Math.random() < 0.5); });
     st = { items: items, i: 0, marks: [], wrong: 0, answered: false };
     show();

@@ -18,7 +18,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="reading-games.css?v=202612303">
+<link rel="stylesheet" href="reading-games.css?v=202612306">
 <div id="hm-game" class="rd-game">
   <div class="rd-board">
     <div class="rd-stars" aria-live="polite"></div>
@@ -50,9 +50,9 @@ resources:
   <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say the line that explains the answer</label>
 </div>
 <script src="phonics-words.js"></script>
-<script src="reading-games.js?v=202612303"></script>
-<script src="hamilton-questions.js?v=202612303"></script>
-<script src="hamilton.js?v=202612303"></script>
+<script src="reading-games.js?v=202612306"></script>
+<script src="hamilton-questions.js?v=202612306"></script>
+<script src="hamilton.js?v=202612306"></script>
 ```
 
 - **Level** goes from 1 to 6. Levels 1 to 3 are about what the pictures show
@@ -70,7 +70,8 @@ resources:
 
 ## How a Game Goes
 
-A round is eight questions. The child reads each one and answers yes or no,
+A round is eight questions, from about a hundred on each level. A question does
+not come back until the others of its kind have had a turn. The child reads each one and answers yes or no,
 picks one of a few answers, or taps a person. Each person is shown twice: as
 played in the show, and in a painting. A question about just one of the
 pictures, such as the color of a coat, shows only that one. The names under the pictures
