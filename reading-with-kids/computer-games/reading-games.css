@@ -263,3 +263,17 @@
   .rd-choices.is-picks.is-four { flex-wrap: wrap; }
   .is-four .hm-pick { flex-basis: 44%; max-width: 8rem; }
 }
+
+/* Movie Night: which movie the card is from, a big word or a sentence with a
+   gap, and a picture that appears with the answer. */
+.mv-tag { margin-top: 0.4rem; font-weight: 700; color: var(--rd-ink); }
+.mv-tag[hidden] { display: none; }
+.mv-word { font-size: clamp(2.8rem, 14vw, 4.4rem); font-weight: 700; line-height: 1.2; margin: 0; color: var(--rd-ink);
+  font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif; }
+.mv-blank { display: inline-block; width: 3.2em; height: 0.9em; border-bottom: 0.1em solid var(--rd-focus); }
+.mv-filled { color: var(--rd-focus); font-weight: 800; }
+.mv-emoji { font-size: 3rem; line-height: 1.2; }
+.hm-why .hm-question { font-size: 1.35rem; line-height: 1.8; margin: 0; }
+/* Three pictures stay on one row on a phone. */
+.rd-choices.is-pictures { flex-wrap: nowrap; }
+.rd-choices.is-pictures .rd-pic { min-width: 0; padding: 0; }

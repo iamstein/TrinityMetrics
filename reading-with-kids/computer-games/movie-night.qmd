@@ -1,0 +1,87 @@
+---
+title: "Movie Night"
+description-meta: "A reading game with words and sentences about Star Wars, Monsters, Inc., Toy Story, WALL-E and Lightyear, in three levels."
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+  - movie-questions.js
+  - movie-game.js
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd) · **Movie Night**
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css?v=202612302">
+<div id="mv-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="mv-tag"></div>
+    <div class="rd-card"></div>
+    <div class="rd-choices"></div>
+    <div class="hm-why" aria-live="polite" hidden></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear" hidden>🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="mv-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each card once it is answered</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js?v=202612301"></script>
+<script src="movie-questions.js?v=202612302"></script>
+<script src="movie-game.js?v=202612302"></script>
+```
+
+- **Level** sets how hard the reading is. Level 1 is mostly three-letter
+  words, the sounds *sh*, *ch*, *th* and *ck*, heart words, and names. Level 2
+  adds words such as *green*, *wings* and *snake*. Level 3 has longer
+  sentences and longer words.
+- **Movie** keeps a round to one movie, or mixes all six. Toy Story covers
+  all five films, so it gives away a little of each.
+- **Say each card** has the computer read the card aloud after the child has
+  answered, with the line in the yellow box.
+
+## How a Game Goes
+
+A round is eight cards about the people, toys, monsters and robots in the
+movies. The child reads each card and then taps an answer. There are four
+kinds:
+
+- **A word** to match with its picture, such as *sock* or *ship*.
+- **A yes-or-no question**, such as "Is Hamm a pig?"
+- **A sentence with a gap**, such as "Buzz has big ___."
+- **A question with a few answers**, such as "I have 1 big eye. Who am I?"
+
+After the answer comes one more line to read, in the yellow box. No picture
+gives the answer away first, so the words have to be read.
+
+A star is for a right answer on the first try. **Hear it** appears after a
+wrong answer, and after a right one. The end of the round lists the cards to
+read again together. **New round** brings cards that have not come up yet,
+until they run out.
+
+In levels 1 and 2, purple words with a heart are heart words, learned by
+heart. **Bold words** are names, and a grown-up may need to help with those.
+
+On a computer, the keys 1, 2 and 3 pick an answer, Y and N answer a question,
+and Enter goes to the next card.
+
+If **Hear it** makes no sound on an iPhone or iPad, check that the phone is
+not on silent, using the switch on its side, and that the volume is up.

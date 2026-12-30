@@ -29,3 +29,7 @@ easier one.
   in the musical *Hamilton* and the history behind it, with their pictures,
   in six levels from "Is this Burr?" to big ideas. Sometimes the right answer
   is "I don't know."
+- [Movie Night](computer-games/movie-night.qmd). Words, sentences and riddles
+  about Star Wars, Monsters, Inc., Monsters University, Toy Story 1 to 5,
+  WALL-E and Lightyear, in three levels from "Is Hamm a pig?" to "What does
+  Lotso smell like?"
