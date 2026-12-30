@@ -287,3 +287,16 @@
 .hm-pick .hm-pair, .hm-people.is-many .hm-pair { flex-direction: column; }
 .hm-pick .hm-pair:not(.is-one) img, .hm-people.is-many .hm-pair img { flex: none; aspect-ratio: 1; object-fit: cover; object-position: top; }
 .hm-people.is-many .hm-person { flex: 0 1 8rem; }
+
+/* Star Wars Trivia: each answer is a picture with its words, and a small
+   button beside it that says them. */
+.rd-choices.tv-choices { flex-direction: column; align-items: center; gap: 0.6rem; }
+.tv-choice { display: flex; gap: 0.5rem; width: min(100%, 27rem); }
+.tv-choice[hidden] { display: none; }
+.rd-game .tv-answer { flex: 1; min-width: 0; min-height: 4.2rem; display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.3rem 0.8rem; border-width: 3px; text-align: left; }
+.tv-pic { font-size: 2.4rem; line-height: 1; flex: none; width: 3rem; text-align: center; }
+.tv-words { font-size: 1.5rem; font-weight: 700; line-height: 1.2;
+  font-family: "Andika", "Century Gothic", "Avenir Next", system-ui, sans-serif; }
+.rd-game .tv-say { flex: none; width: 3.4rem; font-size: 1.4rem; }
+.rd-game .tv-start { min-height: 4rem; padding: 0 2.2rem; font-size: 1.6rem; font-weight: 700; }

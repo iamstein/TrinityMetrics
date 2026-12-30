@@ -11,7 +11,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd) · **Movie Night** · [Silly Sentences](silly-sentences.qmd)
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd) · **Movie Night** · [Star Wars Trivia](star-wars-trivia.qmd) · [Silly Sentences](silly-sentences.qmd)
 :::
 
 ```{=html}

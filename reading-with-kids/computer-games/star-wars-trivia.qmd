@@ -1,0 +1,80 @@
+---
+title: "Star Wars Trivia"
+description-meta: "A talking trivia game about the first three Star Wars movies, for a child who is learning to read."
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+  - trivia-questions.js
+  - trivia-game.js
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd) · [Movie Night](movie-night.qmd) · **Star Wars Trivia** · [Silly Sentences](silly-sentences.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css?v=202612308">
+<div id="tv-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="mv-tag" hidden></div>
+    <div class="rd-card"></div>
+    <div class="rd-choices"></div>
+    <div class="hm-why" aria-live="polite" hidden></div>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear" hidden>🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new" hidden>New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="tv-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Read the questions aloud</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js?v=202612307"></script>
+<script src="trivia-questions.js?v=202612308"></script>
+<script src="trivia-game.js?v=202612308"></script>
+```
+
+- **Level** 1 asks who and what. Level 2 asks what happens in the story.
+  Level 3 asks why, and about feelings and the steps of a hero story, such as
+  the mentor and the return.
+- **Movie** keeps a round to *Star Wars*, *The Empire Strikes Back* or
+  *Return of the Jedi*, or mixes all three. The questions give away the
+  stories.
+- **Read the questions aloud** can be turned off, for a child who wants to
+  read them.
+
+## How a Game Goes
+
+A round is eight questions. The computer asks each one aloud, and the child
+taps one of three answers, each a picture with a few words to read. The 🔊
+beside an answer says its words without choosing it, and **Hear it** repeats
+the question.
+
+After a right answer, one more line comes up in the yellow box and is read
+aloud. Then the next question comes up on its own. A star is for a right
+answer on the first try.
+
+Level 3 has some questions with no wrong answer, such as "Vader did many bad
+things. Should Luke forgive him?" The game waits on those until someone
+presses **Next**, so there is time to talk.
+
+On a computer, the keys 1, 2 and 3 pick an answer, and Enter goes to the next
+question.
+
+If there is no sound on an iPhone or iPad, check that the phone is not on
+silent, using the switch on its side, and that the volume is up.

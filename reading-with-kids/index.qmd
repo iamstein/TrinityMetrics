@@ -33,6 +33,10 @@ easier one.
   about Star Wars, Monsters, Inc., Monsters University, Toy Story 1 to 5,
   WALL-E and Lightyear, in three levels from "Is Hamm a pig?" to "What does
   Lotso smell like?"
+- [Star Wars Trivia](computer-games/star-wars-trivia.qmd). The computer asks a
+  question aloud about one of the first three movies, and the child taps an
+  answer, a picture with a few words to read. Three levels, from "Who talks in
+  beeps?" to "Why does Luke throw his lightsaber away?"
 - [Silly Sentences](computer-games/silly-sentences.qmd). The child picks words to
   make a sentence, and a picture acts it out: "The mad pig hops on the bus."
   Or the child reads a mission such as "Put Rex in the tub" and builds the

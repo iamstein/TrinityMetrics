@@ -8,7 +8,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · **Sound Hunt** · [Hamilton](hamilton.qmd) · [Movie Night](movie-night.qmd) · [Silly Sentences](silly-sentences.qmd)
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · **Sound Hunt** · [Hamilton](hamilton.qmd) · [Movie Night](movie-night.qmd) · [Star Wars Trivia](star-wars-trivia.qmd) · [Silly Sentences](silly-sentences.qmd)
 :::
 
 ```{=html}
