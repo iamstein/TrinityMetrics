@@ -631,7 +631,9 @@ window.HAMILTON = {
       { q: "Who kept a statue of his rival in the front hall?", c: ["@jefferson*", "@burr*", "@laurens*"], w: "Jefferson had one of Hamilton." },
       { q: "Who saved letters and papers so that others could tell the story?", c: ["@eliza*", "@washington*", "@burr*"], w: "Eliza worked on it for years." },
       { p: ["hamilton"], q: "What can you do if you want to know if part of the show is true?", c: ["look it up in a good book", "ask a parrot", "sing it louder"], w: "The show is a story, and books can tell you which parts really happened." },
-      { p: ["madison"], q: "Why is it lucky for us that Madison took notes?", c: ["We can learn what people said.", "He sold them for gold.", "He made paper hats."], w: "The meeting was secret, so few others wrote it down." }
+      { p: ["madison"], q: "Why is it lucky for us that Madison took notes?", c: ["We can learn what people said.", "He sold them for gold.", "He made paper hats."], w: "The meeting was secret, so few others wrote it down." },
+      { p: ["jefferson", "burr"], q: "In the election of 1800, Jefferson and Burr tied. Who did Hamilton say should win?", c: ["Jefferson", "Burr", "Hamilton himself"], w: "He did not agree with Jefferson, but he trusted Burr even less." },
+      { p: ["burr"], q: "Burr was vice president when he fought the duel. Did it help him become president?", a: false, w: "Many people were angry, and he never won a big election again." }
     ] }
   ]
 };

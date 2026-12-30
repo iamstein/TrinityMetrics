@@ -18,7 +18,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="reading-games.css?v=202612306">
+<link rel="stylesheet" href="reading-games.css?v=202612307">
 <div id="hm-game" class="rd-game">
   <div class="rd-board">
     <div class="rd-stars" aria-live="polite"></div>
@@ -50,9 +50,9 @@ resources:
   <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say the line that explains the answer</label>
 </div>
 <script src="phonics-words.js"></script>
-<script src="reading-games.js?v=202612306"></script>
-<script src="hamilton-questions.js?v=202612306"></script>
-<script src="hamilton.js?v=202612306"></script>
+<script src="reading-games.js?v=202612307"></script>
+<script src="hamilton-questions.js?v=202612307"></script>
+<script src="hamilton.js?v=202612307"></script>
 ```
 
 - **Level** goes from 1 to 6. Levels 1 to 3 are about what the pictures show
