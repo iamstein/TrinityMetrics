@@ -131,7 +131,8 @@ words** deals out different words and keeps the sentence.
 in the hat", taps one picture in each row to build it, and presses **Check**.
 A round is five missions, and the last three add a describing word. A mission
 earns a star when the first **Check** is right. After two misses, the rows to
-look at again turn orange.
+look at again turn orange. After a right answer and a few bounces, the next
+mission comes up on its own. **Next** goes there sooner.
 
 Words in purple with a heart are ones to know by heart, such as *the* and
 *put*. Names such as *Rex* are in bold.

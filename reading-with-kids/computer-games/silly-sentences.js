@@ -59,7 +59,7 @@
   var note = G.soundNote(root);
   var mode = G.stored(MODE_KEY, "make") === "mission" ? "mission" : "make";
   var settings = G.buildSettings(opts, begin, "Words come from this level and every easier one.");
-  var st = null;
+  var st = null, timer = 0, synth = window.speechSynthesis;
 
   function setStatus(t) { ui.status.textContent = t; }
   function isName(w) { return /^[A-Z]/.test(w); }
@@ -295,8 +295,23 @@
     ui.next.textContent = st.i === ROUND - 1 ? "See the stars" : "Next";
     setStatus(st.misses ? "You did it!" : "You did it! A star for you.");
     if (settings.sayOn()) G.say(sentence(item.want, ["put"]));
+    goOn();
+  }
+  // The next mission comes up on its own, once the character has bounced a
+  // few times and the sentence has been said. Next skips the wait.
+  function goOn() {
+    window.clearTimeout(timer);
+    var t0 = Date.now();
+    (function wait() {
+      timer = window.setTimeout(function () {
+        var gone = Date.now() - t0, talking = synth && (synth.speaking || synth.pending);
+        if (gone < 3000 || (talking && gone < 15000)) { wait(); return; }
+        next();
+      }, 200);
+    })();
   }
   function next() {
+    window.clearTimeout(timer);
     if (st.i < ROUND - 1) { st.i++; showMission(); return; }
     st.over = true;
     var got = G.drawStars(ui.stars, st.marks, ROUND);
@@ -312,6 +327,7 @@
 
   // ---- both ways to play --------------------------------------------------
   function begin() {
+    window.clearTimeout(timer);
     var make = mode === "make";
     ui.stars.hidden = make;
     ui.request.hidden = make;
