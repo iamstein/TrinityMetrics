@@ -83,6 +83,7 @@ ones that have not come up yet, until they run out.
 
 In levels 1 and 2, purple words with a heart are heart words, learned by
 heart. **Bold words** are names, and a grown-up may need to help with those.
+Sulley is sometimes called James, his first name.
 
 On a computer, the keys 1, 2 and 3 pick an answer, Y and N answer a question,
 and Enter goes to the next card.

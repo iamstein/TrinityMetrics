@@ -89,6 +89,12 @@
 
   // ---- the round ----------------------------------------------------------
   function keyOf(x) { return x.r || x.q; }
+  // Sulley's first name is James, and about one of his cards in three calls
+  // him that all the way through.
+  function sometimesJames(x) {
+    if (Math.random() >= 1 / 3) return x;
+    return JSON.parse(JSON.stringify(x).replace(/Sulley/g, "James"));
+  }
   function kindOf(x) { return x.r ? "word" : x.c ? "pick" : "yesno"; }
 
   // Go round the movies one card at a time, so a mixed round has a bit of
@@ -109,7 +115,7 @@
           used[key] = true;
           seen[key] = ++seen[""];
           room[kind]--;
-          items.push(it);
+          items.push({ m: it.m, x: sometimesJames(it.x) });
           pile.splice(i, 1);
           moved = true;
           return;

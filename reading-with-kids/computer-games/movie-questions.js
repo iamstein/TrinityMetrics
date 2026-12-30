@@ -20,7 +20,7 @@ window.MOVIES = {
           "too", "good", "look", "looks", "here", "her", "loves", "screen", "wings"],
   names: ["Luke", "Leia", "Han", "Chewie", "Yoda", "R2-D2", "C-3PO", "BB-8", "Rey", "Finn", "Vader", "Darth",
           "Ewok", "Ewoks", "Jedi", "Hoth", "Jakku", "Falcon", "Axiom",
-          "Mike", "Sulley", "Boo", "Roz", "Randall", "Randy", "Celia", "George", "Waternoose", "Yeti",
+          "Mike", "Sulley", "James", "Boo", "Roz", "Randall", "Randy", "Celia", "George", "Waternoose", "Yeti",
           "Squishy", "Don", "Art", "Terri", "Terry", "Hardscrabble", "Dean", "MU", "Oozma", "Kappa",
           "Woody", "Buzz", "Rex", "Hamm", "Slinky", "Jessie", "Bullseye", "Bo", "Peep", "Andy", "Sid", "Bonnie",
           "Forky", "Lotso", "Duke", "Caboom", "Al", "Wheezy", "Lilypad", "Blaze", "Stinky", "Pete",
