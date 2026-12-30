@@ -77,6 +77,7 @@ window.geoSortTable = function (table) {
   var app = document.getElementById("geo-app");
   var opts = document.getElementById("geo-options");
   if (!app || !DATA.length) { return; }
+  if (!CFG) { app.classList.add("is-world"); }
 
   // LEARN_NAMES: Learn it writes every place's name on the map.
   // LEARN_PLAIN: a place goes back to its own colour once Next is pressed.
@@ -501,7 +502,8 @@ window.geoSortTable = function (table) {
       areas[c.id] = area;
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
-      var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") + (c.state ? " geo-state" : "") +
+      // Every land on the world map has its light colour, in the round or not.
+      var cls = "geo-c" + (inGame(c) || (!CFG && c.tint !== undefined) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") + (c.state ? " geo-state" : "") +
         (c.town && CFG && CFG.faintTowns ? " is-faint" : "") + (c.tint !== undefined ? " tint-" + c.tint : "");
       g.setAttribute("class", cls);
       // Parks and water lie over the places; a highlighted place goes under
@@ -591,7 +593,8 @@ window.geoSortTable = function (table) {
       // place in the view in Learn it, at its label point, the round's own
       // first and then the biggest: by population, or by area if it has none.
       var named = LEARN_NAMES && learnLabels && !c.line &&
-        inSet(c) && inView(c, viewName()) && !!groups[c.id];
+        inSet(c) && !!groups[c.id] &&
+        (inView(c, viewName()) || inGame(c) || (!CFG && viewName() === "World"));
       // A river's or park's name that holds a town's (Westfield River) is
       // shown only with the towns' own names, where it gives nothing away.
       if (natureOff(c) || (c.hint && !learnLabels)) { return; }
@@ -609,6 +612,8 @@ window.geoSortTable = function (table) {
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
       labelEls.push({ el: t, id: c.id, x: (at[0] + shiftFor(at[0], view.lon0)) * k, y: -at[1], below: c.cx !== undefined,
+        // Land outside the round is named once it is big enough to see.
+        land: named && !CFG && !inGame(c) ? Math.sqrt(areas[c.id]) : 0,
         dot: named && dotted[c.id] || 0, mid: named, rot: c.rot || 0, nb: c.deco === "nbhd",
         mx: c.mx !== undefined ? c.mx * k : null, my: c.my !== undefined ? -c.my : null,
         rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop ? c.pop * 1e-9 : (areas[c.id] || 0) * 1e-6) : c.state ? 0.6 : c.ring === 2 ? 0.55 :
@@ -662,6 +667,7 @@ window.geoSortTable = function (table) {
     });
     function shownAt(l) {
       if (l.nb) { return nbOn; }
+      if (l.land && l.land * ppu < 12) { return false; }
       return l.rank === 0.6 ? out >= 3 : l.rank === 0.55 ? out >= 1.8 && out <= 12 : l.rank === 0.5 ? out <= 12 : l.rank >= 1 ? out <= 2.5 : !(CFG && CFG.maxOut) || out <= 5;
     }
     labelEls.forEach(function (l) {
@@ -908,6 +914,7 @@ window.geoSortTable = function (table) {
   var learned = [];
   // still: leave the map where it is, for a place the player tapped.
   function nextQuestion(still) {
+    clearTapped();
     if (cur && !settings.keep) {
       cur.e.ids.forEach(function (id) { setState(id, null); });
     } else if (cur && settings.mode === "learn" && LEARN_PLAIN) {
@@ -1000,7 +1007,15 @@ window.geoSortTable = function (table) {
     showScore();
   }
 
+  // A place outside the round, tapped in Learn it on the world map, turns
+  // dark as well, until the next tap or question.
+  var tapped = null;
+  function clearTapped() {
+    if (tapped) { setState(tapped, null); tapped = null; }
+  }
+
   function tapCountry(id) {
+    clearTapped();
     if (settings.mode === "learn") {
       // In Learn it, a tap on a place in the round makes it the one shown,
       // as Next would; Next then carries on from the rest of the round.
@@ -1014,6 +1029,11 @@ window.geoSortTable = function (table) {
       feedbackEl.textContent = "You tapped " + (se && se.name !== t.name ? t.name + ", part of " + se.name + " in the song" : label) +
         (off ? ", in " + off.label.split(":")[0] + ", a part not chosen" : "") + ".";
       say(se && se.name !== t.name ? t.name : sayOf(t));
+      if (!CFG && !(cur && cur.e.ids.indexOf(id) >= 0)) {
+        tapped = id;
+        setState(id, "is-target");
+        bringToFront(id);
+      }
       if (!se) { showMore(t); }
       return;
     }

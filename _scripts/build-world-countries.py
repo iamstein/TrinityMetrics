@@ -9,14 +9,14 @@ Antarctica, each with a name, and marks the ones the quiz asks about: the 193
 UN members, the Vatican and Palestine (the two UN observer states), and
 Kosovo and Taiwan. Somaliland is merged into Somalia and Northern Cyprus into
 Cyprus. Everything else (Greenland, Western Sahara, Puerto Rico and other
-dependencies) is drawn in grey and named when tapped.
+dependencies) is drawn and coloured too, and named when tapped.
 
 Shapes are simplified (Douglas-Peucker, 0.03 degrees), islands under 0.004
 square degrees are dropped unless they are a country's largest piece, and
 coordinates are stored in hundredths of a degree, delta-encoded:
 polygons split by "|", rings by ";", and numbers by ",".
 
-Each quiz country gets one of TINTS colours, as in a school atlas: two that
+Each land area gets one of TINTS colours, as in a school atlas: two that
 share a border never match, and two that are only near each other, such as
 the Caribbean islands, match only when nothing else is free.
 """
@@ -231,10 +231,9 @@ def main(src, dst):
             item["of"] = p["SOVEREIGNT"] if p["SOVEREIGNT"] != p["ADMIN"] else ""
         out.append(item)
 
-    tint = tints({i["id"]: by_code[i["id"]]["polys"] for i in out if i["quiz"]})
+    tint = tints({i["id"]: by_code[i["id"]]["polys"] for i in out})
     for i in out:
-        if i["quiz"]:
-            i["tint"] = tint[i["id"]]
+        i["tint"] = tint[i["id"]]
 
     nquiz = sum(1 for i in out if i["quiz"])
     assert nquiz == 197, nquiz

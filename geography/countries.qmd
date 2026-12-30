@@ -17,7 +17,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612300900">
+<link rel="stylesheet" href="countries.css?v=202612301000">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -45,9 +45,9 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612300900"></script>
-<script src="yakko-order.js?v=202612300900"></script>
-<script src="countries.js?v=202612300900"></script>
+<script src="world-countries.js?v=202612301000"></script>
+<script src="yakko-order.js?v=202612301000"></script>
+<script src="countries.js?v=202612301000"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
@@ -98,7 +98,8 @@ resources:
 
 ## How a Game Goes
 
-Each country is shaded in one of five colours, chosen so that two countries
+Every country is shaded in one of five light colours, on every map, whether or
+not it is in the round, chosen so that two countries
 with a border never match. Each is coloured once it is done: green if it was right the first
 time, yellow if it took more than one try, and red if it was shown after
 three misses. A wrong tap says which country was tapped. Small countries,
@@ -113,9 +114,9 @@ The round ends with a list of the countries that were missed, and a button
 to practise just those.
 
 The quiz has 197 countries: the 193 members of the United Nations, the two
-observer states (the Vatican and Palestine), and Kosovo and Taiwan. Grey land,
-such as Greenland and Western Sahara, is not in the quiz, and tapping it says
-what it is. The map comes from [Natural Earth](https://www.naturalearthdata.com/),
+observer states (the Vatican and Palestine), and Kosovo and Taiwan. Other
+land, such as Greenland and Western Sahara, is coloured too and says what it
+is when tapped, but is asked only in song order, if the song names it. The map comes from [Natural Earth](https://www.naturalearthdata.com/),
 whose maps are in the public domain, and shows borders as Natural Earth draws
 them.
 
@@ -132,7 +133,7 @@ it again to sort the other way.
 
 ```{=html}
 <div id="geo-worldtable"></div>
-<script src="world-population.js?v=202612300900"></script>
+<script src="world-population.js?v=202612301000"></script>
 <script>
 (function () {
   var figs = window.WORLD_POPULATION || {};
