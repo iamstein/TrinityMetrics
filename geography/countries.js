@@ -78,6 +78,11 @@ window.geoSortTable = function (table) {
   var opts = document.getElementById("geo-options");
   if (!app || !DATA.length) { return; }
 
+  // LEARN_NAMES: Learn it writes every place's name on the map.
+  // LEARN_PLAIN: a place goes back to its own colour once Next is pressed.
+  var LEARN_NAMES = CFG ? !!CFG.learnNames : true;
+  var LEARN_PLAIN = CFG ? !!CFG.learnPlain : true;
+
   var SETTINGS_KEY = CFG ? CFG.key : "geo-countries-settings";
   var MAX_TRIES = 3;
   var SVGNS = "http://www.w3.org/2000/svg";
@@ -181,10 +186,12 @@ window.geoSortTable = function (table) {
   function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
   function inSet(c) { return !SETS || c.set === settings.set; }
   function sayOf(e) { return e.say || e.name; }
-  // Whether Learn it has names to write on this map: not on the world's,
-  // nor for roads.
+  // Whether the places asked are in tints, and so shown by a darker shade
+  // rather than in orange.
+  function tinted() { return DATA.some(function (c) { return c.quiz && inSet(c) && c.tint !== undefined; }); }
+  // Whether Learn it has names to write on this map: not for roads.
   function writesNames() {
-    return !!CFG && DATA.some(function (c) { return c.quiz && inSet(c) && !c.line && (CFG.learnNames || c.cx !== undefined); });
+    return DATA.some(function (c) { return c.quiz && inSet(c) && !c.line && (LEARN_NAMES || c.cx !== undefined); });
   }
 
   // ---- data -----------------------------------------------------------
@@ -467,7 +474,7 @@ window.geoSortTable = function (table) {
     sea.setAttribute("width", base.w * (2 * MAX_OUT + 3)); sea.setAttribute("height", base.h * (2 * MAX_OUT + 3));
     svg.appendChild(sea);
 
-    var dots = [], lines = [];
+    var dots = [], lines = [], areas = {}, dotted = {};
     overlay = null;
     DATA.forEach(function (c) {
       if (c.line) { lines.push(c); return; }
@@ -491,6 +498,7 @@ window.geoSortTable = function (table) {
         });
       });
       if (!d) { return; }
+      areas[c.id] = area;
       var g = document.createElementNS(SVGNS, "g");
       g.setAttribute("data-id", c.id);
       var cls = "geo-c" + (inGame(c) ? " is-set" : "") + (c.deco ? " geo-deco is-" + c.deco : "") + (c.state ? " geo-state" : "") +
@@ -506,6 +514,7 @@ window.geoSortTable = function (table) {
       // area so that a scattered island nation such as Kiribati gets one.
       if (inGame(c) && Math.sqrt(area) < dotLimit) {
         var sh = shiftFor(c.lx, view.lon0);
+        dotted[c.id] = Math.sqrt(area);
         dots.push({ g: g, x: (c.lx + sh) * k, y: -c.ly, size: Math.sqrt(area) });
       }
       svg.appendChild(g);
@@ -578,11 +587,11 @@ window.geoSortTable = function (table) {
     labelEls = [];
     var learnLabels = settings.mode === "learn" && (settings.names || !writesNames());
     DATA.forEach(function (c) {
-      // A map that asks for it (Massachusetts) names every town in the
-      // view in Learn it, at its label point, the round's own first and
-      // then the biggest.
-      var named = CFG && CFG.learnNames && learnLabels && !c.line &&
-        c.set === settings.set && inView(c, viewName());
+      // The world, and a map that asks for it (Massachusetts), names every
+      // place in the view in Learn it, at its label point, the round's own
+      // first and then the biggest: by population, or by area if it has none.
+      var named = LEARN_NAMES && learnLabels && !c.line &&
+        inSet(c) && inView(c, viewName()) && !!groups[c.id];
       // A river's or park's name that holds a town's (Westfield River) is
       // shown only with the towns' own names, where it gives nothing away.
       if (natureOff(c) || (c.hint && !learnLabels)) { return; }
@@ -599,9 +608,10 @@ window.geoSortTable = function (table) {
       }
       centerLayer.appendChild(t);
       var at = c.cx !== undefined ? [c.cx, c.cy] : [c.lx, c.ly];
-      labelEls.push({ el: t, id: c.id, x: at[0] * k, y: -at[1], below: c.cx !== undefined, mid: named, rot: c.rot || 0, nb: c.deco === "nbhd",
+      labelEls.push({ el: t, id: c.id, x: (at[0] + shiftFor(at[0], view.lon0)) * k, y: -at[1], below: c.cx !== undefined,
+        dot: named && dotted[c.id] || 0, mid: named, rot: c.rot || 0, nb: c.deco === "nbhd",
         mx: c.mx !== undefined ? c.mx * k : null, my: c.my !== undefined ? -c.my : null,
-        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop || 0) * 1e-9 : c.state ? 0.6 : c.ring === 2 ? 0.55 :
+        rank: c.cx !== undefined ? 0 : named ? (inGame(c) ? 0 : 0.2) - (c.pop ? c.pop * 1e-9 : (areas[c.id] || 0) * 1e-6) : c.state ? 0.6 : c.ring === 2 ? 0.55 :
           c.town ? 0.5 : c.ref && c.major ? 1 : c.ref && !c.edge ? 2 : c.deco === "nbhd" ? 2.5 : c.deco === "river" ? 3.2 : c.deco ? 3 : 4 });
     });
     // When labels would overlap, the first kept wins: places, highways,
@@ -661,7 +671,8 @@ window.geoSortTable = function (table) {
       l.el.setAttribute("stroke-width", (3 / ppu).toFixed(6));
       l.el.setAttribute("x", lx.toFixed(6));
       // A street's name sits just above the line, turned to follow it.
-      l.el.setAttribute("y", (ly + (l.below ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 || l.rank === 0.55 || l.rank === 0.6 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
+      // One with a tap circle has its name under the circle.
+      l.el.setAttribute("y", (ly + (l.below || (l.dot && l.dot * ppu <= DOT_HIDE_PX) ? 16 / ppu : l.mid || l.rank === 3 || l.rank === 0.5 || l.rank === 0.55 || l.rank === 0.6 ? 4.5 / ppu : -4 / ppu)).toFixed(6));
       if (l.rot) { l.el.setAttribute("transform", "rotate(" + (-l.rot) + " " + l.x.toFixed(6) + " " + l.y.toFixed(6) + ")"); }
     });
     // A label that would sit on one drawn before it is hidden; the order is
@@ -898,8 +909,7 @@ window.geoSortTable = function (table) {
   function nextQuestion() {
     if (cur && !settings.keep) {
       cur.e.ids.forEach(function (id) { setState(id, null); });
-    } else if (cur && settings.mode === "learn" && CFG && CFG.learnPlain) {
-      // A map that asks for it (Newton) leaves a learned place plain.
+    } else if (cur && settings.mode === "learn" && LEARN_PLAIN) {
       cur.e.ids.forEach(function (id) { setState(id, null); });
     } else if (cur && settings.mode === "learn") {
       cur.e.ids.forEach(function (id) { setState(id, "is-good"); });
@@ -915,7 +925,7 @@ window.geoSortTable = function (table) {
     locked = false;
     var e = cur.e;
     showMore(null);
-    // On a map in tints (Newton, Massachusetts), the name at the top takes the dark shade
+    // On a map in tints, the name at the top takes the dark shade
     // of its place's tint, the colour the place turns on the map.
     var first = e.ids.length ? byId[e.ids[0]] : null;
     // Not in Find it, where the colour would say which tint to look for.
@@ -953,8 +963,8 @@ window.geoSortTable = function (table) {
       promptEl.innerHTML = "Find <strong>" + esc(e.name) + "</strong>" + speakerButton(sayOf(e));
       say(sayOf(e));
     } else {
-      promptEl.textContent = isSong() ? "Which place from the song is in orange?" :
-        "Which " + noun().one + (first && first.tint !== undefined ? " is the dark one?" : " is in orange?");
+      promptEl.textContent = "Which " + (isSong() ? "place from the song" : noun().one) +
+        (first && first.tint !== undefined ? " is the dark one?" : " is in orange?");
       e.ids.forEach(function (id) { setState(id, "is-target"); bringToFront(id); });
       buildAnswer(e);
     }
@@ -1410,7 +1420,7 @@ window.geoSortTable = function (table) {
     opts.appendChild(radioRow("geo-mode", "Game",
       [["learn", "Learn it: see each " + noun().one + " named, then Next"]]
         .concat(quiet ? [["quiet", "Learn it, no names on the map: guess a " + noun().one + ", then tap it to check"]] : [])
-        .concat([["find", "Find it: tap the named " + noun().one], ["name", "Name it: name the orange " + noun().one]]),
+        .concat([["find", "Find it: tap the named " + noun().one], ["name", "Name it: name the " + (tinted() ? "darker " : "orange ") + noun().one]]),
       quiet && settings.mode === "learn" && !settings.names ? "quiet" : settings.mode, function (v) {
         if (quiet && (v === "learn" || v === "quiet")) { settings.names = v === "learn"; }
         settings.mode = v === "quiet" ? "learn" : v;

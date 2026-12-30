@@ -2,7 +2,7 @@
 title: "Countries of the World"
 description: >
   A map quiz on the world's 197 countries, by continent: find a named country
-  on the map, or name the country shown in orange.
+  on the map, or name the country shown in a darker colour.
 toc: false
 resources:
   - world-countries.js
@@ -17,7 +17,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="countries.css?v=202612161200">
+<link rel="stylesheet" href="countries.css?v=202612300800">
 <div id="geo-app" class="geo-app geo-game">
   <div class="geo-top">
     <div class="geo-prompt" aria-live="polite"></div>
@@ -45,24 +45,28 @@ resources:
 
 ```{=html}
 <div id="geo-options" class="geo-app geo-settings"></div>
-<script src="world-countries.js?v=202612161200"></script>
-<script src="yakko-order.js?v=202612161200"></script>
-<script src="countries.js?v=202612161200"></script>
+<script src="world-countries.js?v=202612300800"></script>
+<script src="yakko-order.js?v=202612300800"></script>
+<script src="countries.js?v=202612300800"></script>
 ```
 
 - **Map** picks the continent, or the whole world. Russia, Turkey and Cyprus
   are asked in both Europe and Asia.
 - **Game** picks the way to play, and starts on *Learn it*. *Learn it*
-  colours each country in turn, shows its name and, with Read aloud on, says
-  it. Next, the right arrow key or the space bar moves on; Back or the left
+  shows each country in turn in a darker shade of its colour, names it and,
+  with Read aloud on, says it. It also writes the name of every country on
+  the map, as many as fit without overlapping, the biggest first; zoom in to
+  see more. Next, the right arrow key or the space bar moves on; Back or the left
   arrow key returns to the one before. Tap a country in the round to show it
-  instead, coloured and named, and Next carries on from there; tap any other
-  to have it named. The map has no names written on it, so you can guess a
-  country, then tap it to check. *Find it* names a
-  country and you tap it. *Name it* colours a country orange and you name
-  it.
-- **Once done** says what happens to a country once it is done. *Stays
-  coloured* keeps it in green, yellow or red, as below. *Goes back to plain*
+  instead, and Next carries on from there; tap any other to have it named.
+  *Find it* names a country and you tap it. *Name it* shows one in the
+  darker shade and you name it.
+- **Learn it, no names on the map** is *Learn it* with the names left off the
+  map, so only the country shown is named, above it. Pick a country you think
+  you know, then tap it to check.
+- **Once done** says what happens to a country once it is done in *Find it*
+  and *Name it*; in *Learn it* a country always goes back to its plain colour
+  when you move on. *Stays coloured* keeps it in green, yellow or red, as below. *Goes back to plain*
   returns it to the map's plain colour when the next question comes up, so
   the map gives no clue which are left.
 - **Map in Learn it** starts on *Moves to each country*: the map moves and
@@ -93,7 +97,8 @@ resources:
 
 ## How a Game Goes
 
-Each country is coloured once it is done: green if it was right the first
+Each country is shaded in one of five colours, chosen so that two countries
+with a border never match. Each is coloured once it is done: green if it was right the first
 time, yellow if it took more than one try, and red if it was shown after
 three misses. A wrong tap says which country was tapped. Small countries,
 such as Malta and the Caribbean islands, carry a circle that can be tapped.
@@ -126,7 +131,7 @@ it again to sort the other way.
 
 ```{=html}
 <div id="geo-worldtable"></div>
-<script src="world-population.js?v=202612161200"></script>
+<script src="world-population.js?v=202612300800"></script>
 <script>
 (function () {
   var figs = window.WORLD_POPULATION || {};

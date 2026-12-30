@@ -15,6 +15,10 @@ Shapes are simplified (Douglas-Peucker, 0.03 degrees), islands under 0.004
 square degrees are dropped unless they are a country's largest piece, and
 coordinates are stored in hundredths of a degree, delta-encoded:
 polygons split by "|", rings by ";", and numbers by ",".
+
+Each quiz country gets one of TINTS colours, as in a school atlas: two that
+share a border never match, and two that are only near each other, such as
+the Caribbean islands, match only when nothing else is free.
 """
 import json
 import math
@@ -22,6 +26,8 @@ import sys
 
 TOL = 0.03
 MIN_AREA = 0.004
+TINTS = 5
+CELL = 2  # degrees; countries with points in touching cells are near
 
 # Natural Earth TYPE values for sovereign states, minus the three not in the
 # quiz, plus the extra four. Checked to give 197.
@@ -122,6 +128,43 @@ def polygons_of(geom):
     return geom["coordinates"]
 
 
+def tints(polys):
+    """A tint for each country in polys (code -> polygons), by DSatur."""
+    at_point, at_cell = {}, {}
+    for code, ps in polys.items():
+        for poly in ps:
+            for ring in poly:
+                for x, y in ring:
+                    at_point.setdefault((x, y), set()).add(code)
+                    cell = (math.floor((x % 360) / CELL), math.floor(y / CELL))
+                    at_cell.setdefault(cell, set()).add(code)
+    border = {c: set() for c in polys}
+    near = {c: set() for c in polys}
+    for codes in at_point.values():
+        for c in codes:
+            border[c] |= codes - {c}
+    for (i, j), codes in at_cell.items():
+        for di in (-1, 0, 1):
+            for dj in (-1, 0, 1):
+                there = at_cell.get(((i + di) % (360 // CELL), j + dj), set())
+                for c in codes:
+                    near[c] |= there - {c}
+    tint = {}
+    while len(tint) < len(polys):
+        n = max((c for c in polys if c not in tint),
+                key=lambda c: (len({tint[o] for o in border[c] if o in tint}),
+                               len(border[c]), len(near[c]), c))
+        used = {tint[o] for o in border[n] if o in tint}
+        free = [t for t in range(TINTS) if t not in used]
+        clash = [tint[o] for o in near[n] if o in tint]
+        everywhere = list(tint.values())
+        tint[n] = min(free, key=lambda t: (clash.count(t), everywhere.count(t), t))
+    assert all(tint[c] != tint[o] for c in polys for o in border[c])
+    print("tints:", [list(tint.values()).count(t) for t in range(TINTS)],
+          "near pairs that match:", sum(tint[c] == tint[o] for c in polys for o in near[c]) // 2)
+    return tint
+
+
 def encode_ring(ring):
     q = [(round(x * 100), round(y * 100)) for x, y in ring[:-1]]
     dedup = [q[0]]
@@ -187,6 +230,11 @@ def main(src, dst):
         else:
             item["of"] = p["SOVEREIGNT"] if p["SOVEREIGNT"] != p["ADMIN"] else ""
         out.append(item)
+
+    tint = tints({i["id"]: by_code[i["id"]]["polys"] for i in out if i["quiz"]})
+    for i in out:
+        if i["quiz"]:
+            i["tint"] = tint[i["id"]]
 
     nquiz = sum(1 for i in out if i["quiz"])
     assert nquiz == 197, nquiz
