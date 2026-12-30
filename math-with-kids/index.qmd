@@ -19,6 +19,9 @@ made the first worksheets and the first game with Claude, for my daughter.
 - [Potion Shop](computer-games/potion-shop.qmd). A customer orders a potion with
   an exact number of drops, and the child pours from bottles of different sizes
   to make it. Four levels, from numbers that add up to 10 to equal groups.
+- [Sudoku](computer-games/sudoku.qmd). A new puzzle every time, at eight levels,
+  from a 4 × 4 grid with 5 empty squares to a full 9 × 9. Guesses go in the
+  corners of a square, and a Check button shows which numbers are wrong.
 
 ## Worksheets
 

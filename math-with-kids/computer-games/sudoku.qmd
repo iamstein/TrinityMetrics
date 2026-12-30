@@ -1,0 +1,182 @@
+---
+title: "Sudoku"
+toc: false
+resources:
+  - sudoku.js
+---
+
+::: {.game-switcher}
+[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · [Flash Cards](flash-cards.qmd) · [Potion Shop](potion-shop.qmd) · **Sudoku**
+:::
+
+```{=html}
+<div id="sd-game" class="sd-game">
+  <div class="sd-board">
+    <div class="sd-grid" role="group" aria-label="Sudoku grid"></div>
+    <p class="sd-status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="sd-pens" role="group" aria-label="What a number button does">
+    <button type="button" data-pen="number" aria-pressed="true">Number</button>
+    <button type="button" data-pen="guess" aria-pressed="false">Guess</button>
+  </div>
+  <div class="sd-pad" role="group" aria-label="Numbers"></div>
+  <div class="sd-actions">
+    <button type="button" class="sd-check">Check</button>
+    <button type="button" class="sd-erase">Erase</button>
+    <button type="button" class="sd-undo">Undo</button>
+    <button type="button" class="sd-hint">Hint</button>
+  </div>
+  <div class="sd-actions">
+    <button type="button" class="sd-clear">Start over</button>
+    <button type="button" class="sd-new">New puzzle</button>
+  </div>
+</div>
+
+<style>
+.sd-game {
+  --sd-ink: #145f97;
+  --sd-sky: #e8f5fd;
+  --sd-accent: #1e9ad6;
+  --sd-guess: #b8480a;
+  max-width: 40rem;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.sd-game button {
+  font: inherit;
+  border: 2px solid var(--sd-accent);
+  background: #fff;
+  color: var(--sd-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.sd-game button[aria-pressed="true"] { background: var(--sd-accent); color: #fff; }
+.sd-game button:disabled { opacity: 0.4; cursor: default; }
+.sd-board { background: var(--sd-sky); border-radius: 1rem; padding: 0.75rem 0.5rem 0.5rem; text-align: center; }
+.sd-grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--sd-n), 1fr);
+  width: min(100%, 27rem);
+  margin: 0 auto;
+  border: 3px solid #1f3a52;
+  border-radius: 0.4rem;
+  overflow: hidden;
+}
+.sd-game .sd-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0 solid #1f3a52;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 0.5px #8fa9bd;
+  background: #fff;
+  color: #1479bd;
+  font-size: calc(100cqw / var(--sd-n) * 0.58);
+  font-weight: 600;
+  line-height: 1;
+}
+.sd-game .sd-cell.is-left { border-left-width: 3px; }
+.sd-game .sd-cell.is-top { border-top-width: 3px; }
+.sd-game .sd-cell.is-given { color: #1b2530; font-weight: 800; }
+.sd-game .sd-cell.is-near { background: #eef6fb; }
+.sd-game .sd-cell.is-same { background: #c4e3f6; }
+.sd-game .sd-cell.is-hinted { background: #ffe680; }
+.sd-game .sd-cell.is-selected { box-shadow: inset 0 0 0 4px #e8890c; }
+.sd-game .sd-cell.is-wrong { background: #fbd5d1; color: #b3261e; text-decoration: underline wavy 2px; }
+.sd-game .sd-cell:focus-visible { outline: none; }
+.sd-guess { position: absolute; font-size: 0.5em; font-weight: 700; color: var(--sd-guess); }
+.sd-guess.is-tl { top: 12%; left: 14%; }
+.sd-guess.is-tr { top: 12%; right: 14%; }
+.sd-guess.is-bl { bottom: 12%; left: 14%; }
+.sd-guess.is-br { bottom: 12%; right: 14%; }
+.sd-game.is-done .sd-cell { background: #e3f6e9; }
+.sd-status { min-height: 3.3rem; margin: 0.6rem 0 0; font-size: 1.15rem; color: #222; }
+.sd-pens { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; }
+.sd-pens button { min-width: 7rem; min-height: 2.8rem; font-weight: 700; }
+.sd-game .sd-pens [data-pen="guess"] { border-color: var(--sd-guess); color: var(--sd-guess); }
+.sd-game .sd-pens [data-pen="guess"][aria-pressed="true"] { background: var(--sd-guess); color: #fff; }
+.sd-pad {
+  display: grid;
+  grid-template-columns: repeat(var(--sd-pad), minmax(0, 3.6rem));
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.sd-pad button { min-height: 3.3rem; font-size: 1.6rem; font-weight: 700; }
+.sd-pad button.is-used-up { opacity: 0.4; }
+.sd-game.is-guessing .sd-pad button { border-color: var(--sd-guess); color: var(--sd-guess); font-size: 1.1rem; }
+.sd-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.8rem; }
+.sd-actions button { min-height: 2.8rem; padding: 0 1rem; }
+.sd-game .sd-check { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.sd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.sd-row button { min-width: 2.6rem; min-height: 2.6rem; }
+.sd-label { font-weight: 600; margin-right: 0.25rem; }
+.sd-note { margin: 0.5rem 0 0; font-size: 0.95rem; opacity: 0.8; }
+</style>
+```
+
+## Settings
+
+```{=html}
+<div id="sd-options" class="sd-game">
+  <div class="sd-row" role="group" aria-label="Level">
+    <span class="sd-label">Level</span>
+    <button type="button" data-level="1">1</button>
+    <button type="button" data-level="2">2</button>
+    <button type="button" data-level="3">3</button>
+    <button type="button" data-level="4">4</button>
+    <button type="button" data-level="5">5</button>
+    <button type="button" data-level="6">6</button>
+    <button type="button" data-level="7">7</button>
+    <button type="button" data-level="8">8</button>
+  </div>
+  <p class="sd-note"></p>
+</div>
+<script src="sudoku.js"></script>
+```
+
+- **Level** sets the size of the grid and how many squares are empty. Picking a
+  level makes a new puzzle. Level 1 is a place to start at about age 6.
+
+| Level | Grid | Empty squares | What it takes |
+|---|---|---|---|
+| 1 | 4 × 4 | 5 | There is always a square that only one number fits |
+| 2 | 4 × 4 | 8 | The same, with more to fill in |
+| 3 | 4 × 4 | 10 | Also asking where a number can go in a row, column or box |
+| 4 | 6 × 6 | 14 | There is always a square that only one number fits |
+| 5 | 6 × 6 | 21 | Also asking where a number can go |
+| 6 | 9 × 9 | 36 | The same, on the full-size grid |
+| 7 | 9 × 9 | 46 | The same, with fewer numbers to start from |
+| 8 | 9 × 9 | 50 | Comparing guesses between squares |
+
+## How a Game Goes
+
+Fill in the grid so that every row, every column and every box with a thick
+border has each number once. On a 4 × 4 grid the numbers are 1 to 4. Every
+puzzle is made on the spot, has one answer, and can be finished by working it
+out.
+
+Tap an empty square, then tap a number. Tap the same number again to take it
+out. The black numbers came with the puzzle and stay put.
+
+- **Guess** puts small numbers in the corners of a square, up to four. If a
+  square could be a 2 or a 3, tap **Guess**, then 2, then 3, and each goes in
+  its own corner. Tap a number again to take that guess out. Tap **Number** to
+  go back to filling in squares.
+- **Check** turns the wrong numbers red. It does not look at guesses.
+- **Hint** turns a square yellow and says where to look, without giving the
+  number.
+- **Erase** empties the square, and **Undo** takes back the last change.
+
+The puzzle is saved in the browser, so it is still there after closing the page.
+
+On a keyboard, the arrows move between squares, the number keys fill them in, G
+switches between **Number** and **Guess**, and Backspace erases.
+
+For a first puzzle, find a row with only one empty square and say the numbers
+aloud together: "1, 2, 4. Which one is missing?"
