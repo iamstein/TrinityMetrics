@@ -804,6 +804,10 @@
     newRound();
   }
 
+  // Shared with the Hamilton game, in hamilton.js.
+  window.READING_GAMES = { shuffle: shuffle, el: el, stored: stored, store: store, say: say, soundNote: soundNote,
+    drawStars: drawStars, shake: shake, HEART: HEART, SAY_KEY: SAY_KEY };
+
   var r = document.getElementById("ri-game");
   if (r) readIt(r, document.getElementById("ri-options"));
   var b = document.getElementById("bi-game");

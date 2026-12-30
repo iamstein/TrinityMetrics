@@ -8,7 +8,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Reading games](../index.qmd): **Read It** · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd)
+[Reading games](../index.qmd): **Read It** · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · [Hamilton](hamilton.qmd)
 :::
 
 ```{=html}

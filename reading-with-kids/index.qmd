@@ -4,12 +4,12 @@ toc: false
 ---
 
 Phonics games for a child who is learning to read, to play alongside a
-grown-up. The games share 36 levels, in the order most phonics programs teach
+grown-up. The first three games share 36 levels, in the order most phonics programs teach
 the patterns in kindergarten and first grade, UFLI Foundations among them:
 short vowels first, then two letters that make one sound, blends, word endings
 such as *ng* and *tch*, silent e, vowel teams such as *igh* and *ou*, vowels
 with r such as *wor* in *world*, and tricky spellings such as *kn* and *wh*.
-Each game can practise one sound on its own, or mix the chosen level with every
+Each of the three can practise one sound on its own, or mix the chosen level with every
 easier one.
 
 ## Computer Games
@@ -25,3 +25,7 @@ easier one.
 - [Sound Hunt](computer-games/sound-hunt.qmd). A sentence uses one sound over
   and over, such as "The bright light at night is so high." The child taps
   every word with the sound, then reads the sentence aloud.
+- [Hamilton](computer-games/hamilton.qmd). Questions to read about the people
+  in the musical *Hamilton* and the history behind it, with their pictures,
+  in six levels from "Is this Burr?" to big ideas. Sometimes the right answer
+  is "I don't know."

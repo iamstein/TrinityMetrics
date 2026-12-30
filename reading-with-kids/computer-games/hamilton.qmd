@@ -1,0 +1,87 @@
+---
+title: "Hamilton"
+description: >
+  A reading game about the people in the musical Hamilton and the history
+  behind it, in six levels.
+toc: false
+resources:
+  - phonics-words.js
+  - reading-games.js
+  - reading-games.css
+  - hamilton-questions.js
+  - hamilton.js
+  - hamilton/*.jpg
+---
+
+::: {.game-switcher}
+[Reading games](../index.qmd): [Read It](read-it.qmd) · [Build It](build-it.qmd) · [Sound Hunt](sound-hunt.qmd) · **Hamilton**
+:::
+
+```{=html}
+<link rel="stylesheet" href="reading-games.css?v=202612301">
+<div id="hm-game" class="rd-game">
+  <div class="rd-board">
+    <div class="rd-stars" aria-live="polite"></div>
+    <div class="rd-card">
+      <div class="hm-people"></div>
+      <div class="hm-text"></div>
+    </div>
+    <div class="rd-choices"></div>
+    <div class="hm-idk-row"></div>
+    <p class="hm-why" aria-live="polite" hidden></p>
+    <p class="rd-status" role="status" aria-live="polite"></p>
+    <div class="rd-actions">
+      <button type="button" class="rd-hear" hidden>🔊 Hear it</button>
+      <button type="button" class="rd-next" hidden>Next</button>
+    </div>
+  </div>
+  <div class="rd-actions">
+    <button type="button" class="rd-new">New round</button>
+  </div>
+</div>
+```
+
+## Settings
+
+```{=html}
+<div id="hm-options" class="rd-game rd-settings">
+  <div class="rd-levels"></div>
+  <p class="rd-level-note"></p>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each question once it is answered</label>
+</div>
+<script src="phonics-words.js"></script>
+<script src="reading-games.js?v=202612301"></script>
+<script src="hamilton-questions.js?v=202612301"></script>
+<script src="hamilton.js?v=202612301"></script>
+```
+
+- **Level** goes from 1 to 6. Levels 1 to 3 are about what the pictures show
+  and a few easy facts, in short words, then short sentences, then longer
+  words. Level 4 is about the story of the musical, level 5 about the
+  history, and level 6 has longer questions about bigger ideas, slavery and
+  the duel among them.
+- **Practise** keeps to the chosen level, or mixes in every easier one.
+- **Say each question** has the computer read the question aloud after the
+  child has answered, with the line that explains the answer.
+
+## How a Game Goes
+
+A round is eight questions. The child reads each one and answers yes or no,
+picks one of a few answers, or taps a picture. The names under the pictures
+are left off when the question is who somebody is. After the answer, a line
+in the yellow box gives a bit more to read.
+
+**I don't know** is there on some questions. Two in every round cannot be
+answered by anyone, such as what is in Burr's hand when his hand is not in
+the picture, and there it is the right answer. On the others it brings up a
+clue to read, and the star can still be won.
+
+A star is for a right answer with no wrong ones first. The end of the round
+lists the questions to read again together. On a computer, Y and N answer a
+question, 1 to 4 pick an answer, I is for I don't know, and Enter goes on.
+
+In levels 1 and 2, purple words with a heart are heart words, learned by heart. **Bold words** are names.
+
+The pictures were made with ChatGPT: each person as played by the
+original Broadway cast, and as a painting. Questions about who else an actor
+plays are about that cast.

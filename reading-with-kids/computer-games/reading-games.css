@@ -237,3 +237,29 @@
 @media (prefers-reduced-motion: reduce) {
   .rd-hw.is-shaking { animation: none; }
 }
+
+/* Read It: Hamilton. Pictures of the people above the question, and picture,
+   word or yes-and-no buttons under it. */
+.hm-people { display: flex; justify-content: center; gap: 0.6rem; margin-bottom: 0.5rem; }
+.hm-people[hidden] { display: none; }
+.hm-person { margin: 0; flex: 0 1 9rem; min-width: 0; }
+.hm-person img, .rd-game .hm-pick img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+.hm-person figcaption { color: var(--rd-ink); font-weight: 700; font-size: 1rem; margin-top: 0.2rem; text-align: center; }
+.hm-question { font-size: clamp(1.5rem, 6.5vw, 2.1rem); line-height: 1.6; }
+.hm-question.is-long { font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.5; }
+.hm-question .rd-sw.is-heart::before { top: -0.8em; }
+.rd-choices.is-picks { flex-wrap: nowrap; gap: 0.6rem; }
+.rd-game .hm-pick { flex: 0 1 9rem; min-width: 0; padding: 0.3rem; border-width: 4px; }
+.hm-pick-name { display: block; font-weight: 700; font-size: 0.95rem; min-height: 1.4rem; }
+.rd-choices.is-words { flex-direction: column; align-items: center; gap: 0.5rem; }
+.rd-game .hm-word { width: min(100%, 26rem); min-height: 3rem; padding: 0.4rem 0.9rem; font-size: 1.25rem; font-weight: 600; }
+.rd-game .hm-idk { min-height: 3rem; padding: 0.3rem 1rem; font-size: 1.15rem; font-weight: 600; border-style: dashed; }
+.hm-idk-row { display: flex; justify-content: center; margin-top: 0.6rem; }
+.hm-idk-row:empty { display: none; }
+.hm-why { max-width: 32rem; margin: 0.6rem auto 0; padding: 0.5rem 0.9rem; background: #fff6d6; border-radius: 0.6rem;
+  font-size: 1.2rem; line-height: 1.5; color: #222; }
+.hm-why[hidden] { display: none; }
+@media (max-width: 480px) {
+  .rd-choices.is-picks.is-four { flex-wrap: wrap; }
+  .is-four .hm-pick { flex-basis: 44%; max-width: 8rem; }
+}
