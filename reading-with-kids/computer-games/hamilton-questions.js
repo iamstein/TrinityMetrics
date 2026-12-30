@@ -1,10 +1,11 @@
 // Questions for the Hamilton reading game, in six levels.
 //
-//   p  the pictures to show: a name is the photo from the show, and a name
-//      with "*" is the painting
+//   p  the people to show, each as a photo from the show and a painting
+//   o  1 shows only one of the two, where the question is about it: a name
+//      is the photo from the show, and a name with "*" is the painting
 //   q  the question
 //   c  the choices, for a multiple-choice question; the first is the right
-//      one, and one starting with "@" is a picture. Without c the answers
+//      one, and one starting with "@" is a person. Without c the answers
 //      are Yes and No
 //   a  the answer to a yes-or-no question: true or false. For either kind,
 //      "?" means I don't know is the right answer
@@ -38,7 +39,7 @@ window.HAMILTON = {
       { q: "Tap Eliza.", c: ["@eliza", "@hamilton", "@washington"], w: "This is Eliza." },
       { q: "Tap Hamilton.", c: ["@hamilton", "@burr", "@seabury"], w: "This is Hamilton." },
       { q: "Tap Washington.", c: ["@washington", "@jefferson", "@eliza"], w: "This is Washington." },
-      { q: "Tap the man in a wig.", c: ["@seabury", "@burr", "@laurens"], w: "Seabury has a big wig." }
+      { o: 1, q: "Tap the man in a wig.", c: ["@seabury", "@burr", "@laurens"], w: "Seabury has a big wig." }
     ] },
     { label: "2", name: "Short sentences", eg: "Did Hamilton get on a ship?", qs: [
       { p: ["hamilton"], q: "Did Hamilton get on a ship?", a: true, w: "He got on a ship to New York." },
@@ -47,35 +48,35 @@ window.HAMILTON = {
       { p: ["eliza", "hamilton"], q: "Did Eliza wed Hamilton?", a: true, w: "They wed in 1780." },
       { p: ["seabury"], q: "Did Seabury want to stop the king?", a: false, w: "Seabury was glad to have a king." },
       { p: ["eliza"], q: "Is Eliza a frog in a pond?", a: false, w: "Eliza is a person." },
-      { p: ["burr*"], q: "Is his coat black?", a: true, w: "His coat is black." },
+      { o: 1, p: ["burr*"], q: "Is his coat black?", a: true, w: "His coat is black." },
       { p: ["jefferson"], q: "Can Jefferson jump to the moon?", a: false, w: "No one can jump that far." },
       { p: ["laurens"], q: "What is in his hand?", c: ["a drum", "a hat", "a map"], a: "?", w: "We can not see his hands." },
       { p: ["burr"], q: "What did Burr have for lunch?", c: ["fish", "ham", "an egg"], a: "?", w: "We can not tell from this." },
       { p: ["madison"], q: "Is Madison thinking of a duck?", a: "?", w: "We can not see what he thinks." },
       { p: ["eliza"], q: "Has Eliza got a ring on?", a: "?", w: "We can not see her hands." },
       { q: "Which one has a dress on?", c: ["@eliza", "@madison", "@seabury"], w: "Eliza has a dress on." },
-      { q: "Which man has lots of big black hair?", c: ["@jefferson", "@burr", "@seabury"], w: "Jefferson has the most hair." },
+      { o: 1, q: "Which man has lots of big black hair?", c: ["@jefferson", "@burr", "@seabury"], w: "Jefferson has the most hair." },
       { q: "Which one is Madison?", c: ["@madison", "@seabury", "@hamilton"], w: "This is Madison." },
       { q: "Which one is Laurens?", c: ["@laurens", "@washington", "@burr"], w: "This is Laurens." },
       { p: ["hamilton"], q: "Which of these did Hamilton not have?", c: ["a truck", "a desk", "a pen"], w: "There were no trucks back then." }
     ] },
     { label: "3", name: "Longer words", eg: "Did Hamilton like to write?", qs: [
       { p: ["hamilton"], q: "Did Hamilton like to write?", a: true, w: "He wrote letters, plans and essays, day and night." },
-      { p: ["seabury"], q: "Is his coat green?", a: false, w: "His coat is brown." },
+      { o: 1, p: ["seabury"], q: "Is his coat green?", a: false, w: "His coat is brown." },
       { p: ["jefferson"], q: "Did Jefferson have a phone?", a: false, w: "Phones came a long time after him." },
       { p: ["burr", "hamilton"], q: "Did Burr and Hamilton ride in a car?", a: false, w: "They rode on horses. There were no cars." },
       { p: ["hamilton"], q: "Did Hamilton grow up on an island?", a: true, w: "He grew up on islands in the Caribbean Sea." },
       { p: ["burr", "hamilton"], q: "Did Burr tell Hamilton to smile more?", a: true, w: "In the show, he tells him to talk less and smile more." },
-      { p: ["washington"], q: "What color is his coat?", c: ["blue", "green", "pink"], w: "His coat is blue and tan." },
-      { p: ["eliza*"], q: "Is this from the show, or is it a painting?", c: ["It is a painting.", "It is from the show."], w: "It is a painting. The show has real people on a stage." },
+      { o: 1, p: ["washington"], q: "What color is his coat?", c: ["blue", "green", "pink"], w: "His coat is blue and tan." },
+      { o: 1, p: ["eliza*"], q: "Is this from the show, or is it a painting?", c: ["It is a painting.", "It is from the show."], w: "It is a painting. The show has real people on a stage." },
       { p: ["eliza", "hamilton"], q: "How many kids did Eliza and Hamilton have?", c: ["eight", "one", "three"], w: "They had eight kids! The first was Philip." },
-      { q: "Which man has a brown coat?", c: ["@seabury", "@washington", "@laurens"], w: "Seabury has the brown coat." },
-      { q: "Which one is a painting of Hamilton?", c: ["@hamilton*", "@hamilton", "@burr"], w: "The other two are from the show." },
+      { o: 1, q: "Which man has a brown coat?", c: ["@seabury", "@washington", "@laurens"], w: "Seabury has the brown coat." },
+      { o: 1, q: "Which one is a painting of Hamilton?", c: ["@hamilton*", "@hamilton", "@burr"], w: "The other two are from the show." },
       { q: "Who did Eliza marry?", c: ["@hamilton", "@burr", "@jefferson"], w: "Eliza married Hamilton." },
       { p: ["laurens"], q: "What is Laurens about to say?", c: ["\"Good day!\"", "\"Let's eat!\"", "\"Wait for me!\""], a: "?", w: "A picture can not tell us what he will say." },
-      { p: ["washington*"], q: "Did Washington eat cake on the day of this painting?", a: "?", w: "The painting does not tell us." },
+      { o: 1, p: ["washington*"], q: "Did Washington eat cake on the day of this painting?", a: "?", w: "The painting does not tell us." },
       { p: ["madison"], q: "What game did Madison like best when he was five?", c: ["tag", "hide and seek", "jump rope"], a: "?", w: "The picture does not say, and it was a long time ago." },
-      { p: ["jefferson"], q: "Is it raining outside in this picture?", a: "?", w: "We can not see outside." }
+      { o: 1, p: ["jefferson"], q: "Is it raining outside in this picture?", a: "?", w: "We can not see outside." }
     ] },
     { label: "4", name: "The show", eg: "What does Hamilton say he will not throw away?", qs: [
       { p: ["hamilton"], q: "What does Hamilton say he will not throw away?", c: ["his shot", "his hat", "his lunch"], w: "His shot means his chance to do something big." },
@@ -90,12 +91,12 @@ window.HAMILTON = {
       { p: ["washington"], q: "What does Washington teach the country in his last song?", c: ["how to say goodbye", "how to dance", "how to cook"], w: "He stops being president and goes home." },
       { p: ["hamilton", "burr"], q: "Are Hamilton and Burr friends for the whole show?", a: false, w: "They start out as friends. At the end they fight a duel." },
       { p: ["jefferson", "hamilton"], q: "Do Jefferson and Hamilton agree in their rap battles?", a: false, w: "They argue about money and about helping France." },
-      { p: ["hamilton"], q: "The man in this picture wrote the show! What is his name?", c: ["Lin-Manuel Miranda", "George Washington", "Luke Skywalker"], w: "Lin-Manuel Miranda wrote it, and he played Hamilton too.", n: 0 },
+      { o: 1, p: ["hamilton"], q: "The man in this picture wrote the show! What is his name?", c: ["Lin-Manuel Miranda", "George Washington", "Luke Skywalker"], w: "Lin-Manuel Miranda wrote it, and he played Hamilton too.", n: 0 },
       { q: "Who sings first and starts to tell the story?", c: ["@burr", "@seabury", "@madison"], w: "Burr starts the show, and he tells us how it will end." },
       { q: "Who is left to tell Hamilton's story at the end?", c: ["@eliza", "@washington", "@laurens"], w: "Eliza lived a long life and told his story." },
-      { p: ["eliza"], q: "What did this actor eat before the show?", c: ["soup", "toast", "an apple"], a: "?", w: "The picture does not tell us." },
-      { p: ["seabury"], q: "Did this actor sneeze on stage that night?", a: "?", w: "Maybe he did, and maybe he did not! We can not tell." },
-      { p: ["burr"], q: "How many times did this actor practice before the first show?", c: ["ten times", "fifty times", "five hundred times"], a: "?", w: "It was a lot, but this does not tell us how many." }
+      { o: 1, p: ["eliza"], q: "What did this actor eat before the show?", c: ["soup", "toast", "an apple"], a: "?", w: "The picture does not tell us." },
+      { o: 1, p: ["seabury"], q: "Did this actor sneeze on stage that night?", a: "?", w: "Maybe he did, and maybe he did not! We can not tell." },
+      { o: 1, p: ["burr"], q: "How many times did this actor practice before the first show?", c: ["ten times", "fifty times", "five hundred times"], a: "?", w: "It was a lot, but this does not tell us how many." }
     ] },
     { label: "5", name: "History", eg: "Who was the first president of the United States?", qs: [
       { q: "Who was the first president of the United States?", c: ["@washington*", "@jefferson*", "@hamilton*"], w: "Washington was first. Jefferson was third." },

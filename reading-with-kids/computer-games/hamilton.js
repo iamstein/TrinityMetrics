@@ -21,6 +21,7 @@
     choices: q(".rd-choices"), idk: q(".hm-idk-row"), why: q(".hm-why"), status: q(".rd-status"),
     hear: q(".rd-hear"), next: q(".rd-next"), fresh: q(".rd-new")
   };
+  var synth = window.speechSynthesis || null, timer = 0;
   var note = G.soundNote(root);
   var level = Math.min(H.levels.length, Math.max(1, parseInt(G.stored(LEVEL_KEY, "1"), 10) || 1));
   var mode = G.stored(MODE_KEY, "one") === "mix" ? "mix" : "one";
@@ -36,6 +37,13 @@
     img.height = 520;
     img.alt = named ? H.people[personOf(key)] : key.indexOf("*") > 0 ? "A painting of a person" : "A person in the show";
     return img;
+  }
+  // A person as the photo and the painting together, or, for a question
+  // about one of them, that one.
+  function pictures(key, one, named) {
+    var box = el("span", "hm-pair" + (one ? " is-one" : ""));
+    (one ? [key] : [personOf(key), personOf(key) + "*"]).forEach(function (k) { box.appendChild(picture(k, named)); });
+    return box;
   }
   // Names in bold, and on the first two levels heart words marked as in the
   // other reading games.
@@ -85,7 +93,22 @@
     show();
   }
 
+  // After a right answer the next question comes up on its own: once the
+  // line that explains it has been said, or after time to read it.
+  function goOn() {
+    window.clearTimeout(timer);
+    var x = st.items[st.i].x, t0 = Date.now(), least = 1500 + (sayOn() ? 0 : 35 * x.w.length);
+    (function wait() {
+      timer = window.setTimeout(function () {
+        var gone = Date.now() - t0, talking = synth && (synth.speaking || synth.pending);
+        if (gone < least || (talking && gone < 15000)) { wait(); return; }
+        timer = window.setTimeout(next, talking ? 0 : 700);
+      }, 200);
+    })();
+  }
+
   function show() {
+    window.clearTimeout(timer);
     var item = st.items[st.i], x = item.x;
     st.wrong = 0;
     st.answered = false;
@@ -101,9 +124,11 @@
     G.drawStars(ui.stars, st.marks, st.items.length);
 
     ui.people.hidden = !x.p;
-    (x.p || []).forEach(function (key) {
+    var who = x.o ? x.p || [] : (x.p || []).map(personOf).filter(function (k, i, a) { return a.indexOf(k) === i; });
+    ui.people.className = "hm-people" + (who.length > 1 ? " is-many" : "");
+    who.forEach(function (key) {
       var f = el("figure", "hm-person");
-      f.appendChild(picture(key, x.n !== 0));
+      f.appendChild(pictures(key, x.o, x.n !== 0));
       if (x.n !== 0) f.appendChild(el("figcaption", "", H.people[personOf(key)]));
       ui.people.appendChild(f);
     });
@@ -119,7 +144,7 @@
           b = button("hm-pick", undefined, o.right);
           b.dataset.name = H.people[personOf(key)];
           b.setAttribute("aria-label", "Picture " + (i + 1));
-          b.appendChild(picture(key, false));
+          b.appendChild(pictures(key, x.o, false));
           b.appendChild(el("span", "hm-pick-name"));
         } else {
           b = button("hm-word", o.c, o.right);
@@ -141,7 +166,7 @@
   function sayOn() { return !sayBox || sayBox.checked; }
   function spoken() {
     var x = st.items[st.i].x;
-    return x.q + (st.answered ? " " + x.w : "");
+    return x.q + " " + (st.answered ? x.w : "");
   }
   function showWhy(text) {
     ui.why.textContent = text;
@@ -168,10 +193,11 @@
       setStatus(idk ? (st.wrong ? "That's it. Nobody can tell!" : "Yes! Nobody can tell. A star.") :
         st.wrong ? "You got it!" : "Yes! A star.");
       ui.hear.hidden = false;
-      if (sayOn()) G.say(spoken());
+      if (sayOn()) G.say(x.w);
       ui.next.hidden = false;
       ui.next.textContent = st.i === st.items.length - 1 ? "See the stars" : "Next";
       ui.next.focus({ preventScroll: true });
+      goOn();
     } else if (idk) {
       // Saying so is fine: a clue to read, and the star is still there.
       b.disabled = true;
@@ -189,6 +215,7 @@
   }
 
   function next() {
+    window.clearTimeout(timer);
     if (st.i < st.items.length - 1) { st.i++; show(); return; }
     var got = G.drawStars(ui.stars, st.marks, st.items.length);
     ui.people.hidden = true;
@@ -252,7 +279,7 @@
     var b = e.target.closest(".rd-choices button, .hm-idk");
     if (b) answer(b);
   });
-  ui.hear.addEventListener("click", function () { note.hide(); G.say(spoken(), note.show); });
+  ui.hear.addEventListener("click", function () { note.hide(); G.say(spoken(), note.show); if (st.answered && !ui.next.hidden) goOn(); });
   ui.next.addEventListener("click", next);
   ui.fresh.addEventListener("click", newRound);
   document.addEventListener("keydown", function (e) {

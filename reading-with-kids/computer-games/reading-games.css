@@ -277,3 +277,13 @@
 /* Three pictures stay on one row on a phone. */
 .rd-choices.is-pictures { flex-wrap: nowrap; }
 .rd-choices.is-pictures .rd-pic { min-width: 0; padding: 0; }
+
+/* Hamilton: each person as a photo and a painting, side by side, or one above
+   the other where there are several people. */
+.hm-pair { display: flex; gap: 0.4rem; }
+.hm-person .hm-pair:not(.is-one) { width: min(18rem, 100%); margin: 0 auto; }
+.hm-person:has(.hm-pair:not(.is-one)) { flex-basis: 18rem; }
+.hm-pair img { flex: 1 1 0; min-width: 0; }
+.hm-pick .hm-pair, .hm-people.is-many .hm-pair { flex-direction: column; }
+.hm-pick .hm-pair:not(.is-one) img, .hm-people.is-many .hm-pair img { flex: none; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.hm-people.is-many .hm-person { flex: 0 1 8rem; }

@@ -18,7 +18,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="reading-games.css?v=202612301">
+<link rel="stylesheet" href="reading-games.css?v=202612302">
 <div id="hm-game" class="rd-game">
   <div class="rd-board">
     <div class="rd-stars" aria-live="polite"></div>
@@ -47,12 +47,12 @@ resources:
 <div id="hm-options" class="rd-game rd-settings">
   <div class="rd-levels"></div>
   <p class="rd-level-note"></p>
-  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say each question once it is answered</label>
+  <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say the line that explains the answer</label>
 </div>
 <script src="phonics-words.js"></script>
-<script src="reading-games.js?v=202612301"></script>
-<script src="hamilton-questions.js?v=202612301"></script>
-<script src="hamilton.js?v=202612301"></script>
+<script src="reading-games.js?v=202612302"></script>
+<script src="hamilton-questions.js?v=202612302"></script>
+<script src="hamilton.js?v=202612302"></script>
 ```
 
 - **Level** goes from 1 to 6. Levels 1 to 3 are about what the pictures show
@@ -61,15 +61,19 @@ resources:
   history, and level 6 has longer questions about bigger ideas, slavery and
   the duel among them.
 - **Practise** keeps to the chosen level, or mixes in every easier one.
-- **Say each question** has the computer read the question aloud after the
-  child has answered, with the line that explains the answer.
+- **Say the line** has the computer read the explaining line aloud after a
+  right answer. **Hear it** reads the question as well.
 
 ## How a Game Goes
 
 A round is eight questions. The child reads each one and answers yes or no,
-picks one of a few answers, or taps a picture. The names under the pictures
+picks one of a few answers, or taps a person. Each person is shown twice: as
+played in the show, and in a painting. A question about just one of the
+pictures, such as the color of a coat, shows only that one. The names under the pictures
 are left off when the question is who somebody is. After the answer, a line
-in the yellow box gives a bit more to read.
+in the yellow box gives a bit more to read. After a right answer
+the next question comes up on its own a moment later. Next goes there
+sooner.
 
 **I don't know** is there on some questions. Two in every round cannot be
 answered by anyone, such as what is in Burr's hand when his hand is not in
