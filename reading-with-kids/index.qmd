@@ -3,41 +3,23 @@ title: "Reading with Kids"
 toc: false
 ---
 
-Phonics games for a child who is learning to read, to play alongside a
-grown-up. The first three games share 36 levels, in the order most phonics programs teach
-the patterns in kindergarten and first grade, UFLI Foundations among them:
-short vowels first, then two letters that make one sound, blends, word endings
-such as *ng* and *tch*, silent e, vowel teams such as *igh* and *ou*, vowels
-with r such as *wor* in *world*, and tricky spellings such as *kn* and *wh*.
-Each of the three can practise one sound on its own, or mix the chosen level with every
-easier one.
+Games for a child who is learning to read, to play alongside a grown-up.
 
-## Computer Games
+::: {.big-buttons}
+[[📖]{.pic} **Read It** Read a word and tap its picture](computer-games/read-it.qmd)
+[[🧱]{.pic} **Build It** Hear a word and build it from letters](computer-games/build-it.qmd)
+[[🔎]{.pic} **Sound Hunt** Find all the words with the same sound](computer-games/sound-hunt.qmd)
+[[🎩]{.pic} **Hamilton** Read about the people in the musical](computer-games/hamilton.qmd)
+[[🍿]{.pic} **Movie Night** Read about Star Wars, Toy Story, WALL-E and more](computer-games/movie-night.qmd)
+[[⭐]{.pic} **Star Wars Trivia** Listen to a question and tap the answer](computer-games/star-wars-trivia.qmd)
+[[🤪]{.pic} **Silly Sentences** Make a sentence and watch it happen](computer-games/silly-sentences.qmd)
+:::
 
-- [Read It](computer-games/read-it.qmd). The child reads a word, with its
-  sounds marked and the pattern in colour, and taps the picture that matches.
-  Each round ends with three short yes-or-no questions to read, some about
-  Buzz, Rex, Hulk or Han. Plays in a browser on a phone, a tablet or a
-  computer.
-- [Build It](computer-games/build-it.qmd). The child hears a word, sees its
-  picture, and builds the word from letter tiles, one sound in each box.
-  Scores stars the same way as Read It.
-- [Sound Hunt](computer-games/sound-hunt.qmd). A sentence uses one sound over
-  and over, such as "The bright light at night is so high." The child taps
-  every word with the sound, then reads the sentence aloud.
-- [Hamilton](computer-games/hamilton.qmd). Questions to read about the people
-  in the musical *Hamilton* and the history behind it, with their pictures,
-  in six levels from "Is this Burr?" to big ideas. Sometimes the right answer
-  is "I don't know."
-- [Movie Night](computer-games/movie-night.qmd). Words, sentences and riddles
-  about Star Wars, Monsters, Inc., Monsters University, Toy Story 1 to 5,
-  WALL-E and Lightyear, in three levels from "Is Hamm a pig?" to "What does
-  Lotso smell like?"
-- [Star Wars Trivia](computer-games/star-wars-trivia.qmd). The computer asks a
-  question aloud about one of the first three movies, and the child taps an
-  answer, a picture with a few words to read. Three levels, from "Who talks in
-  beeps?" to "Why does Luke throw his lightsaber away?"
-- [Silly Sentences](computer-games/silly-sentences.qmd). The child picks words to
-  make a sentence, and a picture acts it out: "The mad pig hops on the bus."
-  Or the child reads a mission such as "Put Rex in the tub" and builds the
-  picture. Uses the same 36 levels as the first three games.
+## For Grown-Ups
+
+Read It, Build It, Sound Hunt and Silly Sentences share 36 levels, in the order
+most phonics programs teach the patterns in kindergarten and first grade, UFLI
+Foundations among them: short vowels first, then two letters that make one
+sound, blends, word endings such as *ng* and *tch*, silent e, vowel teams such
+as *igh* and *ou*, vowels with r such as *wor* in *world*, and tricky spellings
+such as *kn* and *wh*.

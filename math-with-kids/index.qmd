@@ -8,45 +8,27 @@ made the first worksheets and the first game with Claude, for my daughter.
 
 ## Computer Games
 
-- [Skip-Counting Hop](computer-games/skip-counting.qmd). A character hops along
-  a row of stones and the child types the next number, counting up or down by
-  any number from 1 to 9. Plays in a browser on a phone, a tablet or a
-  computer.
-- [Flash Cards](computer-games/flash-cards.qmd). One adding, taking-away,
-  times or dividing fact at a time, at three levels, with a review at the end of
-  the round of the cards missed. Scores stars the same way as Skip-Counting
-  Hop.
-- [Potion Shop](computer-games/potion-shop.qmd). A customer orders a potion with
-  an exact number of drops, and the child pours from bottles of different sizes
-  to make it. Four levels, from numbers that add up to 10 to equal groups.
-- [Sudoku](computer-games/sudoku.qmd). A new puzzle every time, at eight levels,
-  from a 4 × 4 grid with 5 empty squares to a full 9 × 9. Guesses go in the
-  corners of a square, and a Check button shows which numbers are wrong.
+::: {.big-buttons}
+[[🐸]{.pic} **Skip-Counting Hop** Hop along the stones by 2s, 3s and more](computer-games/skip-counting.qmd)
+[[🃏]{.pic} **Flash Cards** Add, take away, times and divide](computer-games/flash-cards.qmd)
+[[🧪]{.pic} **Potion Shop** Pour the right number of drops](computer-games/potion-shop.qmd)
+[[🔢]{.pic} **Sudoku** Number puzzles, from small to full size](computer-games/sudoku.qmd)
+:::
 
 ## Worksheets
 
-Each worksheet is five pages on US Letter paper: four missions of six word
-problems, with pictures to count, and an answer key for the grown-up on the
-last page. The answer key also suggests what to change when a problem is too
-easy or too hard. The problems are written to be read aloud by a grown-up
-sitting alongside.
+::: {.big-buttons}
+[[🌟]{.pic} **Jedi Math Academy 1** Adding and taking away within 20, counting by 3s, 5s and 10s](worksheets/jedi-math-academy-level-1.pdf)
+[[🚀]{.pic} **Jedi Math Academy 2** Across 10, times tables, and a code to crack](worksheets/jedi-math-academy-level-2.pdf)
+:::
 
-- [Jedi Math Academy, Level 1](worksheets/jedi-math-academy-level-1.pdf).
-  Adding and taking away within 20, equal groups as a first look at multiplying
-  (5 × 2, 3 × 4, 4 × 5), counting by 3s, 5s and 10s, and sharing fairly. In the
-  last mission the child writes a problem for the grown-up to solve.
-- [Jedi Math Academy, Level 2](worksheets/jedi-math-academy-level-2.pdf).
-  Adding and taking away across 10 by making a 10 first, missing-number
-  problems, times tables up to 5 × 5 and 7 × 10, counting by 3s, 4s and 5s,
-  two-step problems, and a code to crack with the answers.
+Each worksheet is a five-page PDF: four missions of six word problems to read
+aloud together, and an answer key that says what to change when a problem is too
+easy or too hard.
 
 ## Curricula
 
-- [Math Skills by Grade](curricula/math-skills-by-grade.qmd). What the Common
-  Core standards expect in each grade from kindergarten to grade 5, where skip
-  counting sits among them, and free curricula that follow them.
-- [Beast Academy Online](https://beastacademy.com/). A paid math curriculum
-  from Art of Problem Solving for ages 6 to 13, in five levels, taught through
-  comics and puzzles. It runs in a browser on a computer or a tablet. Beast
-  Academy says it is not for phones, since the student pages need a screen at
-  least 800 × 600 pixels.
+::: {.big-buttons}
+[[📋]{.pic} **Math Skills by Grade** What the Common Core expects, kindergarten to grade 5](curricula/math-skills-by-grade.qmd)
+[[👾]{.pic} **Beast Academy Online** A paid curriculum of comics and puzzles, ages 6 to 13. Needs a computer or tablet](https://beastacademy.com/)
+:::

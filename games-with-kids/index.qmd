@@ -3,14 +3,10 @@ title: "Games with Kids"
 toc: false
 ---
 
-Games to play at home with a child, other than the ones in
-[Math with Kids](../math-with-kids/index.qmd),
+::: {.big-buttons}
+[[🤖]{.pic} **WALL·E's Robot Path** Line up arrows to steer WALL·E to the plant](computer-games/robot-path.qmd)
+:::
+
+There are more games in [Math with Kids](../math-with-kids/index.qmd),
 [Reading with Kids](../reading-with-kids/index.qmd) and
 [Music with Kids](https://belementaryschool.com).
-
-## Computer Games
-
-- [WALL·E's Robot Path](computer-games/robot-path.qmd). The child lines up arrow
-  cards to steer WALL·E past the trash to the plant, then presses Go and
-  watches the plan run. Four levels, the last two with a repeat card. Needs
-  almost no reading.

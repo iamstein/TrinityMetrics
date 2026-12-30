@@ -287,3 +287,53 @@
   background: #e1eefb;
   border-color: #1a5fb4;
 }
+
+/* The page for each lesson category: one big button per game or page, with a
+   large picture, the name, and a few words saying what it is. Coloured round
+   the rainbow in order, as the music games are. */
+.big-buttons p {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.big-buttons a {
+  --bb: #e0352b;
+  --bb-tint: #fde4e2;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  grid-template-rows: auto 1fr;
+  column-gap: 1rem;
+  align-content: center;
+  min-height: 7.5rem;
+  padding: 1rem 1.1rem;
+  border: 3px solid var(--bb);
+  border-radius: 1.2rem;
+  background: var(--bb-tint);
+  color: #333;
+  text-decoration: none;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.big-buttons a .pic {
+  grid-row: 1 / span 2;
+  align-self: center;
+  text-align: center;
+  font-size: 3.6rem;
+  line-height: 1;
+}
+.big-buttons a strong {
+  align-self: end;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: #1c1c1c;
+  margin-bottom: 0.2rem;
+}
+.big-buttons a:hover,
+.big-buttons a:focus-visible { background: #fff; }
+.big-buttons a:nth-child(7n+2) { --bb: #e8741c; --bb-tint: #fdecdb; }
+.big-buttons a:nth-child(7n+3) { --bb: #e5b400; --bb-tint: #fff6c9; }
+.big-buttons a:nth-child(7n+4) { --bb: #3fae5a; --bb-tint: #e2f5e4; }
+.big-buttons a:nth-child(7n+5) { --bb: #2b7fc4; --bb-tint: #dfeefa; }
+.big-buttons a:nth-child(7n+6) { --bb: #5a4fcf; --bb-tint: #e8e6fa; }
+.big-buttons a:nth-child(7n+7) { --bb: #a24bb0; --bb-tint: #f4e3f6; }

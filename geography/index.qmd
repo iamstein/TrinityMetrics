@@ -3,17 +3,10 @@ title: "Geography"
 toc: false
 ---
 
-Map quizzes, played in a browser on a phone, a tablet or a computer.
-
-- [Countries of the World](countries.qmd). Find a named country on the map,
-  or name the country shown in a darker colour, for the whole world or one continent
-  at a time.
-  - [Learn the countries in the order of the song Yakko's World](countries.html?mode=learn&order=song&speak=on),
-    from Animaniacs, one at a time with each name read aloud.
-- [Massachusetts](massachusetts.qmd). The 351 cities and towns and the major
-  roads, for metro Boston or the whole state: learn them one at a time, find
-  them on the map, or name them.
-- [Boston](boston.qmd). The 26 neighbourhoods of Boston, from Allston to
-  West Roxbury, with what each is known for and where its name comes from.
-- [Newton](newton.qmd). The fourteen villages of Newton, from Auburndale to
-  West Newton, each shaded with a dot at its village centre.
+::: {.big-buttons}
+[[🌍]{.pic} **Countries of the World** Find or name each country on the map](countries.qmd)
+[[🎵]{.pic} **Yakko's World** Learn the countries in the order of the Animaniacs song](countries.html?mode=learn&order=song&speak=on)
+[[🦞]{.pic} **Massachusetts** The 351 cities and towns, and the major roads](massachusetts.qmd)
+[[🏙️]{.pic} **Boston** The 26 neighbourhoods, and what each is known for](boston.qmd)
+[[🏡]{.pic} **Newton** The fourteen villages, from Auburndale to West Newton](newton.qmd)
+:::
