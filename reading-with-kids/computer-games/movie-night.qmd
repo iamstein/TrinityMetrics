@@ -46,7 +46,7 @@ resources:
 <script src="phonics-words.js"></script>
 <script src="reading-games.js?v=202612301"></script>
 <script src="movie-questions.js?v=202612302"></script>
-<script src="movie-game.js?v=202612302"></script>
+<script src="movie-game.js?v=202612303"></script>
 ```
 
 - **Level** sets how hard the reading is. Level 1 is mostly three-letter
@@ -69,7 +69,9 @@ kinds:
 - **A sentence with a gap**, such as "Buzz has big ___."
 - **A question with a few answers**, such as "I have 1 big eye. Who am I?"
 
-After the answer comes one more line to read, in the yellow box. No picture
+After the answer comes one more line to read, in the yellow box. After a right
+answer and a short pause, the next card comes up on its own. **Next** goes
+there sooner. No picture
 gives the answer away first, so the words have to be read.
 
 A star is for a right answer on the first try. **Hear it** appears after a

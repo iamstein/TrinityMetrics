@@ -22,7 +22,8 @@
   var movie = G.stored(MOVIE_KEY, "all");
   if (!M.movies.some(function (m) { return m.id === movie; })) movie = "all";
   var sayBox = opts.querySelector(".rd-say");
-  var seen = {}, st = null;
+  var seen = {}, st = null, timer = 0, synth = window.speechSynthesis;
+  function sayOn() { return !sayBox || sayBox.checked; }
 
   var HEART = {}, NAMES = {};
   Object.keys(G.HEART).concat(M.heart).forEach(function (w) { HEART[w] = true; });
@@ -118,7 +119,22 @@
 
   function setStatus(t) { ui.status.textContent = t; }
 
+  // After a right answer the next card comes up on its own: once the card has
+  // been said, or after time to read the yellow box.
+  function goOn() {
+    window.clearTimeout(timer);
+    var x = st.items[st.i].x, t0 = Date.now(), least = 1500 + (sayOn() ? 0 : 35 * x.w.length);
+    (function wait() {
+      timer = window.setTimeout(function () {
+        var gone = Date.now() - t0, talking = synth && (synth.speaking || synth.pending);
+        if (gone < least || (talking && gone < 15000)) { wait(); return; }
+        timer = window.setTimeout(next, talking ? 0 : 700);
+      }, 200);
+    })();
+  }
+
   function show() {
+    window.clearTimeout(timer);
     var item = st.items[st.i], x = item.x;
     st.wrong = 0;
     st.answered = false;
@@ -181,13 +197,15 @@
     ui.why.appendChild(drawText(x.w));
     ui.why.hidden = false;
     setStatus(st.wrong ? "You got it! Read the yellow box." : "A star! Read the yellow box.");
-    if (!sayBox || sayBox.checked) G.say(spoken());
+    if (sayOn()) G.say(spoken());
     ui.next.hidden = false;
     ui.next.textContent = st.i === st.items.length - 1 ? "See the stars" : "Next";
     ui.next.focus({ preventScroll: true });
+    goOn();
   }
 
   function next() {
+    window.clearTimeout(timer);
     if (st.i < st.items.length - 1) { st.i++; show(); return; }
     var got = G.drawStars(ui.stars, st.marks, st.items.length);
     ui.tag.hidden = true;
@@ -249,7 +267,7 @@
     var b = e.target.closest("button");
     if (b) answer(b);
   });
-  ui.hear.addEventListener("click", function () { note.hide(); G.say(spoken(), note.show); });
+  ui.hear.addEventListener("click", function () { note.hide(); G.say(spoken(), note.show); if (st.answered && !ui.next.hidden) goOn(); });
   ui.next.addEventListener("click", next);
   ui.fresh.addEventListener("click", newRound);
   document.addEventListener("keydown", function (e) {
