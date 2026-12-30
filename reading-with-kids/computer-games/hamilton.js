@@ -14,7 +14,8 @@
   var root = document.getElementById("hm-game"), opts = document.getElementById("hm-options");
   if (!H || !G || !root) return;
   var el = G.el, shuffle = G.shuffle;
-  var ROUND = 8, LEVEL_KEY = "reading-hamilton-level", MODE_KEY = "reading-hamilton-mode";
+  var ROUND = 8, LEVEL_KEY = "reading-hamilton-level", MODE_KEY = "reading-hamilton-mode",
+      NAME_KEY = "reading-hamilton-name";
   function q(sel) { return root.querySelector(sel); }
   var ui = {
     stars: q(".rd-stars"), card: q(".rd-card"), people: q(".hm-people"), question: q(".hm-text"),
@@ -25,30 +26,38 @@
   var note = G.soundNote(root);
   var level = Math.min(H.levels.length, Math.max(1, parseInt(G.stored(LEVEL_KEY, "1"), 10) || 1));
   var mode = G.stored(MODE_KEY, "one") === "mix" ? "mix" : "one";
+  // The Star Wars option: Hamilton is called Skywalker everywhere in the game.
+  // A link ending in ?name=skywalker (or hamilton) starts it that way.
+  var asked = (/[?&]name=(skywalker|hamilton)\b/i.exec(window.location.search) || [])[1];
+  var hero = (asked || G.stored(NAME_KEY, "hamilton")).toLowerCase() === "skywalker" ? "skywalker" : "hamilton";
+  if (asked) G.store(NAME_KEY, hero);
+  function named(text) { return hero === "skywalker" ? text.replace(/Hamilton/g, "Skywalker") : text; }
+  function nameOf(key) { return named(H.people[personOf(key)]); }
   var sayBox = opts.querySelector(".rd-say");
   var st = null;
 
   // ---- drawing ------------------------------------------------------------
   function personOf(key) { return key.replace("*", ""); }
-  function picture(key, named) {
+  function picture(key, withName) {
     var img = el("img");
     img.src = "hamilton/" + personOf(key) + (key.indexOf("*") > 0 ? "-painting" : "") + ".jpg";
     img.width = 390;
     img.height = 520;
-    img.alt = named ? H.people[personOf(key)] : key.indexOf("*") > 0 ? "A painting of a person" : "A person in the show";
+    img.alt = withName ? nameOf(key) : key.indexOf("*") > 0 ? "A painting of a person" : "A person in the show";
     return img;
   }
   // A person as the photo and the painting together, or, for a question
   // about one of them, that one.
-  function pictures(key, one, named) {
+  function pictures(key, one, withName) {
     var box = el("span", "hm-pair" + (one ? " is-one" : ""));
-    (one ? [key] : [personOf(key), personOf(key) + "*"]).forEach(function (k) { box.appendChild(picture(k, named)); });
+    (one ? [key] : [personOf(key), personOf(key) + "*"]).forEach(function (k) { box.appendChild(picture(k, withName)); });
     return box;
   }
   // Names in bold, and on the first two levels heart words marked as in the
   // other reading games.
   function drawText(text, hearts) {
     var p = el("p", "rd-sentence hm-question" + (text.length > 60 ? " is-long" : ""));
+    text = named(text);
     text.split(" ").forEach(function (tok, i) {
       if (i) p.appendChild(document.createTextNode(" "));
       var m = tok.match(/^([A-Za-z'-]+)(.*)$/), word = m ? m[1] : tok, tail = m ? m[2] : "";
@@ -129,7 +138,7 @@
     who.forEach(function (key) {
       var f = el("figure", "hm-person");
       f.appendChild(pictures(key, x.o, x.n !== 0));
-      if (x.n !== 0) f.appendChild(el("figcaption", "", H.people[personOf(key)]));
+      if (x.n !== 0) f.appendChild(el("figcaption", "", nameOf(key)));
       ui.people.appendChild(f);
     });
     ui.question.appendChild(drawText(x.q, item.lv <= 2));
@@ -142,12 +151,12 @@
         if (pics) {
           var key = o.c.slice(1);
           b = button("hm-pick", undefined, o.right);
-          b.dataset.name = H.people[personOf(key)];
+          b.dataset.name = nameOf(key);
           b.setAttribute("aria-label", "Picture " + (i + 1));
           b.appendChild(pictures(key, x.o, false));
           b.appendChild(el("span", "hm-pick-name"));
         } else {
-          b = button("hm-word", o.c, o.right);
+          b = button("hm-word", named(o.c), o.right);
         }
         ui.choices.appendChild(b);
       });
@@ -166,10 +175,10 @@
   function sayOn() { return !sayBox || sayBox.checked; }
   function spoken() {
     var x = st.items[st.i].x;
-    return x.q + " " + (st.answered ? x.w : "");
+    return named(x.q + " " + (st.answered ? x.w : ""));
   }
   function showWhy(text) {
-    ui.why.textContent = text;
+    ui.why.textContent = named(text);
     ui.why.hidden = false;
   }
   // The names under the picture buttons, once the question is answered.
@@ -193,7 +202,7 @@
       setStatus(idk ? (st.wrong ? "That's it. Nobody can tell!" : "Yes! Nobody can tell. A star.") :
         st.wrong ? "You got it!" : "Yes! A star.");
       ui.hear.hidden = false;
-      if (sayOn()) G.say(x.w);
+      if (sayOn()) G.say(named(x.w));
       ui.next.hidden = false;
       ui.next.textContent = st.i === st.items.length - 1 ? "See the stars" : "Next";
       ui.next.focus({ preventScroll: true });
@@ -261,7 +270,7 @@
   function describe() {
     var lv = H.levels[level - 1];
     opts.querySelector(".rd-level-note").textContent = "Level " + level + " of " + H.levels.length + ": " +
-      lv.name.toLowerCase() + ", such as \"" + lv.eg + "\"" +
+      lv.name.toLowerCase() + ", such as \"" + named(lv.eg) + "\"" +
       (mode === "mix" && level > 1 ? " Mixed with every easier level." : "");
   }
   var box = opts.querySelector(".rd-levels");
@@ -269,6 +278,11 @@
     level, function (v) { level = v; G.store(LEVEL_KEY, String(v)); }));
   box.appendChild(row("Practise", [["one", "Just this level"], ["mix", "Mix with easier levels"]],
     mode, function (v) { mode = v; G.store(MODE_KEY, v); }));
+  var title = document.querySelector("h1.title");
+  function setTitle() { if (title) title.textContent = named("Hamilton"); }
+  box.appendChild(row("Name", [["hamilton", "Hamilton"], ["skywalker", "⭐ Star Wars: Skywalker"]],
+    hero, function (v) { hero = v; G.store(NAME_KEY, v); setTitle(); }));
+  setTitle();
   if (sayBox) {
     sayBox.checked = G.stored(G.SAY_KEY, "on") === "on";
     sayBox.addEventListener("change", function () { G.store(G.SAY_KEY, sayBox.checked ? "on" : "off"); });

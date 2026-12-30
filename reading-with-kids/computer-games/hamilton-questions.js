@@ -18,7 +18,7 @@ window.HAMILTON = {
     hamilton: "Hamilton", burr: "Burr", eliza: "Eliza", washington: "Washington",
     jefferson: "Jefferson", madison: "Madison", laurens: "Laurens", seabury: "Seabury"
   },
-  names: ["Hamilton", "Hamilton's", "Burr", "Eliza", "Eliza's", "Washington", "Jefferson", "Jefferson's",
+  names: ["Hamilton", "Hamilton's", "Skywalker", "Skywalker's", "Burr", "Eliza", "Eliza's", "Washington", "Jefferson", "Jefferson's",
           "Madison", "Laurens", "Seabury", "Lafayette", "Philip", "Angelica", "Peggy", "Hercules", "Mulligan"],
   levels: [
     { label: "1", name: "Short words", eg: "Has Hamilton got a hat?", qs: [
@@ -91,7 +91,7 @@ window.HAMILTON = {
       { p: ["washington"], q: "What does Washington teach the country in his last song?", c: ["how to say goodbye", "how to dance", "how to cook"], w: "He stops being president and goes home." },
       { p: ["hamilton", "burr"], q: "Are Hamilton and Burr friends for the whole show?", a: false, w: "They start out as friends. At the end they fight a duel." },
       { p: ["jefferson", "hamilton"], q: "Do Jefferson and Hamilton agree in their rap battles?", a: false, w: "They argue about money and about helping France." },
-      { o: 1, p: ["hamilton"], q: "The man in this picture wrote the show! What is his name?", c: ["Lin-Manuel Miranda", "George Washington", "Luke Skywalker"], w: "Lin-Manuel Miranda wrote it, and he played Hamilton too.", n: 0 },
+      { o: 1, p: ["hamilton"], q: "The man in this picture wrote the show! What is his name?", c: ["Lin-Manuel Miranda", "George Washington", "Han Solo"], w: "Lin-Manuel Miranda wrote it, and he played Hamilton too.", n: 0 },
       { q: "Who sings first and starts to tell the story?", c: ["@burr", "@seabury", "@madison"], w: "Burr starts the show, and he tells us how it will end." },
       { q: "Who is left to tell Hamilton's story at the end?", c: ["@eliza", "@washington", "@laurens"], w: "Eliza lived a long life and told his story." },
       { o: 1, p: ["eliza"], q: "What did this actor eat before the show?", c: ["soup", "toast", "an apple"], a: "?", w: "The picture does not tell us." },

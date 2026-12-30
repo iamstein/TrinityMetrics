@@ -18,7 +18,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="reading-games.css?v=202612302">
+<link rel="stylesheet" href="reading-games.css?v=202612303">
 <div id="hm-game" class="rd-game">
   <div class="rd-board">
     <div class="rd-stars" aria-live="polite"></div>
@@ -50,9 +50,9 @@ resources:
   <label class="rd-say-row"><input type="checkbox" class="rd-say" checked> Say the line that explains the answer</label>
 </div>
 <script src="phonics-words.js"></script>
-<script src="reading-games.js?v=202612302"></script>
-<script src="hamilton-questions.js?v=202612302"></script>
-<script src="hamilton.js?v=202612302"></script>
+<script src="reading-games.js?v=202612303"></script>
+<script src="hamilton-questions.js?v=202612303"></script>
+<script src="hamilton.js?v=202612303"></script>
 ```
 
 - **Level** goes from 1 to 6. Levels 1 to 3 are about what the pictures show
@@ -61,6 +61,10 @@ resources:
   history, and level 6 has longer questions about bigger ideas, slavery and
   the duel among them.
 - **Practise** keeps to the chosen level, or mixes in every easier one.
+- **Name** has a Star Wars option, which calls Hamilton *Skywalker* all
+  through the game: in the questions, the answers, under the pictures and
+  aloud. The link [Hamilton as Skywalker](hamilton.html?name=skywalker)
+  starts the game that way.
 - **Say the line** has the computer read the explaining line aloud after a
   right answer. **Hear it** reads the question as well.
 
