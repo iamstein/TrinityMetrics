@@ -45,8 +45,8 @@ resources:
 </div>
 <script src="phonics-words.js"></script>
 <script src="reading-games.js?v=202612301"></script>
-<script src="movie-questions.js?v=202612304"></script>
-<script src="movie-game.js?v=202612304"></script>
+<script src="movie-questions.js?v=202612305"></script>
+<script src="movie-game.js?v=202612305"></script>
 ```
 
 - **Level** sets how hard the reading is. Level 1 is mostly three-letter
@@ -54,8 +54,9 @@ resources:
   *stuck*, heart words, and names. Level 2
   adds words such as *green*, *wings* and *snake*. Level 3 has longer
   sentences and longer words.
-- **Movie** keeps a round to one movie, or mixes all six. Toy Story covers
-  all five films, so it gives away a little of each.
+- **Movie** keeps a round to one movie, or mixes all seven. Toy Story covers
+  the first four films, and Toy Story 5 has a button of its own. The cards
+  give away some of each story.
 - **Say each card** has the computer read the card aloud after the child has
   answered, with the line in the yellow box.
 

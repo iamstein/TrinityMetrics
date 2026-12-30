@@ -1,4 +1,4 @@
-// Movie Night: read words and sentences about six movies. The cards are in
+// Movie Night: read words and sentences about seven movies. The cards are in
 // movie-questions.js; speech, stars and helpers come from reading-games.js.
 //
 // A round draws from one movie or from all of them. Cards already seen, on
