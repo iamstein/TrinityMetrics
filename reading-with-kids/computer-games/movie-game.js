@@ -1,8 +1,8 @@
 // Movie Night: read words and sentences about six movies. The cards are in
 // movie-questions.js; speech, stars and helpers come from reading-games.js.
 //
-// A round draws from one movie or from all of them. Cards already seen since
-// the page opened come back only once the rest have been used.
+// A round draws from one movie or from all of them. Cards already seen, on
+// this visit or an earlier one, come back only once the rest have been used.
 (function () {
   "use strict";
   var M = window.MOVIES, G = window.READING_GAMES;
@@ -10,7 +10,7 @@
   if (!M || !G || !root) return;
   var el = G.el, shuffle = G.shuffle;
   var ROUND = 8, MAX_YES_NO = 3, MAX_WORDS = 3;
-  var LEVEL_KEY = "reading-movies-level", MOVIE_KEY = "reading-movies-movie";
+  var LEVEL_KEY = "reading-movies-level", MOVIE_KEY = "reading-movies-movie", SEEN_KEY = "reading-movies-seen";
   var BLANK = "___";
   function q(sel) { return root.querySelector(sel); }
   var ui = {
@@ -22,7 +22,11 @@
   var movie = G.stored(MOVIE_KEY, "all");
   if (!M.movies.some(function (m) { return m.id === movie; })) movie = "all";
   var sayBox = opts.querySelector(".rd-say");
-  var seen = {}, st = null, timer = 0, synth = window.speechSynthesis;
+  // When each card last came up, as a count, kept in the browser.
+  var seen;
+  try { seen = JSON.parse(G.stored(SEEN_KEY, "{}")) || {}; } catch (e) { seen = {}; }
+  seen[""] = seen[""] || 0;
+  var st = null, timer = 0, synth = window.speechSynthesis;
   function sayOn() { return !sayBox || sayBox.checked; }
 
   var HEART = {}, NAMES = {};
@@ -92,8 +96,7 @@
   function newRound() {
     var piles = shuffle(M.movies.filter(function (m) { return movie === "all" || m.id === movie; })).map(function (m) {
       var cards = shuffle(m.levels[level - 1]).map(function (x) { return { m: m, x: x }; });
-      return cards.filter(function (it) { return !seen[keyOf(it.x)]; })
-        .concat(cards.filter(function (it) { return seen[keyOf(it.x)]; }));
+      return cards.sort(function (a, b) { return (seen[keyOf(a.x)] || 0) - (seen[keyOf(b.x)] || 0); });
     });
     var room = { word: MAX_WORDS, yesno: MAX_YES_NO, pick: ROUND }, items = [], used = {}, moved = true;
     while (items.length < ROUND && moved) {
@@ -104,7 +107,7 @@
           var it = pile[i], key = keyOf(it.x), kind = kindOf(it.x);
           if (used[key] || room[kind] === 0) continue;
           used[key] = true;
-          seen[key] = true;
+          seen[key] = ++seen[""];
           room[kind]--;
           items.push(it);
           pile.splice(i, 1);
@@ -113,6 +116,7 @@
         }
       });
     }
+    G.store(SEEN_KEY, JSON.stringify(seen));
     st = { items: shuffle(items), i: 0, marks: [], wrong: 0, answered: false };
     show();
   }

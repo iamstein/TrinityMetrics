@@ -45,12 +45,13 @@ resources:
 </div>
 <script src="phonics-words.js"></script>
 <script src="reading-games.js?v=202612301"></script>
-<script src="movie-questions.js?v=202612302"></script>
-<script src="movie-game.js?v=202612303"></script>
+<script src="movie-questions.js?v=202612304"></script>
+<script src="movie-game.js?v=202612304"></script>
 ```
 
 - **Level** sets how hard the reading is. Level 1 is mostly three-letter
-  words, the sounds *sh*, *ch*, *th* and *ck*, heart words, and names. Level 2
+  words, the sounds *sh*, *ch*, *th* and *ck*, a few words such as *club* and
+  *stuck*, heart words, and names. Level 2
   adds words such as *green*, *wings* and *snake*. Level 3 has longer
   sentences and longer words.
 - **Movie** keeps a round to one movie, or mixes all six. Toy Story covers
@@ -76,8 +77,8 @@ gives the answer away first, so the words have to be read.
 
 A star is for a right answer on the first try. **Hear it** appears after a
 wrong answer, and after a right one. The end of the round lists the cards to
-read again together. **New round** brings cards that have not come up yet,
-until they run out.
+read again together. Each level has about 300 cards, and **New round** brings
+ones that have not come up yet, until they run out.
 
 In levels 1 and 2, purple words with a heart are heart words, learned by
 heart. **Bold words** are names, and a grown-up may need to help with those.
