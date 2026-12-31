@@ -13,6 +13,7 @@ made the first worksheets and the first game with Claude, for my daughter.
 [[🃏]{.pic} **Flash Cards** Add, take away, times and divide](computer-games/flash-cards.qmd)
 [[🧪]{.pic} **Potion Shop** Pour the right number of drops](computer-games/potion-shop.qmd)
 [[🔢]{.pic} **Sudoku** Number puzzles, from small to full size](computer-games/sudoku.qmd)
+[[🐙]{.pic} **Inka Knows Who** A mind-reading book, to tap or to print and fold](computer-games/mind-reader.qmd)
 :::
 
 ## Worksheets

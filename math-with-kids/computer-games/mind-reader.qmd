@@ -1,0 +1,167 @@
+---
+title: "Inka Knows Who"
+description-meta: "A mind-reading book to play on the screen or print and fold. Pick a friend, answer two questions, and Inka the octopus knows who it is."
+toc: false
+resources:
+  - mind-reader-art.js
+  - mind-reader-book.js
+  - mind-reader-pictures.js
+  - mind-reader.js
+  - mind-reader-print.html
+---
+
+::: {.game-switcher}
+[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · [Flash Cards](flash-cards.qmd) · [Potion Shop](potion-shop.qmd) · [Sudoku](sudoku.qmd) · **Inka Knows Who**
+:::
+
+```{=html}
+<div id="mr-book" class="mr-book">
+  <div class="mr-art"></div>
+  <div class="mr-stage" tabindex="-1"></div>
+  <p class="mr-status" role="status" aria-live="polite"></p>
+  <div class="mr-bar">
+    <button type="button" class="mr-back" hidden>Back</button>
+    <button type="button" class="mr-read" aria-pressed="false">🔊 Read to me</button>
+    <button type="button" class="mr-next">Next</button>
+  </div>
+</div>
+
+<style>
+.mr-book, .mr-options {
+  --mr-ink: #145f97;
+  --mr-accent: #1e9ad6;
+  margin: 1rem auto;
+  font-size: 1.1rem;
+  touch-action: manipulation;
+}
+.mr-book { max-width: min(34rem, calc(86vh * 0.635)); min-width: min(100%, 18rem); scroll-margin-top: 4.5rem; }
+.mr-book [hidden], .mr-options [hidden] { display: none; }
+.mr-book button, .mr-options button {
+  font: inherit;
+  border: 2px solid var(--mr-accent);
+  background: #fff;
+  color: var(--mr-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.mr-stage {
+  position: relative;
+  aspect-ratio: 522 / 822;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 1.3rem;
+  box-shadow: 0 3px 14px rgba(20, 30, 60, 0.28);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.mr-stage:focus { outline: none; }
+.mr-stage.is-open { cursor: pointer; }
+.mr-stage a { text-decoration: none; }
+.mr-page { display: block; width: 100%; height: 100%; }
+.mr-row, .mr-again { cursor: pointer; transition: transform 0.15s; }
+.mr-row:hover { transform: translateX(3px); }
+.mr-row:active { transform: translateX(8px); }
+.mr-row:focus-visible, .mr-again:focus-visible { outline: 4px solid #145f97; outline-offset: 1px; border-radius: 2rem; }
+.mr-stage.is-turning .mr-page { animation: mr-turn 0.45s ease-out; transform-origin: left center; }
+@keyframes mr-turn { from { transform: perspective(1400px) rotateY(-55deg); opacity: 0.3; } to { transform: none; opacity: 1; } }
+.mr-stage.is-thinking .mr-page { visibility: hidden; }
+.mr-hmm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #33407a; }
+.mr-hmm svg { width: 62%; animation: mr-wiggle 0.6s ease-in-out infinite alternate; }
+.mr-hmm p { margin: 1rem 0 0; color: #fff; font: bold 2.4rem "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; }
+@keyframes mr-wiggle { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-4%); } }
+.mr-stage.is-found .mr-pop { animation: mr-pop 0.8s cubic-bezier(0.2, 1.6, 0.4, 1); transform-origin: 275px 372px; }
+@keyframes mr-pop { from { transform: scale(0.1) rotate(-160deg); } to { transform: none; } }
+.mr-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mr-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; }
+.mr-bar button, .mr-tools button { min-height: 2.8rem; padding: 0 0.9rem; }
+.mr-book .mr-read[aria-pressed="true"] { background: var(--mr-accent); color: #fff; }
+.mr-book .mr-next { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.mr-tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.mr-note { min-height: 1.6rem; margin: 0.5rem 0; font-size: 0.95rem; opacity: 0.85; }
+.mr-friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.6rem; }
+.mr-friend { position: relative; text-align: center; font-size: 0.85rem; }
+.mr-options .mr-friend > button:first-child { display: block; width: 100%; padding: 0.3rem; border-color: #b9c6d6; }
+.mr-options .mr-friend.is-own > button:first-child { border-color: #2e9e5b; }
+.mr-friend svg { display: block; width: 100%; }
+.mr-friend input { width: 100%; margin-top: 0.2rem; padding: 0.15rem 0.3rem; font: inherit; border: 1px solid #b9c6d6; border-radius: 0.35rem; background: #fff; color: #222; }
+.mr-options .mr-off { position: absolute; top: -0.4rem; right: -0.4rem; width: 1.7rem; height: 1.7rem; padding: 0; line-height: 1; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .mr-stage .mr-page, .mr-stage .mr-pop, .mr-hmm svg { animation: none !important; }
+  .mr-row { transition: none; }
+}
+</style>
+```
+
+## Settings
+
+### Use Your Own Pictures
+
+Tap a friend to swap it for a picture of your own, such as a photo of a favorite
+toy or a drawing. **Choose pictures** takes many at once and fills the friends in
+order. The file name becomes the friend's name, and you can change it in the box
+under the picture. Any friend you leave alone stays as drawn.
+
+```{=html}
+<div id="mr-options" class="mr-options">
+  <div class="mr-tools">
+    <button type="button" class="mr-choose">Choose pictures</button>
+    <button type="button" class="mr-clear" hidden>Put the drawings back</button>
+    <input type="file" accept="image/*" multiple hidden>
+  </div>
+  <p class="mr-note" role="status"></p>
+  <div class="mr-friends"></div>
+</div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="mind-reader-book.js?v=202612311"></script>
+<script src="mind-reader-pictures.js?v=202612311"></script>
+<script src="mind-reader.js?v=202612311"></script>
+```
+
+The pictures stay in this browser on this device. They are not sent to the site,
+and nobody else can see them.
+
+## Print the Book
+
+- [Booklet to fold](../worksheets/inka-knows-who-booklet.pdf). 12 sheets of US
+  Letter paper make a 48-page book. Print on both sides, landscape, flipped on
+  the short edge, at 100% size. Keep the sheets in order, fold the stack down the
+  middle, and staple the fold. A long-reach stapler gets there, and so does a
+  needle and thread.
+- [One page at a time](../worksheets/inka-knows-who-pages.pdf). The same 48 pages
+  in order, for a tablet or for a binder.
+- [Booklet with your own pictures](mind-reader-print.html?layout=booklet). Uses
+  the pictures chosen above, and has to be opened in the same browser. The same
+  print settings apply.
+
+The page numbers are the same on the screen and on paper.
+
+## How the Book Goes
+
+Inka is an octopus who can read minds. The child picks one of 36 friends and
+keeps it secret, then answers two questions by tapping: which rocket is the
+friend on, and which submarine is it on after they all move. Then Inka says who
+it is.
+
+In the printed book the child turns to the page number on the nose of the rocket
+or the submarine. **Read to me** reads each page aloud until it is tapped again.
+
+If Inka names the wrong friend, one of the answers was a different row. Go back
+to the rockets and try the same friend again.
+
+## How the Trick Works
+
+Each rocket carries 6 friends, so the first answer leaves 6. On the next page
+those 6 are on 6 different submarines, so the second answer leaves 1. Six
+rockets with 6 friends each make 6 × 6 = 36 friends, and no two friends have the
+same pair of answers.
+
+Once the child wants to know how Inka does it, try these:
+
+- Pick two friends on the same rocket. Are they ever on the same submarine on
+  the next page?
+- What could Inka know if she asked only one question?
+- How many friends could she tell apart with three questions? (6 × 6 × 6 = 216.)
+
+The idea comes from Marianna Coppo's picture book
+[*The Book That Can Read Your Mind*](https://www.chroniclebooks.com/products/the-book-that-can-read-your-mind).
+The friends, the pictures and the words here are new.
