@@ -32,6 +32,8 @@
   /* ---- the book ---- */
   function wanted() {
     var m = /^#page-(\d+)$/.exec(location.hash), n = m ? +m[1] : 1;
+    /* a link to another part of this web page leaves the book as it is */
+    if (!m && location.hash && now) return now;
     return n >= 1 && n <= BOOK.pages ? n : 1;
   }
   function turnTo(n) { location.hash = "#page-" + n; }

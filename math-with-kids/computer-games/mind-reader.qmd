@@ -8,6 +8,8 @@ resources:
   - mind-reader-pictures.js
   - mind-reader.js
   - mind-reader-print.html
+  - mind-reader-video.mp4
+  - mind-reader-video.jpg
 ---
 
 ::: {.game-switcher}
@@ -24,6 +26,7 @@ resources:
     <button type="button" class="mr-read" aria-pressed="false">🔊 Read to me</button>
     <button type="button" class="mr-next">Next</button>
   </div>
+  <p class="mr-watch"><a href="#watch-how-it-works">▶ Watch how it works</a></p>
 </div>
 
 <style>
@@ -76,6 +79,8 @@ resources:
 .mr-bar button, .mr-tools button { min-height: 2.8rem; padding: 0 0.9rem; }
 .mr-book .mr-read[aria-pressed="true"] { background: var(--mr-accent); color: #fff; }
 .mr-book .mr-next { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.mr-watch { margin: 0.8rem 0 0; text-align: center; }
+.mr-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 0.8rem; background: #2c3870; }
 .mr-tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .mr-note { min-height: 1.6rem; margin: 0.5rem 0; font-size: 0.95rem; opacity: 0.85; }
 .mr-friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.6rem; }
@@ -114,7 +119,7 @@ under the picture. Any friend you leave alone stays as drawn.
 <script src="mind-reader-art.js?v=202612311"></script>
 <script src="mind-reader-book.js?v=202612311"></script>
 <script src="mind-reader-pictures.js?v=202612311"></script>
-<script src="mind-reader.js?v=202612311"></script>
+<script src="mind-reader.js?v=202612312"></script>
 ```
 
 The pictures stay in this browser on this device. They are not sent to the site,
@@ -143,10 +148,23 @@ friend on, and which submarine is it on after they all move. Then Inka says who
 it is.
 
 In the printed book the child turns to the page number on the nose of the rocket
-or the submarine. **Read to me** reads each page aloud until it is tapped again.
+or the submarine. On the screen, **Read to me** reads each page aloud until it is
+tapped again.
 
 If Inka names the wrong friend, one of the answers was a different row. Go back
 to the rockets and try the same friend again.
+
+### Watch How It Works
+
+```{=html}
+<video class="mr-video" controls playsinline preload="none" poster="mind-reader-video.jpg" aria-label="How to play, print and fold Inka Knows Who, and how the trick works">
+  <source src="mind-reader-video.mp4" type="video/mp4">
+</video>
+```
+
+The video is 78 seconds long, with captions. The first 45 seconds cover playing,
+printing and folding. Then a stop sign comes up, and after it the video gives away
+the secret, so pause there to keep the magic going.
 
 ## How the Trick Works
 

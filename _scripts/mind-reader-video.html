@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inka Knows Who: the video, drawn one frame at a time</title>
+<!-- The pictures for the explainer video. build-mind-reader-video.py opens this
+     page, calls start(times) once with the start and end of each spoken line,
+     then frame(t) for every moment and takes a picture of each. Everything on
+     the stage is worked out from t alone, so frames can be drawn in any order. -->
+<style>
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { display: block; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div id="art"></div>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" font-family="'Chalkboard SE','Comic Sans MS',sans-serif"></svg>
+<script src="../math-with-kids/computer-games/mind-reader-art.js"></script>
+<script src="../math-with-kids/computer-games/mind-reader-book.js"></script>
+<script>
+(function () {
+  "use strict";
+  var ART = window.MindReaderArt, BOOK = window.MindReaderBook, DEAL = BOOK.deal, INK = ART.ink;
+  var stage = document.getElementById("stage"), book = BOOK.make({});
+  var COLORS = ["#f2545b", "#f79d3c", "#f8d244", "#5cbf6a", "#4aa3e0", "#a47fe0"];
+  var FUZZ = ART.friends.map(function (f) { return f.id; }).indexOf("fuzz");
+  var ROCKET = DEAL.from[FUZZ];
+  var RSEAT = DEAL.rockets[ROCKET].indexOf(FUZZ);
+  var SUB = DEAL.subs[ROCKET].map(function (row) { return row.indexOf(FUZZ) >= 0; }).indexOf(true);
+  var SSEAT = DEAL.subs[ROCKET][SUB].indexOf(FUZZ);
+  var L = {}, END = 0;
+  document.getElementById("art").innerHTML = ART.defs();
+
+  /* ---- time ---- */
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(x) { x = clamp(x); return x * x * (3 - 2 * x); }
+  function go(t, a, d) { return ease((t - a) / d); }
+  function pop(t, a, d) { var x = clamp((t - a) / (d || 0.5)); return x === 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2); }
+  function mix(a, b, k) { return a + (b - a) * k; }
+  function rnd(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+
+  /* ---- drawing ---- */
+  var LINE = 'stroke="' + INK + '" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  function g(inside, move, alpha) {
+    return "<g" + (move ? ' transform="' + move + '"' : "") + (alpha === undefined ? "" : ' opacity="' + clamp(alpha).toFixed(3) + '"') + ">" + inside + "</g>";
+  }
+  function at(x, y, s, turn) { return "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + (turn || 0).toFixed(2) + ") scale(" + (s === undefined ? 1 : s).toFixed(4) + ")"; }
+  function rect(x, y, w, h, r, fill, more) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + fill + '" ' + (more || "") + "/>"; }
+  function path(d, fill, more) { return '<path d="' + d + '" fill="' + fill + '" ' + (more === undefined ? LINE : more) + "/>"; }
+  function ring(x, y, r, color, w, more) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="' + w + '" ' + (more || "") + "/>"; }
+  function words(x, y, size, s, fill, more) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" text-anchor="middle" fill="' + (fill || INK) + '" ' + (more || 'font-weight="bold"') + ">" + s.replace(/&/g, "&amp;") + "</text>";
+  }
+  function friend(f, x, y, size) { return '<use href="#mr-' + ART.friends[f].id + '" x="' + (x - size / 2) + '" y="' + (y - size / 2) + '" width="' + size + '" height="' + size + '"/>'; }
+  function inka(mood, x, y, w, turn) {
+    return g('<use href="#mr-inka-' + mood + '" x="' + -w / 2 + '" y="' + -w * 0.53 + '" width="' + w + '" height="' + w * 1.06 + '"/>', at(x, y, 1, turn));
+  }
+  function star(x, y, r, fill, turn) { return '<path d="' + ART.burst(x, y, 5, r, r * 0.45, turn || 0) + '" fill="' + fill + '"/>'; }
+
+  var saved = {};
+  /* a page of the book, 550 by 850, with its corner at 0, 0 */
+  function page(n) {
+    return saved[n] || (saved[n] = rect(7, 9, 550, 850, 6, INK, 'opacity="0.18"') +
+      book.page(n).replace("<svg ", '<svg x="0" y="0" width="550" height="850" '));
+  }
+
+  /* clear: a box to keep free of stars, behind words */
+  function night(t, clear) {
+    var s = rect(0, 0, 1920, 1080, 0, "#2c3870"), i, x, y;
+    for (i = 0; i < 46; i++) {
+      x = rnd(i) * 1920; y = rnd(i + 90) * 1000;
+      if (clear && x > clear[0] && y > clear[1] && x < clear[2] && y < clear[3]) continue;
+      s += star(x, y, 6 + 11 * rnd(i + 200) * (0.75 + 0.25 * Math.sin(t * 2.2 + i * 1.7)), i % 4 ? "#ffd84d" : "#fff", i);
+    }
+    return s;
+  }
+  function plain(color) { return rect(0, 0, 1920, 1080, 0, color); }
+
+  /* The pointer is Inka's star. It comes in, taps, and leaves a ring. */
+  function wand(t, tap, x, y) {
+    var k = go(t, tap - 0.7, 0.6), off = go(t, tap + 0.9, 0.4), dip = Math.max(0, 1 - Math.abs(t - tap) / 0.14), wave = clamp((t - tap) / 0.7);
+    if (t < tap - 0.7 || t > tap + 1.3) return "";
+    var px = mix(x + 420, x + 20, k), py = mix(y + 330, y + 16, k);
+    return (t > tap ? ring(x, y, 40 + 130 * wave, "#ffd84d", 14 * (1 - wave) + 0.1) : "") +
+      g(path("M16 24L70 120", "none", 'stroke="' + INK + '" stroke-width="16" stroke-linecap="round"') +
+        '<path d="' + ART.burst(0, 0, 5, 46, 21) + '" fill="#ffd84d" ' + LINE + "/>", at(px, py, 1 - 0.2 * dip), 1 - off);
+  }
+
+  /* ---- the book scenes ---- */
+  var RY = [132, 46], SY = [130, 51], STEP = 103;
+  function seat(i) { return 87 + i * 64; }
+  function camera(keys, t) {
+    var i, a, b, k, out = {}, name;
+    for (i = 0; i < keys.length - 1 && t > keys[i + 1].t; i++);
+    a = keys[i]; b = keys[Math.min(i + 1, keys.length - 1)];
+    k = a === b ? 1 : go(t, b.t - b.d, b.d);
+    for (name in a) if (name !== "t" && name !== "d") out[name] = mix(a[name], b[name], k);
+    return out;
+  }
+  function theBook(t) {
+    var p = L.pick.s, r = L.rocket.s, m = L.moved.s;
+    var turn = go(t, m - 0.5, 0.6), rowR = RY[0] + ROCKET * STEP, rowS = SY[0] + SUB * STEP;
+    var full = { px: 275, py: 425, k: 1.03, sx: 1290, sy: 452 };
+    function key(t0, d, v) { return { t: t0 + d, d: d, px: v.px, py: v.py, k: v.k, sx: v.sx, sy: v.sy }; }
+    var nearR = { px: 275, py: rowR + RY[1] + 45, k: 2.3, sx: 960, sy: 440 }, nearS = { px: 275, py: rowS + SY[1] - 25, k: 2.3, sx: 960, sy: 440 };
+    var c = camera([key(p - 2, 0.1, full), key(r + 0.1, 0.9, nearR), key(m + 0.35, 0.9, full), key(m + 3.25, 0.9, nearS)], t);
+    var move = "translate(" + (c.sx - c.px * c.k).toFixed(2) + " " + (c.sy - c.py * c.k).toFixed(2) + ") scale(" + c.k.toFixed(4) + ")";
+    function onScreen(x, y) { return [c.sx + (x - c.px) * c.k, c.sy + (y - c.py) * c.k]; }
+    function dim(row, top, tall, pale, alpha) {
+      var s = "", i;
+      for (i = 0; i < 6; i++) if (i !== row) s += rect(25, top + i * STEP - 3, 500, tall, 10, pale, 'opacity="' + (0.78 * alpha).toFixed(3) + '"');
+      return s;
+    }
+    function around(x, y, start, stop) {
+      var k = pop(t, start, 0.45) * (1 - go(t, stop, 0.3));
+      return k > 0.01 ? ring(x, y, (37 + 1.5 * Math.sin(t * 6)) * k, "#f0203f", 5.5) : "";
+    }
+    function beat(x, y, start, stop) {
+      if (t < start || t > stop) return "";
+      var k = ((t - start) % 0.8) / 0.8;
+      return ring(x, y, 28 + 20 * k, "#f0203f", 7 * (1 - k) + 0.1) + ring(x, y, 28, "#f0203f", 5);
+    }
+    var s = plain("#cfd9f6"), slide = (c.k - 1.03) / 1.27, i;
+    if (slide < 0.99) {
+      s += g(inka(t < m ? "think" : "hi", 430, 560, 560, 2 * Math.sin(t * 1.6)), at(-1000 * slide, 0));
+      var card = pop(t, p + 2.5, 0.5);
+      if (card > 0.01) s += g(rect(-120, -120, 240, 240, 34, "#fff", LINE) + friend(FUZZ, 0, -14, 178) + words(0, 104, 40, "Fuzz"), "translate(" + (735 - 1000 * slide).toFixed(1) + " 190) scale(" + card.toFixed(3) + ") rotate(5)");
+    }
+    var three = page(3) + dim(ROCKET, RY[0], 98, "#e6ebfa", go(t, r + 1.6, 0.4)) +
+      around(seat(RSEAT), rowR + RY[1], p + 2.5, m - 0.6) + beat(477, rowR + RY[1], r + 4.2, m - 0.4);
+    var four = page(4) + dim(SUB, SY[0], 98, "#fde4e4", go(t, m + 3.7, 0.5)) +
+      around(seat(SSEAT), rowS + SY[1], m + 2.0, L.hmm.s + 1) + beat(477, rowS + SY[1], m + 5.35, L.hmm.s + 1);
+    var both = turn < 1 ? (turn > 0 ? four : "") + g(three, "scale(" + Math.max(0.001, 1 - turn).toFixed(4) + " 1) skewY(" + (-7 * Math.sin(Math.PI * turn)).toFixed(2) + ")") : four;
+    s += g(both, move);
+    var tap = onScreen(seat(RSEAT) + 45, rowR + RY[1] + 26);
+    s += wand(t, r + 2.75, tap[0], tap[1]);
+    if (t > m && t < m + 1.1) for (i = 0; i < 34; i++) {
+      var k = (t - m) / 1.1, a = -Math.PI * (0.08 + 0.84 * rnd(i)), v = 500 + 700 * rnd(i + 40);
+      s += '<circle cx="' + (960 + Math.cos(a) * v * k).toFixed(1) + '" cy="' + (840 + Math.sin(a) * v * k + 1100 * k * k).toFixed(1) + '" r="' + (12 + 22 * rnd(i + 80)).toFixed(1) + '" fill="#4aa3e0" stroke="#fff" stroke-width="4" opacity="' + (1 - k * k).toFixed(3) + '"/>';
+    }
+    return s;
+  }
+
+  function hello(t) {
+    var s = night(t, [660, 0, 1260, 330]), show = [0, 8, 14, 20, 24, 31, 11, 5], i, k;
+    for (i = 0; i < 8; i++) {
+      k = pop(t, 0.5 + i * 0.13, 0.5);
+      if (k > 0.01) s += g(friend(show[i], 0, 0, 170), at([150, 330, 150, 330, 1770, 1590, 1770, 1590][i], [180, 400, 620, 800, 180, 400, 620, 800][i] + 9 * Math.sin(t * 2 + i), k));
+    }
+    s += g(words(0, 0, 170, "Inka", "#ffd84d") + words(0, 108, 96, "Knows Who", "#fff"), at(960, 180, pop(t, 0.15, 0.6)));
+    return s + g(inka("hi", 0, 0, 590, 3 * Math.sin(t * 2.4)), at(960, 610, pop(t, 0.3, 0.7)));
+  }
+  function thinking(t) {
+    var s = night(t), i;
+    for (i = 0; i < 3; i++) s += g('<circle r="' + (18 + i * 16) + '" fill="#fff" opacity="0.9"/>', at(640 - i * 95, 330 - i * 85, pop(t, L.hmm.s - 0.1 + i * 0.25, 0.4)));
+    return s + inka("think", 960, 500, 760, 6 * Math.sin(t * 7));
+  }
+  function reveal(t) {
+    var a = L.reveal.s, k = pop(t, a - 0.15, 0.6), s = plain("#ffe3b8"), i, x, u = t - a, colors = COLORS.concat("#fff");
+    s += g('<path d="' + ART.burst(0, 0, 18, 1500, 380) + '" fill="#ffd18a"/>', at(690, 450, 1, t * 8));
+    s += g(g(page(BOOK.pageOf(FUZZ)), "translate(-275 -425)"), at(690, 462, 0.98 * k, -2 * k));
+    s += inka("wow", 1380, 520, 620, 4 * Math.sin(t * 6));
+    for (i = 0; i < 70; i++) {
+      x = rnd(i) * 1920;
+      s += star(x + 40 * Math.sin(t * 3 + i), -60 - 700 * rnd(i + 50) + 620 * Math.max(0, u) + 160 * u * u, 13 + 15 * rnd(i + 20), colors[i % 7], t * 3 + i);
+    }
+    return s;
+  }
+
+  /* six pictures of the kind a child might draw or bring */
+  function crayon(d, color, w, fill) { return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + color + '" stroke-width="' + (w || 6) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  var OWN = [
+    crayon("M22 86V48L50 22L79 47V85Z", "#d9483b") + crayon("M43 85V63H57V84", "#5a3b22") + crayon("M28 56H38M62 56H72", "#2f86c6", 8) + crayon("M8 88H93", "#5cbf6a", 7),
+    crayon("M50 88Q46 70 50 54", "#3f9a45", 7) + crayon("M50 74Q66 74 70 62", "#3f9a45") + crayon("M50 40Q38 14 50 14Q62 14 50 40Q78 28 78 42Q78 54 50 40Q66 64 52 66Q38 66 50 40Q22 54 22 42Q22 28 50 40", "#e0569b", 6, "#ffc4de") + '<circle cx="50" cy="40" r="8" fill="#ffb52e"/>',
+    crayon("M18 50Q42 22 72 50Q42 78 18 50ZM72 50L90 34V66Z", "#2f86c6", 6, "#bfe6ff") + '<circle cx="34" cy="46" r="4.5" fill="#222"/>' + crayon("M50 40Q56 50 50 60", "#2f86c6", 4),
+    crayon("M14 66H86L74 84H26Z", "#8a5a2b", 6, "#d9a066") + crayon("M48 64V14L80 54H48", "#d9483b", 6, "#ffd0c9") + crayon("M8 90Q18 84 28 90T48 90T68 90T90 90", "#2f86c6", 5),
+    crayon("M12 76Q12 26 50 26Q88 26 88 76", "#d9483b", 8) + crayon("M23 76Q23 38 50 38Q77 38 77 76", "#ffb52e", 8) + crayon("M34 76Q34 50 50 50Q66 50 66 76", "#5cbf6a", 8) + crayon("M45 76Q45 62 50 62Q55 62 55 76", "#4aa3e0", 7),
+    crayon("M26 36L24 14L42 26M74 36L76 14L58 26", "#5a4a8a", 6) + crayon("M50 24Q80 24 78 54Q76 80 50 80Q24 80 22 54Q20 24 50 24Z", "#5a4a8a", 6, "#ddd2fb") + '<circle cx="39" cy="48" r="4.5" fill="#222"/><circle cx="61" cy="48" r="4.5" fill="#222"/>' + crayon("M44 60Q50 67 56 60M12 54L30 58M88 54L70 58", "#5a4a8a", 4)
+  ];
+  function everyone(t) {
+    var a = L.all.s, s = plain("#fdf0c4"), i, x, y, k, flip, own, swap = [10, 21, 3, 25, 16, 33];
+    for (i = 0; i < 36; i++) {
+      x = 264 + (i % 9) * 174; y = 120 + Math.floor(i / 9) * 194;
+      k = pop(t, a - 0.3 + i * 0.045, 0.45);
+      if (k < 0.01) continue;
+      own = swap.indexOf(i);
+      flip = own < 0 ? 0 : go(t, a + 2.75 + own * 0.17, 0.5);
+      s += g(rect(-78, -78, 156, 156, 26, flip > 0.5 ? "#fffaf0" : "#fff", LINE) +
+        (flip > 0.5 ? g(OWN[own], "scale(-1 1) translate(-62 -62) scale(1.24)") + rect(-26, -92, 52, 24, 3, "#f0c94a", 'opacity="0.85"') : friend(i, 0, 0, 132)),
+        "translate(" + x + " " + (y + 5 * Math.sin(t * 3 + i)).toFixed(1) + ") scale(" + (k * Math.cos(Math.PI * flip)).toFixed(4) + " " + k.toFixed(4) + ")");
+    }
+    return s;
+  }
+
+  /* ---- printing ---- */
+  function spread(a, b, k) { return g(page(a), "scale(" + k + ")") + g(page(b), "translate(" + 550 * k + " 0) scale(" + k + ")"); }
+  function printing(t) {
+    var a = L.print.s, s = plain("#d5efe6"), i, k, n = 12, w = 0.76, x, y, line, on;
+    s += rect(1022, 800, 846, 26, 12, INK, 'opacity="0.15"');
+    for (i = 0; i < n; i++) {
+      k = go(t, a + 0.2 + i * 0.36, 0.7);
+      if (k <= 0) continue;
+      x = mix(60, 1026 - i * 1.5, k); y = 150 - i * 3;
+      s += g(rect(0, 0, 836, 646, 3, "#fff", 'stroke="#9aa3b8" stroke-width="2"') + (go(t, a + 0.2 + (i + 1) * 0.36, 0.7) < 1 ? spread(2 + 2 * i, 47 - 2 * i, w) : ""), "translate(" + x.toFixed(1) + " " + y + ")");
+    }
+    s += path("M150 170L190 60H730L770 170Z", "#fff") + rect(50, 150, 880, 720, 50, "#8fa0c4", LINE) + rect(50, 150, 880, 110, 50, "#aebcdc", LINE) + rect(905, 210, 40, 560, 12, INK);
+    s += '<circle cx="840" cy="205" r="17" fill="#5cbf6a" ' + LINE + "/>";
+    s += rect(130, 310, 720, 500, 30, "#fff", LINE);
+    line = ["Both sides", "Landscape", "Flip on short edge", "100% size"]; on = [2.0, 2.45, 3.0, 3.9];
+    for (i = 0; i < 4; i++) {
+      s += rect(180, 350 + i * 112, 74, 74, 14, "#e2f5e4", LINE) + '<text x="290" y="' + (406 + i * 112) + '" font-size="52" font-weight="bold" fill="' + INK + '">' + line[i] + "</text>";
+      s += g(path("M-22 2L-6 20L26 -22", "none", 'stroke="#2e9e5b" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"'), at(217, 387 + i * 112, pop(t, a + on[i], 0.35)));
+    }
+    return s;
+  }
+  function folding(t) {
+    var a = L.fold.s, s = plain("#d5efe6"), k = 0.92, w = 550 * k, h = 850 * k, f = go(t, a + 0.25, 1.2), fold = Math.cos(Math.PI * f), y = 50, i, m, shift = -w / 2 * go(t, a + 0.9, 0.9);
+    var out = "";
+    for (i = 5; i > 0; i--) out += rect(i * 2.4, y + i * 2.4, w, h, 3, "#fff", 'stroke="#9aa3b8" stroke-width="2"');
+    if (f < 0.98) for (i = 5; i > 0; i--) out += g(rect(-w, y + i * 2.4, w, h, 3, "#fff", 'stroke="#9aa3b8" stroke-width="2"'), "scale(" + Math.max(0.001, fold).toFixed(4) + " 1)", fold > 0 ? 1 : 0);
+    out += g(page(25), "translate(0 " + y + ") scale(" + k + ")");
+    var lean = "skewY(" + (-9 * Math.sin(Math.PI * f) * (fold > 0 ? 1 : -1)).toFixed(2) + ")";
+    if (fold > 0) out += g(g(page(24), "translate(" + -w + " " + y + ") scale(" + k + ")"), "scale(" + Math.max(0.001, fold).toFixed(4) + " 1) " + lean);
+    else out += g(g(page(1), "translate(0 " + y + ") scale(" + k + ")"), "scale(" + Math.max(0.001, -fold).toFixed(4) + " 1) " + lean);
+    for (i = 0; i < 2; i++) {
+      m = pop(t, a + 1.75 + i * 0.35, 0.3);
+      if (m > 0.01) out += g(path("M16 -34H-7V34H16", "none", 'stroke="#fff" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"') + path("M16 -34H-7V34H16", "none", 'stroke="#5d6780" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"'), at(0, y + h * (0.27 + i * 0.46), m));
+    }
+    s += g(out, "translate(" + (960 + shift).toFixed(1) + " 0)");
+    for (i = 0; i < 12; i++) {
+      m = clamp((t - a - 2.9) / 0.9);
+      if (m > 0 && m < 1) s += star(960 + Math.cos(i * 0.5236) * (300 + 340 * m), 445 + Math.sin(i * 0.5236) * (300 + 240 * m), 34 * (1 - m), i % 2 ? "#ffb52e" : "#e0569b", t * 4);
+    }
+    return s;
+  }
+  function stop(t) {
+    var a = L.stop.s, k = pop(t, a + 1.9, 0.5);
+    return night(t) + inka(t < a + 1.95 ? "hi" : "think", 480, 520, 700, 3 * Math.sin(t * 2.4)) +
+      g(path("M-130 -314H130L314 -130V130L130 314H-130L-314 130V-130Z", "#f2545b", 'stroke="#fff" stroke-width="22" stroke-linejoin="round"') +
+        words(0, 24, 190, "STOP", "#fff") + words(0, 124, 62, "Secret next!", "#fff"), at(1310, 440, k, 3 * Math.sin(t * 3)));
+  }
+
+  /* ---- the secret: the same 36 friends move from rockets, to submarines, to a
+     table with a rocket for every row and a submarine for every column ---- */
+  var W = 124, TALL = 142;
+  function secret(t) {
+    var a = L.six.s, b = L.split.s, c = L.one.s, d = L.table.s, s = plain("#ece8fb"), i, f;
+    var toSub = go(t, b + 0.1, 1.3), toTable = go(t, d - 0.5, 1.2);
+    var pick1 = go(t, a + 2.3, 0.5), pick2 = go(t, c + 0.8, 0.5);
+    for (i = 0; i < 6; i++) {
+      var y = 24 + i * TALL, off = i === ROCKET ? 1 : 1 - 0.85 * pick1, own = i === SUB ? 1 : 1 - 0.85 * pick2;
+      var rk = path("M150 " + (y + 38) + "L118 " + (y + 66) + "L150 " + (y + 94) + "Z", "#ffb52e") + path("M152 " + (y + 6) + "H930Q1060 " + (y + 14) + " 1080 " + (y + 66) + "Q1060 " + (y + 118) + " 930 " + (y + 126) + "H152Q138 " + (y + 126) + " 138 " + (y + 112) + "V" + (y + 20) + "Q138 " + (y + 6) + " 152 " + (y + 6) + "Z", COLORS[i]);
+      var sb = path("M950 " + (y + 12) + "V" + (y - 8) + "H990", "none", 'stroke="' + INK + '" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"') + rect(120, y + 8, 960, 118, 59, COLORS[i], LINE);
+      s += g(rk, "", off * (1 - toSub)) + g(sb, "", own * toSub * (1 - toTable));
+      s += g(path("M-22 -20H14Q34 -14 40 0Q34 14 14 20H-22Z", COLORS[i], 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"') + path("M-24 -10L-38 0L-24 10Z", "#ffb52e", 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"'), at(236, 184 + i * 122, 1.35), toTable);
+      s += g(path("M14 -16V-30H28", "none", 'stroke="' + INK + '" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"') + rect(-38, -17, 76, 36, 18, COLORS[i], 'stroke="' + INK + '" stroke-width="4"'), at(374 + i * 124, 78, 1.25), toTable);
+    }
+    s += g(rect(306, 122, 6 * 124 + 10, 6 * 122 + 10, 24, "#fff", LINE), "", toTable);
+    /* The arrangement on each friend's own submarine page gives its column. */
+    for (f = 0; f < 36; f++) {
+      var r = DEAL.from[f], seat1 = DEAL.rockets[r].indexOf(f), row = 0, col = 0, k;
+      for (k = 0; k < 6; k++) { if (DEAL.subs[ROCKET][k].indexOf(f) >= 0) row = k; if (DEAL.subs[r][k].indexOf(f) >= 0) col = k; }
+      var x1 = 222 + seat1 * W, y1 = 90 + r * TALL, x2 = 222 + DEAL.subs[ROCKET][row].indexOf(f) * W, y2 = 90 + row * TALL;
+      var x = mix(mix(x1, x2, toSub), 373 + col * 124, toTable), yy = mix(mix(y1, y2, toSub), 188 + r * 122, toTable);
+      var mine = r === ROCKET, alpha = mine ? (f === FUZZ ? 1 : 1 - 0.85 * pick2) : 1 - 0.87 * pick1;
+      alpha = mix(alpha, 1, toTable);
+      var big = 1 + (mine && toSub === 1 && t < c ? 0.16 * Math.max(0, Math.sin((t - b - 2.3 - row * 0.16) * 5)) * (t > b + 2.3 + row * 0.16 && t < b + 2.93 + row * 0.16 ? 1 : 0) : 0) +
+        (f === FUZZ ? 0.12 * pick2 * (1 - toTable) : 0) + (toTable === 1 ? 0.14 * Math.max(0, 1 - Math.abs(t - d - 5.3 - (r + col) * 0.11) / 0.25) : 0);
+      var card = mix(mine ? 1 : 0.999, 0, toTable);
+      s += g(rect(-55, -55, 110, 110, 24, "#fff", 'stroke="' + (mine && pick1 > 0.5 ? "#f0203f" : INK) + '" stroke-width="' + (mine ? mix(5, 9, pick1) : 4) + '" opacity="' + card.toFixed(3) + '"') + friend(f, 0, 0, 100), at(x, yy, big), alpha);
+    }
+    /* how many are left */
+    var left = pick2 > 0.5 ? "1" : pick1 > 0.5 ? "6" : "36", hit = Math.max(pop(t, a + 0.3, 0.4) * (t < a + 2.5 ? 1 : 0), pop(t, a + 2.5, 0.4) * (t >= a + 2.5 && t < c + 1.05 ? 1 : 0), pop(t, c + 1.05, 0.4) * (t >= c + 1.05 ? 1 : 0));
+    s += g(words(0, 60, 330, left, left === "1" ? "#f0203f" : INK) + words(0, 160, 74, left === "1" ? "friend left" : left === "6" ? "friends left" : "friends"), at(1490, 420, hit), 1 - toTable);
+    s += g(words(0, 0, 122, "6 × 6 = 36"), at(1480, 440, pop(t, d + 3.2, 0.5)));
+    s += g(words(0, 0, 58, "rockets × submarines", INK, " "), at(1480, 545, pop(t, d + 3.6, 0.4)));
+    return s;
+  }
+  function bye(t) {
+    var a = L.bye.s;
+    return night(t, [960, 680, 1700, 900]) + g(g(page(1), "translate(-275 -425)"), at(560, 468, 0.96 * pop(t, a - 0.4, 0.6), -4)) + inka("wow", 1330, 380, 560, 5 * Math.sin(t * 5)) +
+      g(words(0, 0, 70, "Play it or print it at", "#fff", " ") + words(0, 92, 84, "trinitymetrics.com", "#ffd84d"), at(1330, 770, pop(t, a + 0.5, 0.5)));
+  }
+
+  /* ---- the words along the bottom ---- */
+  function caption(t) {
+    var id, l, on = null;
+    for (id in L) { l = L[id]; if (t >= l.s - 0.12 && t < l.show) on = l; }
+    if (!on) return "";
+    var parts = [], line = "", most = 60;
+    if (on.cap.length > most) most = Math.max(34, Math.ceil(on.cap.length / 2) + 5);
+    on.cap.split(" ").forEach(function (w) { if ((line + " " + w).trim().length > most) { parts.push(line); line = w; } else line = (line + " " + w).trim(); });
+    parts.push(line);
+    var size = 56, tall = parts.length * 68 + 26, longest = Math.max.apply(null, parts.map(function (x) { return x.length; }));
+    var wide = Math.min(1860, longest * size * 0.56 + 90), top = 1062 - tall;
+    return rect(960 - wide / 2, top, wide, tall, 30, "#24203a", 'opacity="0.93"') + parts.map(function (x, i) { return words(960, top + 66 + i * 68, size, x, "#fff"); }).join("");
+  }
+
+  window.start = function (times) {
+    times.lines.forEach(function (l, i) {
+      var next = times.lines[i + 1];
+      L[l.id] = { s: l.s, e: l.e, cap: l.cap, show: Math.min(l.e + 0.5, next ? next.s - 0.12 : l.e + 1.5) };
+    });
+    END = times.end;
+    return document.fonts.ready.then(function () { return END; });
+  };
+  window.frame = function (t) {
+    var scenes = [[0, hello], [L.pick.s - 0.4, theBook], [L.hmm.s - 0.35, thinking], [L.reveal.s - 0.2, reveal], [L.all.s - 0.5, everyone],
+      [L.print.s - 0.5, printing], [L.fold.s - 0.2, folding], [L.stop.s - 0.5, stop], [L.six.s - 0.6, secret], [L.bye.s - 0.5, bye]];
+    var i, out = "", fade = 0.3;
+    for (i = 0; i < scenes.length; i++) {
+      var a = scenes[i][0], b = i + 1 < scenes.length ? scenes[i + 1][0] : END + 1;
+      if (t < a || t >= b + fade) continue;
+      out += g(scenes[i][1](t), "", i ? go(t, a, fade) : 1);
+    }
+    var ends = go(t, END - 0.6, 0.5);
+    stage.innerHTML = out + caption(t) + (ends > 0 ? rect(0, 0, 1920, 1080, 0, "#1b2147", 'opacity="' + ends.toFixed(3) + '"') : "");
+    return true;
+  };
+})();
+</script>
+</body>
+</html>
