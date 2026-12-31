@@ -1,0 +1,136 @@
+/* The shared look of Inka's magic tricks (magic.js and the magic-*.js files). */
+.mg-game, .mg-options {
+  --mg-ink: #145f97;
+  --mg-accent: #1e9ad6;
+  --mg-dark: #33304d;
+  margin: 1rem auto;
+  max-width: 40rem;
+  font-size: 1.1rem;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.mg-game [hidden], .mg-options [hidden] { display: none; }
+.mg-game button, .mg-options button {
+  font: inherit;
+  border: 2px solid var(--mg-accent);
+  background: #fff;
+  color: var(--mg-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+.mg-game button:disabled { opacity: 0.4; cursor: default; }
+.mg-game button:focus-visible, .mg-options button:focus-visible { outline: 3px solid #f0203f; outline-offset: 2px; }
+.mg-options button[aria-pressed="true"], .mg-game .mg-read[aria-pressed="true"] { background: var(--mg-accent); color: #fff; }
+.mg-panel { background: #e8edfb; border-radius: 1.3rem; padding: 0.8rem; color: var(--mg-dark); }
+
+/* Inka and what she says */
+.mg-top { display: grid; grid-template-columns: clamp(4.6rem, 20vw, 7.5rem) 1fr; align-items: center; gap: 1rem; min-height: 8rem; }
+.mg-inka svg { display: block; width: 100%; }
+.mg-inka.is-thinking svg { animation: mg-wiggle 0.5s ease-in-out infinite alternate; }
+.mg-say {
+  position: relative;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: #fff;
+  border: 3px solid var(--mg-dark);
+  border-radius: 1.1rem;
+  font: 700 clamp(1.15rem, 4.6vw, 1.55rem)/1.3 "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif;
+}
+.mg-say::before {
+  content: "";
+  position: absolute;
+  left: -0.75rem;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  background: #fff;
+  border: solid var(--mg-dark);
+  border-width: 0 0 3px 3px;
+  transform: translateY(-50%) rotate(45deg);
+}
+.mg-board { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; min-height: 17rem; padding: 0.8rem 0; }
+.mg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; min-height: 3.3rem; }
+.mg-actions button { min-height: 3.3rem; padding: 0 1.4rem; font-size: 1.2rem; }
+.mg-game .mg-main { background: #2e9e5b; border-color: #2e9e5b; color: #fff; font-weight: 700; }
+.mg-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 0.9rem; }
+.mg-bar button { min-height: 2.6rem; padding: 0 0.9rem; }
+.mg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.mg-row button { min-height: 2.6rem; padding: 0 0.9rem; }
+.mg-label { font-weight: 600; margin-right: 0.25rem; }
+.mg-big { font: 700 7rem/1.1 "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; color: #f0203f; animation: mg-pop 0.6s; }
+.mg-sum { margin: 0; font-size: clamp(1.3rem, 5.5vw, 1.9rem); font-weight: 700; text-align: center; }
+.mg-why { max-width: 32rem; margin: 0; text-align: center; font-size: 1.05rem; }
+.mg-pop { animation: mg-pop 0.5s; }
+
+/* number tiles */
+.mg-tiles { display: grid; gap: 0.35rem; }
+.mg-tile {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #fff;
+  border: 2px solid #b9c3dc;
+  border-radius: 0.7rem;
+  font-weight: 700;
+  color: var(--mg-dark);
+}
+
+/* 1: number cards */
+.mg-card { padding: 0.8rem; background: #fff; border: 5px solid var(--card, #4aa3e0); border-radius: 1.1rem; box-shadow: 0 3px 10px rgba(30, 30, 80, 0.2); }
+.mg-card .mg-tiles { grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
+.mg-card .mg-tile { width: clamp(2.8rem, 14vw, 3.9rem); border: 0; font-size: clamp(1.4rem, 6vw, 2rem); }
+.mg-card.is-small { padding: 0.3rem; border-width: 4px; }
+.mg-card.is-small .mg-tiles { gap: 0.1rem; }
+.mg-card.is-small .mg-tile { width: 1.6rem; font-size: 0.9rem; }
+.mg-card .is-first { border-radius: 50%; box-shadow: 0 0 0 3px #f0203f; color: #f0203f; }
+.mg-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
+
+/* 2: clock */
+.mg-clock { width: min(100%, 21rem); }
+.mg-clock text { font-family: "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; font-weight: 700; text-anchor: middle; fill: #33304d; }
+.mg-star { transition: transform 0.28s ease-out; }
+
+/* 3: steps, and 4: sun and moon */
+.mg-friends { display: grid; gap: 0.4rem; width: min(100%, 23rem); }
+.mg-friend { position: relative; aspect-ratio: 1; padding: 6%; background: #fff; border: 3px solid #b9c3dc; border-radius: 0.9rem; transition: transform 0.5s, opacity 0.5s; }
+.mg-friend svg { display: block; width: 100%; height: 100%; }
+.mg-friend.is-gone { opacity: 0; transform: scale(0.1) rotate(160deg); }
+.mg-friend.is-gold { background: #ffe9a3; }
+.mg-friend.is-blue { background: #bcdcf7; }
+.mg-friend.is-it { border-color: #f0203f; box-shadow: 0 0 0 4px #f0203f; animation: mg-pop 0.6s; }
+.mg-count { position: absolute; right: 3%; bottom: 3%; min-width: 1.7em; font-weight: 700; line-height: 1.7em; text-align: center; background: #fff; border: 2px solid #33304d; border-radius: 1em; font-size: clamp(0.95rem, 4vw, 1.2rem); }
+.mg-flips { display: grid; gap: 0.3rem; width: min(100%, 23rem); }
+.mg-game .mg-flip { position: relative; aspect-ratio: 1; min-width: 0; padding: 5%; border: 3px solid #e3b400; border-radius: 0.8rem; background: #fff3c4; }
+.mg-game .mg-flip.is-moon { border-color: #2c3870; background: #46549a; }
+.mg-game .mg-flip:disabled { opacity: 1; }
+.mg-flip svg { display: block; width: 100%; height: 100%; }
+.mg-flip.is-new { animation: mg-pop 0.5s; }
+.mg-game .mg-flip.is-it { border-color: #f0203f; box-shadow: 0 0 0 4px #f0203f; z-index: 1; }
+.mg-tally { display: grid; place-items: center; font-weight: 700; font-size: clamp(1rem, 4.5vw, 1.4rem); border-radius: 0.6rem; }
+.mg-tally.is-odd { background: #f0203f; color: #fff; }
+.mg-curtain { position: absolute; inset: -0.3rem; z-index: 2; display: grid; place-items: center; border-radius: 1rem; background: repeating-linear-gradient(90deg, #a3282f 0 1.3rem, #c23a41 1.3rem 2.6rem); color: #fff; font: 700 1.7rem "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; }
+.mg-under { position: relative; display: flex; justify-content: center; width: 100%; }
+
+/* 5: envelope */
+.mg-envelope { position: relative; width: 11rem; margin-top: 2.4rem; }
+.mg-envelope svg { display: block; width: 100%; overflow: visible; }
+.mg-envelope .mg-note { transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.mg-envelope.is-open .mg-note { transform: translateY(-62px); }
+.mg-envelope text { font: 700 58px "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; text-anchor: middle; fill: #f0203f; }
+.mg-pick { display: grid; gap: 0.4rem; }
+.mg-game .mg-num { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; width: clamp(3.9rem, 19vw, 5.2rem); aspect-ratio: 1; padding: 0; font-size: 1.9rem; font-weight: 700; line-height: 1; transition: opacity 0.4s, transform 0.4s; }
+.mg-game .mg-num:disabled { opacity: 0.12; transform: scale(0.8); }
+.mg-game .mg-num.is-picked { opacity: 1; transform: none; background: #ffe9a3; border-color: #f0203f; color: #33304d; box-shadow: 0 0 0 3px #f0203f; }
+.mg-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 2.6rem; }
+.mg-dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #5a4fcf; }
+.mg-head { display: grid; place-items: center; font-weight: 700; font-size: 1.4rem; color: #2e7d4a; }
+.mg-head.is-down { color: #b8480a; }
+.mg-pick.is-secret { gap: 0.3rem; }
+.mg-pick.is-secret .mg-num { width: clamp(2.9rem, 14vw, 4rem); font-size: 1.4rem; }
+
+@keyframes mg-pop { 0% { transform: scale(0.3); } 65% { transform: scale(1.15); } 100% { transform: none; } }
+@keyframes mg-wiggle { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mg-game *, .mg-game *::before { animation: none !important; transition: none !important; }
+}

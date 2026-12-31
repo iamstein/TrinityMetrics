@@ -1,0 +1,66 @@
+---
+title: "One Flip"
+description-meta: "Turn over one tile while Inka is not looking. She finds it, and then you learn to find it too."
+toc: false
+resources:
+  - magic.css
+  - magic.js
+  - magic-flip.js
+---
+
+::: {.game-switcher}
+[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · [Stop at Twenty](magic-clock.qmd) · [Hide and Step](magic-steps.qmd) · **One Flip** · [The Sealed Envelope](magic-envelope.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="magic.css?v=202612311">
+<div id="mg-game" class="mg-game"></div>
+```
+
+## Settings
+
+```{=html}
+<div id="mg-options" class="mg-options"></div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="magic.js?v=202612311"></script>
+<script src="magic-flip.js?v=202612311"></script>
+```
+
+| Level | The first pattern | After Inka adds tiles |
+|---|---|---|
+| 3 by 3 | 9 tiles | 16 tiles |
+| 4 by 4 | 16 tiles | 25 tiles |
+| 5 by 5 | 25 tiles | 36 tiles |
+
+## How the Trick Goes
+
+The child taps the tiles to make a pattern of suns and moons. Inka adds one more
+row and one more column. She shuts her eyes, the child turns over one tile, and
+Inka finds it.
+
+**Let me try** trades places. Inka turns over a tile behind a curtain, and the
+child finds it. **Hint** shows how many moons are in each row and column.
+
+**Read to me** reads aloud what Inka says until it is tapped again.
+
+## How the Trick Works
+
+Inka picks her extra tiles so that every row and every column has an even number of
+moons. Turning over one tile adds or takes away one moon, so one row and one
+column now have an odd number. The tile is where that row and that column cross.
+
+Computers use the same idea, called a parity check, to find a mistake in a message
+and fix it.
+
+## Do the Trick Yourself
+
+Use coins, or cards that are different on each side.
+
+1. Ask a friend to lay out 16 coins in four rows of four, heads or tails in any
+   order.
+2. Say you will make it harder. Add a coin to the end of each row so that the row
+   has an even number of heads.
+3. Add a coin to the bottom of each column the same way, the new column too.
+4. Turn around while your friend turns over one coin.
+5. Find the row with an odd number of heads and the column with an odd number of
+   heads. The coin is where they cross.

@@ -1,0 +1,73 @@
+---
+title: "Hide and Step"
+description-meta: "Put a finger on any friend and move the number of steps Inka says. She never sees your finger, and she knows where you end up."
+toc: false
+resources:
+  - magic.css
+  - magic.js
+  - magic-steps.js
+---
+
+::: {.game-switcher}
+[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · [Stop at Twenty](magic-clock.qmd) · **Hide and Step** · [One Flip](magic-flip.qmd) · [The Sealed Envelope](magic-envelope.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="magic.css?v=202612311">
+<div id="mg-game" class="mg-game"></div>
+```
+
+## Settings
+
+```{=html}
+<div id="mg-options" class="mg-options"></div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="magic.js?v=202612311"></script>
+<script src="magic-steps.js?v=202612311"></script>
+```
+
+| Level | The board |
+|---|---|
+| 9 friends | 3 by 3 |
+| 16 friends | 4 by 4, with more moves |
+
+## How the Trick Goes
+
+The child puts a finger on any friend, reads the small number by it, and moves
+that many steps. A step goes up, down, left or right to the next friend. Steps
+can go back the way they came. They can't go corner to corner, and they can't land
+on an empty spot.
+
+Inka takes away friends that the finger is not on and says how many steps to move
+next. At the end one friend is left, and the finger is on it. The game never knows
+where the finger is. Tapping the friends does nothing.
+
+If Inka takes away the friend under the finger, a step was missed. Start over
+and count the steps out loud.
+
+**Read to me** reads aloud what Inka says until it is tapped again.
+
+## How the Trick Works
+
+Color the board like a checkerboard, gold and blue. One step always goes from one
+color to the other. Two steps come back to the same color.
+
+Friends on gold have an even number, 2 or 4, so their fingers end on gold. Friends
+on blue have an odd number, 1 or 3, so their fingers end on gold too. After the
+first move every finger is on gold, and Inka can take away blue friends. After an
+odd number of steps every finger is on blue, and she can take away gold ones.
+
+## Do the Trick Yourself
+
+Lay out nine toys in three rows of three. Remember them by these numbers:
+
+| | | |
+|---|---|---|
+| 1 | 2 | 3 |
+| 4 | 5 | 6 |
+| 7 | 8 | 9 |
+
+1. Turn around. Ask a friend to put a finger on a corner toy or the middle toy.
+2. Say "Move 1 step." Turn back and take away toys 1 and 3.
+3. Say "Move 1 step" again. Take away toys 2, 4 and 6.
+4. Say "Move 1 step" one last time. The finger is on toy 8.

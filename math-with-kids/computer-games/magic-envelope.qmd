@@ -1,0 +1,64 @@
+---
+title: "The Sealed Envelope"
+description-meta: "Tap any numbers you like and add them up. The total is already in the envelope."
+toc: false
+resources:
+  - magic.css
+  - magic.js
+  - magic-envelope.js
+---
+
+::: {.game-switcher}
+[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · [Stop at Twenty](magic-clock.qmd) · [Hide and Step](magic-steps.qmd) · [One Flip](magic-flip.qmd) · **The Sealed Envelope**
+:::
+
+```{=html}
+<link rel="stylesheet" href="magic.css?v=202612311">
+<div id="mg-game" class="mg-game"></div>
+```
+
+## Settings
+
+```{=html}
+<div id="mg-options" class="mg-options"></div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="magic.js?v=202612311"></script>
+<script src="magic-envelope.js?v=202612311"></script>
+```
+
+| Level | The grid | Add up |
+|---|---|---|
+| 3 numbers | 3 by 3, numbers up to 7 | 3 numbers |
+| 4 numbers | 4 by 4, numbers up to 11 | 4 numbers |
+
+## How the Trick Goes
+
+Inka hides a number in the envelope before the child begins. The child taps any
+number in the grid, and the rest of its row and column go away. The child does
+that until no numbers are left to tap, adds the numbers, and opens the envelope.
+
+At the first level each number has dots to count. **Same grid, new picks** keeps the
+grid and the envelope, so the child can try to get a different total.
+
+**Read to me** reads aloud what Inka says until it is tapped again.
+
+## How the Trick Works
+
+Inka makes the grid from numbers along its edge, one for each row and one for each
+column. Every number inside is its row number plus its column number.
+
+Taking away the row and the column each time leaves the child with one number from
+every row and one from every column. Together those use each edge number once, so
+the total is always the sum of the edge numbers.
+
+## Do the Trick Yourself
+
+1. Draw a grid with three rows and three columns. In light pencil, write a small
+   number at the start of each row and at the top of each column.
+2. In each box, write its row number plus its column number. Then rub out the
+   numbers on the edge.
+3. Add up the six edge numbers. Write the total on paper and seal it in an
+   envelope.
+4. Ask a friend to circle any number and cross out the rest of its row and column.
+   Do that three times.
+5. Ask your friend to add the three circled numbers and open the envelope.

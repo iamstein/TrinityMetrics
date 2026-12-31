@@ -13,7 +13,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · [Flash Cards](flash-cards.qmd) · [Potion Shop](potion-shop.qmd) · [Sudoku](sudoku.qmd) · **Inka Knows Who**
+[Magic tricks](../index.qmd#magic-tricks): **Inka Knows Who** · [Secret Number Cards](magic-cards.qmd) · [Stop at Twenty](magic-clock.qmd) · [Hide and Step](magic-steps.qmd) · [One Flip](magic-flip.qmd) · [The Sealed Envelope](magic-envelope.qmd)
 :::
 
 ```{=html}

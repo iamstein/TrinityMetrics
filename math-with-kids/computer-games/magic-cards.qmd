@@ -1,0 +1,66 @@
+---
+title: "Secret Number Cards"
+description-meta: "Think of a number and say which cards it is on. Inka the octopus tells you the number."
+toc: false
+resources:
+  - magic.css
+  - magic.js
+  - magic-cards.js
+---
+
+::: {.game-switcher}
+[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · **Secret Number Cards** · [Stop at Twenty](magic-clock.qmd) · [Hide and Step](magic-steps.qmd) · [One Flip](magic-flip.qmd) · [The Sealed Envelope](magic-envelope.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="magic.css?v=202612311">
+<div id="mg-game" class="mg-game"></div>
+```
+
+## Settings
+
+```{=html}
+<div id="mg-options" class="mg-options"></div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="magic.js?v=202612311"></script>
+<script src="magic-cards.js?v=202612311"></script>
+```
+
+| Level | The secret number | Cards |
+|---|---|---|
+| Up to 7 | 1 to 7 | 3 |
+| Up to 15 | 1 to 15 | 4 |
+| Up to 31 | 1 to 31 | 5 |
+
+## How the Trick Goes
+
+The child thinks of a number and keeps it secret. Inka shows the cards one at a
+time and asks if the number is on each one. After the last card she says the
+number.
+
+If Inka gets it wrong, one of the answers was different from the card. Look at
+the cards again with the same number.
+
+**Read to me** reads aloud what Inka says until it is tapped again.
+
+## How the Trick Works
+
+The first numbers on the cards are 1, 2, 4, 8 and 16, each one double the number
+before. Every number from 1 to 31 is a sum of some of those, in only one way.
+For example, 11 = 1 + 2 + 8. The number 11 is printed on the 1 card, the 2 card
+and the 8 card, and on no others.
+
+Inka adds the first number on every "yes" card. This is binary, the way a
+computer stores numbers.
+
+## Do the Trick Yourself
+
+Print the [number cards](../worksheets/magic-number-cards.pdf) and cut them out.
+One sheet makes five cards, for numbers from 1 to 31.
+
+1. Ask a friend to think of a number from 1 to 31.
+2. Hand over the cards. Ask for every card that has the number on it.
+3. Add the first numbers on those cards. That is the secret number.
+
+For numbers up to 7, use only the cards that start with 1, 2 and 4, and ask for
+a number from 1 to 7.

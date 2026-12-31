@@ -6,7 +6,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · **Flash Cards** · [Potion Shop](potion-shop.qmd) · [Sudoku](sudoku.qmd) · [Inka Knows Who](mind-reader.qmd)
+[Math games](../index.qmd): [Skip-Counting Hop](skip-counting.qmd) · **Flash Cards** · [Potion Shop](potion-shop.qmd) · [Sudoku](sudoku.qmd) · [Magic Tricks](../index.qmd#magic-tricks)
 :::
 
 ```{=html}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Secret Number Cards</title>
+<!-- One sheet of number cards for the trick on magic-cards.qmd. Printed to
+     worksheets/magic-number-cards.pdf by _scripts/build-mind-reader-pdf.sh. -->
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+body { margin: 0; font-family: "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; color: #33304d; }
+.sheet { box-sizing: border-box; width: 8.5in; height: 11in; padding: 0.5in; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 0.25in; }
+.card { box-sizing: border-box; border: 7px solid var(--c); border-radius: 0.25in; padding: 0.15in; display: grid; grid-template-columns: repeat(4, 1fr); place-items: center; font-size: 34px; }
+.card b { width: 1.6em; line-height: 1.6em; text-align: center; }
+.card .f { border-radius: 50%; background: var(--c); color: #fff; }
+.how { padding: 0.1in 0.15in; font-size: 17.5px; line-height: 1.38; }
+.how h1 { margin: 0 0 0.05in; font-size: 25px; line-height: 1.15; }
+.how ol { margin: 0; padding-left: 0.28in; }
+.how li { margin-bottom: 0.05in; }
+</style>
+</head>
+<body>
+<div class="sheet"><div class="card" style="--c:#f2545b"><b class="f">1</b><b>3</b><b>5</b><b>7</b><b>9</b><b>11</b><b>13</b><b>15</b><b>17</b><b>19</b><b>21</b><b>23</b><b>25</b><b>27</b><b>29</b><b>31</b></div><div class="card" style="--c:#f79d3c"><b class="f">2</b><b>3</b><b>6</b><b>7</b><b>10</b><b>11</b><b>14</b><b>15</b><b>18</b><b>19</b><b>22</b><b>23</b><b>26</b><b>27</b><b>30</b><b>31</b></div><div class="card" style="--c:#5cbf6a"><b class="f">4</b><b>5</b><b>6</b><b>7</b><b>12</b><b>13</b><b>14</b><b>15</b><b>20</b><b>21</b><b>22</b><b>23</b><b>28</b><b>29</b><b>30</b><b>31</b></div><div class="card" style="--c:#4aa3e0"><b class="f">8</b><b>9</b><b>10</b><b>11</b><b>12</b><b>13</b><b>14</b><b>15</b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b>29</b><b>30</b><b>31</b></div><div class="card" style="--c:#9a74d8"><b class="f">16</b><b>17</b><b>18</b><b>19</b><b>20</b><b>21</b><b>22</b><b>23</b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b>29</b><b>30</b><b>31</b></div><div class="how"><h1>Secret Number Cards</h1><ol>
+<li>Cut out the five cards. Keep this box for you!</li>
+<li>Ask a friend to think of a number from 1 to 31.</li>
+<li>Ask for every card that has the number on it.</li>
+<li>Add the first numbers on those cards. That is the secret number!</li></ol>
+11 is on the cards that start with 1, 2 and 8, and 1 + 2 + 8 = 11.</div></div>
+</body>
+</html>
