@@ -1,0 +1,39 @@
+---
+title: "Paper Dog Puppet"
+description-meta: "Fold a sheet of paper into a dog hand puppet with a mouth that opens and shuts. A short video, what you need, and the steps."
+toc: false
+---
+
+```{=html}
+<video class="art-video" controls playsinline preload="none" poster="https://cdn.jwplayer.com/v2/media/ky6FP17P/poster.jpg?width=1280" aria-label="How to make a paper dog hand puppet, by Red Ted Art">
+  <source src="https://cdn.jwplayer.com/videos/ky6FP17P-FzyIHBVW.mp4" type="video/mp4">
+</video>
+<style>
+.art-video { display: block; width: 100%; max-width: 48rem; aspect-ratio: 16 / 9; margin: 0 auto 1rem; border-radius: 0.8rem; background: #000; }
+</style>
+```
+
+## What You Need
+
+- 1 sheet of paper, white or colored
+- Scraps of colored paper for the ears, nose and tongue
+- Scissors
+- A glue stick
+- A marker
+
+## Steps
+
+1. Fold the paper in thirds the long way to make a strip. Glue the last flap
+   down.
+2. Fold the strip in half, with the glued flap on the outside.
+3. Fold each end back to the fold you just made. From the side it looks like the
+   letter M. The dip in the middle is the mouth.
+4. Cut out two eyes, two floppy ears, a nose, a tongue and a patch for one eye.
+5. Glue them on. The tongue goes inside the mouth.
+6. Draw a few dots beside the nose.
+7. Put your fingers in the top pocket and your thumb in the bottom one, and make
+   the dog bark.
+
+The video is two and a half minutes long. It was made by Red Ted Art, and their
+[page for this puppet](https://www.redtedart.com/paper-dog-puppet/) has photos of
+each step. That page has ads.

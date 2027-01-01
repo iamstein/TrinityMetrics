@@ -7,6 +7,7 @@ project:
     - "projects/**/*.qmd"
     - "math-with-kids/**/*.qmd"
     - "reading-with-kids/**/*.qmd"
+    - "art-with-kids/**/*.qmd"
     - "games-with-kids/**/*.qmd"
     - "physics/**/*.qmd"
     - "geography/**/*.qmd"
@@ -72,6 +73,8 @@ website:
             text: Reading
           - href: "https://belementaryschool.com"
             text: Music
+          - href: art-with-kids/index.qmd
+            text: Art
           - href: geography/index.qmd
             text: Geography
           - href: physics/index.qmd

@@ -35,7 +35,7 @@ Tools, guides, checklists and talks I've developed and contributed to, that supp
 
 ## Education {.leg-title}
 
-Guides for learning and career development, math, reading and music to do with kids, geography quizzes, and physics simulations.
+Guides for learning and career development, math, reading, music and art to do with kids, geography quizzes, and physics simulations.
 
 - [Learning Guides](guides/index.qmd)
 - [Career Advice](guides/career-advice.qmd)

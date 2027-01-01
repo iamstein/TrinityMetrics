@@ -1,0 +1,8 @@
+---
+title: "Art with Kids"
+toc: false
+---
+
+::: {.big-buttons}
+[[🐶]{.pic} **Paper Dog Puppet** Fold a sheet of paper into a dog with a mouth that opens](paper-dog-puppet.qmd)
+:::
