@@ -9,7 +9,7 @@ resources:
 ---
 
 ::: {.game-switcher}
-[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · [Hide and Step](magic-steps.qmd) · **One Flip** · [The Sealed Envelope](magic-envelope.qmd)
+**One Flip** is in the [archive](../archive.qmd). Magic tricks: [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · [Hide and Step](magic-steps.qmd) · [The Sealed Envelope](magic-envelope.qmd)
 :::
 
 ```{=html}

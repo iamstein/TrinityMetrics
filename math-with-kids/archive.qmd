@@ -1,0 +1,11 @@
+---
+title: "Archive"
+description-meta: "Math games that are no longer on the Math with Kids page. They keep their pages and their URLs."
+toc: false
+---
+
+Games that are no longer on the [Math with Kids](index.qmd) page. They still work.
+
+::: {.big-buttons}
+[[🌙]{.pic} **One Flip** Turn over one tile, and Inka finds it. Then you try](computer-games/magic-flip.qmd)
+:::
