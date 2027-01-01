@@ -1,28 +1,29 @@
 # Discovery queries for the PMx Skills Index (Specification 2, Section 6, step 2).
-month: 2026-11
+month: 2027-01
 code_search:
   query: '"<term>" filename:SKILL.md'
-  note: Totals are the first page's total_count on 2026-11-01; GitHub reported different totals on later
-    pages of the same query.
+  note: Totals are the first page's total_count on 2027-01-01. GitHub reported different totals on later pages of
+    the same query in earlier months. The term PsN matches unrelated text in almost every hit and its hits were
+    not screened.
   hits:
-    clinical pharmacology: 353
-    exposure-response: 152
-    monolix: 119
-    mrgsolve: 28
-    nlmixr2: 113
+    clinical pharmacology: 676
+    exposure-response: 180
+    monolix: 135
+    mrgsolve: 38
+    nlmixr2: 132
     noncompartmental: 0
-    nonmem: 278
-    PBPK: 127
-    pharmacokinetic: 1662
-    pharmacometric: 77
-    pharmacometrics: 34
-    pk-sim: 122
-    PKNCA: 28
-    population pharmacokinetic: 10
-    PsN: 4528
-    pumas: 55
-    rxode2: 65
-    simcyp: 108
+    nonmem: 436
+    PBPK: 186
+    pharmacokinetic: 1948
+    pharmacometric: 197
+    pharmacometrics: 148
+    pk-sim: 135
+    PKNCA: 31
+    population pharmacokinetic: 9
+    PsN: 6880
+    pumas: 68
+    rxode2: 75
+    simcyp: 118
 repository_search:
 - pharmacometrics skills
 - pharmacometric skill
@@ -42,23 +43,23 @@ repository_search:
 - pharmacometrics benchmark llm
 - pumas claude
 repository_search_hits:
-  pharmacometrics skills: 3
+  pharmacometrics skills: 4
   pharmacometric skill: 2
   nonmem skill: 3
   nonmem claude: 1
   monolix skill: 0
-  nlmixr2 skill: 1
+  nlmixr2 skill: 2
   nlmixr2 claude: 1
   pkpd skills: 2
   pharmacokinetics claude skills: 0
-  clinical pharmacology skills: 2
-  pmx skills: 8
+  clinical pharmacology skills: 4
+  pmx skills: 13
   pbpk skill: 1
-  nca skill claude: 3
-  pharmacometrics agent: 5
+  nca skill claude: 4
+  pharmacometrics agent: 10
   pharmacometrics llm: 3
   pharmacometrics benchmark llm: 0
-  pumas claude: 2
+  pumas claude: 4
 known_indexes:
 - AIML-SIG/Agentic-workflows
 - the 2026-10-02 review
@@ -67,9 +68,16 @@ not_searched:
 - GitLab and Codeberg
 - Agent Skills marketplaces
 result:
-  candidate_repositories_from_code_search: 505
-  candidate_repositories_read: 21
-  repositories_cloned: 45
-  skills_scored: 53
-  new_skills: 9
-  evaluation_resources: 3
+  code_search_hits_in_repositories_not_seen_before: 437
+  repositories_not_seen_before: 221
+  merged_as_copies_of_listed_skills: 36 files matching the current version and 46 matching earlier versions of K-Dense
+    skills
+  screened_out_by_term_count: 113 repositories
+  distinct_candidate_files_read: 56
+  repository_search_candidates_read: 10
+  repositories_cloned: '28 listed repositories (the two fixtures among them), 21 candidates, and 89 shallow clones to count skill files in repositories holding copies'
+  skills_scored: 66
+  skills_rescored: 21
+  new_skills: 14
+  removed_skills: 1
+  evaluation_resources: 4

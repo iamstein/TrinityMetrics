@@ -1,36 +1,36 @@
 - title: nlmixr2llm · interop
-  path: https://github.com/nlmixr2/nlmixr2llm/tree/50f236acea6de31ced5780abbb4c27a26c2f88cc/inst/skills/interop
+  path: https://github.com/nlmixr2/nlmixr2llm/tree/634a313086a384aeac07a8e7d8bdd7ac2120f561/inst/skills/interop
   rank: '1'
   library: nlmixr2/nlmixr2llm
   tags: nlmixr2; NONMEM; Monolix; model conversion
-  S: 58.2
+  S: 56.9
   Q: 71.4
   E: 44.7
-  M: 88.8
+  M: 76.0
   U: 30.0
   flags: ⚠️ authors not found
   evidence: '[evidence](curated-list-evidence.html#nlmixr2llm-interop)'
 - title: nlmixr2llm · simulation
-  path: https://github.com/nlmixr2/nlmixr2llm/tree/50f236acea6de31ced5780abbb4c27a26c2f88cc/inst/skills/simulation
+  path: https://github.com/nlmixr2/nlmixr2llm/tree/634a313086a384aeac07a8e7d8bdd7ac2120f561/inst/skills/simulation
   rank: '2'
   library: nlmixr2/nlmixr2llm
   tags: rxode2; simulation
-  S: 48.1
+  S: 46.8
   Q: 57.1
   E: 30.2
-  M: 88.8
+  M: 76.0
   U: 30.0
   flags: ⚠️ authors not found
   evidence: '[evidence](curated-list-evidence.html#nlmixr2llm-simulation)'
 - title: nlmixr2llm · estimation
-  path: https://github.com/nlmixr2/nlmixr2llm/tree/50f236acea6de31ced5780abbb4c27a26c2f88cc/inst/skills/estimation
+  path: https://github.com/nlmixr2/nlmixr2llm/tree/634a313086a384aeac07a8e7d8bdd7ac2120f561/inst/skills/estimation
   rank: '3'
   library: nlmixr2/nlmixr2llm
   tags: nlmixr2; estimation
-  S: 27.8
+  S: 26.7
   Q: 21.4
   E: 13.0
-  M: 88.8
+  M: 78.3
   U: 30.0
   flags: ❌ major error · ⚠️ authors not found
   evidence: '[evidence](curated-list-evidence.html#nlmixr2llm-estimation)'
