@@ -109,6 +109,21 @@
 .mg-curtain { position: absolute; inset: -0.3rem; z-index: 2; display: grid; place-items: center; border-radius: 1rem; background: repeating-linear-gradient(90deg, #a3282f 0 1.3rem, #c23a41 1.3rem 2.6rem); color: #fff; font: 700 1.7rem "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; }
 .mg-under { position: relative; display: flex; justify-content: center; width: 100%; }
 
+/* columns */
+.mg-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; width: min(100%, 25rem); }
+.mg-game .mg-column { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; padding: 0.3rem; border: 3px solid #b9c3dc; border-radius: 1rem; background: #f6f8ff; }
+.mg-game .mg-column:disabled { opacity: 1; }
+.mg-game .mg-column:not(:disabled) { border-color: #2e9e5b; }
+.mg-game .mg-column.is-named { border-color: #f0203f; box-shadow: 0 0 0 3px #f0203f; }
+.mg-one { position: relative; display: block; height: 3rem; background: #fff; border: 2px solid #b9c3dc; border-radius: 0.7rem; }
+.mg-one.is-tall { height: 5rem; }
+.mg-one svg { position: absolute; top: 4%; left: 0; width: 100%; height: 92%; }
+.mg-one.is-gold { background: #ffe08a; border-color: #e3b400; }
+.mg-one.is-out { opacity: 0.25; }
+.mg-one.is-it { z-index: 1; background: #ffe9a3; border-color: #f0203f; box-shadow: 0 0 0 4px #f0203f; animation: mg-pop 0.6s; }
+.mg-here { padding: 0.25rem 0; border-radius: 0.7rem; background: #2e9e5b; color: #fff; font-weight: 700; }
+.mg-column:disabled .mg-here { visibility: hidden; }
+
 /* envelope */
 .mg-envelope { position: relative; width: 11rem; margin-top: 2.4rem; }
 .mg-envelope svg { display: block; width: 100%; overflow: visible; }

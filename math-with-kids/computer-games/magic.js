@@ -1,6 +1,7 @@
 /* The stage that Inka's magic tricks share. Each trick is a file of its own
-   that calls Magic.run({ key, levels, play }). play(m, level) starts a round,
-   and m is the stage:
+   that calls Magic.run({ key, levels, first, play }). first is the level a new
+   player gets, 1 if it is left out. play(m, level) starts a round, and m is the
+   stage:
      m.say(words, mood)   what Inka says; mood is "hi", "think" or "wow"
      m.room(list)         keeps room for the tallest of these sentences, so that
                           the board and the buttons stay put from turn to turn
@@ -8,7 +9,8 @@
      m.act([[label, fn, "main"], ...])   the big buttons
      m.think(fn)          Inka thinks for a moment, then fn runs
      m.later(ms, fn)      runs fn unless the round has been left
-     m.finish(secret)     the buttons at the end of a round */
+     m.finish(secret)     the buttons at the end of a round
+     m.again()            starts a new round */
 (function () {
   "use strict";
 
@@ -46,7 +48,7 @@
   function run(trick) {
     var root = document.getElementById("mg-game"), options = document.getElementById("mg-options");
     var round = 0, words = "", room = [], reading = kept(READ_KEY) === "on", key = "magic-" + trick.key;
-    var level = Math.min(trick.levels.length, Math.max(1, +kept(key) || 1));
+    var level = Math.min(trick.levels.length, Math.max(1, +kept(key) || trick.first || 1));
     var art = el("div", "", window.MindReaderArt.defs());
     var panel = el("div", "mg-panel"), top = el("div", "mg-top"), inka = el("div", "mg-inka"), bubble = el("p", "mg-say");
     var board = el("div", "mg-board"), acts = el("div", "mg-actions"), bar = el("div", "mg-bar");
@@ -64,6 +66,7 @@
     }
     var m = {
       board: board,
+      again: function () { start(); },
       room: function (list) { room = list; fit(); },
       clear: function () { board.innerHTML = ""; },
       say: function (text, mood) {

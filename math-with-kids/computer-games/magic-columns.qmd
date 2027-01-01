@@ -1,0 +1,74 @@
+---
+title: "Three Columns"
+description-meta: "Pick a friend in secret and say which column it is in, three times. Inka finds it. This is the old 21 card trick."
+toc: false
+resources:
+  - magic.css
+  - magic.js
+  - magic-columns.js
+---
+
+::: {.game-switcher}
+[Magic tricks](../index.qmd#magic-tricks): [Inka Knows Who](mind-reader.qmd) · [Secret Number Cards](magic-cards.qmd) · **Three Columns** · [Hide and Step](magic-steps.qmd) · [The Sealed Envelope](magic-envelope.qmd)
+:::
+
+```{=html}
+<link rel="stylesheet" href="magic.css?v=202701012">
+<div id="mg-game" class="mg-game"></div>
+```
+
+## Settings
+
+```{=html}
+<div id="mg-options" class="mg-options"></div>
+<script src="mind-reader-art.js?v=202612311"></script>
+<script src="magic.js?v=202701012"></script>
+<script src="magic-columns.js?v=202701012"></script>
+```
+
+| Level | The columns | Questions |
+|---|---|---|
+| 9 friends | 3 columns of 3 | 2 |
+| 21 friends | 3 columns of 7 | 3 |
+
+## How the Trick Goes
+
+The child picks a friend in secret and taps the column it is in. Inka picks up all
+the friends, puts them down in three new columns, and asks again. After the last
+answer she says who it is.
+
+A tap anywhere in a column tells Inka the column and nothing more. If she names the
+wrong friend, one of the taps was on the wrong column. Play again, and keep a finger
+near the friend while it moves.
+
+**Read to me** reads aloud what Inka says until it is tapped again.
+
+## How the Trick Works
+
+Inka always picks up the child's column in the middle, between the other two. Then
+she deals in rows, left to right, so friends who were together in one column land
+side by side in different columns.
+
+With 21 friends:
+
+1. The first answer leaves 7 friends, the ones in that column.
+2. The next deal spreads those 7 over all three columns. The second answer leaves 2
+   or 3.
+3. The last deal puts each of those in a different column, always in the middle
+   row. The third answer leaves 1.
+
+## Do the Trick Yourself
+
+Use 21 cards from any deck.
+
+1. Deal the cards face up in rows of three, left to right, until there are three
+   columns of 7.
+2. Ask a friend to pick a card in secret and tell you only which column it is in.
+3. Pick up the columns one at a time, with that column in the middle. Keep the
+   cards in each column in order.
+4. Deal them out in rows of three again, and ask which column.
+5. Pick up and deal one more time, and ask one last time.
+6. The card is the 4th one down in that column, right in the middle.
+
+For a bigger finish, pick up the cards once more with that column in the middle.
+Turn the cards over one at a time, and stop at the 11th.
