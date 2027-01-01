@@ -83,6 +83,23 @@ create sections there ahead of need, for the same reason an emptied one comes
 out. Archive listings show `subtitle` and set `categories: false`, since the
 heading already says the category and `Draft` is dropped on the way across.
 
+## Notes and Favorites
+
+`notes/` is Andy's second brain. "Notes", "second brain" and "add this to blog
+posts" with a link all mean that folder. A link he sends goes there unless he
+names another place. `blog/` holds only posts he writes himself.
+
+To add one:
+
+1. Pick the folder from what the link is: `notes/blog-posts/`, `articles/`,
+   `books/`, `podcasts/`, `videos/`, `quotes/` and so on.
+2. Read the source, then write a page in the shape of the newest pages in that
+   folder. Include any thoughts Andy sent with the link.
+3. Add a line for it under the matching heading in `notes/index.qmd`.
+
+Only Andy puts anything on the Favorites page, `favorites.qmd`. Never add to it
+on a guess, and never suggest an entry for it.
+
 ## Other conventions in this repository
 
 - `.github/copilot-instructions.md` — Markdown mechanics: blank lines around
