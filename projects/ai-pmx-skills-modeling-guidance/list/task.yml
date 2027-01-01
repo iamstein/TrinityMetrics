@@ -1,24 +1,24 @@
 - title: scientific-agent-skills · pkpd-modeling
-  path: https://github.com/K-Dense-AI/scientific-agent-skills/tree/5f2bc0341354fd5590aef76a533ada1e1e5b4e62/skills/pkpd-modeling
+  path: https://github.com/K-Dense-AI/scientific-agent-skills/tree/cf1d86a151032053f89089b79f24642240b754cb/skills/pkpd-modeling
   rank: '1'
   library: K-Dense-AI/scientific-agent-skills
   tags: PK/PD modeling; NCA; population PK
-  S: 60.1
+  S: 59.2
   Q: 90.0
   E: 0.0
-  M: 95.8
+  M: 87.4
   U: 50.0
   flags: ''
   evidence: '[evidence](curated-list-evidence.html#kdense-pkpd)'
 - title: nlmixr2llm · reporting
-  path: https://github.com/nlmixr2/nlmixr2llm/tree/50f236acea6de31ced5780abbb4c27a26c2f88cc/inst/skills/reporting
+  path: https://github.com/nlmixr2/nlmixr2llm/tree/634a313086a384aeac07a8e7d8bdd7ac2120f561/inst/skills/reporting
   rank: 2 (1–2)
   library: nlmixr2/nlmixr2llm
   tags: model evaluation; report writing; nlmixr2
-  S: 54.8
+  S: 53.5
   Q: 60.0
   E: 51.5
-  M: 88.8
+  M: 76.0
   U: 30.0
   flags: ⚠️ authors not found
   evidence: '[evidence](curated-list-evidence.html#nlmixr2llm-reporting)'

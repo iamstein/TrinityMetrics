@@ -2,17 +2,23 @@
   path: https://github.com/AIML-SIG/Agentic-workflows
   contents: One simulated population PK study with a known answer, a submission format (one YAML file) and a leaderboard.
   licence: MIT
-  last_commit: '2026-10-06'
+  last_commit: '2026-12-02'
   authors: ISoP AI/ML SIG Agentic Pharmacometrics subgroup
 - title: Agent Skills vs PMxAgent NCA benchmark
   path: https://github.com/heyiamnotacoder/pmxagent-skills-benchmark
   contents: Eight task folders, led by the PMxAgent NCA benchmark (182 drugs, 1,820 subjects, PKanalix reference), run with and without skills; frozen skills, scoring code and raw run evidence archived on Zenodo.
   licence: MIT (benchmark data CC BY-NC, from the PMxAgent paper)
-  last_commit: '2026-09-28'
+  last_commit: '2026-12-25'
   authors: Dhruvik (heyiamnotacoder)
 - title: nlmixr2llm vitals evaluation
-  path: https://github.com/nlmixr2/nlmixr2llm/tree/50f236acea6de31ced5780abbb4c27a26c2f88cc/evals
+  path: https://github.com/nlmixr2/nlmixr2llm/tree/634a313086a384aeac07a8e7d8bdd7ac2120f561/evals
   contents: Questions with grading targets, asked of the same model with and without the nlmixr2llm skills, plus a 17-question stress kit with hidden code checks; no stored results.
   licence: BSD-3-Clause
   last_commit: '2026-10-23'
   authors: Matthew Fidler (nlmixr2)
+- title: pmx-ai-eval
+  path: https://github.com/xjw1001001/pmx-ai-eval/tree/e59c043abc6b657de5b1b373b57928956e86ae2a
+  contents: 200 synthetic clinical pharmacology tasks across eight domains, from NCA to crossover exposure comparisons and dose attainment, scored against executable reference analyses, with a leaderboard.
+  licence: Apache-2.0 (code) and CC-BY-4.0 (data)
+  last_commit: '2026-12-16'
+  authors: Runchen Zhao
