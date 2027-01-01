@@ -223,6 +223,9 @@
     } catch (e) { return null; }
   }
 
+  /* A mouse or trackpad means there is most likely a keyboard as well. */
+  var TYPES = !!window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
   function begin(puzzle) {
     st = { puzzle: puzzle, values: puzzle.given.slice(), guesses: puzzle.given.map(function () { return [0, 0, 0, 0]; }),
            done: false, wrong: {}, past: [] };
@@ -230,7 +233,7 @@
     guessing = false;
     save();
     build();
-    say('Tap an empty square, then tap a number.');
+    say(TYPES ? 'Click an empty square, then type a number or click one below.' : 'Tap an empty square, then tap a number.');
   }
 
   /* The squares and the number buttons, made once for each puzzle. */
@@ -480,7 +483,7 @@
   st = load();
   if (st && !st.done) {
     build();
-    say('Here is the puzzle you were working on.');
+    say('Here is the puzzle you were working on.' + (TYPES ? ' You can type the numbers.' : ''));
   } else {
     begin(makePuzzle(st ? st.puzzle.level : 1));
   }
