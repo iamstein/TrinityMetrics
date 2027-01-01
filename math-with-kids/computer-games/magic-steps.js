@@ -82,7 +82,7 @@
 
       function draw(colors) {
         var g = M.el("div", "mg-friends");
-        g.style.gridTemplateColumns = "repeat(" + size + ", 1fr)";
+        g.style.gridTemplateColumns = "repeat(" + size + ", minmax(0, 1fr))";
         tiles = p.cells.map(function (c) {
           var t = M.el("div", "mg-friend" + (colors ? (p.gold(c) ? " is-gold" : " is-blue") : ""), M.picture(who[c].id) + '<span class="mg-count">' + p.numbers[c] + "</span>");
           t.setAttribute("role", "img");
@@ -92,10 +92,16 @@
         });
         m.board.appendChild(g);
       }
+      function notOn(names, steps) {
+        return "You are not on " + (names.length > 1 ? names.slice(0, -1).join(", ") + " or " + names[names.length - 1] : names[0]) + ". Now move " + moves(steps) + ".";
+      }
+      var HOW = "See the number by your friend? Move that many steps. Go up, down, left or right.";
+      var longest = who.map(function (f) { return f.name; }).sort(function (a, b) { return b.length - a.length; });
       draw();
+      m.room([HOW, notOn(longest.slice(0, 2 * size - 4), 3)]);
       m.say("Put a finger on any friend. Do not tell me who!");
       m.act([["My finger is on", function () {
-        m.say("See the number by your friend? Move that many steps. Go up, down, left or right.");
+        m.say(HOW);
         m.act([["I moved", next, "main"]]);
       }, "main"]]);
 
@@ -110,7 +116,7 @@
         });
         now.gone.forEach(function (c) { tiles[c].classList.add("is-gone"); tiles[c].setAttribute("aria-hidden", "true"); });
         names = now.gone.map(function (c) { return who[c].name; });
-        m.say("You are not on " + (names.length > 1 ? names.slice(0, -1).join(", ") + " or " + names[names.length - 1] : names[0]) + ". Now move " + moves(then.steps) + ".");
+        m.say(notOn(names, then.steps));
         m.act([["I moved", next, "main"]]);
       }
       function secret() {

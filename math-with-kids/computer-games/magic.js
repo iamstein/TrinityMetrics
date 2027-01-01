@@ -2,6 +2,8 @@
    that calls Magic.run({ key, levels, play }). play(m, level) starts a round,
    and m is the stage:
      m.say(words, mood)   what Inka says; mood is "hi", "think" or "wow"
+     m.room(list)         keeps room for the tallest of these sentences, so that
+                          the board and the buttons stay put from turn to turn
      m.board              an empty box for the trick; m.clear() empties it
      m.act([[label, fn, "main"], ...])   the big buttons
      m.think(fn)          Inka thinks for a moment, then fn runs
@@ -43,7 +45,7 @@
 
   function run(trick) {
     var root = document.getElementById("mg-game"), options = document.getElementById("mg-options");
-    var round = 0, words = "", reading = kept(READ_KEY) === "on", key = "magic-" + trick.key;
+    var round = 0, words = "", room = [], reading = kept(READ_KEY) === "on", key = "magic-" + trick.key;
     var level = Math.min(trick.levels.length, Math.max(1, +kept(key) || 1));
     var art = el("div", "", window.MindReaderArt.defs());
     var panel = el("div", "mg-panel"), top = el("div", "mg-top"), inka = el("div", "mg-inka"), bubble = el("p", "mg-say");
@@ -62,6 +64,7 @@
     }
     var m = {
       board: board,
+      room: function (list) { room = list; fit(); },
       clear: function () { board.innerHTML = ""; },
       say: function (text, mood) {
         words = text;
@@ -85,8 +88,17 @@
         }]]));
       }
     };
+    function fit() {
+      var tall = 0;
+      top.style.minHeight = "";
+      room.forEach(function (text) { bubble.textContent = text; tall = Math.max(tall, top.offsetHeight); });
+      if (tall) top.style.minHeight = tall + "px";
+      bubble.textContent = words;
+    }
     function start() {
       round++;
+      room = [];
+      fit();
       m.clear();
       m.act([]);
       trick.play(m, level);
@@ -122,6 +134,7 @@
     });
     options.appendChild(row);
     start();
+    window.addEventListener("resize", fit);
   }
 
   window.Magic = { run: run, el: el, button: button, picture: picture, pick: pick, shuffle: shuffle, range: range };

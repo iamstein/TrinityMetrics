@@ -13,7 +13,7 @@ resources:
 :::
 
 ```{=html}
-<link rel="stylesheet" href="magic.css?v=202612311">
+<link rel="stylesheet" href="magic.css?v=202701011">
 <div id="mg-game" class="mg-game"></div>
 ```
 
@@ -22,8 +22,8 @@ resources:
 ```{=html}
 <div id="mg-options" class="mg-options"></div>
 <script src="mind-reader-art.js?v=202612311"></script>
-<script src="magic.js?v=202612311"></script>
-<script src="magic-steps.js?v=202612311"></script>
+<script src="magic.js?v=202701011"></script>
+<script src="magic-steps.js?v=202701011"></script>
 ```
 
 | Level | The board |

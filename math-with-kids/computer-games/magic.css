@@ -88,18 +88,20 @@
 
 /* steps, and sun and moon */
 .mg-friends { display: grid; gap: 0.4rem; width: min(100%, 23rem); }
-.mg-friend { position: relative; aspect-ratio: 1; padding: 6%; background: #fff; border: 3px solid #b9c3dc; border-radius: 0.9rem; transition: transform 0.5s, opacity 0.5s; }
-.mg-friend svg { display: block; width: 100%; height: 100%; }
+/* The picture is placed inside its tile, not stretched to fill it: Safari lets a
+   picture with a percent height push the tile out of square. */
+.mg-friend { position: relative; aspect-ratio: 1; min-width: 0; background: #fff; border: 3px solid #b9c3dc; border-radius: 0.9rem; transition: transform 0.5s, opacity 0.5s; }
+.mg-friend svg { position: absolute; top: 6%; left: 6%; width: 88%; height: 88%; }
 .mg-friend.is-gone { opacity: 0; transform: scale(0.1) rotate(160deg); }
 .mg-friend.is-gold { background: #ffe9a3; }
 .mg-friend.is-blue { background: #bcdcf7; }
 .mg-friend.is-it { border-color: #f0203f; box-shadow: 0 0 0 4px #f0203f; animation: mg-pop 0.6s; }
 .mg-count { position: absolute; right: 3%; bottom: 3%; min-width: 1.7em; font-weight: 700; line-height: 1.7em; text-align: center; background: #fff; border: 2px solid #33304d; border-radius: 1em; font-size: clamp(0.95rem, 4vw, 1.2rem); }
 .mg-flips { display: grid; gap: 0.3rem; width: min(100%, 23rem); }
-.mg-game .mg-flip { position: relative; aspect-ratio: 1; min-width: 0; padding: 5%; border: 3px solid #e3b400; border-radius: 0.8rem; background: #fff3c4; }
+.mg-game .mg-flip { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 3px solid #e3b400; border-radius: 0.8rem; background: #fff3c4; }
 .mg-game .mg-flip.is-moon { border-color: #2c3870; background: #46549a; }
 .mg-game .mg-flip:disabled { opacity: 1; }
-.mg-flip svg { display: block; width: 100%; height: 100%; }
+.mg-flip svg { position: absolute; top: 5%; left: 5%; width: 90%; height: 90%; }
 .mg-flip.is-new { animation: mg-pop 0.5s; }
 .mg-game .mg-flip.is-it { border-color: #f0203f; box-shadow: 0 0 0 4px #f0203f; z-index: 1; }
 .mg-tally { display: grid; place-items: center; font-weight: 700; font-size: clamp(1rem, 4.5vw, 1.4rem); border-radius: 0.6rem; }
