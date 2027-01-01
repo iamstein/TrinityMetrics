@@ -76,7 +76,7 @@
   color: var(--mg-dark);
 }
 
-/* 1: number cards */
+/* number cards */
 .mg-card { padding: 0.8rem; background: #fff; border: 5px solid var(--card, #4aa3e0); border-radius: 1.1rem; box-shadow: 0 3px 10px rgba(30, 30, 80, 0.2); }
 .mg-card .mg-tiles { grid-template-columns: repeat(4, 1fr); gap: 0.3rem; }
 .mg-card .mg-tile { width: clamp(2.8rem, 14vw, 3.9rem); border: 0; font-size: clamp(1.4rem, 6vw, 2rem); }
@@ -86,12 +86,7 @@
 .mg-card .is-first { border-radius: 50%; box-shadow: 0 0 0 3px #f0203f; color: #f0203f; }
 .mg-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; }
 
-/* 2: clock */
-.mg-clock { width: min(100%, 21rem); }
-.mg-clock text { font-family: "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; font-weight: 700; text-anchor: middle; fill: #33304d; }
-.mg-star { transition: transform 0.28s ease-out; }
-
-/* 3: steps, and 4: sun and moon */
+/* steps, and sun and moon */
 .mg-friends { display: grid; gap: 0.4rem; width: min(100%, 23rem); }
 .mg-friend { position: relative; aspect-ratio: 1; padding: 6%; background: #fff; border: 3px solid #b9c3dc; border-radius: 0.9rem; transition: transform 0.5s, opacity 0.5s; }
 .mg-friend svg { display: block; width: 100%; height: 100%; }
@@ -112,7 +107,7 @@
 .mg-curtain { position: absolute; inset: -0.3rem; z-index: 2; display: grid; place-items: center; border-radius: 1rem; background: repeating-linear-gradient(90deg, #a3282f 0 1.3rem, #c23a41 1.3rem 2.6rem); color: #fff; font: 700 1.7rem "Chalkboard SE", "Comic Sans MS", "Comic Neue", sans-serif; }
 .mg-under { position: relative; display: flex; justify-content: center; width: 100%; }
 
-/* 5: envelope */
+/* envelope */
 .mg-envelope { position: relative; width: 11rem; margin-top: 2.4rem; }
 .mg-envelope svg { display: block; width: 100%; overflow: visible; }
 .mg-envelope .mg-note { transition: transform 0.9s cubic-bezier(0.3, 1.3, 0.5, 1); }

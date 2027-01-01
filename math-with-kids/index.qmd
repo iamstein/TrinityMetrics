@@ -20,7 +20,6 @@ made the first worksheets and the first game with Claude, for my daughter.
 ::: {.big-buttons}
 [[🐙]{.pic} **Inka Knows Who** A mind-reading book, to tap or to print and fold](computer-games/mind-reader.qmd)
 [[🔮]{.pic} **Secret Number Cards** Think of a number, and Inka tells you what it is](computer-games/magic-cards.qmd)
-[[🕗]{.pic} **Stop at Twenty** Count up in your head, and her star lands on your number](computer-games/magic-clock.qmd)
 [[👟]{.pic} **Hide and Step** Move your finger in secret, and she knows where it is](computer-games/magic-steps.qmd)
 [[🌙]{.pic} **One Flip** Turn over one tile, and she finds it. Then you try](computer-games/magic-flip.qmd)
 [[✉️]{.pic} **The Sealed Envelope** Pick any numbers, and the total is already inside](computer-games/magic-envelope.qmd)
