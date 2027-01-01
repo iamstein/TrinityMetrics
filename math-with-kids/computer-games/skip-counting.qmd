@@ -166,7 +166,7 @@ resources:
 
 ```{=html}
 <div id="hop-options" class="hop-game hop-settings">
-  <div class="hop-row" role="group" aria-label="Hop size">
+  <div class="hop-row" role="group" aria-label="Hop sizes">
     <span class="hop-label">Hop by</span>
     <button type="button" data-size="0" aria-pressed="true">Any</button>
     <button type="button" data-size="1" aria-pressed="false">1</button>
@@ -195,11 +195,12 @@ resources:
   </div>
 </div>
 <script src="skip-counting-stories.js"></script>
-<script src="skip-counting.js"></script>
+<script src="skip-counting.js?v=202701013"></script>
 ```
 
-- **Hop by** sets the size of each hop. **Any** picks a new size from 1 to 9
-  every round.
+- **Hop by** sets the size of each hop. Tap as many numbers as you like, and
+  each round uses one of them. Tap a number again to turn it off. **Any** uses
+  every size from 1 to 9.
 - **Count** sets the direction. **Either**, which is on to start, picks up or
   down every round.
 - **Times table only** starts a count up at the hop size (3, 6, 9, …) and ends a

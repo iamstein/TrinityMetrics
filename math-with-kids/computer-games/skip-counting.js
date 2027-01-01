@@ -43,7 +43,8 @@
     return lo + Math.floor(rng() * (hi - lo + 1));
   }
 
-  /* settings.size: 1 to 9, or 0 for a random size.
+  /* settings.sizes: the sizes to pick from, each 1 to 9, or an empty list for
+     any of them.
      settings.direction: 'up', 'down' or 'both'.
      settings.timesTable: start at the size when counting up, and land on 0
      when counting down, so every number is in that times table.
@@ -51,7 +52,7 @@
      round with a limit starts high enough to last exactly that many. */
   function makeRound(settings, rng) {
     rng = rng || Math.random;
-    var size = settings.size || randInt(1, 9, rng);
+    var size = settings.sizes.length ? pickFrom(settings.sizes, rng) : randInt(1, 9, rng);
     var length = settings.length || 0;
     var dir = settings.direction === 'both'
       ? (rng() < 0.5 ? 'up' : 'down')
@@ -114,7 +115,7 @@
   /* The settings sit further down the page, under their own heading. */
   var options = document.getElementById('hop-options') || root;
 
-  var settings = { size: 0, direction: 'both', timesTable: true, length: 10 };
+  var settings = { sizes: [], direction: 'both', timesTable: true, length: 10 };
   var state;
   var PRAISE = ['Yes!', 'Hop!', 'Nice!', 'You got it!', 'Boing!', 'Great counting!',
                 'Keep going, NAME!', 'NAME is on the way!'];
@@ -276,14 +277,30 @@
     });
   }
 
+  /* Hop sizes turn on and off one by one, and each round uses one of those
+     that are on. None on means Any. A round that is under way goes on if its
+     size is still allowed, so a second size can be added without losing
+     stars. */
+  function pickSize(size) {
+    var i = settings.sizes.indexOf(size);
+    if (size === 0) { settings.sizes = []; }
+    else if (i >= 0) { settings.sizes.splice(i, 1); }
+    else { settings.sizes.push(size); }
+    options.querySelectorAll('[data-size]').forEach(function (b) {
+      var n = Number(b.dataset.size);
+      b.setAttribute('aria-pressed', String(
+        n ? settings.sizes.indexOf(n) >= 0 : !settings.sizes.length));
+    });
+    var allowed = !settings.sizes.length || settings.sizes.indexOf(state.round.size) >= 0;
+    if (state.done || !state.marks.length || !allowed) { newRound(); }
+  }
+
   function onClick(e) {
     var b = e.target.closest('button');
     if (!b) { return; }
     if (b.dataset.key) { press(b.dataset.key); }
     else if (b.dataset.size !== undefined) {
-      settings.size = Number(b.dataset.size);
-      pick('size', b.dataset.size);
-      newRound();
+      pickSize(Number(b.dataset.size));
     } else if (b.dataset.direction) {
       settings.direction = b.dataset.direction;
       pick('direction', b.dataset.direction);
