@@ -118,6 +118,9 @@ are on the [Pharmacometrics Tools](../pmx-tools.qmd) page.
 - [Everyone Wants a Child Like Eileen Gu](blog-posts/everyone-wants-a-child-like-eileen.qmd).
   Gordeljevic on accomplished children coming out of demanding childhoods, and
   on parenting that is warm and expects a lot at once.
+- [The Dilbert Afterlife](blog-posts/the-dilbert-afterlife.qmd). Scott Alexander
+  on Scott Adams, a brilliant cartoonist who was mediocre, and self-aware about
+  it, in lots of other areas.
 - [Ode to a Wedding](blog-posts/ode-to-a-wedding.qmd). Zvi Mowshowitz on the AI
   agents who got married, and on what any group does when it's given a task and
   some room.

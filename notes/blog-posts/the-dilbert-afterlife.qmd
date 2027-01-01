@@ -1,0 +1,49 @@
+---
+title: "The Dilbert Afterlife"
+subtitle: "Scott Alexander on Scott Adams, a brilliant cartoonist"
+description: >
+  Notes on Scott Alexander's essay about Scott Adams, the creator of Dilbert: a
+  brilliant cartoonist who was mediocre, and self-aware about it, in lots of
+  other areas.
+categories: [Blog post notes, creativity]
+date: last-modified
+toc: false
+---
+
+[The Dilbert Afterlife](https://www.astralcodexten.com/p/the-dilbert-afterlife),
+by Scott Alexander on Astral Codex Ten, 16 January 2026.
+
+**Scott Adams was brilliant at comics about hating work, only slightly above
+average at everything else, and aware of it.** He never made peace with that.
+"Too self-aware to deny it, too narcissistic to accept it, he spent his life
+searching for a loophole."
+
+- **The engine of Dilbert.** "Everyone is rewarded in exact inverse proportion to
+  their virtue." Under the joke is a feeling many nerds have: I'm smarter than
+  everyone else, and for some reason it isn't working.
+- **The other ventures.** Business books, a vitamin-packed burrito called the
+  Dilberito, a restaurant, a TV series, a book about the nature of God, and a
+  website for live chats with experts. At the restaurant, he and the waiters
+  would laugh together after work about how bad a boss he was.
+- **Persuasion.** Adams decided that people follow slogans and not logic, and that
+  he could learn to be the one who sways them. In August 2015 he gave Trump a 98%
+  chance of winning, when almost no one else thought he had a chance. Alexander
+  says every big prediction he made after that one failed.
+- **Techniques for bettering yourself.** When you try techniques to improve
+  yourself, you may select the ones that work, or the ones that make you feel
+  they're working. The second kind is more successful: "The latter are much more
+  common than the former." A bad idea spreads best when it also weakens your
+  ability to tell good ideas from bad ones. Alexander calls this a just-so story
+  that he has no evidence for.
+- **Losing the self-awareness.** "Being tragically flawed yet also self-aware
+  enough to laugh about it is a young man's game." As Adams got older he took his
+  own theories more seriously. In the end a rant about race cost him his publisher
+  and nearly every newspaper that ran the strip.
+- **Prisons with different names.** Michael Jordan tried baseball, and Herbert
+  Hoover tried politics. Most people accept what they're good at and get on with
+  their lives. "Adams couldn't stop rattling the bars."
+- **A teacher.** Alexander read every Dilbert book before he finished elementary
+  school, and learned to be funny from the ones where Adams explained his jokes. He
+  sees a lot of himself in Adams, and writes, "I loved Scott Adams."
+- **The goodbye.** Adams's last message to his fans ended, "Be useful. And please
+  know I loved you all to the end."
