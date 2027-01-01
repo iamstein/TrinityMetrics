@@ -80,6 +80,12 @@ toward integration.
 - **[Parent Data](https://emilyoster.substack.com/)** by Emily Oster — data
   driven guide to parenting.
 
+## Blog Posts
+
+- **[The Dilbert Afterlife](https://www.astralcodexten.com/p/the-dilbert-afterlife)**
+  by Scott Alexander — an interesting overview of Scott Adams, a brilliant
+  cartoonist who was mediocre, and self-aware about it, in lots of other areas.
+
 ## Podcasts
 
 - **[Radiolab](http://www.radiolab.org/)** — stories rooted in science and
