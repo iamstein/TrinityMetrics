@@ -197,7 +197,7 @@
   var el = {
     grid: q('.sd-grid'), status: q('.sd-status'), pad: q('.sd-pad'), pen: q('[data-pen="number"]'),
     pencil: q('[data-pen="guess"]'), erase: q('.sd-erase'), undo: q('.sd-undo'), check: q('.sd-check'),
-    hint: q('.sd-hint'), clear: q('.sd-clear'), fresh: q('.sd-new'), note: opts.querySelector('.sd-note')
+    hint: q('.sd-hint'), clear: q('.sd-clear'), fresh: q('.sd-new'), print: q('.sd-print'), note: opts.querySelector('.sd-note')
   };
 
   /* st.puzzle: the puzzle. st.values: the numbers now in the grid, given ones
@@ -236,9 +236,28 @@
     say(TYPES ? 'Click an empty square, then type a number or click one below.' : 'Tap an empty square, then tap a number.');
   }
 
+  /* The page that Print prints: the puzzle as it came, without what has been
+     filled in. */
+  var sheet = document.createElement('div');
+  sheet.id = 'sd-sheet';
+  sheet.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(sheet);
+  function drawSheet() {
+    var n = L().n, squares = st.puzzle.given.map(function (v, k) {
+      var r = Math.floor(k / n), c = k % n;
+      var left = c ? (c % L().cols ? 'is-in-left ' : 'is-left ') : '', top = r ? (r % L().rows ? 'is-in-top' : 'is-top') : '';
+      return '<span class="' + left + top + '">' + (v || '') + '</span>';
+    });
+    sheet.style.setProperty('--sd-n', n);
+    sheet.style.setProperty('--sd-side', { 4: 3.2, 6: 2.5, 9: 1.75 }[n] + 'cm');
+    sheet.innerHTML = '<h1>Sudoku</h1><p>Level ' + st.puzzle.level + '. Put 1 to ' + n + ' in every row, every column and every thick box.</p>' +
+      '<div class="sd-paper">' + squares.join('') + '</div>';
+  }
+
   /* The squares and the number buttons, made once for each puzzle. */
   function build() {
     var n = L().n;
+    drawSheet();
     hinted = -1;
     el.grid.innerHTML = '';
     el.grid.style.setProperty('--sd-n', n);
@@ -459,8 +478,10 @@
       draw();
     }
     else if (b === el.fresh) { begin(makePuzzle(st.puzzle.level)); }
+    else if (b === el.print) { window.print(); }
   }
   root.addEventListener('click', onClick);
+  el.print.hidden = !window.print; // some apps' built-in browsers can't print
   opts.addEventListener('click', onClick);
 
   document.addEventListener('keydown', function (e) {

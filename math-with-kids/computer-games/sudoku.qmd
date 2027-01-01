@@ -29,6 +29,7 @@ resources:
   <div class="sd-actions">
     <button type="button" class="sd-clear">Start over</button>
     <button type="button" class="sd-new">New puzzle</button>
+    <button type="button" class="sd-print">Print</button>
   </div>
 </div>
 
@@ -117,6 +118,24 @@ resources:
 .sd-row button { min-width: 2.6rem; min-height: 2.6rem; }
 .sd-label { font-weight: 600; margin-right: 0.25rem; }
 .sd-note { margin: 0.5rem 0 0; font-size: 0.95rem; opacity: 0.8; }
+
+/* Printing this page prints the puzzle alone, black on white. sudoku.js keeps
+   the sheet up to date. */
+#sd-sheet { display: none; }
+@media print {
+  @page { margin: 1.5cm; }
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  body > *:not(#sd-sheet) { display: none !important; }
+  #sd-sheet { display: block; color: #000; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #sd-sheet h1 { margin: 0 0 0.2cm; border: 0; color: #000; font-size: 26pt; }
+  #sd-sheet p { margin: 0 0 0.6cm; color: #000; font-size: 13pt; }
+  .sd-paper { display: inline-grid; grid-template-columns: repeat(var(--sd-n), var(--sd-side)); grid-auto-rows: var(--sd-side); border: 3pt solid #000; break-inside: avoid; }
+  .sd-paper span { box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 0 solid #000; color: #000; font-size: calc(var(--sd-side) * 0.55); font-weight: 700; line-height: 1; }
+  .sd-paper .is-in-left { border-left: 0.75pt solid #555; }
+  .sd-paper .is-in-top { border-top: 0.75pt solid #555; }
+  .sd-paper .is-left { border-left: 3pt solid #000; }
+  .sd-paper .is-top { border-top: 3pt solid #000; }
+}
 </style>
 ```
 
@@ -137,7 +156,7 @@ resources:
   </div>
   <p class="sd-note"></p>
 </div>
-<script src="sudoku.js"></script>
+<script src="sudoku.js?v=202701011"></script>
 ```
 
 - **Level** sets the size of the grid and how many squares are empty. Picking a
@@ -172,6 +191,7 @@ out. The black numbers came with the puzzle and stay put.
 - **Hint** turns a square yellow and says where to look, without giving the
   number.
 - **Erase** empties the square, and **Undo** takes back the last change.
+- **Print** prints the puzzle on one page, with only the numbers it came with.
 
 The puzzle is saved in the browser, so it is still there after closing the page.
 
