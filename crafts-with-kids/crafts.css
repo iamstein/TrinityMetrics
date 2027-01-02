@@ -1,0 +1,13 @@
+/* Shared by the craft pages: the video box, the big picture, and the numbered step cards. */
+.craft-video { display: block; width: 100%; max-width: 48rem; aspect-ratio: 16 / 9; margin: 0 auto 1rem; border-radius: 0.8rem; background: #000; }
+.craft-big { display: block; width: 100%; max-width: 30rem; margin: 0 auto 1rem; }
+.craft-say { font: 700 17px system-ui, sans-serif; fill: #2b7fc4; text-anchor: middle; }
+.craft-steps { --c: #e5b400; --n: #1c1c1c; list-style: none; counter-reset: craft; margin: 1rem 0 1.5rem; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); }
+.craft-steps.green { --c: #2c8a45; --n: #fff; }
+.craft-steps li { counter-increment: craft; position: relative; margin: 0; padding: 0.8rem 1rem 1rem; border: 3px solid var(--c); border-radius: 1.2rem; background: #fff; color: #333; break-inside: avoid; }
+.craft-steps li::before { content: counter(craft); position: absolute; left: 0.7rem; top: 0.7rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--c); color: var(--n); font-weight: 700; font-size: 1.3rem; line-height: 2.2rem; text-align: center; }
+.craft-steps svg { display: block; width: 100%; height: auto; }
+.craft-steps svg text { font: 600 11px system-ui, sans-serif; fill: #333; text-anchor: middle; }
+.craft-steps .fold { stroke: #fff; stroke-width: 2; stroke-dasharray: 6 5; fill: none; }
+.craft-steps .go { stroke: #2b7fc4; stroke-width: 4; fill: none; marker-end: url(#craft-tip); }
+.craft-steps p { margin: 0.5rem 0 0; }

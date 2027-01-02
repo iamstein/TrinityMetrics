@@ -2,15 +2,15 @@
 title: "Paper Dog Puppet"
 description-meta: "Fold a sheet of paper into a dog hand puppet with a mouth that opens and shuts. A short video, what you need, and the steps."
 toc: false
+css: crafts.css
+aliases:
+  - ../art-with-kids/paper-dog-puppet.html
 ---
 
 ```{=html}
-<video class="art-video" controls playsinline preload="none" poster="https://cdn.jwplayer.com/v2/media/ky6FP17P/poster.jpg?width=1280" aria-label="How to make a paper dog hand puppet, by Red Ted Art">
+<video class="craft-video" controls playsinline preload="none" poster="https://cdn.jwplayer.com/v2/media/ky6FP17P/poster.jpg?width=1280" aria-label="How to make a paper dog hand puppet, by Red Ted Art">
   <source src="https://cdn.jwplayer.com/videos/ky6FP17P-FzyIHBVW.mp4" type="video/mp4">
 </video>
-<style>
-.art-video { display: block; width: 100%; max-width: 48rem; aspect-ratio: 16 / 9; margin: 0 auto 1rem; border-radius: 0.8rem; background: #000; }
-</style>
 ```
 
 ## What You Need

@@ -1,0 +1,177 @@
+---
+title: "Paper Frog Puppet"
+description-meta: "Fold a sheet of green paper into a frog hand puppet with pop-up eyes and a long curly tongue. What you need, and ten steps with a picture for each."
+toc: false
+css: crafts.css
+---
+
+```{=html}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="craft-tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2b7fc4"/></marker>
+    <g id="frog-eye">
+      <circle r="20" fill="#fff" stroke="#222" stroke-width="1.5"/><circle r="14.5" fill="#222"/>
+      <circle r="6.5" fill="#fff"/><circle cx="8" cy="-6" r="2.6" fill="#fff"/>
+    </g>
+    <g id="frog-face">
+      <rect x="-45" y="0" width="90" height="88" rx="2" fill="#45b75f"/>
+      <path d="M-42,10 H-10 L-12,34 H-40 Z M42,10 H10 L12,34 H40 Z" fill="#2c8a45"/>
+      <use href="#frog-eye" x="-26" y="-2"/><use href="#frog-eye" x="26" y="-2"/>
+      <circle cx="-5" cy="72" r="1.8" fill="#222"/><circle cx="5" cy="72" r="1.8" fill="#222"/>
+    </g>
+  </defs>
+</svg>
+
+<svg class="craft-big" viewBox="-125 -30 250 196" role="img" aria-label="The finished frog puppet, with its tongue out">
+  <path d="M-45,86 H45 L40,104 H-40 Z" fill="#1c5c2e"/>
+  <rect x="-45" y="102" width="90" height="17" rx="2" fill="#37a050"/>
+  <path d="M-22,92 H22 V146 H-22 Z" fill="#ee5340"/>
+  <rect x="-24" y="138" width="48" height="18" rx="8" fill="#cf3a2a"/>
+  <use href="#frog-face"/>
+  <text x="88" y="106" class="craft-say">Ribbit!</text>
+</svg>
+```
+
+## What You Need
+
+- 1 sheet of green paper, and a scrap of the same green
+- Scraps of red and white paper
+- Scissors
+- A glue stick
+- A black marker
+- A pencil
+
+## Steps
+
+```{=html}
+<ol class="craft-steps green">
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="A sheet of paper with two fold lines that divide it into three long strips">
+  <rect x="42" y="14" width="164" height="122" fill="#45b75f"/>
+  <path class="fold" d="M42,55 H206 M42,95 H206"/>
+  <path class="go" d="M90,128 C112,116 112,86 96,76"/>
+  <path class="go" d="M160,22 C182,34 182,62 166,73"/>
+</svg>
+<p>Fold the green paper in thirds the long way, like a letter. Glue the last flap
+down. Now you have a flat tube.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The strip with a fold line down the middle and an arrow from the left end to the right end">
+  <rect x="38" y="68" width="164" height="42" fill="#45b75f"/>
+  <path class="fold" d="M120,68 V110"/>
+  <path class="go" d="M56,84 C70,30 166,30 183,78"/>
+</svg>
+<p>Turn the tube over so the flap is underneath. Fold the tube in half, left end
+onto right end.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The folded paper seen from the side, in the shape of the letter M">
+  <g fill="none" stroke-linejoin="round">
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#1c5c2e" stroke-width="13"/>
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#45b75f" stroke-width="10"/>
+  </g>
+  <text x="120" y="40">mouth</text>
+  <text x="120" y="143">side view</text>
+</svg>
+<p>Fold each end back to the fold you just made. From the side it looks like the
+letter M. The dip in the middle is the mouth.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The letter M with glue inside its left half and inside its right half">
+  <g fill="none" stroke-linejoin="round">
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#1c5c2e" stroke-width="13"/>
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#45b75f" stroke-width="10"/>
+    <path d="M77,108 L89,66 L106,108 M163,108 L151,66 L134,108" stroke="#a24bb0" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/>
+  </g>
+  <text x="91" y="136">glue</text><text x="149" y="136">glue</text>
+</svg>
+<p>Put glue inside each half of the M and press each half flat. These are the two
+jaws. Leave the ends of the tube open for your hand.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="A green rectangle with a fold line down the middle, then two tabs with round tops">
+  <rect x="34" y="44" width="80" height="64" fill="#45b75f"/>
+  <path class="fold" d="M74,44 V108"/>
+  <text x="74" y="124">2½ in.</text><text x="17" y="80">2 in.</text>
+  <path class="go" d="M124,76 H134"/>
+  <path d="M150,108 V64 a18,20 0 0 1 36,0 V108 Z M194,108 V64 a18,20 0 0 1 36,0 V108 Z" fill="#45b75f"/>
+</svg>
+<p>Cut a piece of green paper 2 inches by 2½ inches. Fold it in half, cut along the
+fold, and round off the tops to make two tabs.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="A white paper eye, then the same eye glued to the top of a green tab">
+  <use href="#frog-eye" transform="translate(72,76) scale(1.4)"/>
+  <text x="72" y="122">1¼ in.</text>
+  <path class="go" d="M114,76 H130"/>
+  <path d="M157,122 V66 a23,25 0 0 1 46,0 V122 Z" fill="#45b75f"/>
+  <use href="#frog-eye" transform="translate(180,62) scale(1.28)"/>
+</svg>
+<p>Draw two big eyes on white paper and cut them out. Glue one to the round end of
+each tab.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="An eye tab bent into the shape of the letter L, then both tabs glued to the top of the frog">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36,56 V110 H76" stroke="#2c8a45" stroke-width="6"/>
+    <path d="M42,54 V88" stroke="#222" stroke-width="5"/>
+    <path d="M44,118 H76" stroke="#a24bb0" stroke-width="4" stroke-dasharray="2 5"/>
+  </g>
+  <text x="60" y="136">glue here</text>
+  <path class="go" d="M90,86 H106"/>
+  <use href="#frog-face" transform="translate(172,42)"/>
+</svg>
+<p>Bend each tab below the eye so the bottom sticks out in front like a foot. Glue
+the feet near the back corners so the eyes stand up. Draw two dots for the
+nose.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="A long red tongue with one round end, then the tongue glued inside the open mouth">
+  <path d="M18,62 H92 a17,17 0 0 1 0,34 H18 Z" fill="#ee5340"/>
+  <text x="62" y="114">1½ in. by 6 in.</text>
+  <path class="go" d="M120,79 H130"/>
+  <rect x="152" y="12" width="70" height="44" fill="#2c8a45"/>
+  <rect x="152" y="56" width="70" height="46" fill="#45b75f"/>
+  <path d="M172,60 H202 V128 a15,15 0 0 1 -30,0 Z" fill="#ee5340"/>
+  <path d="M176,65 H198" stroke="#a24bb0" stroke-width="4" stroke-dasharray="2 5" stroke-linecap="round"/>
+</svg>
+<p>Cut a red strip 1½ inches by 6 inches and round off one end. Glue the square end
+to the bottom of the mouth, all the way at the back.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The end of the tongue rolled around a pencil">
+  <rect x="96" y="10" width="48" height="96" fill="#ee5340"/>
+  <rect x="44" y="102" width="138" height="12" fill="#f2c21b"/>
+  <path d="M182,102 L202,108 L182,114 Z" fill="#e9c79a"/><path d="M195,106 L202,108 L195,110 Z" fill="#222"/>
+  <rect x="36" y="102" width="9" height="12" rx="2" fill="#e88b9a"/>
+  <rect x="94" y="95" width="52" height="26" rx="11" fill="#cf3a2a"/>
+  <path class="go" d="M160,130 C182,128 182,88 158,84"/>
+</svg>
+<p>Roll the round end of the tongue around a pencil, then slide the pencil out. The
+tongue stays curly.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The puppet from the side, with fingers in the top pocket and a thumb in the bottom pocket">
+  <g fill="none" stroke="#a9cbe8" stroke-linecap="round">
+    <path d="M0,82 H34" stroke-width="42"/>
+    <path d="M34,74 L62,50 L150,42" stroke-width="17"/>
+    <path d="M34,92 L66,117 L126,120" stroke-width="15"/>
+  </g>
+  <path d="M84,83 L186,122 C206,130 218,122 214,112 C210,104 200,108 204,115" fill="none" stroke="#ee5340" stroke-width="5" stroke-linecap="round"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="4" stroke="#2c8a45">
+    <path d="M74,35 L182,28 L186,40 L80,84 L186,126 L182,137 L74,132"/>
+    <path d="M74,61 L170,48 M74,107 L170,120"/>
+    <path d="M86,6 L90,31 L120,29" stroke-width="5"/>
+  </g>
+  <path d="M91,5 L94,23" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+  <text x="112" y="50">fingers</text><text x="100" y="123">thumb</text><text x="206" y="80">mouth</text>
+</svg>
+<p>Put your fingers in the top pocket and your thumb in the bottom one, and make
+the frog talk.</p>
+</li>
+</ol>
+```
+
+This puppet comes from a four-and-a-half-minute
+[video by 123 Easy Paper Crafts](https://www.youtube.com/watch?v=VhEoQ6r9sPI). It
+is on YouTube, which may show ads.

@@ -1,0 +1,159 @@
+---
+title: "Paper Owl Puppet"
+description-meta: "Fold a sheet of brown paper into an owl hand puppet with big eyes and a beak that opens. What you need, and nine steps with a picture for each."
+toc: false
+css: crafts.css
+---
+
+```{=html}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="craft-tip" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#2b7fc4"/></marker>
+    <path id="owl-tuft" d="M0,0 C-4,40 14,66 50,70 C74,73 90,62 88,50 C86,40 74,36 60,36 C36,36 14,26 0,0 Z" fill="#74483a"/>
+    <path id="owl-beak" d="M-12,57 C-10,50 10,50 12,57 C12,68 4,80 0,86 C-4,80 -12,68 -12,57 Z" fill="#f2c21b" stroke="#a87f00" stroke-width="1"/>
+    <g id="owl-eye">
+      <circle r="24" fill="#74483a"/><circle r="22" fill="#f2c21b"/><circle r="16" fill="#222"/>
+    </g>
+    <g id="owl-eye-tuft"><use href="#owl-tuft" x="-64" y="-65"/><use href="#owl-eye"/></g>
+  </defs>
+</svg>
+
+<svg class="craft-big" viewBox="-125 -42 250 172" role="img" aria-label="The finished owl puppet, with its beak open">
+  <path d="M-60,86 L60,86 L52,104 L-52,104 Z" fill="#5d3d1e"/>
+  <rect x="-60" y="102" width="120" height="17" rx="2" fill="#a87a45"/>
+  <rect x="-60" y="0" width="120" height="88" rx="2" fill="#c0915a"/>
+  <use href="#owl-eye-tuft" x="-24" y="39"/>
+  <g transform="scale(-1,1)"><use href="#owl-eye-tuft" x="-24" y="39"/></g>
+  <use href="#owl-beak"/>
+  <circle cx="-3.5" cy="61" r="1.4" fill="#222"/><circle cx="3.5" cy="61" r="1.4" fill="#222"/>
+  <text x="92" y="98" class="craft-say">Hoo!</text>
+</svg>
+```
+
+## What You Need
+
+- 1 sheet of brown paper
+- Scraps of dark brown, yellow and black paper
+- Scissors
+- A glue stick
+- A marker
+
+## Steps
+
+```{=html}
+<ol class="craft-steps">
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="A sheet of paper with a fold line across the middle and an arrow from the bottom edge to the top edge">
+  <rect x="42" y="14" width="164" height="122" fill="#c0915a"/>
+  <path class="fold" d="M42,75 H206"/>
+  <path class="go" d="M124,126 C158,104 158,52 130,29"/>
+</svg>
+<p>Fold the brown paper in half the long way.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The folded strip with its open edge turned over and glued down">
+  <rect x="38" y="50" width="164" height="61" fill="#c0915a"/>
+  <rect x="38" y="50" width="164" height="13" fill="#dcb583" stroke="#8d6234" stroke-width="1"/>
+  <path class="go" d="M100,32 C118,24 134,38 128,69"/>
+  <text x="120" y="130">Glue under the flap</text>
+</svg>
+<p>Fold the open edge over, about half an inch, and glue it down. Now you have a
+flat tube.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The strip with a fold line down the middle and an arrow from the left end to the right end">
+  <rect x="38" y="66" width="164" height="54" fill="#c0915a"/>
+  <path class="fold" d="M120,66 V120"/>
+  <path class="go" d="M56,84 C70,30 166,30 183,78"/>
+</svg>
+<p>Turn the tube over so the flap is underneath. Fold the tube in half, left end
+onto right end.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The folded paper seen from the side, in the shape of the letter M">
+  <g fill="none" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#8d6234" stroke-width="13"/>
+    <path d="M62,122 L88,34 L120,112 L152,34 L178,122" stroke="#c0915a" stroke-width="10"/>
+  </g>
+  <text x="120" y="40">mouth</text>
+  <text x="120" y="143">side view</text>
+</svg>
+<p>Fold each end back to the fold you just made. From the side it looks like the
+letter M. The dip in the middle is the mouth.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="Two dark brown circles, two yellow circles, two black circles, one big dark brown circle and a yellow beak">
+  <circle cx="82" cy="36" r="20" fill="#74483a"/><circle cx="128" cy="36" r="20" fill="#74483a"/>
+  <circle cx="82" cy="81" r="18.3" fill="#f2c21b"/><circle cx="128" cy="81" r="18.3" fill="#f2c21b"/>
+  <circle cx="82" cy="120" r="13.3" fill="#222"/><circle cx="128" cy="120" r="13.3" fill="#222"/>
+  <circle cx="196" cy="50" r="40" fill="#74483a"/>
+  <use href="#owl-beak" transform="translate(196,70) scale(0.9)"/>
+  <text x="36" y="41">1½ in.</text><text x="36" y="85">1⅜ in.</text><text x="36" y="124">1 in.</text>
+  <text x="196" y="54" style="fill:#fff">3 in.</text>
+</svg>
+<p>Cut out two dark brown circles, two yellow circles and two black circles for
+the eyes. Cut one big dark brown circle and a yellow beak.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The big circle cut in half, and a curve cut from the straight side of each half to leave two ear tufts">
+  <circle cx="44" cy="84" r="34" fill="#74483a"/>
+  <path class="fold" d="M44,50 V118"/>
+  <path class="go" d="M83,84 H91"/>
+  <path d="M140,50 A34,34 0 0 0 140,118 Z" fill="#74483a"/>
+  <path class="fold" d="M140,50 C130,56 122,63 122,72 C122,86 137,92 138,103 C139,111 135,116 128,115"/>
+  <path class="go" d="M147,84 H155"/>
+  <path d="M198,50 a34,34 0 0 0 -12,65 c7,1 11,-4 10,-12 c-1,-11 -16,-17 -16,-31 c0,-9 8,-16 18,-22 Z" fill="#74483a"/>
+  <path d="M233,50 a34,34 0 0 0 -12,65 c7,1 11,-4 10,-12 c-1,-11 -16,-17 -16,-31 c0,-9 8,-16 18,-22 Z" fill="#74483a"/>
+</svg>
+<p>Fold the big circle in half and cut along the fold. Cut a curve out of the
+straight side of each half to make two ear tufts, pointed at one end and round
+at the other.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="Brown, yellow and black circles stacked into an eye, with an ear tuft glued behind it">
+  <circle cx="36" cy="92" r="22" fill="#74483a"/><circle cx="62" cy="92" r="20" fill="#f2c21b" stroke="#fff" stroke-width="1.5"/><circle cx="84" cy="92" r="14.5" fill="#222" stroke="#fff" stroke-width="1.5"/>
+  <path class="go" d="M107,92 H124"/>
+  <use href="#owl-eye-tuft" x="201" y="92"/>
+</svg>
+<p>Glue yellow onto brown and black onto yellow to make two eyes. Glue the round
+end of a tuft behind each eye. Point one tuft left and one right.</p>
+</li>
+<li>
+<svg viewBox="-120 -38 240 150" role="img" aria-label="The eyes and beak glued onto the folded paper">
+  <rect x="-60" y="0" width="120" height="88" rx="2" fill="#c0915a"/>
+  <path d="M-60,90 H60 V94 H-60 Z" fill="#8d6234"/>
+  <use href="#owl-eye-tuft" x="-24" y="39"/>
+  <g transform="scale(-1,1)"><use href="#owl-eye-tuft" x="-24" y="39"/></g>
+  <use href="#owl-beak"/>
+  <circle cx="-3.5" cy="61" r="1.4" fill="#222"/><circle cx="3.5" cy="61" r="1.4" fill="#222"/>
+  <text x="88" y="95">mouth</text>
+</svg>
+<p>Glue on the eyes with the tufts sticking up. Glue on the beak with its tip at
+the edge of the mouth, and draw two dots on it.</p>
+</li>
+<li>
+<svg viewBox="0 0 240 150" role="img" aria-label="The puppet from the side, with fingers in the top pocket and a thumb in the bottom pocket">
+  <g fill="none" stroke="#a9cbe8" stroke-linecap="round">
+    <path d="M0,82 H34" stroke-width="42"/>
+    <path d="M34,74 L62,50 L150,42" stroke-width="17"/>
+    <path d="M34,92 L66,117 L126,120" stroke-width="15"/>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-width="4" stroke="#a87a45">
+    <path d="M74,35 L182,28 L186,40 L80,84 L186,126 L182,137 L74,132"/>
+    <path d="M74,61 L170,48 M74,107 L170,120"/>
+  </g>
+  <path d="M84,31 C78,20 66,10 58,8 C60,20 66,30 74,35 Z" fill="#74483a"/>
+  <rect x="92" y="25" width="42" height="6" rx="2" fill="#f2c21b" transform="rotate(-3 113 28)"/>
+  <rect x="98" y="21" width="30" height="5" rx="2" fill="#222" transform="rotate(-3 113 24)"/>
+  <path d="M150,26 L180,24 L187,32 Z" fill="#f2c21b"/>
+  <text x="112" y="50">fingers</text><text x="100" y="123">thumb</text><text x="206" y="88">mouth</text>
+</svg>
+<p>Put your fingers in the top pocket and your thumb in the bottom one, and make
+the owl hoot.</p>
+</li>
+</ol>
+```
+
+This puppet comes from a three-minute
+[video by Two Little Handz](https://www.youtube.com/watch?v=TFTE00CScFo). It is on
+YouTube, which may show ads.
